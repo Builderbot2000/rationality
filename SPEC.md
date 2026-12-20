@@ -25,6 +25,7 @@ Claude's detailed record. The owner reads [DECLARATION.md](DECLARATION.md) inste
 | Precedents survey | Carnap, Popper/Bartley, Dingler, Myrdal, ATMS, little theories | Project thread "Find precedents for Thesis of Fundamental Reason" (chat only; not yet consolidated) |
 | Agda | Checker. Tested on 2.6.3 only | installed per session |
 | Logchain records | `logchains/<id>/record.json`, the single store (S1 generated; nodes and derivations hand-edited); `review.md` generated; format in `logchains/README.md` | this branch, `claude/project-thread-ebrrpt` (PR 3) |
+| Stage A skill | The formalize-logchain procedure | `.claude/skills/formalize-logchain/SKILL.md` |
 | Logchain tools | `tools/logchain/ingest.py`, `render.py`, `check.py`, `review.py` (Python 3, standard library only) | run from `tools/logchain/` |
 | CI | — | **Declared gap:** none yet (spec S20) |
 | Record store (nanopublication-format files) | — | **Declared gap:** not built (spec S18) |
@@ -56,7 +57,7 @@ flowchart LR
 ## Settled decisions
 
 - The product is the formalize-and-evaluate process; the sample chain is a test case (2026-12-20).
-- Stage A is recorded as a skill, `formalize-logchain`, proposed to the owner 2026-12-20 (lives in the owner's skills, not the repo). Next milestone: the evaluation engine (stage C and beyond), after the skill.
+- Stage A is recorded as a skill, `formalize-logchain`, proposed to the owner 2026-12-20 (saved in the repo at `.claude/skills/formalize-logchain/SKILL.md`). Next milestone: the evaluation engine (stage C and beyond), after the skill.
 
 - S5 review of the reconstruction delegated to Claude's judgment; the owner prefers not to read long review pages (2026-12-20). Future reviews should be short summaries of what changed or what is doubtful.
 
