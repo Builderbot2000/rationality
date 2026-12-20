@@ -6,7 +6,7 @@ Claude's detailed record. The owner reads [DECLARATION.md](DECLARATION.md) inste
 
 *Rewritten 2026-12-20. No milestone has closed yet.*
 
-- Thesis merged on `main`. Pair contract in Agda (PR 1, open). Sample logchain stored (PR 2, open; merged into this branch).
+- On `main` (2026-12-20): the Thesis, the pair contract in Agda (PR 1), the sample logchain (PR 2), and the stage A record, tools and skill (PR 3).
 - **Milestone 1 (owner, 2026-12-20):** the sample logchain stored in our data format with its full meaning: someone reading only the stored state can rebuild the same arguments in their own words. Claims are atomic. This is stage A of the MVP spec (S1 to S5) for the whole chain. A detour that invented a separate "semantic kernel" format was reverted at the owner's request.
 - **Milestone 1 status: closed 2026-12-20 by delegation.** The owner found the review page too long to read and delegated S5 to Claude's judgment; the reconstruction has not been inspected by the owner. Treat the 164 supplied links as Claude's reading, open to revision.
 - **Built:** `check.py` passes: the source rebuilds byte for byte; 335 sentences, 404 claims (2 supplied premises), 197 derivations (33 stated in the text, 164 supplied by reconstruction), no claim rests on itself. Review page: `logchains/holonic-practical-reasoning/review.md`.
@@ -17,14 +17,14 @@ Claude's detailed record. The owner reads [DECLARATION.md](DECLARATION.md) inste
 | Store or service | Holds | How to reach |
 |---|---|---|
 | GitHub `Builderbot2000/rationality`, `main` | Thesis, README | `git` / `gh api` |
-| PR 1, branch `claude/project-thread-9s7zbj` | `contract/Contract.agda`, `Trivial.agda`, reading copies, `CLAUDE.md`, `tools/check-translations.sh` | https://github.com/Builderbot2000/rationality/pull/1 |
-| PR 2, branch `claude/project-thread-ipy9z5` | `tests/samples/holonic-practical-reasoning-chain.md` (92 points) | https://github.com/Builderbot2000/rationality/pull/2 |
+| `contract/` on `main` (from PR 1) | `Contract.agda`, `Trivial.agda`, reading copies; plus `CLAUDE.md`, `tools/check-translations.sh` | repo |
+| `tests/samples/` on `main` (from PR 2) | `holonic-practical-reasoning-chain.md` (92 points) | repo |
 | Claude Doc: MVP spec | S1–S20, shared schema, report layout, 4 open decisions | https://claude.ai/artifact/8fq8wkQtfRyQNeqdkuCcXM |
 | Claude Doc: education engine | Cognitive-science findings; primitives (node, derivation, chunk, learner state; exercise "Derive") | https://claude.ai/artifact/7TkToQ2EDpnjfnAy4RBCJF |
 | Project files (claude.ai project) | Copies of `Contract.agda`/`.md`; the uploaded chain | `/mnt/project-files/` |
 | Precedents survey | Carnap, Popper/Bartley, Dingler, Myrdal, ATMS, little theories | Project thread "Find precedents for Thesis of Fundamental Reason" (chat only; not yet consolidated) |
 | Agda | Checker. Tested on 2.6.3 only | installed per session |
-| Logchain records | `logchains/<id>/record.json`, the single store (S1 generated; nodes and derivations hand-edited); `review.md` generated; format in `logchains/README.md` | this branch, `claude/project-thread-ebrrpt` (PR 3) |
+| Logchain records | `logchains/<id>/record.json`, the single store (S1 generated; nodes and derivations hand-edited); `review.md` generated; format in `logchains/README.md` | repo, `main` |
 | Stage A skill | The formalize-logchain procedure | `.claude/skills/formalize-logchain/SKILL.md` |
 | Logchain tools | `tools/logchain/ingest.py`, `render.py`, `check.py`, `review.py` (Python 3, standard library only) | run from `tools/logchain/` |
 | CI | — | **Declared gap:** none yet (spec S20) |
