@@ -1,0 +1,758 @@
+[
+ {
+  "id": "D1",
+  "conclusion": "P3",
+  "premises": [
+   "P2"
+  ],
+  "kind": "defeasible",
+  "by": "author",
+  "cue": "Because actors occupy different positions",
+  "note": null,
+  "status": "open"
+ },
+ {
+  "id": "D2",
+  "conclusion": "P4",
+  "premises": [
+   "P3"
+  ],
+  "kind": "strict",
+  "by": "author",
+  "cue": "therefore",
+  "note": "Restates P3 as a property of the landscape.",
+  "status": "open"
+ },
+ {
+  "id": "D3",
+  "conclusion": "P5",
+  "premises": [
+   "P4"
+  ],
+  "kind": "analogical",
+  "by": "author",
+  "cue": "resembles",
+  "note": null,
+  "status": "open"
+ },
+ {
+  "id": "D4",
+  "conclusion": "P7",
+  "premises": [
+   "P4",
+   "P6"
+  ],
+  "kind": "defeasible",
+  "by": "author",
+  "cue": "Because opportunity is uneven and temporary",
+  "note": null,
+  "status": "open"
+ },
+ {
+  "id": "D5",
+  "conclusion": "P8",
+  "premises": [
+   "P7"
+  ],
+  "kind": "defeasible",
+  "by": "author",
+  "cue": "Partial observation makes",
+  "note": null,
+  "status": "open"
+ },
+ {
+  "id": "D6",
+  "conclusion": "P9",
+  "premises": [
+   "P8"
+  ],
+  "kind": "motivational",
+  "by": "author",
+  "cue": "Since the future cannot be fully anticipated",
+  "note": null,
+  "status": "open"
+ },
+ {
+  "id": "D7",
+  "conclusion": "P11",
+  "premises": [
+   "P9",
+   "P10"
+  ],
+  "kind": "defeasible",
+  "by": "author",
+  "cue": "therefore",
+  "note": null,
+  "status": "open"
+ },
+ {
+  "id": "D8",
+  "conclusion": "P13",
+  "premises": [
+   "P11",
+   "P12"
+  ],
+  "kind": "defeasible",
+  "by": "reconstruction",
+  "cue": null,
+  "note": "Refers to \"the trade-off\" of P11; no connective in the text.",
+  "status": "open"
+ },
+ {
+  "id": "D9",
+  "conclusion": "P14",
+  "premises": [
+   "P13"
+  ],
+  "kind": "defeasible",
+  "by": "author",
+  "cue": "This exposes",
+  "note": null,
+  "status": "open"
+ },
+ {
+  "id": "D10",
+  "conclusion": "P15",
+  "premises": [
+   "P14"
+  ],
+  "kind": "defeasible",
+  "by": "reconstruction",
+  "cue": null,
+  "note": "Follows on from P14 without a connective.",
+  "status": "open"
+ },
+ {
+  "id": "D11",
+  "conclusion": "P16",
+  "premises": [
+   "P15"
+  ],
+  "kind": "analogical",
+  "by": "reconstruction",
+  "cue": null,
+  "note": "The text calls its belt-or-cloud image an explanatory analogy.",
+  "status": "open"
+ },
+ {
+  "id": "D12",
+  "conclusion": "P17",
+  "premises": [
+   "P1",
+   "P15"
+  ],
+  "kind": "defeasible",
+  "by": "author",
+  "cue": "now becomes",
+  "note": null,
+  "status": "open"
+ },
+ {
+  "id": "D13",
+  "conclusion": "P19",
+  "premises": [
+   "P18"
+  ],
+  "kind": "defeasible",
+  "by": "reconstruction",
+  "cue": null,
+  "note": null,
+  "status": "open"
+ },
+ {
+  "id": "D14",
+  "conclusion": "P20",
+  "premises": [
+   "P19"
+  ],
+  "kind": "defeasible",
+  "by": "author",
+  "cue": "The fragmentation creates",
+  "note": null,
+  "status": "open"
+ },
+ {
+  "id": "D15",
+  "conclusion": "P21",
+  "premises": [
+   "P20"
+  ],
+  "kind": "defeasible",
+  "by": "author",
+  "cue": "Without those distinctions",
+  "note": null,
+  "status": "open"
+ },
+ {
+  "id": "D16",
+  "conclusion": "P22",
+  "premises": [
+   "P20",
+   "P21"
+  ],
+  "kind": "defeasible",
+  "by": "author",
+  "cue": "therefore",
+  "note": null,
+  "status": "open"
+ },
+ {
+  "id": "D17",
+  "conclusion": "P24",
+  "premises": [
+   "P23"
+  ],
+  "kind": "defeasible",
+  "by": "reconstruction",
+  "cue": null,
+  "note": null,
+  "status": "open"
+ },
+ {
+  "id": "D18",
+  "conclusion": "P25",
+  "premises": [
+   "P22",
+   "P23",
+   "P24"
+  ],
+  "kind": "motivational",
+  "by": "author",
+  "cue": "This motivates",
+  "note": null,
+  "status": "open"
+ },
+ {
+  "id": "D19",
+  "conclusion": "P27",
+  "premises": [
+   "P26"
+  ],
+  "kind": "defeasible",
+  "by": "author",
+  "cue": "this suggests",
+  "note": null,
+  "status": "open"
+ },
+ {
+  "id": "D20",
+  "conclusion": "P29",
+  "premises": [
+   "P27",
+   "P28"
+  ],
+  "kind": "defeasible",
+  "by": "author",
+  "cue": "therefore",
+  "note": null,
+  "status": "open"
+ },
+ {
+  "id": "D21",
+  "conclusion": "P30",
+  "premises": [
+   "P27"
+  ],
+  "kind": "defeasible",
+  "by": "reconstruction",
+  "cue": null,
+  "note": "\"also need\" continues the requirements of P29.",
+  "status": "open"
+ },
+ {
+  "id": "D22",
+  "conclusion": "P32",
+  "premises": [
+   "P31"
+  ],
+  "kind": "defeasible",
+  "by": "author",
+  "cue": "more appropriate",
+  "note": null,
+  "status": "open"
+ },
+ {
+  "id": "D23",
+  "conclusion": "P33",
+  "premises": [
+   "P32"
+  ],
+  "kind": "defeasible",
+  "by": "author",
+  "cue": "The resulting organization",
+  "note": null,
+  "status": "open"
+ },
+ {
+  "id": "D24",
+  "conclusion": "P34",
+  "premises": [
+   "P33"
+  ],
+  "kind": "defeasible",
+  "by": "author",
+  "cue": "This changes",
+  "note": null,
+  "status": "open"
+ },
+ {
+  "id": "D25",
+  "conclusion": "P36",
+  "premises": [
+   "P34",
+   "P35"
+  ],
+  "kind": "motivational",
+  "by": "author",
+  "cue": "If disciplines are partial structures",
+  "note": null,
+  "status": "open"
+ },
+ {
+  "id": "D26",
+  "conclusion": "P41",
+  "premises": [
+   "P17",
+   "P40"
+  ],
+  "kind": "motivational",
+  "by": "author",
+  "cue": "favours",
+  "note": null,
+  "status": "open"
+ },
+ {
+  "id": "D27",
+  "conclusion": "P43",
+  "premises": [
+   "P42"
+  ],
+  "kind": "defeasible",
+  "by": "author",
+  "cue": "Because our means of perception and inquiry are limited",
+  "note": "The limitedness of our means is stated in the headline itself, not argued for.",
+  "status": "open"
+ },
+ {
+  "id": "D28",
+  "conclusion": "P44",
+  "premises": [
+   "P41",
+   "P43"
+  ],
+  "kind": "defeasible",
+  "by": "reconstruction",
+  "cue": null,
+  "note": "The dilemma is assembled from P41 and P43.",
+  "status": "open"
+ },
+ {
+  "id": "D29",
+  "conclusion": "P45",
+  "premises": [
+   "P44"
+  ],
+  "kind": "strict",
+  "by": "author",
+  "cue": "The dilemma concerns",
+  "note": "Clarifies P44.",
+  "status": "open"
+ },
+ {
+  "id": "D30",
+  "conclusion": "P48",
+  "premises": [
+   "P47"
+  ],
+  "kind": "defeasible",
+  "by": "author",
+  "cue": "These limitations do not establish",
+  "note": null,
+  "status": "open"
+ },
+ {
+  "id": "D31",
+  "conclusion": "P49",
+  "premises": [
+   "P44"
+  ],
+  "kind": "defeasible",
+  "by": "reconstruction",
+  "cue": null,
+  "note": null,
+  "status": "open"
+ },
+ {
+  "id": "D32",
+  "conclusion": "P50",
+  "premises": [
+   "P48",
+   "P49"
+  ],
+  "kind": "motivational",
+  "by": "author",
+  "cue": "It is therefore useful",
+  "note": null,
+  "status": "open"
+ },
+ {
+  "id": "D33",
+  "conclusion": "P51",
+  "premises": [
+   "P50"
+  ],
+  "kind": "defeasible",
+  "by": "reconstruction",
+  "cue": null,
+  "note": null,
+  "status": "open"
+ },
+ {
+  "id": "D34",
+  "conclusion": "P52",
+  "premises": [
+   "P49",
+   "P51"
+  ],
+  "kind": "defeasible",
+  "by": "author",
+  "cue": "therefore",
+  "note": null,
+  "status": "open"
+ },
+ {
+  "id": "D35",
+  "conclusion": "P53",
+  "premises": [
+   "P48"
+  ],
+  "kind": "defeasible",
+  "by": "reconstruction",
+  "cue": null,
+  "note": null,
+  "status": "open"
+ },
+ {
+  "id": "D36",
+  "conclusion": "P55",
+  "premises": [
+   "P38",
+   "P53"
+  ],
+  "kind": "defeasible",
+  "by": "author",
+  "cue": "intensifies the problem",
+  "note": null,
+  "status": "open"
+ },
+ {
+  "id": "D37",
+  "conclusion": "P56",
+  "premises": [
+   "P24",
+   "P55"
+  ],
+  "kind": "defeasible",
+  "by": "reconstruction",
+  "cue": null,
+  "note": null,
+  "status": "open"
+ },
+ {
+  "id": "D38",
+  "conclusion": "P57",
+  "premises": [
+   "P53",
+   "P54",
+   "P55",
+   "P56"
+  ],
+  "kind": "analogical",
+  "by": "author",
+  "cue": "This resembles",
+  "note": null,
+  "status": "open"
+ },
+ {
+  "id": "D39",
+  "conclusion": "P61",
+  "premises": [
+   "P60",
+   "P32"
+  ],
+  "kind": "motivational",
+  "by": "reconstruction",
+  "cue": null,
+  "note": "P61 is a stipulation of the model; P60 motivates it.",
+  "status": "open"
+ },
+ {
+  "id": "D40",
+  "conclusion": "P62",
+  "premises": [
+   "P33",
+   "P61"
+  ],
+  "kind": "defeasible",
+  "by": "author",
+  "cue": "Multiple shared protocols create",
+  "note": null,
+  "status": "open"
+ },
+ {
+  "id": "D41",
+  "conclusion": "P64",
+  "premises": [
+   "P61",
+   "P62",
+   "P63"
+  ],
+  "kind": "strict",
+  "by": "reconstruction",
+  "cue": null,
+  "note": "The shared-parent rule. Candidate for formal checking.",
+  "status": "open"
+ },
+ {
+  "id": "D42",
+  "conclusion": "P66",
+  "premises": [
+   "P62",
+   "P63"
+  ],
+  "kind": "defeasible",
+  "by": "reconstruction",
+  "cue": null,
+  "note": null,
+  "status": "open"
+ },
+ {
+  "id": "D43",
+  "conclusion": "P67",
+  "premises": [
+   "P66"
+  ],
+  "kind": "defeasible",
+  "by": "author",
+  "cue": "also limits",
+  "note": null,
+  "status": "open"
+ },
+ {
+  "id": "D44",
+  "conclusion": "P69",
+  "premises": [
+   "P50",
+   "P61",
+   "P64"
+  ],
+  "kind": "strict",
+  "by": "author",
+  "cue": "receive a structural interpretation",
+  "note": null,
+  "status": "open"
+ },
+ {
+  "id": "D45",
+  "conclusion": "P70",
+  "premises": [
+   "P64",
+   "P69"
+  ],
+  "kind": "defeasible",
+  "by": "reconstruction",
+  "cue": null,
+  "note": null,
+  "status": "open"
+ },
+ {
+  "id": "D46",
+  "conclusion": "P71",
+  "premises": [
+   "P52"
+  ],
+  "kind": "strict",
+  "by": "reconstruction",
+  "cue": null,
+  "note": "Restates P52.",
+  "status": "open"
+ },
+ {
+  "id": "D47",
+  "conclusion": "P73",
+  "premises": [
+   "P32"
+  ],
+  "kind": "strict",
+  "by": "reconstruction",
+  "cue": null,
+  "note": "Restates P32.",
+  "status": "open"
+ },
+ {
+  "id": "D48",
+  "conclusion": "P74",
+  "premises": [
+   "P33"
+  ],
+  "kind": "strict",
+  "by": "reconstruction",
+  "cue": null,
+  "note": "Restates P33.",
+  "status": "open"
+ },
+ {
+  "id": "D49",
+  "conclusion": "P75",
+  "premises": [
+   "P61"
+  ],
+  "kind": "strict",
+  "by": "reconstruction",
+  "cue": null,
+  "note": "Restates P61.",
+  "status": "open"
+ },
+ {
+  "id": "D50",
+  "conclusion": "P76",
+  "premises": [
+   "P64"
+  ],
+  "kind": "strict",
+  "by": "reconstruction",
+  "cue": null,
+  "note": "Restates P64.",
+  "status": "open"
+ },
+ {
+  "id": "D51",
+  "conclusion": "P77",
+  "premises": [
+   "P63"
+  ],
+  "kind": "defeasible",
+  "by": "reconstruction",
+  "cue": null,
+  "note": "Adds that scope is graded.",
+  "status": "open"
+ },
+ {
+  "id": "D52",
+  "conclusion": "P78",
+  "premises": [
+   "P64"
+  ],
+  "kind": "strict",
+  "by": "reconstruction",
+  "cue": null,
+  "note": "Restates P64.",
+  "status": "open"
+ },
+ {
+  "id": "D53",
+  "conclusion": "P79",
+  "premises": [
+   "P64"
+  ],
+  "kind": "strict",
+  "by": "reconstruction",
+  "cue": null,
+  "note": "Restates P64.",
+  "status": "open"
+ },
+ {
+  "id": "D54",
+  "conclusion": "P81",
+  "premises": [
+   "P69"
+  ],
+  "kind": "strict",
+  "by": "reconstruction",
+  "cue": null,
+  "note": "Restates P69.",
+  "status": "open"
+ },
+ {
+  "id": "D55",
+  "conclusion": "P82",
+  "premises": [
+   "P62",
+   "P65"
+  ],
+  "kind": "defeasible",
+  "by": "reconstruction",
+  "cue": null,
+  "note": null,
+  "status": "open"
+ },
+ {
+  "id": "D56",
+  "conclusion": "P83",
+  "premises": [
+   "P39",
+   "P68"
+  ],
+  "kind": "defeasible",
+  "by": "reconstruction",
+  "cue": null,
+  "note": null,
+  "status": "open"
+ },
+ {
+  "id": "D57",
+  "conclusion": "P85",
+  "premises": [
+   "P84"
+  ],
+  "kind": "defeasible",
+  "by": "reconstruction",
+  "cue": null,
+  "note": null,
+  "status": "open"
+ },
+ {
+  "id": "D58",
+  "conclusion": "P86",
+  "premises": [
+   "P84"
+  ],
+  "kind": "defeasible",
+  "by": "reconstruction",
+  "cue": null,
+  "note": null,
+  "status": "open"
+ },
+ {
+  "id": "D59",
+  "conclusion": "P90",
+  "premises": [
+   "P65",
+   "P69",
+   "P89"
+  ],
+  "kind": "motivational",
+  "by": "author",
+  "cue": "then",
+  "note": null,
+  "status": "open"
+ },
+ {
+  "id": "D60",
+  "conclusion": "P92",
+  "premises": [
+   "P59",
+   "P64",
+   "P68",
+   "P70",
+   "P84",
+   "P86",
+   "P91"
+  ],
+  "kind": "defeasible",
+  "by": "author",
+  "cue": "therefore",
+  "note": "\"The original dilemma is therefore resolved\".",
+  "status": "open"
+ }
+]

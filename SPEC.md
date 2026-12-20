@@ -4,12 +4,12 @@ Claude's detailed record. The owner reads [DECLARATION.md](DECLARATION.md) inste
 
 ## Briefing
 
-*Rewritten 2026-12-20, when Eliga was adopted. No milestone has closed yet.*
+*Rewritten 2026-12-20. No milestone has closed yet.*
 
-- Thesis written and merged on `main`. Pair contract written in Agda and checked with Agda 2.6.3 (PR 1, open). Sample chain stored (PR 2, open).
-- MVP planned as 20 specs (S1–S20) in the MVP spec doc. Its four decisions are unanswered.
-- **Nothing runs end to end yet.** There is no happy path: no record format in files, no real adapter, no checker run on any part of the chain.
-- **Next milestone (proposed, not agreed):** a thin happy path on a few points of Part VI: nodes and derivations in files → a minimal logic adapter checks one strict step → status labels → a generated map. Every later spec widens this path.
+- Thesis merged on `main`. Pair contract in Agda (PR 1, open). Sample logchain stored (PR 2, open; merged into this branch).
+- **Milestone 1 (owner's choice, 2026-12-20):** store the sample logchain in our data format and see whether it keeps all its information. Reading taken: "formalized" means put into the record format (nodes, derivations, chunks), not yet checked in Agda.
+- **Milestone 1 status: built, awaiting the owner's look.** `tools/logchain/check.py` passes: the record rebuilds the source byte for byte (45,734 bytes, same SHA-256); 92 points, 317 nodes, 10 chunks, 60 derivations, no cycles. Changing one character in the record makes the check fail.
+- **Declared gaps in milestone 1:** nodes are sentences, not yet single assertions (S2); `sphere` and `kind` are unclassified (S3); derivations link points, not individual nodes, and are a first draft for review (S4/S5). The opening question, the terminology table, the six "important distinctions" and the references are kept verbatim as layout but are not yet nodes. No supplied premises are written out yet. Storage is JSON, not nanopublications (S18).
 
 ## Index
 
@@ -23,6 +23,8 @@ Claude's detailed record. The owner reads [DECLARATION.md](DECLARATION.md) inste
 | Project files (claude.ai project) | Copies of `Contract.agda`/`.md`; the uploaded chain | `/mnt/project-files/` |
 | Precedents survey | Carnap, Popper/Bartley, Dingler, Myrdal, ATMS, little theories | Project thread "Find precedents for Thesis of Fundamental Reason" (chat only; not yet consolidated) |
 | Agda | Checker. Tested on 2.6.3 only | installed per session |
+| Logchain records | `logchains/<id>/record.json` (generated) and `derivations.json` (hand-written); format in `logchains/README.md` | this branch, `claude/project-thread-ebrrpt` (PR 3) |
+| Logchain tools | `tools/logchain/ingest.py`, `render.py`, `check.py` (Python 3, standard library only) | run from `tools/logchain/` |
 | CI | — | **Declared gap:** none yet (spec S20) |
 | Record store (nanopublication-format files) | — | **Declared gap:** not built (spec S18) |
 | Production | — | Out of scope |
@@ -52,12 +54,18 @@ flowchart LR
 
 ## Settled decisions
 
+- First milestone: the sample logchain stored in our data format, checked for full retention (2026-12-20).
+- "Logchain" names a chain of numbered reasoning points (2026-12-20).
+
 - Reasoning engine and education engine are one system: one graph, separate state layers (2026-12-18).
 - Every `.agda` file has a reading copy kept in step by hash (2026-12-18, rule in `CLAUDE.md` on PR 1).
 - Soundness (contract clause 9) is cited, not proved (2026-12-18).
 - Interim pair: intuitionistic dependent type theory with a topos model (Thesis, 2026-12-17).
 
 ## Open
+
+- Whether the record should keep node-level derivations and supplied premises in `derivations.json` or in a separate reconstruction file.
+- Whether the front matter, terminology table and distinctions should become nodes.
 
 - MVP decisions: slice first (rec. Part VI, points 53–65); first adapter logic (rec. intuitionistic first-order); depth of owner review (rec. part by part); extension E2 inside or after MVP (rec. after).
 - Contract extensions E1–E3 (degrees of support, defeasible grounds, obligation) not formalized.

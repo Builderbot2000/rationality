@@ -1,16 +1,18 @@
 # Declaration
 
 The owner's picture of the project on one screen. Detail lives in [SPEC.md](SPEC.md).
-*As of 2026-12-20. Derived from: the Thesis, PR 1 (pair contract), PR 2 (sample chain), the MVP spec doc and the education-engine doc.*
+*As of 2026-12-20 (milestone 1 opened). Derived from: the Thesis, PR 1 (pair contract), PR 2 (sample chain), the MVP spec doc and the education-engine doc.*
 
 ## Thesis
 
-Build a reasoning engine that practises *good reason* as the Thesis of Fundamental Reason defines it: every commitment is declared, nothing enters undeclared, and a claim counts as established only once it is shown. The engine records an argument as claims joined by grounds, checks the strict steps formally, and labels everything else honestly as open. It depends only on the **pair contract**, never on one particular logic. The same graph also drives an **education engine** that teaches an argument by having the learner derive it. The first target is to formalize and assess the *Holonic Practical Reasoning* chain.
+Build a reasoning engine that practises *good reason* as the Thesis of Fundamental Reason defines it: every commitment is declared, nothing enters undeclared, and a claim counts as established only once it is shown. The engine records an argument as claims joined by grounds, checks the strict steps formally, and labels everything else honestly as open. It depends only on the **pair contract**, never on one particular logic. The same graph also drives an **education engine** that teaches an argument by having the learner derive it. The first target is the *Holonic Practical Reasoning* logchain: first stored in the record format without losing anything, then formalized and assessed.
 
 ## Nouns (agreed readings)
 
 | Term | Reading |
 |---|---|
+| Logchain | An argument written as a chain of numbered points (the owner's term, 2026-12-20). The sample is the Holonic Practical Reasoning chain. |
+| Record | A logchain stored as nodes, derivations, chunks and layout (`logchain/0.1`, JSON). It must rebuild its source byte for byte. |
 | Posit | Anything placed in the framework by explicit declaration. Commitments are normative posits, beliefs are descriptive ones. |
 | Pair | An ontology with a compatible epistemology. Current interim pair: dependent type theory modelled by a topos. |
 | Pair contract | `contract/Contract.agda`: the clauses any pair must meet. A pair conforms when its **adapter** inhabits the `Pair` record and Agda accepts it. |
