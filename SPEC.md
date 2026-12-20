@@ -8,7 +8,8 @@ Claude's detailed record. The owner reads [DECLARATION.md](DECLARATION.md) inste
 
 - Thesis merged on `main`. Pair contract in Agda (PR 1, open). Sample logchain stored (PR 2, open; merged into this branch).
 - **Milestone 1 (owner, 2026-12-20):** the sample logchain stored in our data format with its full meaning: someone reading only the stored state can rebuild the same arguments in their own words. Claims are atomic. This is stage A of the MVP spec (S1 to S5) for the whole chain. A detour that invented a separate "semantic kernel" format was reverted at the owner's request.
-- **Milestone 1 status: S1 to S4 built, S5 (owner review) pending.** `check.py` passes: the source rebuilds byte for byte; 335 sentences, 404 claims (2 supplied premises), 197 derivations (33 stated in the text, 164 supplied by reconstruction), no claim rests on itself. Review page: `logchains/holonic-practical-reasoning/review.md`.
+- **Milestone 1 status: closed 2026-12-20 by delegation.** The owner found the review page too long to read and delegated S5 to Claude's judgment; the reconstruction has not been inspected by the owner. Treat the 164 supplied links as Claude's reading, open to revision.
+- **Built:** `check.py` passes: the source rebuilds byte for byte; 335 sentences, 404 claims (2 supplied premises), 197 derivations (33 stated in the text, 164 supplied by reconstruction), no claim rests on itself. Review page: `logchains/holonic-practical-reasoning/review.md`.
 - **Declared gaps:** sub-argument chunks inside Parts are not built (only Parts). Gaps in defeasible steps are not yet written out as supplied premises (that is S13). The terminology table and references are kept verbatim, not as claims. Storage is JSON, not nanopublications (S18). One kind, `norm`, was added to the S3 list.
 
 ## Index
@@ -53,6 +54,8 @@ flowchart LR
 ```
 
 ## Settled decisions
+
+- S5 review of the reconstruction delegated to Claude's judgment; the owner prefers not to read long review pages (2026-12-20). Future reviews should be short summaries of what changed or what is doubtful.
 
 - First milestone: the sample logchain stored in our data format, checked for full retention (2026-12-20).
 - "Logchain" names a chain of numbered reasoning points (2026-12-20).
