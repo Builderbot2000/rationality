@@ -55,6 +55,9 @@ flowchart LR
 
 ## Settled decisions
 
+- The product is the formalize-and-evaluate process; the sample chain is a test case (2026-12-20).
+- Stage A is recorded as a skill, `formalize-logchain`, proposed to the owner 2026-12-20 (lives in the owner's skills, not the repo). Next milestone: the evaluation engine (stage C and beyond), after the skill.
+
 - S5 review of the reconstruction delegated to Claude's judgment; the owner prefers not to read long review pages (2026-12-20). Future reviews should be short summaries of what changed or what is doubtful.
 
 - First milestone: the sample logchain stored in our data format, checked for full retention (2026-12-20).

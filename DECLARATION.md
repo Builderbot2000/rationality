@@ -5,7 +5,7 @@ The owner's picture of the project on one screen. Detail lives in [SPEC.md](SPEC
 
 ## Thesis
 
-Build a reasoning engine that practises *good reason* as the Thesis of Fundamental Reason defines it: every commitment is declared, nothing enters undeclared, and a claim counts as established only once it is shown. The engine records an argument as claims joined by grounds, checks the strict steps formally, and labels everything else honestly as open. It depends only on the **pair contract**, never on one particular logic. The same graph also drives an **education engine** that teaches an argument by having the learner derive it. The first target is the *Holonic Practical Reasoning* logchain: first stored in the record format without losing anything, then formalized and assessed.
+Build a reasoning engine that practises *good reason* as the Thesis of Fundamental Reason defines it: every commitment is declared, nothing enters undeclared, and a claim counts as established only once it is shown. The engine records an argument as claims joined by grounds, checks the strict steps formally, and labels everything else honestly as open. It depends only on the **pair contract**, never on one particular logic. The same graph also drives an **education engine** that teaches an argument by having the learner derive it. The product is the **process**: formalizing any logchain into a record, then evaluating it. The *Holonic Practical Reasoning* chain is only the first test case. Turning prose into formal state always takes judgment, so that judgment is kept in one marked, reviewable step (stage A, recorded as the `formalize-logchain` skill).
 
 ## Nouns (agreed readings)
 
