@@ -4674,5 +4674,1109 @@
    "type": "layout",
    "text": "\n---\n\n# Terminology and intellectual positioning\n\nThis section distinguishes established terminology from the specific synthesis proposed here. The presence of an established term does not mean that every proposition in Holonic Practical Reasoning is already established in the literature.\n\n| Term used in this document | Established terminology or closest precedent | How it is used here |\n|---|---|---|\n| **Holonic Practical Reasoning** | No claim of an established school under this exact name | Name of the proposed model: practical justification through overlapping holonic structures without a universal arbiter. |\n| **Holonic architecture** | Holon; holarchy; Koestler's whole–part conception | Structural foundation: entities are simultaneously wholes and parts. |\n| **Polyhierarchical graph** | Polyhierarchy; overlapping hierarchies; multilayer networks | A graph in which a holon can have several parents, rather than a strict tree. |\n| **Polycentric epistemic authority** | Polycentric governance; social epistemology; distributed epistemic agency | Multiple bounded centres of epistemic or normative authority. |\n| **Shared-protocol holon** | Shared norms; institutional rules; constitutive rules; epistemic frameworks | Model-specific proposition that a shared protocol functions as a parent holon for the systems that share it. |\n| **Jurisdictional scope** | Jurisdiction; scope conditions | The matters a shared framework can authoritatively settle. |\n| **Domain of applicability** | Scope of validity; model domain; external validity | The phenomena or conditions to which a method, model, or inference can reasonably apply. |\n| **Absence of shared adjudicative authority** | Jurisdictional gap; normative pluralism; incommensurability in some cases | A dispute for which no shared parent framework supplies a verdict. These terms are related, not exact synonyms. |\n| **Agent-level epistemic autonomy** | Epistemic autonomy; epistemic agency | The individual's responsibility for adopting and revising foundational standards of inquiry. |\n| **Foundational epistemic commitments** | Epistemic foundationalism; basic commitments | Principles accepted as starting points rather than certified by an ultimate external authority. |\n| **System-relative or intra-system justification** | Internal justification; framework-relative justification | A claim or action is justified according to the standards of a particular system. This does not imply universal validity. |\n| **Revisable protective layer** | Lakatos's hard core and protective belt | An adaptation of Lakatos's distinction to central commitments, methods, and auxiliary assumptions; not an exact equivalence. |\n| **Supported / conditional / undetermined** | Epistemic justification; conditional preference; incomplete preference relations | The model's own three-part classification of the extent to which available shared standards settle a decision. |\n| **Mind-independent causal constraints** | Mind-independent reality; causal constraints; material conditions | Reality's capacity to constrain human systems independently of their agreement, without issuing normative verdicts. |\n| **Higher-dimensional epistemic topology** | Structural realism; category theory; sheaf theory; dimensionality reduction; higher-order networks | An open hypothesis and research analogy, not an established result of Holonic Practical Reasoning. |\n| **Rugged opportunity landscape** | Rugged fitness landscape; opportunity landscape | A metaphor for uneven, discontinuous, position-dependent opportunity. |\n| **Window of opportunity / option value** | Strategy and real-options theory | Established language for time-limited opportunities and the value of preserving choices. |\n\n## Important distinctions\n\n1. **Epistemic rationality and practical rationality are different.** Epistemic rationality concerns belief formation and revision; practical rationality concerns choices and actions in pursuit of ends.\n2. **Validity, legitimacy, and optimality are different.** An action can satisfy a system's rules without being morally legitimate or demonstrably optimal.\n3. **Shared standards do not provide independent confirmation merely because several systems accept them.** Their agreement may reproduce common assumptions and blind spots.\n4. **A higher-order framework must be established, not presumed.** The need for a broader authority does not prove that one already exists.\n5. **Theoretical coherence does not establish practical effectiveness.** Whether this model improves real opportunity decisions requires separate empirical and operational work.\n6. **The possibility of an independently existing higher-dimensional epistemic structure remains open.** The model does not need to assume that such a structure exists in order to describe bounded, polycentric justification.\n\n# Selected intellectual reference points\n\nThe following works provide useful entry points into the established literature surrounding the model. They are not presented as sources for the entire synthesis, nor does listing them imply that their authors would endorse Holonic Practical Reasoning.\n\n- Bird, Alexander. *The Philosophy of Science*. Routledge, 1998. A general entry point into issues in philosophy of science.\n- Gigerenzer, Gerd, Peter M. Todd, and the ABC Research Group. *Simple Heuristics That Make Us Smart*. Oxford University Press, 1999. Heuristics and ecological rationality.\n- Koestler, Arthur. *The Ghost in the Machine*. Hutchinson, 1967. The holon and whole–part organization.\n- Knight, Frank H. *Risk, Uncertainty and Profit*. Houghton Mifflin, 1921. The distinction between measurable risk and uncertainty.\n- Kuhn, Thomas S. *The Structure of Scientific Revolutions*. University of Chicago Press, 1962; 2nd ed., 1970. Paradigms, scientific change, and incommensurability.\n- Lakatos, Imre. “Falsification and the Methodology of Scientific Research Programmes.” In *Criticism and the Growth of Knowledge*, edited by Imre Lakatos and Alan Musgrave, Cambridge University Press, 1970. Hard core and protective belt.\n- Longino, Helen E. *Science as Social Knowledge: Values and Objectivity in Scientific Inquiry*. Princeton University Press, 1990. Social criticism and scientific objectivity.\n- March, James G. “Exploration and Exploitation in Organizational Learning.” *Organization Science* 2, no. 1 (1991): 71–87. The exploration–exploitation trade-off.\n- Marchau, Vincent A. W. J., Warren E. Walker, Pieter J. T. M. Bloemen, and Steven W. Popper, eds. *Decision Making under Deep Uncertainty: From Theory to Practice*. Springer, 2019. Decision-making when models, probabilities, or objectives are deeply contested.\n- Ostrom, Elinor. “Beyond Markets and States: Polycentric Governance of Complex Economic Systems.” *American Economic Review* 100, no. 3 (2010): 641–672. Multiple centres of decision-making and polycentric governance.\n- Peirce, Charles S. “The Fixation of Belief.” *Popular Science Monthly* 12 (1877): 1–15. Inquiry, belief, and fallibilist correction.\n- Simon, Herbert A. “A Behavioral Model of Rational Choice.” *The Quarterly Journal of Economics* 69, no. 1 (1955): 99–118. Bounded rationality.\n- Worrall, John. “Structural Realism: The Best of Both Worlds?” *Dialectica* 43, nos. 1–2 (1989): 99–124. Structural realism and the status of scientific structure.\n\n---\n\n## Document note\n\nThis document consolidates the reasoning developed in the conversation and updates the terminology to **Holonic Practical Reasoning**. It deliberately does not use the Social Charter / Charters framework as the name or theoretical identity of the model. Holonic architecture is retained as an established structural foundation; the proposed account of practical justification, shared-protocol parentage, bounded jurisdiction, and polycentric epistemic authority is presented as the synthesis developed here.\n"
   }
- ]
+ ],
+ "kernel": {
+  "terms": [
+   {
+    "id": "knowledge-system",
+    "by": "reconstruction",
+    "sources": [],
+    "reading": "An organized body of claims, methods and standards maintained by a community or practice, such as a discipline."
+   },
+   {
+    "id": "holon",
+    "by": "author",
+    "sources": [
+     "P32.1"
+    ],
+    "reading": "Something that is a whole in its own right and at the same time a part of a larger whole."
+   },
+   {
+    "id": "protocol",
+    "by": "author",
+    "sources": [
+     "P42.0",
+     "P42.1"
+    ],
+    "reading": "A specification of how entities and relationships are investigated, measured, interpreted or validated. An instrument of inquiry, not reality itself."
+   },
+   {
+    "id": "shared-protocol",
+    "by": "author",
+    "sources": [
+     "P60.1",
+     "P61.0"
+    ],
+    "reading": "A protocol, standard or rule that two or more knowledge systems both recognize."
+   },
+   {
+    "id": "parent-holon",
+    "by": "author",
+    "sources": [
+     "P61.0",
+     "P61.2"
+    ],
+    "reading": "A higher-order holon whose rules apply to the holons that participate in it."
+   },
+   {
+    "id": "aggregate-conception",
+    "by": "author",
+    "sources": [
+     "P38.0",
+     "P38.1"
+    ],
+    "reading": "The view that knowledge is composed of interacting disciplinary systems whose interactions generate higher-order organization."
+   },
+   {
+    "id": "epistemological-ouroboros",
+    "by": "author",
+    "sources": [
+     "P53.0"
+    ],
+    "reading": "The apparent circle of using reasoning to assess reasoning."
+   },
+   {
+    "id": "lateral-correction",
+    "by": "reconstruction",
+    "sources": [
+     "P60.1"
+    ],
+    "reading": "A correction between two knowledge systems neither of which is placed above the other."
+   },
+   {
+    "id": "agrippan-trilemma",
+    "by": "author",
+    "sources": [
+     "P57.0",
+     "P57.1"
+    ],
+    "reading": "The classical problem that justification seems to end in an infinite regress, a circle, or commitments accepted without proof."
+   },
+   {
+    "id": "jurisdictional-scope",
+    "by": "author",
+    "sources": [
+     "P63.0",
+     "P63.2"
+    ],
+    "reading": "The matters a shared framework can authoritatively settle. Used for authority and arbitration."
+   },
+   {
+    "id": "domain-of-applicability",
+    "by": "author",
+    "sources": [
+     "P63.2"
+    ],
+    "reading": "The conditions to which a method, model or inference can reasonably apply. Used for epistemic questions."
+   },
+   {
+    "id": "polycentric-authority",
+    "by": "author",
+    "sources": [
+     "P62.0",
+     "P62.2"
+    ],
+    "reading": "Authority distributed across several centres rather than one chain of command."
+   }
+  ],
+  "atoms": [
+   {
+    "id": "P53.a",
+    "point": "P53",
+    "sphere": "belief",
+    "kind": "factual",
+    "by": "author",
+    "sources": [
+     "P53.1"
+    ],
+    "text": "We use reasoning to decide whether reasoning is adequate."
+   },
+   {
+    "id": "P53.b",
+    "point": "P53",
+    "sphere": "belief",
+    "kind": "factual",
+    "by": "author",
+    "sources": [
+     "P53.1"
+    ],
+    "text": "That assessment is itself carried out through reasoning."
+   },
+   {
+    "id": "P53.c",
+    "point": "P53",
+    "sphere": "belief",
+    "kind": "factual",
+    "by": "author",
+    "sources": [
+     "P53.1"
+    ],
+    "text": "That assessment is carried out through knowledge systems whose authority has been questioned."
+   },
+   {
+    "id": "P53.d",
+    "point": "P53",
+    "sphere": "belief",
+    "kind": "factual",
+    "by": "author",
+    "sources": [
+     "P53.0"
+    ],
+    "text": "Assessing the limits of reason through reason therefore looks circular (an epistemological ouroboros)."
+   },
+   {
+    "id": "P54.a",
+    "point": "P54",
+    "sphere": "belief",
+    "kind": "factual",
+    "by": "author",
+    "sources": [
+     "P54.1"
+    ],
+    "text": "The standards used to evaluate reason include logic, evidence, consistency, observation and criticism."
+   },
+   {
+    "id": "P54.b",
+    "point": "P54",
+    "sphere": "belief",
+    "kind": "factual",
+    "by": "author",
+    "sources": [
+     "P54.1"
+    ],
+    "text": "These standards are themselves part of human practices of inquiry."
+   },
+   {
+    "id": "P54.c",
+    "point": "P54",
+    "sphere": "belief",
+    "kind": "factual",
+    "by": "author",
+    "sources": [
+     "P54.2"
+    ],
+    "text": "No neutral standpoint wholly outside the system being evaluated can be assumed."
+   },
+   {
+    "id": "P54.d",
+    "point": "P54",
+    "sphere": "belief",
+    "kind": "factual",
+    "by": "author",
+    "sources": [
+     "P54.0"
+    ],
+    "text": "The assessment of reason cannot simply be moved outside the sciences."
+   },
+   {
+    "id": "S54",
+    "point": "P54",
+    "sphere": "belief",
+    "kind": "premise",
+    "by": "reconstruction",
+    "sources": [],
+    "text": "Moving the assessment outside the sciences would require a standpoint outside the system being evaluated."
+   },
+   {
+    "id": "P55.a",
+    "point": "P55",
+    "sphere": "belief",
+    "kind": "hypothesis",
+    "by": "author",
+    "sources": [
+     "P55.1"
+    ],
+    "text": "If knowledge is composed of interacting disciplinary systems, no obvious authority can inspect and validate the entire mesh without also belonging to it."
+   },
+   {
+    "id": "P55.b",
+    "point": "P55",
+    "sphere": "belief",
+    "kind": "factual",
+    "by": "author",
+    "sources": [
+     "P55.0"
+    ],
+    "text": "The aggregate conception of knowledge makes the circularity of P53 worse."
+   },
+   {
+    "id": "P56.a",
+    "point": "P56",
+    "sphere": "belief",
+    "kind": "factual",
+    "by": "author",
+    "sources": [
+     "P56.1"
+    ],
+    "text": "A central integrative discipline would itself be another knowledge system."
+   },
+   {
+    "id": "P56.b",
+    "point": "P56",
+    "sphere": "belief",
+    "kind": "factual",
+    "by": "author",
+    "sources": [
+     "P56.1"
+    ],
+    "text": "Its authority and standards would require justification."
+   },
+   {
+    "id": "P56.c",
+    "point": "P56",
+    "sphere": "belief",
+    "kind": "factual",
+    "by": "author",
+    "sources": [
+     "P56.2"
+    ],
+    "text": "Making it the judge of all other systems would recreate the problem at a higher level."
+   },
+   {
+    "id": "P56.d",
+    "point": "P56",
+    "sphere": "belief",
+    "kind": "factual",
+    "by": "author",
+    "sources": [
+     "P56.0"
+    ],
+    "text": "A central integrative discipline would not escape the difficulty."
+   },
+   {
+    "id": "P57.a",
+    "point": "P57",
+    "sphere": "belief",
+    "kind": "factual",
+    "by": "author",
+    "sources": [
+     "P57.1"
+    ],
+    "text": "Justification appears to lead to an infinite regress, to circular justification, or to foundational commitments accepted without further proof."
+   },
+   {
+    "id": "P57.b",
+    "point": "P57",
+    "sphere": "belief",
+    "kind": "factual",
+    "by": "author",
+    "sources": [
+     "P57.2"
+    ],
+    "text": "This problem applies to the standards by which a knowledge system tries to justify itself."
+   },
+   {
+    "id": "P57.c",
+    "point": "P57",
+    "sphere": "belief",
+    "kind": "analogy",
+    "by": "author",
+    "sources": [
+     "P57.0"
+    ],
+    "text": "The problem of P53 to P56 resembles the classical problem of epistemic regress, the Agrippan trilemma."
+   },
+   {
+    "id": "P58.a",
+    "point": "P58",
+    "sphere": "belief",
+    "kind": "factual",
+    "by": "author",
+    "sources": [
+     "P58.1"
+    ],
+    "text": "Without a final authority, the distinction between stronger and weaker evidence remains."
+   },
+   {
+    "id": "P58.b",
+    "point": "P58",
+    "sphere": "belief",
+    "kind": "factual",
+    "by": "author",
+    "sources": [
+     "P58.1"
+    ],
+    "text": "Without a final authority, the distinction between consistency and contradiction remains."
+   },
+   {
+    "id": "P58.c",
+    "point": "P58",
+    "sphere": "belief",
+    "kind": "factual",
+    "by": "author",
+    "sources": [
+     "P58.1"
+    ],
+    "text": "Without a final authority, the distinction between supported and unsupported claims remains."
+   },
+   {
+    "id": "P58.d",
+    "point": "P58",
+    "sphere": "belief",
+    "kind": "factual",
+    "by": "author",
+    "sources": [
+     "P58.1"
+    ],
+    "text": "Without a final authority, the distinction between methods that succeed and methods that fail within their stated domains remains."
+   },
+   {
+    "id": "P58.e",
+    "point": "P58",
+    "sphere": "belief",
+    "kind": "factual",
+    "by": "author",
+    "sources": [
+     "P58.0"
+    ],
+    "text": "The absence of ultimate validation does not imply that every claim is equally justified."
+   },
+   {
+    "id": "P59.a",
+    "point": "P59",
+    "sphere": "commitment",
+    "kind": "stipulation",
+    "by": "author",
+    "sources": [
+     "P59.0"
+    ],
+    "text": "Having grounds for a judgment is distinct from holding a final certification of the whole system of grounds."
+   },
+   {
+    "id": "P59.b",
+    "point": "P59",
+    "sphere": "belief",
+    "kind": "factual",
+    "by": "author",
+    "sources": [
+     "P59.1"
+    ],
+    "text": "A decision or claim can be justified within a limited framework."
+   },
+   {
+    "id": "P59.c",
+    "point": "P59",
+    "sphere": "belief",
+    "kind": "factual",
+    "by": "author",
+    "sources": [
+     "P59.1"
+    ],
+    "text": "Such justification does not require the framework to be universally certified."
+   },
+   {
+    "id": "P59.d",
+    "point": "P59",
+    "sphere": "belief",
+    "kind": "factual",
+    "by": "author",
+    "sources": [
+     "P59.2"
+    ],
+    "text": "Such justification is bounded."
+   },
+   {
+    "id": "P59.e",
+    "point": "P59",
+    "sphere": "belief",
+    "kind": "factual",
+    "by": "author",
+    "sources": [
+     "P59.2"
+    ],
+    "text": "Bounded justification is not necessarily meaningless."
+   },
+   {
+    "id": "P60.a",
+    "point": "P60",
+    "sphere": "belief",
+    "kind": "factual",
+    "by": "author",
+    "sources": [
+     "P60.0"
+    ],
+    "text": "Correction between two knowledge systems requires a shared basis for correction."
+   },
+   {
+    "id": "P60.b",
+    "point": "P60",
+    "sphere": "belief",
+    "kind": "factual",
+    "by": "author",
+    "sources": [
+     "P60.1"
+    ],
+    "text": "Any supposedly lateral correction necessarily invokes a standard that both systems recognize."
+   },
+   {
+    "id": "P60.c",
+    "point": "P60",
+    "sphere": "belief",
+    "kind": "example",
+    "by": "author",
+    "sources": [
+     "P60.1"
+    ],
+    "text": "Such a standard may be a language, a logical rule, an evidential norm, a measurement convention or an agreed procedure."
+   },
+   {
+    "id": "P60.d",
+    "point": "P60",
+    "sphere": "belief",
+    "kind": "factual",
+    "by": "author",
+    "sources": [
+     "P60.2"
+    ],
+    "text": "Such correction is implicit arbitration through a shared standard."
+   },
+   {
+    "id": "P61.a",
+    "point": "P61",
+    "sphere": "commitment",
+    "kind": "stipulation",
+    "by": "author",
+    "sources": [
+     "P61.0"
+    ],
+    "text": "In the holonic model, a shared protocol is a parent holon of the systems that share it."
+   },
+   {
+    "id": "P61.b",
+    "point": "P61",
+    "sphere": "commitment",
+    "kind": "stipulation",
+    "by": "author",
+    "sources": [
+     "P61.1"
+    ],
+    "text": "A shared protocol is not merely a link between otherwise independent systems."
+   },
+   {
+    "id": "P61.c",
+    "point": "P61",
+    "sphere": "commitment",
+    "kind": "stipulation",
+    "by": "author",
+    "sources": [
+     "P61.2"
+    ],
+    "text": "A shared protocol constitutes a higher-order, rule-governed structure."
+   },
+   {
+    "id": "P61.d",
+    "point": "P61",
+    "sphere": "commitment",
+    "kind": "stipulation",
+    "by": "author",
+    "sources": [
+     "P61.2"
+    ],
+    "text": "The standards of a shared protocol apply to the systems that participate in it."
+   },
+   {
+    "id": "P61.e",
+    "point": "P61",
+    "sphere": "commentary",
+    "kind": "status",
+    "by": "author",
+    "sources": [
+     "P61.3"
+    ],
+    "text": "P61.a is a defining proposition of the proposed model."
+   },
+   {
+    "id": "P61.f",
+    "point": "P61",
+    "sphere": "commentary",
+    "kind": "disclaimer",
+    "by": "author",
+    "sources": [
+     "P61.3"
+    ],
+    "text": "It is not claimed that every existing theory uses this terminology."
+   },
+   {
+    "id": "P62.a",
+    "point": "P62",
+    "sphere": "belief",
+    "kind": "factual",
+    "by": "author",
+    "sources": [
+     "P62.1"
+    ],
+    "text": "A system can participate in several higher-order holons."
+   },
+   {
+    "id": "P62.b",
+    "point": "P62",
+    "sphere": "belief",
+    "kind": "factual",
+    "by": "author",
+    "sources": [
+     "P62.1"
+    ],
+    "text": "Each such holon governs a different dimension of the system's activity."
+   },
+   {
+    "id": "P62.c",
+    "point": "P62",
+    "sphere": "belief",
+    "kind": "factual",
+    "by": "author",
+    "sources": [
+     "P62.0"
+    ],
+    "text": "Multiple shared protocols give a system overlapping parents."
+   },
+   {
+    "id": "P62.d",
+    "point": "P62",
+    "sphere": "belief",
+    "kind": "factual",
+    "by": "author",
+    "sources": [
+     "P62.0",
+     "P62.2"
+    ],
+    "text": "Authority is distributed across multiple centres."
+   },
+   {
+    "id": "P62.e",
+    "point": "P62",
+    "sphere": "belief",
+    "kind": "factual",
+    "by": "author",
+    "sources": [
+     "P62.2"
+    ],
+    "text": "Authority is not arranged as one universal chain of command."
+   },
+   {
+    "id": "P63.a",
+    "point": "P63",
+    "sphere": "commitment",
+    "kind": "stipulation",
+    "by": "author",
+    "sources": [
+     "P63.0"
+    ],
+    "text": "The authority of a shared protocol is limited by its jurisdictional scope."
+   },
+   {
+    "id": "P63.b",
+    "point": "P63",
+    "sphere": "commitment",
+    "kind": "stipulation",
+    "by": "author",
+    "sources": [
+     "P63.1"
+    ],
+    "text": "A protocol's rules settle only the claims, relationships or decisions within its remit."
+   },
+   {
+    "id": "P63.c",
+    "point": "P63",
+    "sphere": "commitment",
+    "kind": "methodological",
+    "by": "author",
+    "sources": [
+     "P63.2",
+     "P63.3"
+    ],
+    "text": "Domain of applicability (for epistemic questions) and jurisdictional scope (for authority and arbitration) must not be conflated."
+   },
+   {
+    "id": "P64.a",
+    "point": "P64",
+    "sphere": "commitment",
+    "kind": "stipulation",
+    "by": "author",
+    "sources": [
+     "P64.0",
+     "P64.1"
+    ],
+    "text": "A conflict between two holons is referred to a parent whose rules cover both."
+   },
+   {
+    "id": "P64.b",
+    "point": "P64",
+    "sphere": "commitment",
+    "kind": "stipulation",
+    "by": "author",
+    "sources": [
+     "P64.2"
+    ],
+    "text": "A conflict between two coupled parent holons goes to their common ancestor, if one exists."
+   },
+   {
+    "id": "P64.c",
+    "point": "P64",
+    "sphere": "belief",
+    "kind": "factual",
+    "by": "author",
+    "sources": [
+     "P64.0",
+     "P64.3"
+    ],
+    "text": "Where no shared parent exists, there is no authoritative verdict within the current architecture."
+   },
+   {
+    "id": "P64.d",
+    "point": "P64",
+    "sphere": "commitment",
+    "kind": "normative",
+    "by": "author",
+    "sources": [
+     "P64.4"
+    ],
+    "text": "If a broader jurisdiction is needed, a higher-order holon must actually be established."
+   },
+   {
+    "id": "P64.e",
+    "point": "P64",
+    "sphere": "commitment",
+    "kind": "normative",
+    "by": "author",
+    "sources": [
+     "P64.4"
+    ],
+    "text": "A higher-order holon cannot be presumed to exist merely because one is needed."
+   },
+   {
+    "id": "S64",
+    "point": "P64",
+    "sphere": "belief",
+    "kind": "premise",
+    "by": "reconstruction",
+    "sources": [],
+    "text": "A conflict between two systems can be settled authoritatively only by a standard that both recognize and whose remit covers the conflict."
+   },
+   {
+    "id": "P65.a",
+    "point": "P65",
+    "sphere": "belief",
+    "kind": "factual",
+    "by": "author",
+    "sources": [
+     "P65.0"
+    ],
+    "text": "Agreement reached under one shared standard shares that standard's blind spots."
+   },
+   {
+    "id": "P65.b",
+    "point": "P65",
+    "sphere": "belief",
+    "kind": "factual",
+    "by": "author",
+    "sources": [
+     "P65.1"
+    ],
+    "text": "Agreement among systems because they use the same protocol is not independent confirmation."
+   },
+   {
+    "id": "P65.c",
+    "point": "P65",
+    "sphere": "belief",
+    "kind": "factual",
+    "by": "author",
+    "sources": [
+     "P65.2"
+    ],
+    "text": "Agreement is more independently informative when it arises through genuinely distinct standards or methods."
+   },
+   {
+    "id": "P65.d",
+    "point": "P65",
+    "sphere": "commitment",
+    "kind": "methodological",
+    "by": "author",
+    "sources": [
+     "P65.2"
+    ],
+    "text": "Even distinct methods must be examined for shared assumptions and dependencies."
+   }
+  ],
+  "derivations": [
+   {
+    "id": "K1",
+    "premises": [
+     "P53.a",
+     "P53.b",
+     "P53.c"
+    ],
+    "conclusion": "P53.d",
+    "kind": "defeasible",
+    "by": "reconstruction",
+    "cue": "apparent",
+    "status": "open"
+   },
+   {
+    "id": "K2",
+    "premises": [
+     "P48",
+     "P49"
+    ],
+    "conclusion": "P53.c",
+    "kind": "defeasible",
+    "by": "reconstruction",
+    "cue": "whose authority has been questioned",
+    "status": "open"
+   },
+   {
+    "id": "K3",
+    "premises": [
+     "P54.a",
+     "P54.b"
+    ],
+    "conclusion": "P54.c",
+    "kind": "defeasible",
+    "by": "reconstruction",
+    "cue": null,
+    "status": "open"
+   },
+   {
+    "id": "K4",
+    "premises": [
+     "P54.c",
+     "S54"
+    ],
+    "conclusion": "P54.d",
+    "kind": "strict",
+    "by": "reconstruction",
+    "cue": null,
+    "status": "open"
+   },
+   {
+    "id": "K5",
+    "premises": [
+     "P38",
+     "P55.a",
+     "P53.d"
+    ],
+    "conclusion": "P55.b",
+    "kind": "defeasible",
+    "by": "author",
+    "cue": "intensifies",
+    "status": "open"
+   },
+   {
+    "id": "K6",
+    "premises": [
+     "P56.a",
+     "P55.a"
+    ],
+    "conclusion": "P56.b",
+    "kind": "defeasible",
+    "by": "reconstruction",
+    "cue": null,
+    "status": "open"
+   },
+   {
+    "id": "K7",
+    "premises": [
+     "P56.b",
+     "P53.d"
+    ],
+    "conclusion": "P56.c",
+    "kind": "defeasible",
+    "by": "reconstruction",
+    "cue": null,
+    "status": "open"
+   },
+   {
+    "id": "K8",
+    "premises": [
+     "P56.c"
+    ],
+    "conclusion": "P56.d",
+    "kind": "strict",
+    "by": "reconstruction",
+    "cue": null,
+    "status": "open"
+   },
+   {
+    "id": "K9",
+    "premises": [
+     "P57.a"
+    ],
+    "conclusion": "P57.b",
+    "kind": "defeasible",
+    "by": "reconstruction",
+    "cue": null,
+    "status": "open"
+   },
+   {
+    "id": "K10",
+    "premises": [
+     "P53.d",
+     "P56.d",
+     "P57.a"
+    ],
+    "conclusion": "P57.c",
+    "kind": "analogical",
+    "by": "author",
+    "cue": "resembles",
+    "status": "open"
+   },
+   {
+    "id": "K11",
+    "premises": [
+     "P58.a",
+     "P58.b",
+     "P58.c",
+     "P58.d"
+    ],
+    "conclusion": "P58.e",
+    "kind": "defeasible",
+    "by": "reconstruction",
+    "cue": null,
+    "status": "open"
+   },
+   {
+    "id": "K12",
+    "premises": [
+     "P59.a",
+     "P58.e"
+    ],
+    "conclusion": "P59.b",
+    "kind": "defeasible",
+    "by": "reconstruction",
+    "cue": null,
+    "status": "open"
+   },
+   {
+    "id": "K13",
+    "premises": [
+     "P59.a"
+    ],
+    "conclusion": "P59.c",
+    "kind": "strict",
+    "by": "reconstruction",
+    "cue": null,
+    "status": "open"
+   },
+   {
+    "id": "K14",
+    "premises": [
+     "P59.b",
+     "P59.c"
+    ],
+    "conclusion": "P59.d",
+    "kind": "strict",
+    "by": "reconstruction",
+    "cue": null,
+    "status": "open"
+   },
+   {
+    "id": "K15",
+    "premises": [
+     "P58.e",
+     "P59.d"
+    ],
+    "conclusion": "P59.e",
+    "kind": "defeasible",
+    "by": "reconstruction",
+    "cue": null,
+    "status": "open"
+   },
+   {
+    "id": "K16",
+    "premises": [
+     "P60.b"
+    ],
+    "conclusion": "P60.a",
+    "kind": "strict",
+    "by": "reconstruction",
+    "cue": null,
+    "status": "open"
+   },
+   {
+    "id": "K17",
+    "premises": [
+     "P60.b"
+    ],
+    "conclusion": "P60.d",
+    "kind": "strict",
+    "by": "reconstruction",
+    "cue": null,
+    "status": "open"
+   },
+   {
+    "id": "K18",
+    "premises": [
+     "P60.d"
+    ],
+    "conclusion": "P61.a",
+    "kind": "motivational",
+    "by": "reconstruction",
+    "cue": null,
+    "status": "open"
+   },
+   {
+    "id": "K19",
+    "premises": [
+     "P61.a",
+     "P62.a"
+    ],
+    "conclusion": "P62.c",
+    "kind": "strict",
+    "by": "reconstruction",
+    "cue": null,
+    "status": "open"
+   },
+   {
+    "id": "K20",
+    "premises": [
+     "P62.c",
+     "P62.b"
+    ],
+    "conclusion": "P62.d",
+    "kind": "defeasible",
+    "by": "author",
+    "cue": "therefore",
+    "status": "open"
+   },
+   {
+    "id": "K21",
+    "premises": [
+     "P62.d"
+    ],
+    "conclusion": "P62.e",
+    "kind": "strict",
+    "by": "reconstruction",
+    "cue": null,
+    "status": "open"
+   },
+   {
+    "id": "K22",
+    "premises": [
+     "P63.b"
+    ],
+    "conclusion": "P63.a",
+    "kind": "strict",
+    "by": "reconstruction",
+    "cue": null,
+    "status": "open"
+   },
+   {
+    "id": "K23",
+    "premises": [
+     "P60.a",
+     "P63.b"
+    ],
+    "conclusion": "S64",
+    "kind": "defeasible",
+    "by": "reconstruction",
+    "cue": null,
+    "status": "open"
+   },
+   {
+    "id": "K24",
+    "premises": [
+     "S64",
+     "P61.a"
+    ],
+    "conclusion": "P64.a",
+    "kind": "strict",
+    "by": "reconstruction",
+    "cue": null,
+    "status": "open"
+   },
+   {
+    "id": "K25",
+    "premises": [
+     "P64.a"
+    ],
+    "conclusion": "P64.b",
+    "kind": "strict",
+    "by": "reconstruction",
+    "cue": null,
+    "status": "open"
+   },
+   {
+    "id": "K26",
+    "premises": [
+     "S64",
+     "P61.a"
+    ],
+    "conclusion": "P64.c",
+    "kind": "strict",
+    "by": "reconstruction",
+    "cue": null,
+    "status": "open"
+   },
+   {
+    "id": "K27",
+    "premises": [
+     "P64.c"
+    ],
+    "conclusion": "P64.e",
+    "kind": "defeasible",
+    "by": "reconstruction",
+    "cue": null,
+    "status": "open"
+   },
+   {
+    "id": "K28",
+    "premises": [
+     "P64.e"
+    ],
+    "conclusion": "P64.d",
+    "kind": "defeasible",
+    "by": "reconstruction",
+    "cue": null,
+    "status": "open"
+   },
+   {
+    "id": "K29",
+    "premises": [
+     "P65.a"
+    ],
+    "conclusion": "P65.b",
+    "kind": "defeasible",
+    "by": "reconstruction",
+    "cue": null,
+    "status": "open"
+   },
+   {
+    "id": "K30",
+    "premises": [
+     "P65.a"
+    ],
+    "conclusion": "P65.c",
+    "kind": "defeasible",
+    "by": "reconstruction",
+    "cue": null,
+    "status": "open"
+   }
+  ],
+  "relations": [
+   {
+    "type": "parallels",
+    "from": "P56.d",
+    "to": "P24"
+   },
+   {
+    "type": "qualifies",
+    "from": "P58.e",
+    "to": "P57.c"
+   }
+  ],
+  "points": [
+   "P53",
+   "P54",
+   "P55",
+   "P56",
+   "P57",
+   "P58",
+   "P59",
+   "P60",
+   "P61",
+   "P62",
+   "P63",
+   "P64",
+   "P65"
+  ]
+ }
 }
