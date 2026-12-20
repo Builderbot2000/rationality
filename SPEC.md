@@ -10,6 +10,7 @@ Claude's detailed record. The owner reads [DECLARATION.md](DECLARATION.md) inste
 - **Milestone 1 (owner, 2026-12-20):** the sample logchain stored in our data format with its full meaning: someone reading only the stored state can rebuild the same arguments in their own words. Claims are atomic. This is stage A of the MVP spec (S1 to S5) for the whole chain. A detour that invented a separate "semantic kernel" format was reverted at the owner's request.
 - **Milestone 1 status: closed 2026-12-20 by delegation.** The owner found the review page too long to read and delegated S5 to Claude's judgment; the reconstruction has not been inspected by the owner. Treat the 164 supplied links as Claude's reading, open to revision.
 - **Built:** `check.py` passes: the source rebuilds byte for byte; 335 sentences, 404 claims (2 supplied premises), 197 derivations (33 stated in the text, 164 supplied by reconstruction), no claim rests on itself. Review page: `logchains/holonic-practical-reasoning/review.md`.
+- **Primitives (2026-12-20):** the owner found the 404-claim record "a blowup of too much info" and asked for primitives. `logchains/holonic-practical-reasoning/primitives.md` reduces the chain to 5 terms, 6 posits, 1 rule and 8 consequences, each mapped to its points. It is hand-written and not yet part of the record format or the skill; whether it becomes the top layer of stage A is open.
 - **Declared gaps:** sub-argument chunks inside Parts are not built (only Parts). Gaps in defeasible steps are not yet written out as supplied premises (that is S13). The terminology table and references are kept verbatim, not as claims. Storage is JSON, not nanopublications (S18). One kind, `norm`, was added to the S3 list.
 
 ## Index
@@ -25,6 +26,7 @@ Claude's detailed record. The owner reads [DECLARATION.md](DECLARATION.md) inste
 | Precedents survey | Carnap, Popper/Bartley, Dingler, Myrdal, ATMS, little theories | Project thread "Find precedents for Thesis of Fundamental Reason" (chat only; not yet consolidated) |
 | Agda | Checker. Tested on 2.6.3 only | installed per session |
 | Logchain records | `logchains/<id>/record.json`, the single store (S1 generated; nodes and derivations hand-edited); `review.md` generated; format in `logchains/README.md` | this branch, `claude/project-thread-ebrrpt` (PR 3) |
+| Primitives page | The chain reduced to primitives, mapped to points (Claude's generalization) | `logchains/holonic-practical-reasoning/primitives.md` |
 | Stage A skill | The formalize-logchain procedure | `.claude/skills/formalize-logchain/SKILL.md` |
 | Logchain tools | `tools/logchain/ingest.py`, `render.py`, `check.py`, `review.py` (Python 3, standard library only) | run from `tools/logchain/` |
 | CI | — | **Declared gap:** none yet (spec S20) |
