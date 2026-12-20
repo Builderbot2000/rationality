@@ -8,8 +8,7 @@ Claude's detailed record. The owner reads [DECLARATION.md](DECLARATION.md) inste
 
 - Thesis merged on `main`. Pair contract in Agda (PR 1, open). Sample logchain stored (PR 2, open; merged into this branch).
 - **Milestone 1 (owner's choice, 2026-12-20):** store the sample logchain in our data format and see whether it keeps all its information. Reading taken: "formalized" means put into the record format (nodes, derivations, chunks), not yet checked in Agda.
-- **Milestone 1 sharpened (owner, 2026-12-20):** "full information" means the full semantic kernel: someone reading only the stored state can rebuild the same arguments in their own words. Claims must be atomic. Kernel format added (`kernel.lc`); Part VI done as the first slice (54 atoms, 2 supplied premises, 12 terms, 30 derivations), awaiting the owner's look before the other 79 points.
-- **Text retention (done):** `tools/logchain/check.py` passes: the record rebuilds the source byte for byte (45,734 bytes, same SHA-256); 92 points, 317 nodes, 10 chunks, 60 derivations, no cycles. Changing one character in the record makes the check fail.
+- **Milestone 1 status: built, awaiting the owner's look.** `tools/logchain/check.py` passes: the record rebuilds the source byte for byte (45,734 bytes, same SHA-256); 92 points, 317 nodes, 10 chunks, 60 derivations, no cycles. Changing one character in the record makes the check fail.
 - **Declared gaps in milestone 1:** nodes are sentences, not yet single assertions (S2); `sphere` and `kind` are unclassified (S3); derivations link points, not individual nodes, and are a first draft for review (S4/S5). The opening question, the terminology table, the six "important distinctions" and the references are kept verbatim as layout but are not yet nodes. No supplied premises are written out yet. Storage is JSON, not nanopublications (S18).
 
 ## Index
