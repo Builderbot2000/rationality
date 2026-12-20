@@ -1,72 +1,87 @@
 #!/usr/bin/env python3
-"""Check that a logchain record retains its source.
+"""Check a logchain record against stage A of the MVP spec (S1 to S4).
 
 Usage: check.py RECORD.json SOURCE.md
 
-1. Text: the markdown rebuilt from the record alone is byte-identical to
-   the source, and its SHA-256 matches the one the record stored.
-2. Structure: every node, chunk member and derivation reference resolves,
-   every derivation's quoted cue appears verbatim in its conclusion point,
-   and the derivation graph has no cycles.
-3. Coverage: how much of the source text sits in nodes (claims) and how
-   much is kept only as layout (headings, tables, references).
+S1  The record rebuilds the source byte for byte, and its fingerprint matches.
+S2  Every sentence of the argument is used by at least one node (claim), and
+    every node names the sentences it comes from.
+S3  Every node has a sphere and a kind from the agreed lists.
+S4  Every derivation's premises and conclusion exist, every quoted cue appears
+    in the text of the conclusion's unit, supplied premises carry no source
+    sentences, and no claim rests on itself.
 """
 import hashlib, json, sys
 from render import render
+
+SPHERES = {'commitment', 'belief', 'commentary'}
+KINDS = {'definition', 'stipulation', 'factual', 'analogy', 'hypothesis', 'disclaimer',
+         'reference', 'open-question', 'norm'}
+DKINDS = {'strict', 'defeasible', 'analogical', 'motivational'}
 
 rec = json.load(open(sys.argv[1], encoding='utf-8'))
 src = open(sys.argv[2], 'rb').read()
 ok = True
 
+
 def report(good, msg):
     global ok
-    ok &= good
+    ok &= bool(good)
     print(('OK   ' if good else 'FAIL ') + msg)
 
-out = render(rec).encode('utf-8')
-report(out == src, f'round trip: rebuilt {len(out)} bytes, source {len(src)} bytes, identical={out == src}')
-report(hashlib.sha256(src).hexdigest() == rec['source']['sha256'], 'source fingerprint matches record')
 
-ids = {n['id'] for n in rec['nodes']}
-points = {n['point'] for n in rec['nodes']}
-text_of = {}
-for n in rec['nodes']:
-    text_of.setdefault(n['point'], []).append(n['text'])
-report(points == {f'P{i}' for i in range(1, 93)}, f'{len(points)} points, {len(ids)} nodes')
-members = [m for c in rec['chunks'] for m in c['members']]
-report(sorted(members) == sorted(points), f"{len(rec['chunks'])} chunks cover every point exactly once")
+out = render(rec).encode('utf-8')
+report(out == src, f'S1 rebuilt source is identical ({len(out)} of {len(src)} bytes)')
+report(hashlib.sha256(src).hexdigest() == rec['source']['sha256'], 'S1 source fingerprint matches')
+sent = {s['id']: s for s in rec['sentences']}
+units = {s['unit'] for s in rec['sentences']}
+report({f'P{i}' for i in range(1, 93)} <= units, f'S1 all 92 points ingested ({len(units)} units, {len(sent)} sentences)')
+
+nodes = {n['id']: n for n in rec['nodes']}
+used = {s for n in nodes.values() for s in n['sources']}
+unused = [s for s in sent if s not in used]
+report(not unused, f'S2 every sentence is used by a claim ({len(nodes)} claims)' + (f'; unused: {unused}' if unused else ''))
+badsrc = [n['id'] for n in nodes.values() if any(s not in sent for s in n['sources'])
+          or (n['by'] == 'author') != bool(n['sources'])]
+report(not badsrc, 'S2 author claims cite their sentences; supplied ones cite none' + (f'; bad: {badsrc}' if badsrc else ''))
+badlab = [n['id'] for n in nodes.values() if n['sphere'] not in SPHERES or n['kind'] not in KINDS]
+report(not badlab, 'S3 every claim has a sphere and a kind' + (f'; bad: {badlab}' if badlab else ''))
 
 bad = []
+text = {}
+for s in rec['sentences']:
+    text[s['unit']] = text.get(s['unit'], '') + ' ' + s['text']
 for d in rec['derivations']:
-    for p in d['premises'] + [d['conclusion']]:
-        if p not in points: bad.append(f"{d['id']}: unknown {p}")
-    if d.get('cue') and d['cue'] not in ' '.join(text_of.get(d['conclusion'], [])):
-        bad.append(f"{d['id']}: cue {d['cue']!r} not in {d['conclusion']}")
-    if d['kind'] not in ('strict', 'defeasible', 'analogical', 'motivational'):
-        bad.append(f"{d['id']}: kind {d['kind']}")
-    if d['by'] not in ('author', 'reconstruction'):
-        bad.append(f"{d['id']}: by {d['by']}")
-report(not bad, f"{len(rec['derivations'])} derivations resolve" + ('' if not bad else ': ' + '; '.join(bad)))
+    for x in d['premises'] + [d['conclusion']]:
+        if x not in nodes and x not in units:
+            bad.append(f"{d['id']}: unknown {x}")
+    if d['conclusion'] not in nodes:
+        bad.append(f"{d['id']}: conclusion must be a claim")
+    elif d['cue'] and d['cue'] not in text[nodes[d['conclusion']]['unit']]:
+        bad.append(f"{d['id']}: cue {d['cue']!r} not in {nodes[d['conclusion']]['unit']}")
+    if d['kind'] not in DKINDS or d['by'] not in ('author', 'reconstruction'):
+        bad.append(f"{d['id']}: label")
+report(not bad, f"S4 {len(rec['derivations'])} derivations resolve" + (f": {bad}" if bad else ''))
 
 edges = {}
 for d in rec['derivations']:
     edges.setdefault(d['conclusion'], set()).update(d['premises'])
-state = {}
-def cyc(v):
-    if state.get(v) == 1: return True
-    if state.get(v) == 2: return False
+state, cycles = {}, []
+def visit(v, path):
+    if state.get(v) == 1:
+        cycles.append(path[path.index(v):] + [v]); return
+    if state.get(v) == 2: return
     state[v] = 1
-    r = any(cyc(w) for w in edges.get(v, ()))
+    for w in edges.get(v, ()):
+        visit(w, path + [v])
     state[v] = 2
-    return r
-report(not any(cyc(v) for v in list(edges)), 'derivation graph has no cycles')
+for v in list(edges):
+    visit(v, [])
+report(not cycles, 'S4 no claim rests on itself' + (f': {cycles}' if cycles else ''))
 
-in_nodes = sum(len(n['text'].encode()) for n in rec['nodes'])
-print(f"INFO {in_nodes} of {len(src)} source bytes ({100*in_nodes/len(src):.0f}%) are claim text in nodes; the rest is markup and layout kept verbatim")
-by = {}
+sup = sum(n['by'] == 'reconstruction' for n in nodes.values())
+db = {}
 for d in rec['derivations']:
-    by[(d['by'], d['kind'])] = by.get((d['by'], d['kind']), 0) + 1
-print('INFO derivations by source and kind: ' + ', '.join(f'{a}/{b}={n}' for (a, b), n in sorted(by.items())))
-roots = sorted(points - set(edges), key=lambda p: int(p[1:]))
-print(f"INFO {len(roots)} points have no derivation into them (taken as premises): {' '.join(roots)}")
+    db[d['by']] = db.get(d['by'], 0) + 1
+print(f"INFO {sup} supplied premises; derivations stated by the author: {db.get('author', 0)}, supplied by reconstruction: {db.get('reconstruction', 0)}")
 sys.exit(0 if ok else 1)

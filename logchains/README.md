@@ -1,27 +1,27 @@
 # Logchains
 
-A **logchain** is an argument written as a chain of numbered points, stored in the record format below. Each logchain has its own folder.
+A **logchain** is an argument written as a chain of numbered points. Each logchain has its own folder holding one store, `record.json`, in the shared schema of the [MVP spec](https://claude.ai/artifact/8fq8wkQtfRyQNeqdkuCcXM) (nodes, derivations, chunks).
 
-| Folder | Source | Files |
-|---|---|---|
-| [holonic-practical-reasoning](holonic-practical-reasoning/) | [tests/samples/holonic-practical-reasoning-chain.md](../tests/samples/holonic-practical-reasoning-chain.md) | `derivations.json` (written by hand), `record.json` (generated) |
+| Folder | Source |
+|---|---|
+| [holonic-practical-reasoning](holonic-practical-reasoning/) | [tests/samples/holonic-practical-reasoning-chain.md](../tests/samples/holonic-practical-reasoning-chain.md) |
 
-## Commands
+## Record format `logchain/0.2`, by MVP spec stage A
 
-Run from `tools/logchain/`:
+- **S1, ingest:** `source` (path, SHA-256, size), `sentences` (every sentence of every point, `P12.0` being point 12's bold headline, plus `Q.*` for the opening question and `X1.*`–`X6.*` for the important distinctions), `chunks` (the Parts, the opening and the distinctions), and `layout` (everything else, verbatim). Together they rebuild the source byte for byte.
+- **S2, nodes:** `nodes` are atomic claims, each asserting one thing, with the `sources` sentences it comes from. `by: reconstruction` marks a premise the text leaves unsaid; it cites no sentence.
+- **S3, labels:** each node has a `sphere` (commitment, belief or commentary) and a `kind` (definition, stipulation, factual, analogy, hypothesis, disclaimer, reference, open-question, or norm, which was added for commitments that are neither definitions nor stipulations).
+- **S4, derivations:** premises → one conclusion node, with `kind` (strict, defeasible, analogical, motivational), `by` (`author` if the text states the link, with the word that states it in `cue`; `reconstruction` if supplied), and `status: open` until checked. A premise may name a whole point (`P48`).
+
+## Tools (`tools/logchain/`, Python 3, standard library only)
 
 ```sh
-S=../../tests/samples/holonic-practical-reasoning-chain.md
-L=../../logchains/holonic-practical-reasoning
-python3 ingest.py $S $L/derivations.json $L/record.json   # build the record
-python3 check.py  $L/record.json $S                       # check it keeps everything
-python3 render.py $L/record.json out.md                   # rebuild the markdown from the record alone
+S=tests/samples/holonic-practical-reasoning-chain.md
+L=logchains/holonic-practical-reasoning
+python3 tools/logchain/ingest.py $S $L/record.json      # S1: (re)build the source part; keeps nodes and derivations
+cd tools/logchain && python3 check.py ../../$L/record.json ../../$S   # checks S1 to S4
+python3 review.py ../../$L/record.json ../../$L/review.md          # S5: plain-language review page
+python3 render.py ../../$L/record.json out.md                       # rebuild the markdown from the record
 ```
 
-## Record format `logchain/0.1`
-
-- `source`: path, SHA-256 and size of the markdown it was built from.
-- `nodes`: one per sentence of each numbered point. `P12.0` is the bold headline of point 12; `P12.1`, `P12.2` and so on are the body sentences. `sphere` and `kind` are `null` until classified.
-- `derivations`: premises (points) → conclusion (a point), with `kind` (strict, defeasible, analogical or motivational), `by` (`author` when the text has a connective, quoted in `cue`, or `reconstruction` when the link was supplied), an optional `note`, and `status` (`open` until checked).
-- `chunks`: the ten Parts, each listing its points.
-- `layout`: the order of the document, plus everything that is not a numbered point (title, front matter, the terminology table, references), kept verbatim. This is what lets the record rebuild the source byte for byte.
+Nodes and derivations are edited directly in `record.json`.

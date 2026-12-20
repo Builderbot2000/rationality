@@ -7,9 +7,9 @@ Claude's detailed record. The owner reads [DECLARATION.md](DECLARATION.md) inste
 *Rewritten 2026-12-20. No milestone has closed yet.*
 
 - Thesis merged on `main`. Pair contract in Agda (PR 1, open). Sample logchain stored (PR 2, open; merged into this branch).
-- **Milestone 1 (owner's choice, 2026-12-20):** store the sample logchain in our data format and see whether it keeps all its information. Reading taken: "formalized" means put into the record format (nodes, derivations, chunks), not yet checked in Agda.
-- **Milestone 1 status: built, awaiting the owner's look.** `tools/logchain/check.py` passes: the record rebuilds the source byte for byte (45,734 bytes, same SHA-256); 92 points, 317 nodes, 10 chunks, 60 derivations, no cycles. Changing one character in the record makes the check fail.
-- **Declared gaps in milestone 1:** nodes are sentences, not yet single assertions (S2); `sphere` and `kind` are unclassified (S3); derivations link points, not individual nodes, and are a first draft for review (S4/S5). The opening question, the terminology table, the six "important distinctions" and the references are kept verbatim as layout but are not yet nodes. No supplied premises are written out yet. Storage is JSON, not nanopublications (S18).
+- **Milestone 1 (owner, 2026-12-20):** the sample logchain stored in our data format with its full meaning: someone reading only the stored state can rebuild the same arguments in their own words. Claims are atomic. This is stage A of the MVP spec (S1 to S5) for the whole chain. A detour that invented a separate "semantic kernel" format was reverted at the owner's request.
+- **Milestone 1 status: S1 to S4 built, S5 (owner review) pending.** `check.py` passes: the source rebuilds byte for byte; 335 sentences, 404 claims (2 supplied premises), 197 derivations (33 stated in the text, 164 supplied by reconstruction), no claim rests on itself. Review page: `logchains/holonic-practical-reasoning/review.md`.
+- **Declared gaps:** sub-argument chunks inside Parts are not built (only Parts). Gaps in defeasible steps are not yet written out as supplied premises (that is S13). The terminology table and references are kept verbatim, not as claims. Storage is JSON, not nanopublications (S18). One kind, `norm`, was added to the S3 list.
 
 ## Index
 
@@ -23,8 +23,8 @@ Claude's detailed record. The owner reads [DECLARATION.md](DECLARATION.md) inste
 | Project files (claude.ai project) | Copies of `Contract.agda`/`.md`; the uploaded chain | `/mnt/project-files/` |
 | Precedents survey | Carnap, Popper/Bartley, Dingler, Myrdal, ATMS, little theories | Project thread "Find precedents for Thesis of Fundamental Reason" (chat only; not yet consolidated) |
 | Agda | Checker. Tested on 2.6.3 only | installed per session |
-| Logchain records | `logchains/<id>/record.json` (generated) and `derivations.json` (hand-written); format in `logchains/README.md` | this branch, `claude/project-thread-ebrrpt` (PR 3) |
-| Logchain tools | `tools/logchain/ingest.py`, `render.py`, `check.py` (Python 3, standard library only) | run from `tools/logchain/` |
+| Logchain records | `logchains/<id>/record.json`, the single store (S1 generated; nodes and derivations hand-edited); `review.md` generated; format in `logchains/README.md` | this branch, `claude/project-thread-ebrrpt` (PR 3) |
+| Logchain tools | `tools/logchain/ingest.py`, `render.py`, `check.py`, `review.py` (Python 3, standard library only) | run from `tools/logchain/` |
 | CI | — | **Declared gap:** none yet (spec S20) |
 | Record store (nanopublication-format files) | — | **Declared gap:** not built (spec S18) |
 | Production | — | Out of scope |
@@ -64,8 +64,7 @@ flowchart LR
 
 ## Open
 
-- Whether the record should keep node-level derivations and supplied premises in `derivations.json` or in a separate reconstruction file.
-- Whether the front matter, terminology table and distinctions should become nodes.
+- Whether the terminology table should become claims.
 
 - MVP decisions: slice first (rec. Part VI, points 53–65); first adapter logic (rec. intuitionistic first-order); depth of owner review (rec. part by part); extension E2 inside or after MVP (rec. after).
 - Contract extensions E1–E3 (degrees of support, defeasible grounds, obligation) not formalized.

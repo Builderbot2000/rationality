@@ -12,7 +12,7 @@ Build a reasoning engine that practises *good reason* as the Thesis of Fundament
 | Term | Reading |
 |---|---|
 | Logchain | An argument written as a chain of numbered points (the owner's term, 2026-12-20). The sample is the Holonic Practical Reasoning chain. |
-| Record | A logchain stored as nodes, derivations, chunks and layout (`logchain/0.1`, JSON). It must rebuild its source byte for byte. |
+| Record | A logchain stored in the spec's shared schema: its sentences, atomic claims (nodes), derivations and chunks, in one file. It must rebuild its source byte for byte. |
 | Posit | Anything placed in the framework by explicit declaration. Commitments are normative posits, beliefs are descriptive ones. |
 | Pair | An ontology with a compatible epistemology. Current interim pair: dependent type theory modelled by a topos. |
 | Pair contract | `contract/Contract.agda`: the clauses any pair must meet. A pair conforms when its **adapter** inhabits the `Pair` record and Agda accepts it. |
