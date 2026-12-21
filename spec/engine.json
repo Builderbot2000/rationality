@@ -5,7 +5,7 @@
     "number": 2,
     "goal": "The full job list, plus a table of which existing theories cover which jobs, with gaps declared.",
     "closes_when": "The owner says they have looked at all of it.",
-    "status": "delivered, awaiting the owner's look"
+    "status": "every slot has a chosen filler; awaiting the owner's look"
   },
   "declaration": {
     "thesis": [
@@ -74,9 +74,9 @@
   "briefing": [
     "**Direction (owner, 2026-12-21):** list every job the engine must do, fill each job with an established theory, and list the machine parts those theories need. No grand theory of our own.",
     "**Method:** jobs come from walking tiny examples by hand, in the owner's or everyday words. Theory words are flagged. Choosing happens only with the whole table in view.",
-    "**Milestone 2:** all 10 jobs written, every job has round-1 candidates, 13 machine parts listed.",
+    "**Milestone 2:** all 10 jobs written, every job has a chosen filler (two by Claude's inference), 13 machine parts listed.",
     "**Single source:** `spec/engine.json` holds everything below; `tools/spec/build.py` generates this file and DECLARATION.md, and `--check` tells whether they are current.",
-    "**Next:** pick the rulebook for jobs 2 to 4, then job 10's partner."
+    "**Next:** the owner looks at the whole thing to close milestone 2; then list what each chosen theory needs to run."
   ],
   "index": [
     {
@@ -148,7 +148,8 @@
         "H",
         "I",
         "J"
-      ]
+      ],
+      "chosen": "I, applied by O"
     },
     {
       "id": "3",
@@ -160,7 +161,8 @@
         "K",
         "L",
         "O"
-      ]
+      ],
+      "chosen": "L, applied by O"
     },
     {
       "id": "4",
@@ -174,7 +176,8 @@
         "N",
         "O",
         "E"
-      ]
+      ],
+      "chosen": "L, applied by O; E defines the target form"
     },
     {
       "id": "5",
@@ -257,7 +260,8 @@
       "candidates": [
         "B",
         "D"
-      ]
+      ],
+      "chosen": "D for the trace, with P's ranges"
     }
   ],
   "candidates": [
@@ -587,14 +591,27 @@
       "text": "Ranges of probabilities (P) fill jobs 5 to 9 (decision card). Institution theory (E) keeps the *forces* line; plain text intake (F) fills job 1."
     },
     {
+      "date": "2026-12-21",
+      "by": "owner",
+      "text": "Jobs 2 to 4 use established rulebooks applied by a language model, with accuracy measured on a bench (decision card)."
+    },
+    {
+      "date": "2026-12-21",
+      "by": "Claude, inferred",
+      "text": "Job 2's rulebook is argumentation schemes (I), because their standard questions feed rivals into job 6. Jobs 3 and 4 use Discourse Representation Theory (L), which handles \"it\" across sentences and yields forms institution theory (E) can host. Open to the owner's override."
+    },
+    {
+      "date": "2026-12-21",
+      "by": "Claude, inferred",
+      "text": "Job 10 pairs a reason tracker (D) with P: D records what rests on what, P supplies the ranges. Open to the owner's override."
+    },
+    {
       "date": "earlier",
       "by": "owner",
       "text": "Institution theory was adopted as the logic theory; MMT and Hets were not."
     }
   ],
   "gaps": [
-    "Which rulebook fills jobs 2 to 4, and how it is applied. Put to the owner 2026-12-21.",
-    "Job 10 (journey trace): P gives the numbers but no ready-made explanation; a reason tracker (D) is the likely partner. Not yet asked.",
     "The matching table is from general knowledge, not a literature survey."
   ],
   "diagram": {

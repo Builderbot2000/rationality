@@ -1,17 +1,17 @@
 # Spec
 
 Claude's detailed record. The owner reads [DECLARATION.md](DECLARATION.md) instead.
-*Generated from `spec/engine.json` (sha256 `5516ca465872265156708cae5dc9b6e1bb7dec4ae32923c167fe15494eca5db3`), as of 2026-12-21. Do not edit by hand: edit the JSON and run `python3 tools/spec/build.py`.*
+*Generated from `spec/engine.json` (sha256 `ae9a48d11af254832becfb5b535bfa924fafd9074e2cf5ba6deeb6619ab2a8b6`), as of 2026-12-21. Do not edit by hand: edit the JSON and run `python3 tools/spec/build.py`.*
 
 ## Briefing
 
-Milestone 2: The full job list, plus a table of which existing theories cover which jobs, with gaps declared. Status: delivered, awaiting the owner's look.
+Milestone 2: The full job list, plus a table of which existing theories cover which jobs, with gaps declared. Status: every slot has a chosen filler; awaiting the owner's look.
 
 - **Direction (owner, 2026-12-21):** list every job the engine must do, fill each job with an established theory, and list the machine parts those theories need. No grand theory of our own.
 - **Method:** jobs come from walking tiny examples by hand, in the owner's or everyday words. Theory words are flagged. Choosing happens only with the whole table in view.
-- **Milestone 2:** all 10 jobs written, every job has round-1 candidates, 13 machine parts listed.
+- **Milestone 2:** all 10 jobs written, every job has a chosen filler (two by Claude's inference), 13 machine parts listed.
 - **Single source:** `spec/engine.json` holds everything below; `tools/spec/build.py` generates this file and DECLARATION.md, and `--check` tells whether they are current.
-- **Next:** pick the rulebook for jobs 2 to 4, then job 10's partner.
+- **Next:** the owner looks at the whole thing to close milestone 2; then list what each chosen theory needs to run.
 
 ## Index
 
@@ -68,15 +68,15 @@ Each job is a slot with a fixed input and output. A filler may be swapped as lon
 | Job | Takes in | Gives out | Round-1 candidates | Chosen |
 |---|---|---|---|---|
 | 1 Take in | Text or a file | Plain text | F | F |
-| 2 Point and reasons | Plain text | Statements, each marked as a point or a reason, and which reasons back which point | G, H, I, J | open |
-| 3 Same meaning | Statements | Groups of statements that mean the same thing | K, L, O | open |
-| 4 Exact forms + rewrite log | Statements and groups | One exact form per group, plus the rewrite log | L, M, N, O, E | open |
+| 2 Point and reasons | Plain text | Statements, each marked as a point or a reason, and which reasons back which point | G, H, I, J | I, applied by O |
+| 3 Same meaning | Statements | Groups of statements that mean the same thing | K, L, O | L, applied by O |
+| 4 Exact forms + rewrite log | Statements and groups | One exact form per group, plus the rewrite log | L, M, N, O, E | L, applied by O; E defines the target form |
 | 5 Draw the map | Exact forms and the reason links | Dots and lines; a line *forces* only when the checker (machine part 5) proves it, otherwise it *lifts* | A, B, E, P | P for *lifts*, *rival*, *clash*; E for *forces* |
 | 6 Add relevant store items | The map and the store | The map plus relevant store items as dots, with their faith, and *rival* and *clash* lines | A, B, C, P | P |
 | 7 Starting faith from commitments | The map, the store and the commitment register | A starting faith on each dot and a strength on each *lifts* line, or a flag where neither the store nor a commitment gives one | A, C, P | P |
 | 8 Faith travels until settled | The map with starting faiths | A settled faith on each dot, the same in any walking order; or "does not settle" / "several answers" | A, B, D, P | P |
 | 9 Indisputable clash? | The map | Stop, and the two clashing items | A, B, D, P | P |
-| 10 Degree of faith + journey | The settled map | Degree of faith in the point, and the journey: what raised it, what lowered it, which commitments it rests on | B, D | open |
+| 10 Degree of faith + journey | The settled map | Degree of faith in the point, and the journey: what raised it, what lowered it, which commitments it rests on | B, D | D for the trace, with P's ranges |
 
 ## Matching table
 
@@ -142,10 +142,11 @@ Round 1, 2026-12-21, from general knowledge; no choice made. Theory names are th
 - A degree of faith is a range, such as "between 0.3 and 0.8" (decision card). Candidates A (single number) and B (in/out/undecided) drop to supporting roles. (owner, 2026-12-21)
 - Where no store item or commitment gives a starting faith or a line strength, it is the whole range 0 to 1, and the journey trace still flags it. (Claude, inferred, 2026-12-21)
 - Ranges of probabilities (P) fill jobs 5 to 9 (decision card). Institution theory (E) keeps the *forces* line; plain text intake (F) fills job 1. (owner, 2026-12-21)
+- Jobs 2 to 4 use established rulebooks applied by a language model, with accuracy measured on a bench (decision card). (owner, 2026-12-21)
+- Job 2's rulebook is argumentation schemes (I), because their standard questions feed rivals into job 6. Jobs 3 and 4 use Discourse Representation Theory (L), which handles "it" across sentences and yields forms institution theory (E) can host. Open to the owner's override. (Claude, inferred, 2026-12-21)
+- Job 10 pairs a reason tracker (D) with P: D records what rests on what, P supplies the ranges. Open to the owner's override. (Claude, inferred, 2026-12-21)
 - Institution theory was adopted as the logic theory; MMT and Hets were not. (owner, earlier)
 
 ## Declared gaps
 
-- Which rulebook fills jobs 2 to 4, and how it is applied. Put to the owner 2026-12-21.
-- Job 10 (journey trace): P gives the numbers but no ready-made explanation; a reason tracker (D) is the likely partner. Not yet asked.
 - The matching table is from general knowledge, not a literature survey.
