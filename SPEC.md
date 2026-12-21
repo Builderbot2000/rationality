@@ -41,12 +41,30 @@ Claude's detailed record. The owner reads [DECLARATION.md](DECLARATION.md) inste
 | O. Machine translation into logic with language models | 3 and 4 broadly | Can be wrong without saying so | A model and a checker |
 | E. Institution theory (adopted earlier) | Defines what the exact form in 4 is | — | — |
 
+### Machine parts (engineering), round 1, 2026-12-21
+
+Words side:
+1. Text and file readers (job 1).
+2. A program that applies the chosen rulebook for jobs 2 to 4: a parser (L, M, N) or a trained model (J, K, O).
+3. An accuracy bench: hand-checked examples that measure how often the reading is right. Owner, 2026-12-21: readings follow an established rulebook and count as settled; their accuracy is an engineering problem, not faith on the map.
+4. A rewrite log: which words became which exact form (job 4).
+5. A checker for exact forms and *forces* lines (institution theory; e.g. a proof checker).
+
+Map and faith side:
+6. A map store: dots, lines and line kinds (job 5).
+7. The knowledge store: things seen, general knowledge and commitments, each with its faith (jobs 6, 7).
+8. A finder that pulls the items relevant to a new map out of the store (job 6).
+9. A commitment register: each declared starting faith and who declared it; flags dots with none (job 7).
+10. A travel solver for the chosen theory: exact inference (A), an argument-map solver (B) or a reason tracker (D) (job 8).
+11. An order test: walks the map in different orders and checks the answers agree; reports when it doesn't settle (jobs 8, 8b).
+12. A clash reporter for indisputable items (job 9).
+13. A journey trace: what raised and lowered faith, and which commitments it rests on (job 10).
+
 ### Declared gaps
 
 - A and B disagree about what faith is (a number, or in/out/undecided). Left for the choosing step.
 - A needs a starting number on every dot; job 7 wants missing ones flagged. Left for the choosing step.
-- Jobs 2 to 4 are judgments that can be wrong. Whether their uncertainty enters the map as faith is unasked (2026-12-21).
-- Engineering parts each theory needs to run: not yet listed.
+- Where line strengths come from (candidate A needs a number on every line): not yet asked.
 
 ## Index
 
@@ -93,6 +111,7 @@ flowchart LR
 ## Settled decisions
 
 - Verdict is a degree of faith; the store can be uncertain and holds common sense; starting faith traces back to declared commitments; clash is weighed like a rival unless both sides are indisputable; forcing, lifting, rivals and clashes are one journey on a map; the answer must not depend on walking order (owner, 2026-12-21).
+- Readings (jobs 2 to 4) follow an established rulebook and count as settled; how accurate they are is an engineering problem (owner, 2026-12-21).
 - Milestone 2 named and the declaration rewritten for the new direction (owner, 2026-12-21).
 
 - The product is the formalize-and-evaluate process; the sample chain is a test case (2026-12-20).
