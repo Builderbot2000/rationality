@@ -7,7 +7,7 @@ Claude's detailed record. The owner reads [DECLARATION.md](DECLARATION.md) inste
 *Rewritten 2026-12-21. Milestone 2 open.*
 
 - **Direction changed (owner, 2026-12-21).** The goal is now to list every job the engine must do, match established theories to those jobs, and list what those theories need to run. Deriving atoms from a root argument, cutting slots top-down, and writing jobs in theories' vocabulary were each tried and dropped (they rebuild theories, lock in chunk sizes, or smuggle in assumptions). Jobs are found by walking tiny examples by hand. The 10 jobs are in [DECLARATION.md](DECLARATION.md).
-- **Milestone 2:** the full job list plus the matching table below, with gaps declared. Jobs 5 to 10 have a first round of matching; jobs 1 to 4 do not yet.
+- **Milestone 2:** the full job list plus the matching table below, with gaps declared. All 10 jobs have a first round of matching.
 - Earlier work (pair contract, logchain records, milestone 1) stays in the repo and in git history. It is not part of the current picture unless the owner brings it back. Institution theory was adopted earlier as the logic theory; MMT and Hets were not adopted.
 
 ### Examples walked
@@ -25,11 +25,27 @@ Claude's detailed record. The owner reads [DECLARATION.md](DECLARATION.md) inste
 | D. Reason-tracking systems (truth maintenance) | 9 (names the clashing items), 10 | Beliefs are yes or no | A partner theory for degrees |
 | E. Institution theory (adopted earlier) | 4 (what an exact form is), the *forces* line of 5 | Nothing about degrees | — |
 
+### Matching table, jobs 1 to 4 (round 1, 2026-12-21, from general knowledge; no choice made)
+
+| Candidate (theory word, flagged) | Covers | Assumes | Needs from outside |
+|---|---|---|---|
+| F. Plain text intake (engineering only) | 1 | Input arrives as text | File and format readers |
+| G. Toulmin's argument layout | 2 (claim, grounds, warrant; its "qualifier" is a degree of faith, its "rebuttal" a clash) | Every argument has the same few parts | Someone to label the parts |
+| H. Rhetorical Structure Theory | 2 (which sentence supports which) | A text is a tree of relations | Labelled examples or a labeller |
+| I. Argumentation schemes (Walton) | 2, and feeds 5: each common pattern comes with standard questions that point to rivals | A fixed catalogue of patterns | The catalogue |
+| J. Argument mining (a field of language processing) | 2 by machine | Statistical, can be wrong | Trained models, training data |
+| K. Coreference and paraphrase detection (language processing) | 3 | Sameness is a judgment and can be wrong | Trained models |
+| L. Discourse Representation Theory | 3 ("it" across sentences) and 4 | Meaning is built up sentence by sentence into one box of facts | A grammar for the language |
+| M. Montague-style semantics | 4 (grammar rules map words to exact forms) | Meaning is built from the parts and grammar; covers fragments of a language | A full grammar and lexicon |
+| N. Controlled natural language (e.g. Attempto Controlled English) | 4 exactly, by restricting what the writer may say | The writer accepts a restricted English | The rule set, a parser |
+| O. Machine translation into logic with language models | 3 and 4 broadly | Can be wrong without saying so | A model and a checker |
+| E. Institution theory (adopted earlier) | Defines what the exact form in 4 is | — | — |
+
 ### Declared gaps
 
 - A and B disagree about what faith is (a number, or in/out/undecided). Left for the choosing step.
 - A needs a starting number on every dot; job 7 wants missing ones flagged. Left for the choosing step.
-- Jobs 1 to 4 (handling the words) not yet matched.
+- Jobs 2 to 4 are judgments that can be wrong. Whether their uncertainty enters the map as faith is unasked (2026-12-21).
 - Engineering parts each theory needs to run: not yet listed.
 
 ## Index
