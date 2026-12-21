@@ -1,7 +1,7 @@
 # Spec
 
 Claude's detailed record. The owner reads [DECLARATION.md](DECLARATION.md) instead.
-*Generated from `spec/engine.json` (sha256 `6ae95138c84791aabe052ca11a007a2efdf5079222c671c04682dd4127f41c82`), as of 2026-12-21. Do not edit by hand: edit the JSON and run `python3 tools/spec/build.py`.*
+*Generated from `spec/engine.json` (sha256 `f6d9e523db8b4755f0ef85ba66ac49bfb98604cbe4c190fbd5edcdffe32d47b6`), as of 2026-12-21. Do not edit by hand: edit the JSON and run `python3 tools/spec/build.py`.*
 
 ## Briefing
 
@@ -71,9 +71,9 @@ Each job is a slot with a fixed input and output. A filler may be swapped as lon
 | 2 Point and reasons | Plain text | Statements, each marked as a point or a reason, and which reasons back which point | G, H, I, J |
 | 3 Same meaning | Statements | Groups of statements that mean the same thing | K, L, O |
 | 4 Exact forms + rewrite log | Statements and groups | One exact form per group, plus the rewrite log | L, M, N, O, E |
-| 5 Draw the map | Exact forms and the reason links | Dots and lines; each line *forces* (checked by machine part 5) or *lifts* | A, B, E |
+| 5 Draw the map | Exact forms and the reason links | Dots and lines; a line *forces* only when the checker (machine part 5) proves it, otherwise it *lifts* | A, B, E |
 | 6 Add relevant store items | The map and the store | The map plus relevant store items as dots, with their faith, and *rival* and *clash* lines | A, B, C |
-| 7 Starting faith from commitments | The map and the commitment register | A starting faith on each dot, or a flag where no commitment gives one | A, C |
+| 7 Starting faith from commitments | The map, the store and the commitment register | A starting faith on each dot and a strength on each *lifts* line, or a flag where neither the store nor a commitment gives one | A, C |
 | 8 Faith travels until settled | The map with starting faiths | A settled faith on each dot, the same in any walking order; or "does not settle" / "several answers" | A, B, D |
 | 9 Indisputable clash? | The map | Stop, and the two clashing items | A, B, D |
 | 10 Degree of faith + journey | The settled map | Degree of faith in the point, and the journey: what raised it, what lowered it, which commitments it rests on | B, D |
@@ -136,12 +136,12 @@ Round 1, 2026-12-21, from general knowledge; no choice made. Theory names are th
 - Theories in the table may be swapped out; slots have fixed inputs and outputs. (owner, 2026-12-21)
 - Milestone 2 named; the declaration rewritten. (owner, 2026-12-21)
 - The cold reader's source is structured data (`spec/engine.json`); markdown files are generated views. (owner, 2026-12-21)
+- A line the checker cannot prove is drawn as *lifts*, never *forces* (from the Thesis: nothing counts as established until shown). (owner, 2026-12-21)
+- A *lifts* line's strength comes from a store item or a declared commitment, and is flagged otherwise (job 7's rule applied to lines). (owner, 2026-12-21)
 - Institution theory was adopted as the logic theory; MMT and Hets were not. (owner, earlier)
 
 ## Declared gaps
 
 - A and B disagree about what faith is (a number, or in/out/undecided). Left for the choosing step.
 - A needs a starting number on every dot; job 7 wants missing ones flagged. Left for the choosing step.
-- Where line strengths come from (A needs a number on every line): not yet asked.
-- Who decides whether a line *forces* or *lifts* when the checker cannot prove it either way: not yet walked.
 - The matching table is from general knowledge, not a literature survey.

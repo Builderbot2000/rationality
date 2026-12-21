@@ -13,17 +13,50 @@
       "The goal now is to **list every job that engine must do**, so that each job can be handed to an established theory someone else already built, and to list the machine parts those theories need in order to run. The owner does not develop a grand theory of their own."
     ],
     "nouns": [
-      ["Job", "One thing the engine must be able to do. Written only in the owner's words or everyday words."],
-      ["Slot", "A job with a fixed input and output. Any theory that takes in the same and gives out the same can fill it, and can be swapped later."],
-      ["Theory word", "A word that belongs to one particular theory. It is flagged, and its assumptions enter only when that theory is matched to a job."],
-      ["Verdict", "A **degree of faith** in the point, not a yes or no."],
-      ["Store", "What the engine already holds: things seen, general knowledge (common sense), and declared commitments. Items in it can be uncertain."],
-      ["Commitment", "Something someone openly declares they will go by (the Thesis's \"normative\"). Every starting faith traces back to one."],
-      ["Dot / line", "A statement on the map / a relationship between two statements."],
-      ["Forces / lifts", "If the first is true the second must be / the first makes the second more believable."],
-      ["Rival / clash", "The two could both be true and share the credit / they cannot both be true."],
-      ["Declared gap", "Something known to be missing or unresolved, left for later on purpose."],
-      ["Cold reader", "A later session or another model with no chat history. It reads `spec/engine.json` first."]
+      [
+        "Job",
+        "One thing the engine must be able to do. Written only in the owner's words or everyday words."
+      ],
+      [
+        "Slot",
+        "A job with a fixed input and output. Any theory that takes in the same and gives out the same can fill it, and can be swapped later."
+      ],
+      [
+        "Theory word",
+        "A word that belongs to one particular theory. It is flagged, and its assumptions enter only when that theory is matched to a job."
+      ],
+      [
+        "Verdict",
+        "A **degree of faith** in the point, not a yes or no."
+      ],
+      [
+        "Store",
+        "What the engine already holds: things seen, general knowledge (common sense), and declared commitments. Items in it can be uncertain."
+      ],
+      [
+        "Commitment",
+        "Something someone openly declares they will go by (the Thesis's \"normative\"). Every starting faith traces back to one."
+      ],
+      [
+        "Dot / line",
+        "A statement on the map / a relationship between two statements."
+      ],
+      [
+        "Forces / lifts",
+        "If the first is true the second must be / the first makes the second more believable."
+      ],
+      [
+        "Rival / clash",
+        "The two could both be true and share the credit / they cannot both be true."
+      ],
+      [
+        "Declared gap",
+        "Something known to be missing or unresolved, left for later on purpose."
+      ],
+      [
+        "Cold reader",
+        "A later session or another model with no chat history. It reads `spec/engine.json` first."
+      ]
     ],
     "flows": [
       "**Find jobs:** walk a tiny example through the engine by hand; each thing that had to happen is a job. Add an example only for a new behaviour.",
@@ -46,99 +79,588 @@
     "**Next:** the choosing step, after milestone 2 closes."
   ],
   "index": [
-    {"store": "`spec/engine.json`", "holds": "The single structured source for the declaration and this spec", "reach": "repo; rebuild with `python3 tools/spec/build.py`, verify with `--check`"},
-    {"store": "GitHub `Builderbot2000/rationality`, `main`", "holds": "Thesis, README, earlier work", "reach": "`git` / `gh api`"},
-    {"store": "PR 6, branch `claude/project-thread-ihdacj`", "holds": "This spec, the declaration and `spec/engine.json` for the job-list direction", "reach": "https://github.com/Builderbot2000/rationality/pull/6"},
-    {"store": "Project thread \"Map the logic engine's slots to existing theories\"", "holds": "The walks and the owner's answers that this spec records", "reach": "claude.ai project \"Rationality\""},
-    {"store": "Earlier work (not in the current picture)", "holds": "`contract/` (pair contract in Agda, reading copies), `logchains/` and `tools/logchain/` (logchain records), `.claude/skills/formalize-logchain/`, MVP spec and education-engine Claude Docs", "reach": "repo; Claude Docs links in SPEC.md at commit `3326271`"},
-    {"store": "Agda", "holds": "Possible checker for exact forms (machine part 5); used by earlier work", "reach": "installed per session"},
-    {"store": "Translation check", "holds": "`tools/check-translations.sh`; must pass before commits that touch `.agda`", "reach": "repo"},
-    {"store": "CI", "holds": "**Declared gap:** none", "reach": "—"},
-    {"store": "Production", "holds": "Out of scope", "reach": "—"}
+    {
+      "store": "`spec/engine.json`",
+      "holds": "The single structured source for the declaration and this spec",
+      "reach": "repo; rebuild with `python3 tools/spec/build.py`, verify with `--check`"
+    },
+    {
+      "store": "GitHub `Builderbot2000/rationality`, `main`",
+      "holds": "Thesis, README, earlier work",
+      "reach": "`git` / `gh api`"
+    },
+    {
+      "store": "PR 6, branch `claude/project-thread-ihdacj`",
+      "holds": "This spec, the declaration and `spec/engine.json` for the job-list direction",
+      "reach": "https://github.com/Builderbot2000/rationality/pull/6"
+    },
+    {
+      "store": "Project thread \"Map the logic engine's slots to existing theories\"",
+      "holds": "The walks and the owner's answers that this spec records",
+      "reach": "claude.ai project \"Rationality\""
+    },
+    {
+      "store": "Earlier work (not in the current picture)",
+      "holds": "`contract/` (pair contract in Agda, reading copies), `logchains/` and `tools/logchain/` (logchain records), `.claude/skills/formalize-logchain/`, MVP spec and education-engine Claude Docs",
+      "reach": "repo; Claude Docs links in SPEC.md at commit `3326271`"
+    },
+    {
+      "store": "Agda",
+      "holds": "Possible checker for exact forms (machine part 5); used by earlier work",
+      "reach": "installed per session"
+    },
+    {
+      "store": "Translation check",
+      "holds": "`tools/check-translations.sh`; must pass before commits that touch `.agda`",
+      "reach": "repo"
+    },
+    {
+      "store": "CI",
+      "holds": "**Declared gap:** none",
+      "reach": "—"
+    },
+    {
+      "store": "Production",
+      "holds": "Out of scope",
+      "reach": "—"
+    }
   ],
   "jobs": [
-    {"id": "1", "name": "Take in", "text": "Take the words in.", "takes": "Text or a file", "gives": "Plain text", "candidates": ["F"]},
-    {"id": "2", "name": "Point and reasons", "text": "Find the point and the reasons given for it.", "takes": "Plain text", "gives": "Statements, each marked as a point or a reason, and which reasons back which point", "candidates": ["G", "H", "I", "J"]},
-    {"id": "3", "name": "Same meaning", "text": "Tell when two bits of wording mean the same thing.", "takes": "Statements", "gives": "Groups of statements that mean the same thing", "candidates": ["K", "L", "O"]},
-    {"id": "4", "name": "Exact forms + rewrite log", "text": "Rewrite each statement in an exact form, and note which words became what.", "takes": "Statements and groups", "gives": "One exact form per group, plus the rewrite log", "candidates": ["L", "M", "N", "O", "E"]},
-    {"id": "5", "name": "Draw the map", "text": "Draw the map: each statement is a dot; each line between dots has a kind: *forces*, *lifts*, *rival* or *clash*.", "takes": "Exact forms and the reason links", "gives": "Dots and lines; each line *forces* (checked by machine part 5) or *lifts*", "candidates": ["A", "B", "E"]},
-    {"id": "6", "name": "Add relevant store items", "text": "Put the relevant items from the store onto the map, each with its own degree of faith.", "takes": "The map and the store", "gives": "The map plus relevant store items as dots, with their faith, and *rival* and *clash* lines", "candidates": ["A", "B", "C"]},
-    {"id": "7", "name": "Starting faith from commitments", "text": "Give each dot its starting faith from a declared commitment; flag any dot that has none.", "takes": "The map and the commitment register", "gives": "A starting faith on each dot, or a flag where no commitment gives one", "candidates": ["A", "C"]},
-    {"id": "8", "name": "Faith travels until settled", "text": "Let faith travel along the lines, both ways, until it settles. The answer must not depend on the order the lines are walked.", "sub": ["8b. If it does not settle, or more than one answer is possible, say so instead of picking one."], "takes": "The map with starting faiths", "gives": "A settled faith on each dot, the same in any walking order; or \"does not settle\" / \"several answers\"", "candidates": ["A", "B", "D"]},
-    {"id": "9", "name": "Indisputable clash?", "text": "If two dots held with indisputable faith clash, stop and report both.", "takes": "The map", "gives": "Stop, and the two clashing items", "candidates": ["A", "B", "D"]},
-    {"id": "10", "name": "Degree of faith + journey", "text": "Give the degree of faith in the point, and show the journey that produced it.", "takes": "The settled map", "gives": "Degree of faith in the point, and the journey: what raised it, what lowered it, which commitments it rests on", "candidates": ["B", "D"]}
+    {
+      "id": "1",
+      "name": "Take in",
+      "text": "Take the words in.",
+      "takes": "Text or a file",
+      "gives": "Plain text",
+      "candidates": [
+        "F"
+      ]
+    },
+    {
+      "id": "2",
+      "name": "Point and reasons",
+      "text": "Find the point and the reasons given for it.",
+      "takes": "Plain text",
+      "gives": "Statements, each marked as a point or a reason, and which reasons back which point",
+      "candidates": [
+        "G",
+        "H",
+        "I",
+        "J"
+      ]
+    },
+    {
+      "id": "3",
+      "name": "Same meaning",
+      "text": "Tell when two bits of wording mean the same thing.",
+      "takes": "Statements",
+      "gives": "Groups of statements that mean the same thing",
+      "candidates": [
+        "K",
+        "L",
+        "O"
+      ]
+    },
+    {
+      "id": "4",
+      "name": "Exact forms + rewrite log",
+      "text": "Rewrite each statement in an exact form, and note which words became what.",
+      "takes": "Statements and groups",
+      "gives": "One exact form per group, plus the rewrite log",
+      "candidates": [
+        "L",
+        "M",
+        "N",
+        "O",
+        "E"
+      ]
+    },
+    {
+      "id": "5",
+      "name": "Draw the map",
+      "text": "Draw the map: each statement is a dot; each line between dots has a kind: *forces*, *lifts*, *rival* or *clash*.",
+      "takes": "Exact forms and the reason links",
+      "gives": "Dots and lines; a line *forces* only when the checker (machine part 5) proves it, otherwise it *lifts*",
+      "candidates": [
+        "A",
+        "B",
+        "E"
+      ]
+    },
+    {
+      "id": "6",
+      "name": "Add relevant store items",
+      "text": "Put the relevant items from the store onto the map, each with its own degree of faith.",
+      "takes": "The map and the store",
+      "gives": "The map plus relevant store items as dots, with their faith, and *rival* and *clash* lines",
+      "candidates": [
+        "A",
+        "B",
+        "C"
+      ]
+    },
+    {
+      "id": "7",
+      "name": "Starting faith from commitments",
+      "text": "Give each dot its starting faith, and each *lifts* line its strength, from an item in the store or a declared commitment; flag any that has none.",
+      "takes": "The map, the store and the commitment register",
+      "gives": "A starting faith on each dot and a strength on each *lifts* line, or a flag where neither the store nor a commitment gives one",
+      "candidates": [
+        "A",
+        "C"
+      ]
+    },
+    {
+      "id": "8",
+      "name": "Faith travels until settled",
+      "text": "Let faith travel along the lines, both ways, until it settles. The answer must not depend on the order the lines are walked.",
+      "sub": [
+        "8b. If it does not settle, or more than one answer is possible, say so instead of picking one."
+      ],
+      "takes": "The map with starting faiths",
+      "gives": "A settled faith on each dot, the same in any walking order; or \"does not settle\" / \"several answers\"",
+      "candidates": [
+        "A",
+        "B",
+        "D"
+      ]
+    },
+    {
+      "id": "9",
+      "name": "Indisputable clash?",
+      "text": "If two dots held with indisputable faith clash, stop and report both.",
+      "takes": "The map",
+      "gives": "Stop, and the two clashing items",
+      "candidates": [
+        "A",
+        "B",
+        "D"
+      ]
+    },
+    {
+      "id": "10",
+      "name": "Degree of faith + journey",
+      "text": "Give the degree of faith in the point, and show the journey that produced it.",
+      "takes": "The settled map",
+      "gives": "Degree of faith in the point, and the journey: what raised it, what lowered it, which commitments it rests on",
+      "candidates": [
+        "B",
+        "D"
+      ]
+    }
   ],
   "candidates": [
-    {"id": "A", "name": "Probability networks (Bayesian networks)", "covers": "5 lifts and rivals (\"explaining away\"), 6, 7, 8 (exact inference is order-independent; the fast loopy method may not settle), 9 partly", "assumes": "Faith is one number from 0 to 1; every dot needs a starting number", "needs": "A strength for every line"},
-    {"id": "B", "name": "Argument maps with attacks (structured argumentation)", "covers": "5 (strict and defeasible rules, attacks), 8 (grounded reading: always exactly one answer; other readings may give several, fitting 8b), 9, 10", "assumes": "Answers are in, out or undecided; graded versions less settled", "needs": "A rule for who wins a clash"},
-    {"id": "C", "name": "Belief functions (Dempster–Shafer)", "covers": "6, 7 (can state \"no starting faith\")", "assumes": "One fixed combination rule, known to misbehave under strong clash", "needs": "Mass assignments for evidence"},
-    {"id": "D", "name": "Reason-tracking systems (truth maintenance)", "covers": "9 (names the clashing items), 10", "assumes": "Beliefs are yes or no", "needs": "A partner theory for degrees"},
-    {"id": "E", "name": "Institution theory (adopted earlier)", "covers": "4 (what an exact form is), the *forces* line of 5", "assumes": "Nothing about degrees", "needs": "—"},
-    {"id": "F", "name": "Plain text intake (engineering only)", "covers": "1", "assumes": "Input arrives as text", "needs": "File and format readers"},
-    {"id": "G", "name": "Toulmin's argument layout", "covers": "2 (claim, grounds, warrant; \"qualifier\" is a degree of faith, \"rebuttal\" a clash)", "assumes": "Every argument has the same few parts", "needs": "Someone to label the parts"},
-    {"id": "H", "name": "Rhetorical Structure Theory", "covers": "2 (which sentence supports which)", "assumes": "A text is a tree of relations", "needs": "Labelled examples or a labeller"},
-    {"id": "I", "name": "Argumentation schemes (Walton)", "covers": "2, and feeds 6: each pattern's standard questions point to rivals", "assumes": "A fixed catalogue of patterns", "needs": "The catalogue"},
-    {"id": "J", "name": "Argument mining (language processing)", "covers": "2 by machine", "assumes": "Statistical, can be wrong", "needs": "Trained models, training data"},
-    {"id": "K", "name": "Coreference and paraphrase detection (language processing)", "covers": "3", "assumes": "Sameness is a judgment and can be wrong", "needs": "Trained models"},
-    {"id": "L", "name": "Discourse Representation Theory", "covers": "3 (\"it\" across sentences) and 4", "assumes": "Meaning is built up sentence by sentence into one box of facts", "needs": "A grammar for the language"},
-    {"id": "M", "name": "Montague-style semantics", "covers": "4 (grammar rules map words to exact forms)", "assumes": "Meaning is built from parts and grammar; covers fragments of a language", "needs": "A full grammar and lexicon"},
-    {"id": "N", "name": "Controlled natural language (e.g. Attempto Controlled English)", "covers": "4 exactly, by restricting what the writer may say", "assumes": "The writer accepts a restricted English", "needs": "The rule set, a parser"},
-    {"id": "O", "name": "Translation into logic with language models", "covers": "3 and 4 broadly", "assumes": "Can be wrong without saying so", "needs": "A model and a checker"}
+    {
+      "id": "A",
+      "name": "Probability networks (Bayesian networks)",
+      "covers": "5 lifts and rivals (\"explaining away\"), 6, 7, 8 (exact inference is order-independent; the fast loopy method may not settle), 9 partly",
+      "assumes": "Faith is one number from 0 to 1; every dot needs a starting number",
+      "needs": "A strength for every line"
+    },
+    {
+      "id": "B",
+      "name": "Argument maps with attacks (structured argumentation)",
+      "covers": "5 (strict and defeasible rules, attacks), 8 (grounded reading: always exactly one answer; other readings may give several, fitting 8b), 9, 10",
+      "assumes": "Answers are in, out or undecided; graded versions less settled",
+      "needs": "A rule for who wins a clash"
+    },
+    {
+      "id": "C",
+      "name": "Belief functions (Dempster–Shafer)",
+      "covers": "6, 7 (can state \"no starting faith\")",
+      "assumes": "One fixed combination rule, known to misbehave under strong clash",
+      "needs": "Mass assignments for evidence"
+    },
+    {
+      "id": "D",
+      "name": "Reason-tracking systems (truth maintenance)",
+      "covers": "9 (names the clashing items), 10",
+      "assumes": "Beliefs are yes or no",
+      "needs": "A partner theory for degrees"
+    },
+    {
+      "id": "E",
+      "name": "Institution theory (adopted earlier)",
+      "covers": "4 (what an exact form is), the *forces* line of 5",
+      "assumes": "Nothing about degrees",
+      "needs": "—"
+    },
+    {
+      "id": "F",
+      "name": "Plain text intake (engineering only)",
+      "covers": "1",
+      "assumes": "Input arrives as text",
+      "needs": "File and format readers"
+    },
+    {
+      "id": "G",
+      "name": "Toulmin's argument layout",
+      "covers": "2 (claim, grounds, warrant; \"qualifier\" is a degree of faith, \"rebuttal\" a clash)",
+      "assumes": "Every argument has the same few parts",
+      "needs": "Someone to label the parts"
+    },
+    {
+      "id": "H",
+      "name": "Rhetorical Structure Theory",
+      "covers": "2 (which sentence supports which)",
+      "assumes": "A text is a tree of relations",
+      "needs": "Labelled examples or a labeller"
+    },
+    {
+      "id": "I",
+      "name": "Argumentation schemes (Walton)",
+      "covers": "2, and feeds 6: each pattern's standard questions point to rivals",
+      "assumes": "A fixed catalogue of patterns",
+      "needs": "The catalogue"
+    },
+    {
+      "id": "J",
+      "name": "Argument mining (language processing)",
+      "covers": "2 by machine",
+      "assumes": "Statistical, can be wrong",
+      "needs": "Trained models, training data"
+    },
+    {
+      "id": "K",
+      "name": "Coreference and paraphrase detection (language processing)",
+      "covers": "3",
+      "assumes": "Sameness is a judgment and can be wrong",
+      "needs": "Trained models"
+    },
+    {
+      "id": "L",
+      "name": "Discourse Representation Theory",
+      "covers": "3 (\"it\" across sentences) and 4",
+      "assumes": "Meaning is built up sentence by sentence into one box of facts",
+      "needs": "A grammar for the language"
+    },
+    {
+      "id": "M",
+      "name": "Montague-style semantics",
+      "covers": "4 (grammar rules map words to exact forms)",
+      "assumes": "Meaning is built from parts and grammar; covers fragments of a language",
+      "needs": "A full grammar and lexicon"
+    },
+    {
+      "id": "N",
+      "name": "Controlled natural language (e.g. Attempto Controlled English)",
+      "covers": "4 exactly, by restricting what the writer may say",
+      "assumes": "The writer accepts a restricted English",
+      "needs": "The rule set, a parser"
+    },
+    {
+      "id": "O",
+      "name": "Translation into logic with language models",
+      "covers": "3 and 4 broadly",
+      "assumes": "Can be wrong without saying so",
+      "needs": "A model and a checker"
+    }
   ],
   "candidates_note": "Round 1, 2026-12-21, from general knowledge; no choice made. Theory names are theory words, flagged. \"Assumes\" is the baggage a candidate brings.",
   "machine_parts": [
-    {"id": 1, "side": "words", "text": "Text and file readers", "jobs": ["1"]},
-    {"id": 2, "side": "words", "text": "A program that applies the chosen rulebook for jobs 2 to 4: a parser (L, M, N) or a trained model (J, K, O)", "jobs": ["2", "3", "4"]},
-    {"id": 3, "side": "words", "text": "An accuracy bench: hand-checked examples that measure how often the reading is right", "jobs": ["2", "3", "4"]},
-    {"id": 4, "side": "words", "text": "A rewrite log", "jobs": ["4"]},
-    {"id": 5, "side": "words", "text": "A checker for exact forms and *forces* lines (E; e.g. a proof checker)", "jobs": ["4", "5"]},
-    {"id": 6, "side": "map", "text": "A map store: dots, lines, line kinds", "jobs": ["5"]},
-    {"id": 7, "side": "map", "text": "The knowledge store: things seen, general knowledge, commitments, each with its faith", "jobs": ["6", "7"]},
-    {"id": 8, "side": "map", "text": "A finder that pulls relevant store items for a map", "jobs": ["6"]},
-    {"id": 9, "side": "map", "text": "A commitment register: each declared starting faith and who declared it; flags dots with none", "jobs": ["7"]},
-    {"id": 10, "side": "map", "text": "A travel solver for the chosen theory: exact inference (A), an argument-map solver (B) or a reason tracker (D)", "jobs": ["8"]},
-    {"id": 11, "side": "map", "text": "An order test: walks the map in different orders, checks the answers agree, reports when it does not settle", "jobs": ["8"]},
-    {"id": 12, "side": "map", "text": "A clash reporter for indisputable items", "jobs": ["9"]},
-    {"id": 13, "side": "map", "text": "A journey trace", "jobs": ["10"]}
+    {
+      "id": 1,
+      "side": "words",
+      "text": "Text and file readers",
+      "jobs": [
+        "1"
+      ]
+    },
+    {
+      "id": 2,
+      "side": "words",
+      "text": "A program that applies the chosen rulebook for jobs 2 to 4: a parser (L, M, N) or a trained model (J, K, O)",
+      "jobs": [
+        "2",
+        "3",
+        "4"
+      ]
+    },
+    {
+      "id": 3,
+      "side": "words",
+      "text": "An accuracy bench: hand-checked examples that measure how often the reading is right",
+      "jobs": [
+        "2",
+        "3",
+        "4"
+      ]
+    },
+    {
+      "id": 4,
+      "side": "words",
+      "text": "A rewrite log",
+      "jobs": [
+        "4"
+      ]
+    },
+    {
+      "id": 5,
+      "side": "words",
+      "text": "A checker for exact forms and *forces* lines (E; e.g. a proof checker)",
+      "jobs": [
+        "4",
+        "5"
+      ]
+    },
+    {
+      "id": 6,
+      "side": "map",
+      "text": "A map store: dots, lines, line kinds",
+      "jobs": [
+        "5"
+      ]
+    },
+    {
+      "id": 7,
+      "side": "map",
+      "text": "The knowledge store: things seen, general knowledge, commitments, each with its faith",
+      "jobs": [
+        "6",
+        "7"
+      ]
+    },
+    {
+      "id": 8,
+      "side": "map",
+      "text": "A finder that pulls relevant store items for a map",
+      "jobs": [
+        "6"
+      ]
+    },
+    {
+      "id": 9,
+      "side": "map",
+      "text": "A commitment register: each declared starting faith and who declared it; flags dots with none",
+      "jobs": [
+        "7"
+      ]
+    },
+    {
+      "id": 10,
+      "side": "map",
+      "text": "A travel solver for the chosen theory: exact inference (A), an argument-map solver (B) or a reason tracker (D)",
+      "jobs": [
+        "8"
+      ]
+    },
+    {
+      "id": 11,
+      "side": "map",
+      "text": "An order test: walks the map in different orders, checks the answers agree, reports when it does not settle",
+      "jobs": [
+        "8"
+      ]
+    },
+    {
+      "id": 12,
+      "side": "map",
+      "text": "A clash reporter for indisputable items",
+      "jobs": [
+        "9"
+      ]
+    },
+    {
+      "id": 13,
+      "side": "map",
+      "text": "A journey trace",
+      "jobs": [
+        "10"
+      ]
+    }
   ],
   "examples": [
-    {"words": "The road is wet. If it rained, the road is wet. So it rained.", "store": ["A street cleaner went by.", "Street cleaners make roads wet."], "shows": "The reasons only lift the point; the cleaner is a rival."},
-    {"words": "If it rained, the road is wet. It rained. So the road is wet.", "store": ["Someone saw it rain."], "shows": "The reasons force the point.", "variant": "Someone saw the road dry: a clash; doubt flows back onto the reasons; the journey loops, so it must settle."}
+    {
+      "words": "The road is wet. If it rained, the road is wet. So it rained.",
+      "store": [
+        "A street cleaner went by.",
+        "Street cleaners make roads wet."
+      ],
+      "shows": "The reasons only lift the point; the cleaner is a rival."
+    },
+    {
+      "words": "If it rained, the road is wet. It rained. So the road is wet.",
+      "store": [
+        "Someone saw it rain."
+      ],
+      "shows": "The reasons force the point.",
+      "variant": "Someone saw the road dry: a clash; doubt flows back onto the reasons; the journey loops, so it must settle."
+    }
   ],
   "decisions": [
-    {"date": "2026-12-21", "by": "owner", "text": "Common sense can be in the store."},
-    {"date": "2026-12-21", "by": "owner", "text": "The verdict is a degree of faith."},
-    {"date": "2026-12-21", "by": "owner", "text": "The store can be uncertain."},
-    {"date": "2026-12-21", "by": "owner", "text": "Starting faith traces back to declared commitments (the Thesis's \"normative\")."},
-    {"date": "2026-12-21", "by": "owner", "text": "A clash is a rival to be weighed, unless both sides are held with indisputable faith."},
-    {"date": "2026-12-21", "by": "owner", "text": "Forcing, lifting, rivals and clashes are one journey of faith on a map."},
-    {"date": "2026-12-21", "by": "owner", "text": "The answer must not depend on the order the map is walked; sequential versus parallel is then only a speed choice."},
-    {"date": "2026-12-21", "by": "owner", "text": "Readings (jobs 2 to 4) follow an established rulebook and count as settled; their accuracy is an engineering problem."},
-    {"date": "2026-12-21", "by": "owner", "text": "Theories in the table may be swapped out; slots have fixed inputs and outputs."},
-    {"date": "2026-12-21", "by": "owner", "text": "Milestone 2 named; the declaration rewritten."},
-    {"date": "2026-12-21", "by": "owner", "text": "The cold reader's source is structured data (`spec/engine.json`); markdown files are generated views."},
-    {"date": "earlier", "by": "owner", "text": "Institution theory was adopted as the logic theory; MMT and Hets were not."}
+    {
+      "date": "2026-12-21",
+      "by": "owner",
+      "text": "Common sense can be in the store."
+    },
+    {
+      "date": "2026-12-21",
+      "by": "owner",
+      "text": "The verdict is a degree of faith."
+    },
+    {
+      "date": "2026-12-21",
+      "by": "owner",
+      "text": "The store can be uncertain."
+    },
+    {
+      "date": "2026-12-21",
+      "by": "owner",
+      "text": "Starting faith traces back to declared commitments (the Thesis's \"normative\")."
+    },
+    {
+      "date": "2026-12-21",
+      "by": "owner",
+      "text": "A clash is a rival to be weighed, unless both sides are held with indisputable faith."
+    },
+    {
+      "date": "2026-12-21",
+      "by": "owner",
+      "text": "Forcing, lifting, rivals and clashes are one journey of faith on a map."
+    },
+    {
+      "date": "2026-12-21",
+      "by": "owner",
+      "text": "The answer must not depend on the order the map is walked; sequential versus parallel is then only a speed choice."
+    },
+    {
+      "date": "2026-12-21",
+      "by": "owner",
+      "text": "Readings (jobs 2 to 4) follow an established rulebook and count as settled; their accuracy is an engineering problem."
+    },
+    {
+      "date": "2026-12-21",
+      "by": "owner",
+      "text": "Theories in the table may be swapped out; slots have fixed inputs and outputs."
+    },
+    {
+      "date": "2026-12-21",
+      "by": "owner",
+      "text": "Milestone 2 named; the declaration rewritten."
+    },
+    {
+      "date": "2026-12-21",
+      "by": "owner",
+      "text": "The cold reader's source is structured data (`spec/engine.json`); markdown files are generated views."
+    },
+    {
+      "date": "2026-12-21",
+      "by": "owner",
+      "text": "A line the checker cannot prove is drawn as *lifts*, never *forces* (from the Thesis: nothing counts as established until shown)."
+    },
+    {
+      "date": "2026-12-21",
+      "by": "owner",
+      "text": "A *lifts* line's strength comes from a store item or a declared commitment, and is flagged otherwise (job 7's rule applied to lines)."
+    },
+    {
+      "date": "earlier",
+      "by": "owner",
+      "text": "Institution theory was adopted as the logic theory; MMT and Hets were not."
+    }
   ],
   "gaps": [
     "A and B disagree about what faith is (a number, or in/out/undecided). Left for the choosing step.",
     "A needs a starting number on every dot; job 7 wants missing ones flagged. Left for the choosing step.",
-    "Where line strengths come from (A needs a number on every line): not yet asked.",
-    "Who decides whether a line *forces* or *lifts* when the checker cannot prove it either way: not yet walked.",
     "The matching table is from general knowledge, not a literature survey."
   ],
   "diagram": {
     "nodes": [
-      ["W", "Words", "box"],
-      ["ST", "Store: seen, common sense,<br/>commitments, each with faith", "store"],
-      ["R", "Report both items", "box"],
-      ["R2", "Say so", "box"]
+      [
+        "W",
+        "Words",
+        "box"
+      ],
+      [
+        "ST",
+        "Store: seen, common sense,<br/>commitments, each with faith",
+        "store"
+      ],
+      [
+        "R",
+        "Report both items",
+        "box"
+      ],
+      [
+        "R2",
+        "Say so",
+        "box"
+      ]
     ],
-    "job_shapes": {"9": "decision"},
+    "job_shapes": {
+      "9": "decision"
+    },
     "edges": [
-      ["W", "1", ""], ["1", "2", ""], ["2", "3", ""], ["3", "4", ""], ["4", "5", ""],
-      ["5", "6", ""], ["ST", "6", ""], ["6", "7", ""], ["ST", "7", ""],
-      ["7", "9", ""], ["9", "R", "yes"], ["9", "8", "no"],
-      ["8", "R2", "doesn't settle /<br/>several answers"], ["8", "10", ""]
+      [
+        "W",
+        "1",
+        ""
+      ],
+      [
+        "1",
+        "2",
+        ""
+      ],
+      [
+        "2",
+        "3",
+        ""
+      ],
+      [
+        "3",
+        "4",
+        ""
+      ],
+      [
+        "4",
+        "5",
+        ""
+      ],
+      [
+        "5",
+        "6",
+        ""
+      ],
+      [
+        "ST",
+        "6",
+        ""
+      ],
+      [
+        "6",
+        "7",
+        ""
+      ],
+      [
+        "ST",
+        "7",
+        ""
+      ],
+      [
+        "7",
+        "9",
+        ""
+      ],
+      [
+        "9",
+        "R",
+        "yes"
+      ],
+      [
+        "9",
+        "8",
+        "no"
+      ],
+      [
+        "8",
+        "R2",
+        "doesn't settle /<br/>several answers"
+      ],
+      [
+        "8",
+        "10",
+        ""
+      ]
     ]
   }
 }

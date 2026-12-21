@@ -1,7 +1,7 @@
 # Declaration
 
 The owner's picture of the project on one screen. Detail lives in [SPEC.md](SPEC.md).
-*Generated from `spec/engine.json` (sha256 `6ae95138c84791aabe052ca11a007a2efdf5079222c671c04682dd4127f41c82`), as of 2026-12-21. Do not edit by hand: edit the JSON and run `python3 tools/spec/build.py`.*
+*Generated from `spec/engine.json` (sha256 `f6d9e523db8b4755f0ef85ba66ac49bfb98604cbe4c190fbd5edcdffe32d47b6`), as of 2026-12-21. Do not edit by hand: edit the JSON and run `python3 tools/spec/build.py`.*
 
 ## Thesis
 
@@ -15,7 +15,7 @@ The engine, in the owner's words, "formalizes semantic content into proofs and r
 4. Rewrite each statement in an exact form, and note which words became what.
 5. Draw the map: each statement is a dot; each line between dots has a kind: *forces*, *lifts*, *rival* or *clash*.
 6. Put the relevant items from the store onto the map, each with its own degree of faith.
-7. Give each dot its starting faith from a declared commitment; flag any dot that has none.
+7. Give each dot its starting faith, and each *lifts* line its strength, from an item in the store or a declared commitment; flag any that has none.
 8. Let faith travel along the lines, both ways, until it settles. The answer must not depend on the order the lines are walked.
    - 8b. If it does not settle, or more than one answer is possible, say so instead of picking one.
 9. If two dots held with indisputable faith clash, stop and report both.
