@@ -4,13 +4,33 @@ Claude's detailed record. The owner reads [DECLARATION.md](DECLARATION.md) inste
 
 ## Briefing
 
-*Rewritten 2026-12-20. No milestone has closed yet.*
+*Rewritten 2026-12-21. Milestone 2 open.*
 
-- Thesis merged on `main`. Pair contract in Agda (PR 1, open). Sample logchain stored (PR 2, open; merged into this branch).
-- **Milestone 1 (owner, 2026-12-20):** the sample logchain stored in our data format with its full meaning: someone reading only the stored state can rebuild the same arguments in their own words. Claims are atomic. This is stage A of the MVP spec (S1 to S5) for the whole chain. A detour that invented a separate "semantic kernel" format was reverted at the owner's request.
-- **Milestone 1 status: closed 2026-12-20 by delegation.** The owner found the review page too long to read and delegated S5 to Claude's judgment; the reconstruction has not been inspected by the owner. Treat the 164 supplied links as Claude's reading, open to revision.
-- **Built:** `check.py` passes: the source rebuilds byte for byte; 335 sentences, 404 claims (2 supplied premises), 197 derivations (33 stated in the text, 164 supplied by reconstruction), no claim rests on itself. Review page: `logchains/holonic-practical-reasoning/review.md`.
-- **Declared gaps:** sub-argument chunks inside Parts are not built (only Parts). Gaps in defeasible steps are not yet written out as supplied premises (that is S13). The terminology table and references are kept verbatim, not as claims. Storage is JSON, not nanopublications (S18). One kind, `norm`, was added to the S3 list.
+- **Direction changed (owner, 2026-12-21).** The goal is now to list every job the engine must do, match established theories to those jobs, and list what those theories need to run. Deriving atoms from a root argument, cutting slots top-down, and writing jobs in theories' vocabulary were each tried and dropped (they rebuild theories, lock in chunk sizes, or smuggle in assumptions). Jobs are found by walking tiny examples by hand. The 10 jobs are in [DECLARATION.md](DECLARATION.md).
+- **Milestone 2:** the full job list plus the matching table below, with gaps declared. Jobs 5 to 10 have a first round of matching; jobs 1 to 4 do not yet.
+- Earlier work (pair contract, logchain records, milestone 1) stays in the repo and in git history. It is not part of the current picture unless the owner brings it back. Institution theory was adopted earlier as the logic theory; MMT and Hets were not adopted.
+
+### Examples walked
+
+1. "The road is wet. If it rained, the road is wet. So it rained." Store: a street cleaner went by; street cleaners make roads wet. (A rival explanation; the reasons only lift the point.)
+2. "If it rained, the road is wet. It rained. So the road is wet." Store: someone saw it rain. (The reasons force the point.) Variant: someone saw the road dry. (A clash; doubt flows back onto the reasons; the journey loops, so it must settle.)
+
+### Matching table, jobs 5 to 10 (round 1, 2026-12-21, from general knowledge; no choice made)
+
+| Candidate (theory word, flagged) | Covers | Assumes | Needs from outside |
+|---|---|---|---|
+| A. Probability networks (Bayesian networks) | 5 lifts and rivals ("explaining away"), 6, 7, 8 (exact inference is order-independent; the fast loopy method may not settle), 9 partly | Faith is one number from 0 to 1; every dot needs a starting number | A strength for every line |
+| B. Argument maps with attacks (structured argumentation) | 5 (strict and defeasible rules, attacks), 8 (grounded reading: always exactly one answer; other readings may give several, fitting 8b), 9, 10 | Answers are in, out or undecided; graded versions less settled | A rule for who wins a clash |
+| C. Belief functions (Dempster–Shafer) | 6, 7 (can state "no starting faith") | One fixed combination rule, known to misbehave under strong clash | Mass assignments for evidence |
+| D. Reason-tracking systems (truth maintenance) | 9 (names the clashing items), 10 | Beliefs are yes or no | A partner theory for degrees |
+| E. Institution theory (adopted earlier) | 4 (what an exact form is), the *forces* line of 5 | Nothing about degrees | — |
+
+### Declared gaps
+
+- A and B disagree about what faith is (a number, or in/out/undecided). Left for the choosing step.
+- A needs a starting number on every dot; job 7 wants missing ones flagged. Left for the choosing step.
+- Jobs 1 to 4 (handling the words) not yet matched.
+- Engineering parts each theory needs to run: not yet listed.
 
 ## Index
 
@@ -55,6 +75,9 @@ flowchart LR
 ```
 
 ## Settled decisions
+
+- Verdict is a degree of faith; the store can be uncertain and holds common sense; starting faith traces back to declared commitments; clash is weighed like a rival unless both sides are indisputable; forcing, lifting, rivals and clashes are one journey on a map; the answer must not depend on walking order (owner, 2026-12-21).
+- Milestone 2 named and the declaration rewritten for the new direction (owner, 2026-12-21).
 
 - The product is the formalize-and-evaluate process; the sample chain is a test case (2026-12-20).
 - Stage A is recorded as a skill, `formalize-logchain`, proposed to the owner 2026-12-20 (saved in the repo at `.claude/skills/formalize-logchain/SKILL.md`). Next milestone: the evaluation engine (stage C and beyond), after the skill.
