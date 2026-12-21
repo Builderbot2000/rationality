@@ -1,17 +1,17 @@
 # Spec
 
 Claude's detailed record. The owner reads [DECLARATION.md](DECLARATION.md) instead.
-*Generated from `spec/engine.json` (sha256 `ae9a48d11af254832becfb5b535bfa924fafd9074e2cf5ba6deeb6619ab2a8b6`), as of 2026-12-21. Do not edit by hand: edit the JSON and run `python3 tools/spec/build.py`.*
+*Generated from `spec/engine.json` (sha256 `fce441dedef502b93d3dede3c2b845a962c85995108bff01ca004ffea7906277`), as of 2026-12-21. Do not edit by hand: edit the JSON and run `python3 tools/spec/build.py`.*
 
 ## Briefing
 
-Milestone 2: The full job list, plus a table of which existing theories cover which jobs, with gaps declared. Status: every slot has a chosen filler; awaiting the owner's look.
+Milestone 2: The full job list, plus a table of which existing theories cover which jobs, with gaps declared. Status: every slot has a provisional placeholder filler; awaiting the owner's look.
 
 - **Direction (owner, 2026-12-21):** list every job the engine must do, fill each job with an established theory, and list the machine parts those theories need. No grand theory of our own.
 - **Method:** jobs come from walking tiny examples by hand, in the owner's or everyday words. Theory words are flagged. Choosing happens only with the whole table in view.
-- **Milestone 2:** all 10 jobs written, every job has a chosen filler (two by Claude's inference), 13 machine parts listed.
+- **Milestone 2:** all 10 jobs written; every job has a provisional placeholder filler (not a final choice); 13 machine parts listed.
 - **Single source:** `spec/engine.json` holds everything below; `tools/spec/build.py` generates this file and DECLARATION.md, and `--check` tells whether they are current.
-- **Next:** the owner looks at the whole thing to close milestone 2; then list what each chosen theory needs to run.
+- **Next:** the owner looks at the whole thing to close milestone 2; the precise theory choices are still to be made.
 
 ## Index
 
@@ -65,7 +65,7 @@ flowchart LR
 
 Each job is a slot with a fixed input and output. A filler may be swapped as long as it meets them.
 
-| Job | Takes in | Gives out | Round-1 candidates | Chosen |
+| Job | Takes in | Gives out | Round-1 candidates | Placeholder (provisional) |
 |---|---|---|---|---|
 | 1 Take in | Text or a file | Plain text | F | F |
 | 2 Point and reasons | Plain text | Statements, each marked as a point or a reason, and which reasons back which point | G, H, I, J | I, applied by O |
@@ -139,14 +139,16 @@ Round 1, 2026-12-21, from general knowledge; no choice made. Theory names are th
 - The cold reader's source is structured data (`spec/engine.json`); markdown files are generated views. (owner, 2026-12-21)
 - A line the checker cannot prove is drawn as *lifts*, never *forces* (from the Thesis: nothing counts as established until shown). (owner, 2026-12-21)
 - A *lifts* line's strength comes from a store item or a declared commitment, and is flagged otherwise (job 7's rule applied to lines). (owner, 2026-12-21)
-- A degree of faith is a range, such as "between 0.3 and 0.8" (decision card). Candidates A (single number) and B (in/out/undecided) drop to supporting roles. (owner, 2026-12-21)
+- A degree of faith is a range, such as "between 0.3 and 0.8" (decision card). Candidates A (single number) and B (in/out/undecided) drop to supporting roles. **Provisional placeholder:** precise theory choices are not yet decided. (owner, 2026-12-21)
 - Where no store item or commitment gives a starting faith or a line strength, it is the whole range 0 to 1, and the journey trace still flags it. (Claude, inferred, 2026-12-21)
-- Ranges of probabilities (P) fill jobs 5 to 9 (decision card). Institution theory (E) keeps the *forces* line; plain text intake (F) fills job 1. (owner, 2026-12-21)
-- Jobs 2 to 4 use established rulebooks applied by a language model, with accuracy measured on a bench (decision card). (owner, 2026-12-21)
-- Job 2's rulebook is argumentation schemes (I), because their standard questions feed rivals into job 6. Jobs 3 and 4 use Discourse Representation Theory (L), which handles "it" across sentences and yields forms institution theory (E) can host. Open to the owner's override. (Claude, inferred, 2026-12-21)
-- Job 10 pairs a reason tracker (D) with P: D records what rests on what, P supplies the ranges. Open to the owner's override. (Claude, inferred, 2026-12-21)
+- Ranges of probabilities (P) fill jobs 5 to 9 (decision card). Institution theory (E) keeps the *forces* line; plain text intake (F) fills job 1. **Provisional placeholder:** precise theory choices are not yet decided. (owner, 2026-12-21)
+- Jobs 2 to 4 use established rulebooks applied by a language model, with accuracy measured on a bench (decision card). **Provisional placeholder:** precise theory choices are not yet decided. (owner, 2026-12-21)
+- Job 2's rulebook is argumentation schemes (I), because their standard questions feed rivals into job 6. Jobs 3 and 4 use Discourse Representation Theory (L), which handles "it" across sentences and yields forms institution theory (E) can host. Open to the owner's override. **Provisional placeholder:** precise theory choices are not yet decided. (Claude, inferred, 2026-12-21)
+- Job 10 pairs a reason tracker (D) with P: D records what rests on what, P supplies the ranges. Open to the owner's override. **Provisional placeholder:** precise theory choices are not yet decided. (Claude, inferred, 2026-12-21)
 - Institution theory was adopted as the logic theory; MMT and Hets were not. (owner, earlier)
+- All theory fill-ins are temporary placeholders; the precise choices are not decided yet. (owner, 2026-12-21)
 
 ## Declared gaps
 
+- Precise theory choices for every slot: only provisional placeholders so far (owner, 2026-12-21).
 - The matching table is from general knowledge, not a literature survey.

@@ -1,7 +1,7 @@
 # Declaration
 
 The owner's picture of the project on one screen. Detail lives in [SPEC.md](SPEC.md).
-*Generated from `spec/engine.json` (sha256 `ae9a48d11af254832becfb5b535bfa924fafd9074e2cf5ba6deeb6619ab2a8b6`), as of 2026-12-21. Do not edit by hand: edit the JSON and run `python3 tools/spec/build.py`.*
+*Generated from `spec/engine.json` (sha256 `fce441dedef502b93d3dede3c2b845a962c85995108bff01ca004ffea7906277`), as of 2026-12-21. Do not edit by hand: edit the JSON and run `python3 tools/spec/build.py`.*
 
 ## Thesis
 
@@ -56,4 +56,4 @@ The one diagram is in [SPEC.md](SPEC.md#diagram); GitHub draws it.
 ## Milestone 2
 
 The full job list, plus a table of which existing theories cover which jobs, with gaps declared. Closes when: the owner says they have looked at all of it.
-Status: every slot has a chosen filler; awaiting the owner's look.
+Status: every slot has a provisional placeholder filler; awaiting the owner's look.

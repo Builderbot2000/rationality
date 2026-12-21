@@ -76,7 +76,7 @@ def spec(d, digest):
     L += ['', '## Diagram', ''] + mermaid(d)
     L += ['', '## Slots', '',
           "Each job is a slot with a fixed input and output. A filler may be swapped as long as it meets them.", '']
-    L += table(['Job', 'Takes in', 'Gives out', 'Round-1 candidates', 'Chosen'],
+    L += table(['Job', 'Takes in', 'Gives out', 'Round-1 candidates', 'Placeholder (provisional)'],
                [[f"{j['id']} {j['name']}", j['takes'], j['gives'], ', '.join(j['candidates']), j.get('chosen', 'open')] for j in d['jobs']])
     L += ['', '## Matching table', '', d['candidates_note'], '']
     L += table(['Id', 'Candidate', 'Covers', 'Assumes', 'Needs from outside'],
