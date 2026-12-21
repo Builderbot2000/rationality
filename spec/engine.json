@@ -27,7 +27,7 @@
       ],
       [
         "Verdict",
-        "A **degree of faith** in the point, not a yes or no."
+        "A **degree of faith** in the point, given as a range, such as \"between 0.3 and 0.8\"; not a yes or no."
       ],
       [
         "Store",
@@ -76,7 +76,7 @@
     "**Method:** jobs come from walking tiny examples by hand, in the owner's or everyday words. Theory words are flagged. Choosing happens only with the whole table in view.",
     "**Milestone 2:** all 10 jobs written, every job has round-1 candidates, 13 machine parts listed.",
     "**Single source:** `spec/engine.json` holds everything below; `tools/spec/build.py` generates this file and DECLARATION.md, and `--check` tells whether they are current.",
-    "**Next:** the choosing step, after milestone 2 closes."
+    "**Next:** pick the range theory (C or P), then fill the remaining slots."
   ],
   "index": [
     {
@@ -184,7 +184,8 @@
       "candidates": [
         "A",
         "B",
-        "E"
+        "E",
+        "P"
       ]
     },
     {
@@ -196,7 +197,8 @@
       "candidates": [
         "A",
         "B",
-        "C"
+        "C",
+        "P"
       ]
     },
     {
@@ -207,7 +209,8 @@
       "gives": "A starting faith on each dot and a strength on each *lifts* line, or a flag where neither the store nor a commitment gives one",
       "candidates": [
         "A",
-        "C"
+        "C",
+        "P"
       ]
     },
     {
@@ -222,7 +225,8 @@
       "candidates": [
         "A",
         "B",
-        "D"
+        "D",
+        "P"
       ]
     },
     {
@@ -234,7 +238,8 @@
       "candidates": [
         "A",
         "B",
-        "D"
+        "D",
+        "P"
       ]
     },
     {
@@ -354,6 +359,13 @@
       "covers": "3 and 4 broadly",
       "assumes": "Can be wrong without saying so",
       "needs": "A model and a checker"
+    },
+    {
+      "id": "P",
+      "name": "Ranges of probabilities (imprecise probability; credal networks)",
+      "covers": "5 lifts and rivals, 6, 7 (\"no idea\" is the whole range 0 to 1), 8 (the exact answer is a lower and upper bound, the same in any order), 9",
+      "assumes": "Faith is a range of probabilities; one rule for updating ranges",
+      "needs": "A range for every line, or the whole range where none is declared; exact answers are costly to compute on large maps"
     }
   ],
   "candidates_note": "Round 1, 2026-12-21, from general knowledge; no choice made. Theory names are theory words, flagged. \"Assumes\" is the baggage a candidate brings.",
@@ -554,14 +566,23 @@
       "text": "A *lifts* line's strength comes from a store item or a declared commitment, and is flagged otherwise (job 7's rule applied to lines)."
     },
     {
+      "date": "2026-12-21",
+      "by": "owner",
+      "text": "A degree of faith is a range, such as \"between 0.3 and 0.8\" (decision card). Candidates A (single number) and B (in/out/undecided) drop to supporting roles."
+    },
+    {
+      "date": "2026-12-21",
+      "by": "Claude, inferred",
+      "text": "Where no store item or commitment gives a starting faith or a line strength, it is the whole range 0 to 1, and the journey trace still flags it."
+    },
+    {
       "date": "earlier",
       "by": "owner",
       "text": "Institution theory was adopted as the logic theory; MMT and Hets were not."
     }
   ],
   "gaps": [
-    "A and B disagree about what faith is (a number, or in/out/undecided). Left for the choosing step.",
-    "A needs a starting number on every dot; job 7 wants missing ones flagged. Left for the choosing step.",
+    "Which range theory fills jobs 5 to 9: belief functions (C) or ranges of probabilities (P). Put to the owner 2026-12-21.",
     "The matching table is from general knowledge, not a literature survey."
   ],
   "diagram": {

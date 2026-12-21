@@ -1,7 +1,7 @@
 # Spec
 
 Claude's detailed record. The owner reads [DECLARATION.md](DECLARATION.md) instead.
-*Generated from `spec/engine.json` (sha256 `f6d9e523db8b4755f0ef85ba66ac49bfb98604cbe4c190fbd5edcdffe32d47b6`), as of 2026-12-21. Do not edit by hand: edit the JSON and run `python3 tools/spec/build.py`.*
+*Generated from `spec/engine.json` (sha256 `673de065eacd5aac1a1a3e0028ec1b44d51498fe0bb500d3a5f1890cfdf547fb`), as of 2026-12-21. Do not edit by hand: edit the JSON and run `python3 tools/spec/build.py`.*
 
 ## Briefing
 
@@ -11,7 +11,7 @@ Milestone 2: The full job list, plus a table of which existing theories cover wh
 - **Method:** jobs come from walking tiny examples by hand, in the owner's or everyday words. Theory words are flagged. Choosing happens only with the whole table in view.
 - **Milestone 2:** all 10 jobs written, every job has round-1 candidates, 13 machine parts listed.
 - **Single source:** `spec/engine.json` holds everything below; `tools/spec/build.py` generates this file and DECLARATION.md, and `--check` tells whether they are current.
-- **Next:** the choosing step, after milestone 2 closes.
+- **Next:** pick the range theory (C or P), then fill the remaining slots.
 
 ## Index
 
@@ -71,11 +71,11 @@ Each job is a slot with a fixed input and output. A filler may be swapped as lon
 | 2 Point and reasons | Plain text | Statements, each marked as a point or a reason, and which reasons back which point | G, H, I, J |
 | 3 Same meaning | Statements | Groups of statements that mean the same thing | K, L, O |
 | 4 Exact forms + rewrite log | Statements and groups | One exact form per group, plus the rewrite log | L, M, N, O, E |
-| 5 Draw the map | Exact forms and the reason links | Dots and lines; a line *forces* only when the checker (machine part 5) proves it, otherwise it *lifts* | A, B, E |
-| 6 Add relevant store items | The map and the store | The map plus relevant store items as dots, with their faith, and *rival* and *clash* lines | A, B, C |
-| 7 Starting faith from commitments | The map, the store and the commitment register | A starting faith on each dot and a strength on each *lifts* line, or a flag where neither the store nor a commitment gives one | A, C |
-| 8 Faith travels until settled | The map with starting faiths | A settled faith on each dot, the same in any walking order; or "does not settle" / "several answers" | A, B, D |
-| 9 Indisputable clash? | The map | Stop, and the two clashing items | A, B, D |
+| 5 Draw the map | Exact forms and the reason links | Dots and lines; a line *forces* only when the checker (machine part 5) proves it, otherwise it *lifts* | A, B, E, P |
+| 6 Add relevant store items | The map and the store | The map plus relevant store items as dots, with their faith, and *rival* and *clash* lines | A, B, C, P |
+| 7 Starting faith from commitments | The map, the store and the commitment register | A starting faith on each dot and a strength on each *lifts* line, or a flag where neither the store nor a commitment gives one | A, C, P |
+| 8 Faith travels until settled | The map with starting faiths | A settled faith on each dot, the same in any walking order; or "does not settle" / "several answers" | A, B, D, P |
+| 9 Indisputable clash? | The map | Stop, and the two clashing items | A, B, D, P |
 | 10 Degree of faith + journey | The settled map | Degree of faith in the point, and the journey: what raised it, what lowered it, which commitments it rests on | B, D |
 
 ## Matching table
@@ -99,6 +99,7 @@ Round 1, 2026-12-21, from general knowledge; no choice made. Theory names are th
 | M | Montague-style semantics | 4 (grammar rules map words to exact forms) | Meaning is built from parts and grammar; covers fragments of a language | A full grammar and lexicon |
 | N | Controlled natural language (e.g. Attempto Controlled English) | 4 exactly, by restricting what the writer may say | The writer accepts a restricted English | The rule set, a parser |
 | O | Translation into logic with language models | 3 and 4 broadly | Can be wrong without saying so | A model and a checker |
+| P | Ranges of probabilities (imprecise probability; credal networks) | 5 lifts and rivals, 6, 7 ("no idea" is the whole range 0 to 1), 8 (the exact answer is a lower and upper bound, the same in any order), 9 | Faith is a range of probabilities; one rule for updating ranges | A range for every line, or the whole range where none is declared; exact answers are costly to compute on large maps |
 
 ## Machine parts
 
@@ -138,10 +139,11 @@ Round 1, 2026-12-21, from general knowledge; no choice made. Theory names are th
 - The cold reader's source is structured data (`spec/engine.json`); markdown files are generated views. (owner, 2026-12-21)
 - A line the checker cannot prove is drawn as *lifts*, never *forces* (from the Thesis: nothing counts as established until shown). (owner, 2026-12-21)
 - A *lifts* line's strength comes from a store item or a declared commitment, and is flagged otherwise (job 7's rule applied to lines). (owner, 2026-12-21)
+- A degree of faith is a range, such as "between 0.3 and 0.8" (decision card). Candidates A (single number) and B (in/out/undecided) drop to supporting roles. (owner, 2026-12-21)
+- Where no store item or commitment gives a starting faith or a line strength, it is the whole range 0 to 1, and the journey trace still flags it. (Claude, inferred, 2026-12-21)
 - Institution theory was adopted as the logic theory; MMT and Hets were not. (owner, earlier)
 
 ## Declared gaps
 
-- A and B disagree about what faith is (a number, or in/out/undecided). Left for the choosing step.
-- A needs a starting number on every dot; job 7 wants missing ones flagged. Left for the choosing step.
+- Which range theory fills jobs 5 to 9: belief functions (C) or ranges of probabilities (P). Put to the owner 2026-12-21.
 - The matching table is from general knowledge, not a literature survey.
