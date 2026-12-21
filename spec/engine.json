@@ -76,7 +76,7 @@
     "**Method:** jobs come from walking tiny examples by hand, in the owner's or everyday words. Theory words are flagged. Choosing happens only with the whole table in view.",
     "**Milestone 2:** all 10 jobs written, every job has round-1 candidates, 13 machine parts listed.",
     "**Single source:** `spec/engine.json` holds everything below; `tools/spec/build.py` generates this file and DECLARATION.md, and `--check` tells whether they are current.",
-    "**Next:** pick the range theory (C or P), then fill the remaining slots."
+    "**Next:** pick the rulebook for jobs 2 to 4, then job 10's partner."
   ],
   "index": [
     {
@@ -134,7 +134,8 @@
       "gives": "Plain text",
       "candidates": [
         "F"
-      ]
+      ],
+      "chosen": "F"
     },
     {
       "id": "2",
@@ -186,7 +187,8 @@
         "B",
         "E",
         "P"
-      ]
+      ],
+      "chosen": "P for *lifts*, *rival*, *clash*; E for *forces*"
     },
     {
       "id": "6",
@@ -199,7 +201,8 @@
         "B",
         "C",
         "P"
-      ]
+      ],
+      "chosen": "P"
     },
     {
       "id": "7",
@@ -211,7 +214,8 @@
         "A",
         "C",
         "P"
-      ]
+      ],
+      "chosen": "P"
     },
     {
       "id": "8",
@@ -227,7 +231,8 @@
         "B",
         "D",
         "P"
-      ]
+      ],
+      "chosen": "P"
     },
     {
       "id": "9",
@@ -240,7 +245,8 @@
         "B",
         "D",
         "P"
-      ]
+      ],
+      "chosen": "P"
     },
     {
       "id": "10",
@@ -576,13 +582,19 @@
       "text": "Where no store item or commitment gives a starting faith or a line strength, it is the whole range 0 to 1, and the journey trace still flags it."
     },
     {
+      "date": "2026-12-21",
+      "by": "owner",
+      "text": "Ranges of probabilities (P) fill jobs 5 to 9 (decision card). Institution theory (E) keeps the *forces* line; plain text intake (F) fills job 1."
+    },
+    {
       "date": "earlier",
       "by": "owner",
       "text": "Institution theory was adopted as the logic theory; MMT and Hets were not."
     }
   ],
   "gaps": [
-    "Which range theory fills jobs 5 to 9: belief functions (C) or ranges of probabilities (P). Put to the owner 2026-12-21.",
+    "Which rulebook fills jobs 2 to 4, and how it is applied. Put to the owner 2026-12-21.",
+    "Job 10 (journey trace): P gives the numbers but no ready-made explanation; a reason tracker (D) is the likely partner. Not yet asked.",
     "The matching table is from general knowledge, not a literature survey."
   ],
   "diagram": {
