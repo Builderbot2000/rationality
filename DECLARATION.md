@@ -37,9 +37,11 @@ The engine, in the owner's words, "formalizes semantic content into proofs and r
 
 ## Flows
 
+The one diagram is in [SPEC.md](SPEC.md#diagram-source); GitHub draws it.
+
 1. **Find jobs:** walk a tiny example through the engine by hand; each thing that had to happen is a job. Add an example only for a new behaviour.
 2. **Match:** for each established theory, note which jobs it covers, what it assumes, and what it needs from outside. Where theories don't fit together, declare a gap.
-3. **Choose:** only at the end, with the whole table in view.
+3. **Choose:** only at the end, with the whole table in view. Any chosen theory can be swapped later, because each job has a fixed input and output.
 
 ## Bounds
 
