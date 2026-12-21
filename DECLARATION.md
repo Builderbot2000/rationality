@@ -1,7 +1,7 @@
 # Declaration
 
 The owner's picture of the project on one screen. Detail lives in [SPEC.md](SPEC.md).
-*As of 2026-12-21 (milestone 2 opened). Derived from: the owner's restated intent and the hand walk of two examples in the project thread "Map the logic engine's slots to existing theories", 2026-12-21. The previous declaration (pair contract, logchain records) is superseded; it is kept in git history.*
+*Generated from `spec/engine.json` (sha256 `6ae95138c84791aabe052ca11a007a2efdf5079222c671c04682dd4127f41c82`), as of 2026-12-21. Do not edit by hand: edit the JSON and run `python3 tools/spec/build.py`.*
 
 ## Thesis
 
@@ -26,18 +26,20 @@ The engine, in the owner's words, "formalizes semantic content into proofs and r
 | Term | Reading |
 |---|---|
 | Job | One thing the engine must be able to do. Written only in the owner's words or everyday words. |
+| Slot | A job with a fixed input and output. Any theory that takes in the same and gives out the same can fill it, and can be swapped later. |
 | Theory word | A word that belongs to one particular theory. It is flagged, and its assumptions enter only when that theory is matched to a job. |
-| Verdict | A **degree of faith** in the point, not a yes or no (owner, 2026-12-21). |
+| Verdict | A **degree of faith** in the point, not a yes or no. |
 | Store | What the engine already holds: things seen, general knowledge (common sense), and declared commitments. Items in it can be uncertain. |
 | Commitment | Something someone openly declares they will go by (the Thesis's "normative"). Every starting faith traces back to one. |
 | Dot / line | A statement on the map / a relationship between two statements. |
 | Forces / lifts | If the first is true the second must be / the first makes the second more believable. |
 | Rival / clash | The two could both be true and share the credit / they cannot both be true. |
 | Declared gap | Something known to be missing or unresolved, left for later on purpose. |
+| Cold reader | A later session or another model with no chat history. It reads `spec/engine.json` first. |
 
 ## Flows
 
-The one diagram is in [SPEC.md](SPEC.md#diagram-source); GitHub draws it.
+The one diagram is in [SPEC.md](SPEC.md#diagram); GitHub draws it.
 
 1. **Find jobs:** walk a tiny example through the engine by hand; each thing that had to happen is a job. Add an example only for a new behaviour.
 2. **Match:** for each established theory, note which jobs it covers, what it assumes, and what it needs from outside. Where theories don't fit together, declare a gap.
@@ -53,4 +55,5 @@ The one diagram is in [SPEC.md](SPEC.md#diagram-source); GitHub draws it.
 
 ## Milestone 2
 
-The full job list, plus a table of which existing theories cover which jobs, with gaps declared. Closes when the owner says they have looked at all of it.
+The full job list, plus a table of which existing theories cover which jobs, with gaps declared. Closes when: the owner says they have looked at all of it.
+Status: delivered, awaiting the owner's look.

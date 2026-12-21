@@ -1,73 +1,86 @@
 # Spec
 
 Claude's detailed record. The owner reads [DECLARATION.md](DECLARATION.md) instead.
-*Rewritten 2026-12-21 for the job-list direction. The previous spec (pair contract, logchain records, milestone 1) is in git history at commit `3326271`.*
+*Generated from `spec/engine.json` (sha256 `6ae95138c84791aabe052ca11a007a2efdf5079222c671c04682dd4127f41c82`), as of 2026-12-21. Do not edit by hand: edit the JSON and run `python3 tools/spec/build.py`.*
 
 ## Briefing
 
-*Rewritten 2026-12-21. Milestone 2 delivered, awaiting the owner's look.*
+Milestone 2: The full job list, plus a table of which existing theories cover which jobs, with gaps declared. Status: delivered, awaiting the owner's look.
 
 - **Direction (owner, 2026-12-21):** list every job the engine must do, fill each job with an established theory, and list the machine parts those theories need. No grand theory of our own.
 - **Method:** jobs come from walking tiny examples by hand, in the owner's or everyday words. Theory words are flagged. Choosing happens only with the whole table in view.
-- **Milestone 2 (job list, theory table, declared gaps):** all 10 jobs written, every job has round-1 candidates, 13 machine parts listed. It closes when the owner says they have looked at all of it.
-- **Design rule (owner, 2026-12-21):** any theory in the table may be swapped out later. So each job is a slot with a fixed input and output (below), and a filler only has to meet that.
+- **Milestone 2:** all 10 jobs written, every job has round-1 candidates, 13 machine parts listed.
+- **Single source:** `spec/engine.json` holds everything below; `tools/spec/build.py` generates this file and DECLARATION.md, and `--check` tells whether they are current.
 - **Next:** the choosing step, after milestone 2 closes.
 
 ## Index
 
 | Store or service | Holds | How to reach |
 |---|---|---|
+| `spec/engine.json` | The single structured source for the declaration and this spec | repo; rebuild with `python3 tools/spec/build.py`, verify with `--check` |
 | GitHub `Builderbot2000/rationality`, `main` | Thesis, README, earlier work | `git` / `gh api` |
-| PR 6, branch `claude/project-thread-ihdacj` | This spec and the declaration for the job-list direction | https://github.com/Builderbot2000/rationality/pull/6 |
+| PR 6, branch `claude/project-thread-ihdacj` | This spec, the declaration and `spec/engine.json` for the job-list direction | https://github.com/Builderbot2000/rationality/pull/6 |
 | Project thread "Map the logic engine's slots to existing theories" | The walks and the owner's answers that this spec records | claude.ai project "Rationality" |
-| Earlier work (not in the current picture) | `contract/` (pair contract in Agda, reading copies), `logchains/` and `tools/logchain/` (logchain records), `.claude/skills/formalize-logchain/`, MVP spec and education-engine Claude Docs | repo and git history; Claude Docs links in commit `3326271`'s SPEC.md |
+| Earlier work (not in the current picture) | `contract/` (pair contract in Agda, reading copies), `logchains/` and `tools/logchain/` (logchain records), `.claude/skills/formalize-logchain/`, MVP spec and education-engine Claude Docs | repo; Claude Docs links in SPEC.md at commit `3326271` |
 | Agda | Possible checker for exact forms (machine part 5); used by earlier work | installed per session |
 | Translation check | `tools/check-translations.sh`; must pass before commits that touch `.agda` | repo |
-| CI | — | **Declared gap:** none |
-| Production | — | Out of scope |
+| CI | **Declared gap:** none | — |
+| Production | Out of scope | — |
 
-## Diagram source
-
-*As of 2026-12-21, derived from the job list below.* GitHub renders this block.
+## Diagram
 
 ```mermaid
 flowchart LR
-  W[Words] --> J1[1 Take in]
-  J1 --> J2[2 Point and reasons]
-  J2 --> J3[3 Same meaning]
-  J3 --> J4[4 Exact forms + rewrite log]
-  J4 --> J5[5 Draw the map]
-  ST[(Store: seen, common sense,<br/>commitments, each with faith)] --> J6[6 Add relevant store items]
+  W[Words]
+  ST[(Store: seen, common sense,<br/>commitments, each with faith)]
+  R[Report both items]
+  R2[Say so]
+  J1[1 Take in]
+  J2[2 Point and reasons]
+  J3[3 Same meaning]
+  J4[4 Exact forms + rewrite log]
+  J5[5 Draw the map]
+  J6[6 Add relevant store items]
+  J7[7 Starting faith from commitments]
+  J8[8 Faith travels until settled]
+  J9{9 Indisputable clash?}
+  J10[10 Degree of faith + journey]
+  W --> J1
+  J1 --> J2
+  J2 --> J3
+  J3 --> J4
+  J4 --> J5
   J5 --> J6
-  J6 --> J7[7 Starting faith from commitments]
+  ST --> J6
+  J6 --> J7
   ST --> J7
-  J7 --> J9{9 Indisputable clash?}
-  J9 -- yes --> R[Report both items]
-  J9 -- no --> J8[8 Faith travels until settled<br/>order must not matter]
-  J8 -- doesn't settle /<br/>several answers --> R2[Say so]
-  J8 --> J10[10 Degree of faith + journey]
+  J7 --> J9
+  J9 -- yes --> R
+  J9 -- no --> J8
+  J8 -- doesn't settle /<br/>several answers --> R2
+  J8 --> J10
 ```
 
 ## Slots
 
-Each job is a slot: a fixed input and output in everyday words, with the candidate fillers from the matching table. A filler may be swapped as long as it meets the slot's input and output.
+Each job is a slot with a fixed input and output. A filler may be swapped as long as it meets them.
 
 | Job | Takes in | Gives out | Round-1 candidates |
 |---|---|---|---|
-| 1 Take the words in | Text or a file | Plain text | F |
+| 1 Take in | Text or a file | Plain text | F |
 | 2 Point and reasons | Plain text | Statements, each marked as a point or a reason, and which reasons back which point | G, H, I, J |
 | 3 Same meaning | Statements | Groups of statements that mean the same thing | K, L, O |
-| 4 Exact forms | Statements and groups | One exact form per group, plus the rewrite log | L, M, N, O; E defines the form |
+| 4 Exact forms + rewrite log | Statements and groups | One exact form per group, plus the rewrite log | L, M, N, O, E |
 | 5 Draw the map | Exact forms and the reason links | Dots and lines; each line *forces* (checked by machine part 5) or *lifts* | A, B, E |
-| 6 Add store items | The map and the store | The map plus relevant store items as dots, with their faith, and *rival* and *clash* lines | A, B, C |
-| 7 Starting faith | The map and the commitment register | A starting faith on each dot, or a flag where no commitment gives one | A, C |
-| 8 Travel | The map with starting faiths | A settled faith on each dot, the same in any walking order; or "does not settle" / "several answers" | A, B, D |
-| 9 Indisputable clash | The map | Stop, and the two clashing items | A (partly), B, D |
-| 10 Verdict | The settled map | Degree of faith in the point, and the journey: what raised it, what lowered it, which commitments it rests on | B, D |
+| 6 Add relevant store items | The map and the store | The map plus relevant store items as dots, with their faith, and *rival* and *clash* lines | A, B, C |
+| 7 Starting faith from commitments | The map and the commitment register | A starting faith on each dot, or a flag where no commitment gives one | A, C |
+| 8 Faith travels until settled | The map with starting faiths | A settled faith on each dot, the same in any walking order; or "does not settle" / "several answers" | A, B, D |
+| 9 Indisputable clash? | The map | Stop, and the two clashing items | A, B, D |
+| 10 Degree of faith + journey | The settled map | Degree of faith in the point, and the journey: what raised it, what lowered it, which commitments it rests on | B, D |
 
-## Matching table (round 1, 2026-12-21, from general knowledge; no choice made)
+## Matching table
 
-Theory names are theory words, flagged. "Assumes" is the baggage a candidate brings.
+Round 1, 2026-12-21, from general knowledge; no choice made. Theory names are theory words, flagged. "Assumes" is the baggage a candidate brings.
 
 | Id | Candidate | Covers | Assumes | Needs from outside |
 |---|---|---|---|---|
@@ -87,42 +100,43 @@ Theory names are theory words, flagged. "Assumes" is the baggage a candidate bri
 | N | Controlled natural language (e.g. Attempto Controlled English) | 4 exactly, by restricting what the writer may say | The writer accepts a restricted English | The rule set, a parser |
 | O | Translation into logic with language models | 3 and 4 broadly | Can be wrong without saying so | A model and a checker |
 
-## Machine parts (round 1, 2026-12-21)
+## Machine parts
 
-Words side:
-1. Text and file readers (job 1).
-2. A program that applies the chosen rulebook for jobs 2 to 4: a parser (L, M, N) or a trained model (J, K, O).
-3. An accuracy bench: hand-checked examples that measure how often the reading is right.
-4. A rewrite log (job 4).
-5. A checker for exact forms and *forces* lines (E; e.g. a proof checker).
-
-Map and faith side:
-6. A map store: dots, lines, line kinds (job 5).
-7. The knowledge store: things seen, general knowledge, commitments, each with its faith (jobs 6, 7).
-8. A finder that pulls relevant store items for a map (job 6).
-9. A commitment register: each declared starting faith and who declared it; flags dots with none (job 7).
-10. A travel solver for the chosen theory: exact inference (A), an argument-map solver (B) or a reason tracker (D) (job 8).
-11. An order test: walks the map in different orders, checks the answers agree, reports when it does not settle (jobs 8, 8b).
-12. A clash reporter for indisputable items (job 9).
-13. A journey trace (job 10).
+| # | Side | Part | Jobs |
+|---|---|---|---|
+| 1 | words | Text and file readers | 1 |
+| 2 | words | A program that applies the chosen rulebook for jobs 2 to 4: a parser (L, M, N) or a trained model (J, K, O) | 2, 3, 4 |
+| 3 | words | An accuracy bench: hand-checked examples that measure how often the reading is right | 2, 3, 4 |
+| 4 | words | A rewrite log | 4 |
+| 5 | words | A checker for exact forms and *forces* lines (E; e.g. a proof checker) | 4, 5 |
+| 6 | map | A map store: dots, lines, line kinds | 5 |
+| 7 | map | The knowledge store: things seen, general knowledge, commitments, each with its faith | 6, 7 |
+| 8 | map | A finder that pulls relevant store items for a map | 6 |
+| 9 | map | A commitment register: each declared starting faith and who declared it; flags dots with none | 7 |
+| 10 | map | A travel solver for the chosen theory: exact inference (A), an argument-map solver (B) or a reason tracker (D) | 8 |
+| 11 | map | An order test: walks the map in different orders, checks the answers agree, reports when it does not settle | 8 |
+| 12 | map | A clash reporter for indisputable items | 9 |
+| 13 | map | A journey trace | 10 |
 
 ## Examples walked
 
-1. "The road is wet. If it rained, the road is wet. So it rained." Store: a street cleaner went by; street cleaners make roads wet. The reasons only lift the point; the cleaner is a rival.
-2. "If it rained, the road is wet. It rained. So the road is wet." Store: someone saw it rain. The reasons force the point. Variant: someone saw the road dry. That is a clash; doubt flows back onto the reasons; the journey loops, so it must settle.
+1. "The road is wet. If it rained, the road is wet. So it rained." Store: A street cleaner went by. Street cleaners make roads wet. The reasons only lift the point; the cleaner is a rival.
+2. "If it rained, the road is wet. It rained. So the road is wet." Store: Someone saw it rain. The reasons force the point. Variant: Someone saw the road dry: a clash; doubt flows back onto the reasons; the journey loops, so it must settle.
 
-## Settled decisions (owner, 2026-12-21)
+## Settled decisions
 
-- Common sense can be in the store.
-- The verdict is a degree of faith.
-- The store can be uncertain.
-- Starting faith traces back to declared commitments (the Thesis's "normative").
-- A clash is a rival to be weighed, unless both sides are held with indisputable faith.
-- Forcing, lifting, rivals and clashes are one journey of faith on a map.
-- The answer must not depend on the order the map is walked; sequential versus parallel is then only a speed choice.
-- Readings (jobs 2 to 4) follow an established rulebook and count as settled; their accuracy is an engineering problem.
-- Theories in the table may be swapped out; slots have fixed inputs and outputs.
-- Milestone 2 named; the declaration rewritten. Institution theory was adopted earlier as the logic theory; MMT and Hets were not.
+- Common sense can be in the store. (owner, 2026-12-21)
+- The verdict is a degree of faith. (owner, 2026-12-21)
+- The store can be uncertain. (owner, 2026-12-21)
+- Starting faith traces back to declared commitments (the Thesis's "normative"). (owner, 2026-12-21)
+- A clash is a rival to be weighed, unless both sides are held with indisputable faith. (owner, 2026-12-21)
+- Forcing, lifting, rivals and clashes are one journey of faith on a map. (owner, 2026-12-21)
+- The answer must not depend on the order the map is walked; sequential versus parallel is then only a speed choice. (owner, 2026-12-21)
+- Readings (jobs 2 to 4) follow an established rulebook and count as settled; their accuracy is an engineering problem. (owner, 2026-12-21)
+- Theories in the table may be swapped out; slots have fixed inputs and outputs. (owner, 2026-12-21)
+- Milestone 2 named; the declaration rewritten. (owner, 2026-12-21)
+- The cold reader's source is structured data (`spec/engine.json`); markdown files are generated views. (owner, 2026-12-21)
+- Institution theory was adopted as the logic theory; MMT and Hets were not. (owner, earlier)
 
 ## Declared gaps
 
