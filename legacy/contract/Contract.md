@@ -1,7 +1,9 @@
+> **LEGACY (marked 2026-12-22). Not part of the current design; do not build on it.** The list of 10 jobs replaced the pair contract on 2026-12-21. The current design is in [DECLARATION.md](../../DECLARATION.md).
+
 # The pair contract, in plain language
 
 > **Reading copy of [`Contract.agda`](Contract.agda).** The Agda file is the authority; if the two ever disagree, the Agda file is right and this one is out of date.
-> Translates `Contract.agda` with SHA-256 `1dad76fd688ccaa4fc725108cb29eb5b21c36f1bde2259bc435774fa7d698657`.
+> Translates `Contract.agda` with SHA-256 `3eb73cc04b8cd12fbb3b752f4e6cfd73745a44b8c2be0b2cc21913f68995e349`.
 
 ## What this file does
 

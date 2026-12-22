@@ -1,7 +1,7 @@
 # Spec
 
 Claude's detailed record. The owner reads [DECLARATION.md](DECLARATION.md) instead.
-*Generated from `spec/engine.json` (sha256 `f29189cd4afe003bac76787f400f9b56ab46741a97584cad19b0186e22c5d1dc`), as of 2026-12-22. Do not edit by hand: edit the JSON and run `python3 tools/spec/build.py`.*
+*Generated from `spec/engine.json` (sha256 `255b87ef183bf8db4d961c7f8e5ebb4ecc47a0caee587469bbf295a0676849d9`), as of 2026-12-22. Do not edit by hand: edit the JSON and run `python3 tools/spec/build.py`.*
 
 ## Briefing
 
@@ -23,11 +23,12 @@ Milestone 2: The full job list, plus a table of which existing theories cover wh
 |---|---|---|
 | `spec/engine.json` | The single structured source for the declaration and this spec | repo; rebuild with `python3 tools/spec/build.py`, verify with `--check` |
 | Trial Agda code (not in the repo's current files) | A fit test of an earlier set of theories, since replaced; removed on 2026-12-22 | commit `f6e1fb0`, folder `core/`; project files `research/core-trial/` and `research/agda-fit-test.agda` |
-| GitHub `Builderbot2000/rationality`, `main` | Thesis, README, earlier work | `git` / `gh api` |
-| PR 6, branch `claude/project-thread-ihdacj` | This spec, the declaration and `spec/engine.json` for the job-list direction | https://github.com/Builderbot2000/rationality/pull/6 |
+| GitHub `Builderbot2000/rationality`, `main` | The current design, the Thesis, the sample chain and `legacy/` | `git` / `gh api` |
+| PRs 6 and 7 (merged into `main`) | How this spec, the declaration and `spec/engine.json` came about | https://github.com/Builderbot2000/rationality/pull/6 and https://github.com/Builderbot2000/rationality/pull/7 |
 | Project thread "Map the logic engine's slots to existing theories" | The walks and the owner's answers that this spec records | claude.ai project "Rationality" |
-| Earlier work (not in the current picture) | `contract/` (pair contract in Agda, reading copies), `logchains/` and `tools/logchain/` (logchain records), `.claude/skills/formalize-logchain/`, MVP spec and education-engine Claude Docs | repo; Claude Docs links in SPEC.md at commit `3326271` |
-| Agda | Checks `contract/`. Current pick for holding the theories' rules (machine part 5) | installed per session |
+| **Legacy** (not in the current design; do not build on it) | `legacy/`: the pair contract, the first logchain format, its tools and its skill. Also the Claude Docs and project files marked LEGACY | repo, start at `legacy/README.md` |
+| Education engine research (future feature, far off) | Cognitive science findings for a later education engine | https://claude.ai/artifact/7TkToQ2EDpnjfnAy4RBCJF |
+| Agda | Checks `legacy/contract/`. Current pick for holding the theories' rules (machine part 5) | installed per session |
 | Translation check | `tools/check-translations.sh`; must pass before commits that touch `.agda` | repo |
 | CI | **Declared gap:** none | — |
 | Production | Out of scope | — |
@@ -254,8 +255,14 @@ Open points:
 - Trim to what was actually decided: machine parts cut to 5, with two tests kept apart; theory and software picks in their own list with Claude's assumptions beside them; trial Agda code removed; "no idea" is again the whole range 0 to 1; who accepts the AI's readings is undecided; the store also holds proven arguments. Entries above that speak of 13 or 14 parts use the old numbering. (owner, 2026-12-22)
 - The MCP Apps panel no longer fills the shared controls, because the user could not operate the machine without an AI app open. That pick is open again. (Claude, inferred, 2026-12-22)
 - Three open points are engineering details outside the present scope: what fills the shared controls, who accepts the AI's readings, and whether evidence can narrow "no idea". They stay noted under Current picks and are not to be raised while choosing covers. (owner, 2026-12-22)
+- Replaced work is kept, not deleted, and explicitly marked as legacy. (owner, 2026-12-22)
+- The scrollable map (from an everyday question down to the formal conclusion) is a future idea, kept in storage for now. (owner, 2026-12-22)
+- What happens to the store when an observation contradicts it is an engineering detail, yet to be resolved. (owner, 2026-12-22)
+- The education engine is a future feature, far off. (owner, 2026-12-22)
 
 ## Declared gaps
 
 - Precise theory choices for every slot: only provisional placeholders so far (owner, 2026-12-21).
 - Candidates A to P are from general knowledge, not a literature survey.
+- Engineering detail, unresolved: what happens to the store when an observation contradicts it (owner, 2026-12-22).
+- Future ideas in storage, not to be planned now: the endlessly scrollable map from an everyday question to the formal conclusion; the education engine (owner, 2026-12-22).

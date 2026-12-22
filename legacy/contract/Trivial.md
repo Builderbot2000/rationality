@@ -1,7 +1,9 @@
+> **LEGACY (marked 2026-12-22). Not part of the current design; do not build on it.** The list of 10 jobs replaced the pair contract on 2026-12-21. The current design is in [DECLARATION.md](../../DECLARATION.md).
+
 # The trivial adapter, in plain language
 
 > **Reading copy of [`Trivial.agda`](Trivial.agda).** The Agda file is the authority; if the two ever disagree, the Agda file is right and this one is out of date.
-> Translates `Trivial.agda` with SHA-256 `983b845902b93e0a177b39cba7235c58511b84dd3a1c8041affc5b682fc73246`.
+> Translates `Trivial.agda` with SHA-256 `c01c84d7985a84eaef39bd4c31ca69f07922ac1e469ea0105594ff5f0b50e052`.
 
 ## What this file does
 

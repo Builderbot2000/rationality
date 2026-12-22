@@ -1,7 +1,9 @@
 ---
 name: formalize-logchain
-description: Formalize any logchain (a numbered chain of reasoning in markdown) into the rationality repo's record format: MVP spec stage A, S1 to S5.
+description: "LEGACY, do not use. Formalize any logchain (a numbered chain of reasoning in markdown) into the rationality repo's record format: MVP spec stage A, S1 to S5."
 ---
+
+> **LEGACY (marked 2026-12-22). Not part of the current design; do not build on it.** This is the first record format, from 2026-12-20. The list of 10 jobs replaced the plan it belonged to on 2026-12-21. Paths below are the original ones; the files now sit under `legacy/`. The current design is in [DECLARATION.md](../../../DECLARATION.md).
 
 # Formalize a logchain (stage A)
 
