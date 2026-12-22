@@ -1,3 +1,5 @@
+> **LEGACY (marked 2026-12-22). Not part of the current design; do not build on it.** This is the first record format, from 2026-12-20. The list of 10 jobs replaced the plan it belonged to on 2026-12-21. The current design is in [DECLARATION.md](../../../DECLARATION.md).
+
 # Review: Holonic Practical Reasoning, reconstructed
 
 This page is generated from the stored record alone. It is for your review (spec S5): for each point, check that the claims say what the text says, one thing each, and that the connections are right.

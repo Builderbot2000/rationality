@@ -1,3 +1,4 @@
+-- LEGACY (marked 2026-12-22): not part of the current design. See legacy/README.md.
 {-# OPTIONS --safe --without-K #-}
 
 ------------------------------------------------------------------------

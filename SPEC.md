@@ -1,7 +1,7 @@
 # Spec
 
 Claude's detailed record. The owner reads [DECLARATION.md](DECLARATION.md) instead.
-*Generated from `spec/engine.json` (sha256 `f29189cd4afe003bac76787f400f9b56ab46741a97584cad19b0186e22c5d1dc`), as of 2026-12-22. Do not edit by hand: edit the JSON and run `python3 tools/spec/build.py`.*
+*Generated from `spec/engine.json` (sha256 `851baf41affc4e8961eef0b59cdb2dc5c123730285f839a3facd7319fbc7800f`), as of 2026-12-22. Do not edit by hand: edit the JSON and run `python3 tools/spec/build.py`.*
 
 ## Briefing
 
@@ -23,11 +23,12 @@ Milestone 2: The full job list, plus a table of which existing theories cover wh
 |---|---|---|
 | `spec/engine.json` | The single structured source for the declaration and this spec | repo; rebuild with `python3 tools/spec/build.py`, verify with `--check` |
 | Trial Agda code (not in the repo's current files) | A fit test of an earlier set of theories, since replaced; removed on 2026-12-22 | commit `f6e1fb0`, folder `core/`; project files `research/core-trial/` and `research/agda-fit-test.agda` |
-| GitHub `Builderbot2000/rationality`, `main` | Thesis, README, earlier work | `git` / `gh api` |
-| PR 6, branch `claude/project-thread-ihdacj` | This spec, the declaration and `spec/engine.json` for the job-list direction | https://github.com/Builderbot2000/rationality/pull/6 |
+| GitHub `Builderbot2000/rationality`, `main` | The current design, the Thesis, the sample chain and `legacy/` | `git` / `gh api` |
+| PRs 6 and 7 (merged into `main`) | How this spec, the declaration and `spec/engine.json` came about | https://github.com/Builderbot2000/rationality/pull/6 and https://github.com/Builderbot2000/rationality/pull/7 |
 | Project thread "Map the logic engine's slots to existing theories" | The walks and the owner's answers that this spec records | claude.ai project "Rationality" |
-| Earlier work (not in the current picture) | `contract/` (pair contract in Agda, reading copies), `logchains/` and `tools/logchain/` (logchain records), `.claude/skills/formalize-logchain/`, MVP spec and education-engine Claude Docs | repo; Claude Docs links in SPEC.md at commit `3326271` |
-| Agda | Checks `contract/`. Current pick for holding the theories' rules (machine part 5) | installed per session |
+| **Legacy** (not in the current design; do not build on it) | `legacy/`: the pair contract, the first logchain format, its tools and its skill. Also the Claude Docs and project files marked LEGACY | repo, start at `legacy/README.md` |
+| Education engine research (future feature, far off) | Cognitive science findings for a later education engine | https://claude.ai/artifact/7TkToQ2EDpnjfnAy4RBCJF |
+| Agda | Checks `legacy/contract/`. Current pick for holding the theories' rules (machine part 5) | installed per session |
 | Translation check | `tools/check-translations.sh`; must pass before commits that touch `.agda` | repo |
 | CI | **Declared gap:** none | — |
 | Production | Out of scope | — |
@@ -241,7 +242,7 @@ Open points:
 - By that rule the working pick is X for reading, R for exact statements and Y for faith. It replaces Q, R and S. It came first out of 350 combinations scored on: things to invent, half-done jobs, number of pieces, how little it has been tried. The scores are judgements from reading. With 1 in 10 changed at random it still came first 57% of the time. The method and tables are in the project file `research/joint-cover.py`. Open to the owner's override. **Provisional placeholder:** still open to change. (Claude, inferred, 2026-12-22)
 - Assumptions of the working pick, all borrowed: the five listed under Y, the one under X, and R's true-or-false. Finiteness for R and no "because not", which were ours, are no longer needed. (Claude, inferred, 2026-12-22)
 - Theory is settled enough to choose the engineering the same way, all parts at once, because the two go hand in hand. (owner, 2026-12-22)
-- Software for the 13 machine parts, chosen together with the least for us to build first: seven tools, listed per part. All are open source and had a release in 2026. Ours to write: the reading instructions, the store's tables, and the small step that feeds the counter and handles ranges. In 300 random toy maps Ganak and Z3 each gave the same faith as Y's definition. Tables and script: project file `research/engineering-cover.py`. Open to the owner's override. **Provisional placeholder:** still open to change. Parts 2, 3, 8 and the store's add-on were re-chosen later the same day; see the last entry. (Claude, inferred, 2026-12-22)
+- Software for the 13 machine parts, chosen together with the least for us to build first: seven tools, listed per part. All are open source and had a release in 2026. Ours to write: the reading instructions, the store's tables, and the small step that feeds the counter and handles ranges. In 300 random toy maps Ganak and Z3 each gave the same faith as Y's definition. Tables and script: project file `legacy/research/engineering-cover.py`. Open to the owner's override. **Provisional placeholder:** still open to change. Parts 2, 3, 8 and the store's add-on were re-chosen later the same day; see the last entry. (Claude, inferred, 2026-12-22)
 - The engine must be able to work as an AI workflow on an AI subscription too. Read as: inside an AI app paid for by a monthly plan, as well as by paying per use. (owner, 2026-12-22)
 - **Replaced, see the entries below.** Software re-chosen for subscriptions, with the engine as a folder of instructions that the AI app carries out. The owner rejected this: it put the AI in charge of the machine. It also left out Agda, which was never compared in either software round. (Claude, inferred, 2026-12-22)
 - Set the boundary between what counts as interface and what is closed off to internal deterministic runs. (Recorded here on 2026-12-22 because this file did not carry it.) (owner, 2026-12-20)
@@ -254,8 +255,14 @@ Open points:
 - Trim to what was actually decided: machine parts cut to 5, with two tests kept apart; theory and software picks in their own list with Claude's assumptions beside them; trial Agda code removed; "no idea" is again the whole range 0 to 1; who accepts the AI's readings is undecided; the store also holds proven arguments. Entries above that speak of 13 or 14 parts use the old numbering. (owner, 2026-12-22)
 - The MCP Apps panel no longer fills the shared controls, because the user could not operate the machine without an AI app open. That pick is open again. (Claude, inferred, 2026-12-22)
 - Three open points are engineering details outside the present scope: what fills the shared controls, who accepts the AI's readings, and whether evidence can narrow "no idea". They stay noted under Current picks and are not to be raised while choosing covers. (owner, 2026-12-22)
+- Replaced work is kept, not deleted, and explicitly marked as legacy. (owner, 2026-12-22)
+- The scrollable map (from an everyday question down to the formal conclusion) is a future idea, kept in storage for now. (owner, 2026-12-22)
+- What happens to the store when an observation contradicts it is an engineering detail, yet to be resolved. (owner, 2026-12-22)
+- The education engine is a future feature, far off. (owner, 2026-12-22)
 
 ## Declared gaps
 
 - Precise theory choices for every slot: only provisional placeholders so far (owner, 2026-12-21).
 - Candidates A to P are from general knowledge, not a literature survey.
+- Engineering detail, unresolved: what happens to the store when an observation contradicts it (owner, 2026-12-22).
+- Future ideas in storage, not to be planned now: the endlessly scrollable map from an everyday question to the formal conclusion; the education engine (owner, 2026-12-22).

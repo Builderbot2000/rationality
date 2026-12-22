@@ -1,10 +1,12 @@
+> **LEGACY (marked 2026-12-22). Not part of the current design; do not build on it.** This is the first record format, from 2026-12-20. The list of 10 jobs replaced the plan it belonged to on 2026-12-21. The current design is in [DECLARATION.md](../../DECLARATION.md).
+
 # Logchains
 
 A **logchain** is an argument written as a chain of numbered points. Each logchain has its own folder holding one store, `record.json`, in the shared schema of the [MVP spec](https://claude.ai/artifact/8fq8wkQtfRyQNeqdkuCcXM) (nodes, derivations, chunks).
 
 | Folder | Source |
 |---|---|
-| [holonic-practical-reasoning](holonic-practical-reasoning/) | [tests/samples/holonic-practical-reasoning-chain.md](../tests/samples/holonic-practical-reasoning-chain.md) |
+| [holonic-practical-reasoning](holonic-practical-reasoning/) | [tests/samples/holonic-practical-reasoning-chain.md](../../tests/samples/holonic-practical-reasoning-chain.md) |
 
 ## Record format `logchain/0.2`, by MVP spec stage A
 
@@ -13,15 +15,15 @@ A **logchain** is an argument written as a chain of numbered points. Each logcha
 - **S3, labels:** each node has a `sphere` (commitment, belief or commentary) and a `kind` (definition, stipulation, factual, analogy, hypothesis, disclaimer, reference, open-question, or norm, which was added for commitments that are neither definitions nor stipulations).
 - **S4, derivations:** premises → one conclusion node, with `kind` (strict, defeasible, analogical, motivational), `by` (`author` if the text states the link, with the word that states it in `cue`; `reconstruction` if supplied), and `status: open` until checked. A premise may name a whole point (`P48`).
 
-## Tools (`tools/logchain/`, Python 3, standard library only)
+## Tools (`legacy/tools/logchain/`, Python 3, standard library only)
 
 ```sh
 S=tests/samples/holonic-practical-reasoning-chain.md
-L=logchains/holonic-practical-reasoning
-python3 tools/logchain/ingest.py $S $L/record.json      # S1: (re)build the source part; keeps nodes and derivations
-cd tools/logchain && python3 check.py ../../$L/record.json ../../$S   # checks S1 to S4
-python3 review.py ../../$L/record.json ../../$L/review.md          # S5: plain-language review page
-python3 render.py ../../$L/record.json out.md                       # rebuild the markdown from the record
+L=legacy/logchains/holonic-practical-reasoning
+python3 legacy/tools/logchain/ingest.py $S $L/record.json      # S1: (re)build the source part; keeps nodes and derivations
+cd legacy/tools/logchain && python3 check.py ../../../$L/record.json ../../../$S   # checks S1 to S4
+python3 review.py ../../../$L/record.json ../../../$L/review.md          # S5: plain-language review page
+python3 render.py ../../../$L/record.json out.md                       # rebuild the markdown from the record
 ```
 
 Nodes and derivations are edited directly in `record.json`.

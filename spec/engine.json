@@ -97,13 +97,13 @@
     },
     {
       "store": "GitHub `Builderbot2000/rationality`, `main`",
-      "holds": "Thesis, README, earlier work",
+      "holds": "The current design, the Thesis, the sample chain and `legacy/`",
       "reach": "`git` / `gh api`"
     },
     {
-      "store": "PR 6, branch `claude/project-thread-ihdacj`",
-      "holds": "This spec, the declaration and `spec/engine.json` for the job-list direction",
-      "reach": "https://github.com/Builderbot2000/rationality/pull/6"
+      "store": "PRs 6 and 7 (merged into `main`)",
+      "holds": "How this spec, the declaration and `spec/engine.json` came about",
+      "reach": "https://github.com/Builderbot2000/rationality/pull/6 and https://github.com/Builderbot2000/rationality/pull/7"
     },
     {
       "store": "Project thread \"Map the logic engine's slots to existing theories\"",
@@ -111,13 +111,18 @@
       "reach": "claude.ai project \"Rationality\""
     },
     {
-      "store": "Earlier work (not in the current picture)",
-      "holds": "`contract/` (pair contract in Agda, reading copies), `logchains/` and `tools/logchain/` (logchain records), `.claude/skills/formalize-logchain/`, MVP spec and education-engine Claude Docs",
-      "reach": "repo; Claude Docs links in SPEC.md at commit `3326271`"
+      "store": "**Legacy** (not in the current design; do not build on it)",
+      "holds": "`legacy/`: the pair contract, the first logchain format, its tools and its skill. Also the Claude Docs and project files marked LEGACY",
+      "reach": "repo, start at `legacy/README.md`"
+    },
+    {
+      "store": "Education engine research (future feature, far off)",
+      "holds": "Cognitive science findings for a later education engine",
+      "reach": "https://claude.ai/artifact/7TkToQ2EDpnjfnAy4RBCJF"
     },
     {
       "store": "Agda",
-      "holds": "Checks `contract/`. Current pick for holding the theories' rules (machine part 5)",
+      "holds": "Checks `legacy/contract/`. Current pick for holding the theories' rules (machine part 5)",
       "reach": "installed per session"
     },
     {
@@ -712,7 +717,7 @@
     {
       "date": "2026-12-22",
       "by": "Claude, inferred",
-      "text": "Software for the 13 machine parts, chosen together with the least for us to build first: seven tools, listed per part. All are open source and had a release in 2026. Ours to write: the reading instructions, the store's tables, and the small step that feeds the counter and handles ranges. In 300 random toy maps Ganak and Z3 each gave the same faith as Y's definition. Tables and script: project file `research/engineering-cover.py`. Open to the owner's override. **Provisional placeholder:** still open to change. Parts 2, 3, 8 and the store's add-on were re-chosen later the same day; see the last entry."
+      "text": "Software for the 13 machine parts, chosen together with the least for us to build first: seven tools, listed per part. All are open source and had a release in 2026. Ours to write: the reading instructions, the store's tables, and the small step that feeds the counter and handles ranges. In 300 random toy maps Ganak and Z3 each gave the same faith as Y's definition. Tables and script: project file `legacy/research/engineering-cover.py`. Open to the owner's override. **Provisional placeholder:** still open to change. Parts 2, 3, 8 and the store's add-on were re-chosen later the same day; see the last entry."
     },
     {
       "date": "2026-12-22",
@@ -773,11 +778,33 @@
       "date": "2026-12-22",
       "by": "owner",
       "text": "Three open points are engineering details outside the present scope: what fills the shared controls, who accepts the AI's readings, and whether evidence can narrow \"no idea\". They stay noted under Current picks and are not to be raised while choosing covers."
+    },
+    {
+      "date": "2026-12-22",
+      "by": "owner",
+      "text": "Replaced work is kept, not deleted, and explicitly marked as legacy."
+    },
+    {
+      "date": "2026-12-22",
+      "by": "owner",
+      "text": "The scrollable map (from an everyday question down to the formal conclusion) is a future idea, kept in storage for now."
+    },
+    {
+      "date": "2026-12-22",
+      "by": "owner",
+      "text": "What happens to the store when an observation contradicts it is an engineering detail, yet to be resolved."
+    },
+    {
+      "date": "2026-12-22",
+      "by": "owner",
+      "text": "The education engine is a future feature, far off."
     }
   ],
   "gaps": [
     "Precise theory choices for every slot: only provisional placeholders so far (owner, 2026-12-21).",
-    "Candidates A to P are from general knowledge, not a literature survey."
+    "Candidates A to P are from general knowledge, not a literature survey.",
+    "Engineering detail, unresolved: what happens to the store when an observation contradicts it (owner, 2026-12-22).",
+    "Future ideas in storage, not to be planned now: the endlessly scrollable map from an everyday question to the formal conclusion; the education engine (owner, 2026-12-22)."
   ],
   "diagram": {
     "nodes": [
