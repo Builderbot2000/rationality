@@ -1,7 +1,7 @@
 # Spec
 
 Claude's detailed record. The owner reads [DECLARATION.md](DECLARATION.md) instead.
-*Generated from `spec/engine.json` (sha256 `255b87ef183bf8db4d961c7f8e5ebb4ecc47a0caee587469bbf295a0676849d9`), as of 2026-12-22. Do not edit by hand: edit the JSON and run `python3 tools/spec/build.py`.*
+*Generated from `spec/engine.json` (sha256 `851baf41affc4e8961eef0b59cdb2dc5c123730285f839a3facd7319fbc7800f`), as of 2026-12-22. Do not edit by hand: edit the JSON and run `python3 tools/spec/build.py`.*
 
 ## Briefing
 
@@ -242,7 +242,7 @@ Open points:
 - By that rule the working pick is X for reading, R for exact statements and Y for faith. It replaces Q, R and S. It came first out of 350 combinations scored on: things to invent, half-done jobs, number of pieces, how little it has been tried. The scores are judgements from reading. With 1 in 10 changed at random it still came first 57% of the time. The method and tables are in the project file `research/joint-cover.py`. Open to the owner's override. **Provisional placeholder:** still open to change. (Claude, inferred, 2026-12-22)
 - Assumptions of the working pick, all borrowed: the five listed under Y, the one under X, and R's true-or-false. Finiteness for R and no "because not", which were ours, are no longer needed. (Claude, inferred, 2026-12-22)
 - Theory is settled enough to choose the engineering the same way, all parts at once, because the two go hand in hand. (owner, 2026-12-22)
-- Software for the 13 machine parts, chosen together with the least for us to build first: seven tools, listed per part. All are open source and had a release in 2026. Ours to write: the reading instructions, the store's tables, and the small step that feeds the counter and handles ranges. In 300 random toy maps Ganak and Z3 each gave the same faith as Y's definition. Tables and script: project file `research/engineering-cover.py`. Open to the owner's override. **Provisional placeholder:** still open to change. Parts 2, 3, 8 and the store's add-on were re-chosen later the same day; see the last entry. (Claude, inferred, 2026-12-22)
+- Software for the 13 machine parts, chosen together with the least for us to build first: seven tools, listed per part. All are open source and had a release in 2026. Ours to write: the reading instructions, the store's tables, and the small step that feeds the counter and handles ranges. In 300 random toy maps Ganak and Z3 each gave the same faith as Y's definition. Tables and script: project file `legacy/research/engineering-cover.py`. Open to the owner's override. **Provisional placeholder:** still open to change. Parts 2, 3, 8 and the store's add-on were re-chosen later the same day; see the last entry. (Claude, inferred, 2026-12-22)
 - The engine must be able to work as an AI workflow on an AI subscription too. Read as: inside an AI app paid for by a monthly plan, as well as by paying per use. (owner, 2026-12-22)
 - **Replaced, see the entries below.** Software re-chosen for subscriptions, with the engine as a folder of instructions that the AI app carries out. The owner rejected this: it put the AI in charge of the machine. It also left out Agda, which was never compared in either software round. (Claude, inferred, 2026-12-22)
 - Set the boundary between what counts as interface and what is closed off to internal deterministic runs. (Recorded here on 2026-12-22 because this file did not carry it.) (owner, 2026-12-20)
