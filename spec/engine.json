@@ -31,7 +31,7 @@
       ],
       [
         "Store",
-        "What the engine already holds: things seen, general knowledge (common sense), and declared commitments. Items in it can be uncertain."
+        "What the engine already holds: proven arguments, things seen, general knowledge (common sense), and declared commitments. Items in it can be uncertain."
       ],
       [
         "Commitment",
@@ -64,25 +64,36 @@
       "**Choose:** only at the end, with the whole table in view. Any chosen theory can be swapped later, because each job has a fixed input and output."
     ],
     "bounds": [
+      "**Scope: choose covers for the skeleton, do not flesh it out.** A cover is an existing theory or tool that fills a slot. Research and compare covers; do not build the engine. Before each step ask: does this help choose a cover?",
       "No grand theory of our own. Borrow established theories.",
       "Jobs use only the owner's words or everyday words; theory words are flagged.",
       "Nothing is chosen before the whole table is in view.",
       "Nothing enters undeclared: starting faith comes from declared commitments.",
-      "Discussion and dev only. Regenerates freely."
+      "Discussion and dev only. Regenerates freely.",
+      "Fill-in method: stay as unopinionated as possible, declare every opinionated structure in public, and keep things atomic, so that no two separate things are only instances of one another."
     ]
   },
   "briefing": [
+    "**READ FIRST, scope (owner, 2026-12-22):** we are choosing covers for the skeleton, not fleshing it out. The 10 jobs are fixed: do not reword or reorder them to suit a pick.",
+    "**READ SECOND, what the engine is (owner, 2026-12-20 and 2026-12-22):** a machine that runs by fixed rules, operated by the user and an AI together. AI is a flexible joint for the parts that fixed rules cannot do (machine part 2). It never runs or replaces the engine. That joint must work with an AI subscription too.",
     "**Direction (owner, 2026-12-21):** list every job the engine must do, fill each job with an established theory, and list the machine parts those theories need. No grand theory of our own.",
     "**Method:** jobs come from walking tiny examples by hand, in the owner's or everyday words. Theory words are flagged. Choosing happens only with the whole table in view.",
-    "**Milestone 2 closed (owner, 2026-12-22):** all 10 jobs written; every job has a provisional placeholder filler (not a final choice); 13 machine parts listed. The next milestone is not set yet.",
+    "**Fill-in method (owner, 2026-12-22):** unopinionated, opinions declared, atomic, with type theory as the outer namespace that the other theories are defined inside.",
+    "**Choose all jobs at once (owner, 2026-12-22):** each choice changes which theories still fit the other jobs, so never fix one job and move on. When two full covers compete, the one with the least for us to invent wins.",
+    "**Milestone 2 closed (owner, 2026-12-22):** all 10 jobs written, candidate theories matched to them, machine parts listed. The parts were cut from 14 to 5 later the same day, because most were the same part listed again. The next milestone is not set yet.",
     "**Single source:** `spec/engine.json` holds everything below; `tools/spec/build.py` generates this file and DECLARATION.md, and `--check` tells whether they are current.",
-    "**Next:** set by the owner. Open: the precise theory choice for each slot."
+    "**Next:** set by the owner. The skeleton is the jobs and the machine parts. What currently fills them is listed apart, under Current picks, with the assumptions Claude made."
   ],
   "index": [
     {
       "store": "`spec/engine.json`",
       "holds": "The single structured source for the declaration and this spec",
       "reach": "repo; rebuild with `python3 tools/spec/build.py`, verify with `--check`"
+    },
+    {
+      "store": "Trial Agda code (not in the repo's current files)",
+      "holds": "A fit test of an earlier set of theories, since replaced; removed on 2026-12-22",
+      "reach": "commit `f6e1fb0`, folder `core/`; project files `research/core-trial/` and `research/agda-fit-test.agda`"
     },
     {
       "store": "GitHub `Builderbot2000/rationality`, `main`",
@@ -106,7 +117,7 @@
     },
     {
       "store": "Agda",
-      "holds": "Possible checker for exact forms (machine part 5); used by earlier work",
+      "holds": "Checks `contract/`. Current pick for holding the theories' rules (machine part 5)",
       "reach": "installed per session"
     },
     {
@@ -134,8 +145,7 @@
       "gives": "Plain text",
       "candidates": [
         "F"
-      ],
-      "chosen": "F"
+      ]
     },
     {
       "id": "2",
@@ -147,9 +157,11 @@
         "G",
         "H",
         "I",
-        "J"
-      ],
-      "chosen": "I, applied by O"
+        "J",
+        "Q",
+        "X",
+        "Z"
+      ]
     },
     {
       "id": "3",
@@ -160,9 +172,10 @@
       "candidates": [
         "K",
         "L",
-        "O"
-      ],
-      "chosen": "L, applied by O"
+        "O",
+        "R",
+        "Z"
+      ]
     },
     {
       "id": "4",
@@ -175,9 +188,10 @@
         "M",
         "N",
         "O",
-        "E"
-      ],
-      "chosen": "L, applied by O; E defines the target form"
+        "E",
+        "R",
+        "Z"
+      ]
     },
     {
       "id": "5",
@@ -189,9 +203,12 @@
         "A",
         "B",
         "E",
-        "P"
-      ],
-      "chosen": "P for *lifts*, *rival*, *clash*; E for *forces*"
+        "P",
+        "R",
+        "S",
+        "Y",
+        "X"
+      ]
     },
     {
       "id": "6",
@@ -203,9 +220,12 @@
         "A",
         "B",
         "C",
-        "P"
-      ],
-      "chosen": "P"
+        "P",
+        "S",
+        "T",
+        "U",
+        "Y"
+      ]
     },
     {
       "id": "7",
@@ -216,9 +236,10 @@
       "candidates": [
         "A",
         "C",
-        "P"
-      ],
-      "chosen": "P"
+        "P",
+        "S",
+        "Y"
+      ]
     },
     {
       "id": "8",
@@ -233,9 +254,10 @@
         "A",
         "B",
         "D",
-        "P"
-      ],
-      "chosen": "P"
+        "P",
+        "S",
+        "Y"
+      ]
     },
     {
       "id": "9",
@@ -247,9 +269,10 @@
         "A",
         "B",
         "D",
-        "P"
-      ],
-      "chosen": "P"
+        "P",
+        "S",
+        "Y"
+      ]
     },
     {
       "id": "10",
@@ -259,9 +282,12 @@
       "gives": "Degree of faith in the point, and the journey: what raised it, what lowered it, which commitments it rests on",
       "candidates": [
         "B",
-        "D"
-      ],
-      "chosen": "D for the trace, with P's ranges"
+        "D",
+        "S",
+        "V",
+        "W",
+        "Y"
+      ]
     }
   ],
   "candidates": [
@@ -376,22 +402,90 @@
       "covers": "5 lifts and rivals, 6, 7 (\"no idea\" is the whole range 0 to 1), 8 (the exact answer is a lower and upper bound, the same in any order), 9",
       "assumes": "Faith is a range of probabilities; one rule for updating ranges",
       "needs": "A range for every line, or the whole range where none is declared; exact answers are costly to compute on large maps"
+    },
+    {
+      "id": "Q",
+      "name": "Support/attack labels (argument structure annotation)",
+      "covers": "2 (points, reasons, and which backs or opposes which)",
+      "assumes": "Every sentence that matters is a point or a reason",
+      "needs": "A language model or a person to label; an accuracy bench"
+    },
+    {
+      "id": "R",
+      "name": "First-order logic",
+      "covers": "3 (same meaning: each forces the other), 4 (exact forms), the *forces* and *clash* lines of 5",
+      "assumes": "In a given world a statement holds or it does not",
+      "needs": "A shared word list, an automatic prover"
+    },
+    {
+      "id": "S",
+      "name": "Weighted rules with ranges (probabilistic answer set programming, credal semantics)",
+      "covers": "5 to 10; circles of reasons allowed",
+      "assumes": "Rules are independent unless a rule joins them; nothing holds unless a rule reaches it",
+      "needs": "A range for every rule; a solver (current ones suit small maps)"
+    },
+    {
+      "id": "T",
+      "name": "Relevance tracing (the relevant ground program of probabilistic logic programming)",
+      "covers": "6: walk the rules backwards from the point and from what was seen; whatever is not reached cannot change the answer (published theorem, for programs without circular \"because not\")",
+      "assumes": "The links between items are already written as rules",
+      "needs": "S; items must share one word list"
+    },
+    {
+      "id": "U",
+      "name": "Search by meaning (premise retrieval)",
+      "covers": "6, only to suggest store items whose link is not yet written",
+      "assumes": "Statistical, can miss items without saying so",
+      "needs": "A trained model; an accuracy bench"
+    },
+    {
+      "id": "V",
+      "name": "Provenance (provenance semirings)",
+      "covers": "10: one record of which items were used and how they combined; the journey is read off it",
+      "assumes": "No standard treatment of \"because not\"",
+      "needs": "S; a printer for \"because\" trees"
+    },
+    {
+      "id": "W",
+      "name": "Support graphs for probability networks",
+      "covers": "10: how strongly each item raised or lowered the point",
+      "assumes": "Single numbers, yes/no statements, a map without circles",
+      "needs": "Extending to ranges (no published cover found)"
+    },
+    {
+      "id": "X",
+      "name": "Argument reconstruction (premise-and-conclusion analysis; theory of dialectical structures)",
+      "covers": "2 (reasons, point, and the unspoken reasons), and the lines of 5: an argument *clashes* with another when its point contradicts one of the other's reasons",
+      "assumes": "Every argument can be rewritten so that its reasons force its point (disputed among philosophers)",
+      "needs": "A language model to do the rewriting; I's patterns as templates, so that working back from an effect to a cause carries the reason \"no other explanation is as good\"; R to check that the reasons force the point"
+    },
+    {
+      "id": "Y",
+      "name": "Probabilistic argumentation (assumption-based reasoning; Haenni, Kohlas, Lehmann)",
+      "covers": "5 to 10. R alone, ordinary probability (A) and ranges of probabilities (P) are special settings of it; it is also closely tied to C and D",
+      "assumes": "Each uncertain item either holds or fails; finitely many uncertain items; items unrelated unless linked (a default); combinations that contradict what is known are thrown out; faith is the chance that what is held *proves* the point, not that it is true",
+      "needs": "Reasons that truly prove things (X or R); a range for each uncertain item, or none (\"no idea\"); a program for the counting (a projected weighted model counter such as Ganak)"
+    },
+    {
+      "id": "Z",
+      "name": "Type theory with records (enthymemes and topoi)",
+      "covers": "2, 3 and 4 together",
+      "assumes": "Meaning is a typed record of a situation",
+      "needs": "Y or another theory for faith; no software found"
     }
   ],
-  "candidates_note": "Round 1, 2026-12-21, from general knowledge; no choice made. Theory names are theory words, flagged. \"Assumes\" is the baggage a candidate brings.",
+  "candidates_note": "A to P: round 1, 2026-12-21, from general knowledge. Q to W: added 2026-12-22 from published sources. X to Z: added 2026-12-22 from published sources when all jobs were chosen together. X, R and Y are the working pick since 2026-12-22, still provisional. Theory names are theory words, flagged. \"Assumes\" is the baggage a candidate brings.",
   "machine_parts": [
     {
       "id": 1,
-      "side": "words",
-      "text": "Text and file readers",
+      "text": "A way in for text",
       "jobs": [
         "1"
       ]
     },
     {
       "id": 2,
-      "side": "words",
-      "text": "A program that applies the chosen rulebook for jobs 2 to 4: a parser (L, M, N) or a trained model (J, K, O)",
+      "text": "The AI joint: for reading work that fixed rules cannot do",
       "jobs": [
         "2",
         "3",
@@ -400,93 +494,38 @@
     },
     {
       "id": 3,
-      "side": "words",
-      "text": "An accuracy bench: hand-checked examples that measure how often the reading is right",
+      "text": "The controls that the user and the AI share to operate the machine",
       "jobs": [
+        "1",
         "2",
         "3",
-        "4"
+        "4",
+        "5",
+        "6",
+        "7",
+        "8",
+        "9",
+        "10"
       ]
     },
     {
       "id": 4,
-      "side": "words",
-      "text": "A rewrite log",
-      "jobs": [
-        "4"
-      ]
-    },
-    {
-      "id": 5,
-      "side": "words",
-      "text": "A checker for exact forms and *forces* lines (E; e.g. a proof checker)",
+      "text": "One store. It keeps what the noun Store lists, the map, the rewrite log, and who declared each commitment (the commitment register). Finding relevant items and spotting a dot with no starting faith are look-ups in it",
       "jobs": [
         "4",
-        "5"
-      ]
-    },
-    {
-      "id": 6,
-      "side": "map",
-      "text": "A map store: dots, lines, line kinds",
-      "jobs": [
-        "5"
-      ]
-    },
-    {
-      "id": 7,
-      "side": "map",
-      "text": "The knowledge store: things seen, general knowledge, commitments, each with its faith",
-      "jobs": [
+        "5",
         "6",
         "7"
       ]
     },
     {
-      "id": 8,
-      "side": "map",
-      "text": "A finder that pulls relevant store items for a map",
+      "id": 5,
+      "text": "One rule-runner: applies the chosen theories' rules by fixed steps. It is asked whether a line *forces*, what the faith is, whether indisputable items clash, and what the answer rests on",
       "jobs": [
-        "6"
-      ]
-    },
-    {
-      "id": 9,
-      "side": "map",
-      "text": "A commitment register: each declared starting faith and who declared it; flags dots with none",
-      "jobs": [
-        "7"
-      ]
-    },
-    {
-      "id": 10,
-      "side": "map",
-      "text": "A travel solver for the chosen theory: exact inference (A), an argument-map solver (B) or a reason tracker (D)",
-      "jobs": [
-        "8"
-      ]
-    },
-    {
-      "id": 11,
-      "side": "map",
-      "text": "An order test: walks the map in different orders, checks the answers agree, reports when it does not settle",
-      "jobs": [
-        "8"
-      ]
-    },
-    {
-      "id": 12,
-      "side": "map",
-      "text": "A clash reporter for indisputable items",
-      "jobs": [
-        "9"
-      ]
-    },
-    {
-      "id": 13,
-      "side": "map",
-      "text": "A journey trace",
-      "jobs": [
+        "4",
+        "5",
+        "8",
+        "9",
         "10"
       ]
     }
@@ -619,11 +658,126 @@
       "date": "2026-12-22",
       "by": "owner",
       "text": "Milestone 2 closed; PR 6 merged."
+    },
+    {
+      "date": "2026-12-22",
+      "by": "owner",
+      "text": "General method for the fill-in: stay as unopinionated as possible, declare any opinionated structure in public, and keep things as atomic as possible, so that no independent entities are just instances of one another. Type theory is the outer namespace and candidate theories are defined inside it."
+    },
+    {
+      "date": "2026-12-22",
+      "by": "Claude, inferred",
+      "text": "Under that method the map needs one building block, a rule with reasons, a point and a ground. Starting faith, *forces*, *lifts*, *rival*, *clash*, \"no idea\" and \"indisputable\" are all kinds of rule (trial code, since removed). Open to the owner's override."
+    },
+    {
+      "date": "2026-12-22",
+      "by": "owner",
+      "text": "Q, R and S, defined inside type theory (trial code, since removed), are the new working design, and its six declared opinions are accepted: two values, finite worlds, nothing from nothing, no \"because not\", independence, and learning by discarding worlds. They replace the earlier placeholders (I, L, P, D). **Provisional placeholder:** still open to change."
+    },
+    {
+      "date": "2026-12-22",
+      "by": "owner",
+      "text": "Keep to scope: this work chooses covers for the skeleton and does not flesh it out."
+    },
+    {
+      "date": "2026-12-22",
+      "by": "Claude, inferred",
+      "text": "Where the six opinions come from. Borrowed with the covers: two values (R), nothing from nothing (S), independence (S), learning by discarding worlds (ordinary probability); finiteness is borrowed for S. Ours: finiteness for R, and no \"because not\" (S allows it; keeping it out is what lets T and V apply cleanly, but then job 8b can report only a wide range or \"impossible\", never several separate answers)."
+    },
+    {
+      "date": "2026-12-22",
+      "by": "owner",
+      "text": "The jobs must be chosen together, as a set cover problem, because each choice changes what is available for the others."
+    },
+    {
+      "date": "2026-12-22",
+      "by": "owner",
+      "text": "When two full covers compete, the least for us to invent counts first (decision card)."
+    },
+    {
+      "date": "2026-12-22",
+      "by": "Claude, inferred",
+      "text": "By that rule the working pick is X for reading, R for exact statements and Y for faith. It replaces Q, R and S. It came first out of 350 combinations scored on: things to invent, half-done jobs, number of pieces, how little it has been tried. The scores are judgements from reading. With 1 in 10 changed at random it still came first 57% of the time. The method and tables are in the project file `research/joint-cover.py`. Open to the owner's override. **Provisional placeholder:** still open to change."
+    },
+    {
+      "date": "2026-12-22",
+      "by": "Claude, inferred",
+      "text": "Assumptions of the working pick, all borrowed: the five listed under Y, the one under X, and R's true-or-false. Finiteness for R and no \"because not\", which were ours, are no longer needed."
+    },
+    {
+      "date": "2026-12-22",
+      "by": "owner",
+      "text": "Theory is settled enough to choose the engineering the same way, all parts at once, because the two go hand in hand."
+    },
+    {
+      "date": "2026-12-22",
+      "by": "Claude, inferred",
+      "text": "Software for the 13 machine parts, chosen together with the least for us to build first: seven tools, listed per part. All are open source and had a release in 2026. Ours to write: the reading instructions, the store's tables, and the small step that feeds the counter and handles ranges. In 300 random toy maps Ganak and Z3 each gave the same faith as Y's definition. Tables and script: project file `research/engineering-cover.py`. Open to the owner's override. **Provisional placeholder:** still open to change. Parts 2, 3, 8 and the store's add-on were re-chosen later the same day; see the last entry."
+    },
+    {
+      "date": "2026-12-22",
+      "by": "owner",
+      "text": "The engine must be able to work as an AI workflow on an AI subscription too. Read as: inside an AI app paid for by a monthly plan, as well as by paying per use."
+    },
+    {
+      "date": "2026-12-22",
+      "by": "Claude, inferred",
+      "text": "**Replaced, see the entries below.** Software re-chosen for subscriptions, with the engine as a folder of instructions that the AI app carries out. The owner rejected this: it put the AI in charge of the machine. It also left out Agda, which was never compared in either software round."
+    },
+    {
+      "date": "2026-12-20",
+      "by": "owner",
+      "text": "Set the boundary between what counts as interface and what is closed off to internal deterministic runs. (Recorded here on 2026-12-22 because this file did not carry it.)"
+    },
+    {
+      "date": "2026-12-22",
+      "by": "owner",
+      "text": "The engine is a machine that the user and an AI operate together. AI, by subscription or not, serves only the parts that cannot work by fixed rules. It is a flexible joint, never a replacement for the engine."
+    },
+    {
+      "date": "2026-12-22",
+      "by": "Claude, inferred",
+      "text": "Software chosen again under those rules, all parts at once: MCP for the joint, Agda for the rules, and MarkItDown, SQLite, Z3, Ganak, Hypothesis and promptfoo. AI does one of the 13 parts, part 2 (jobs 2 to 4), and only proposes. Agda returns because the owner's method defines the theories inside type theory. Ours to write: the reading instructions, the connection to the AI app, the store's tables, the theories' rules in Agda, and the step that feeds the counter. Of 30,720 combinations 1,728 cover every part within the rules. With 1 in 10 judgements changed at random Agda stayed in the best set 92% of the time. Script and output: project file `research/engineering-cover-3.py`. Open to the owner's override. **Provisional placeholder:** still open to change."
+    },
+    {
+      "date": "2026-12-22",
+      "by": "Claude, inferred",
+      "text": "Fit test: the outer form in the trial code (since removed) takes Y unchanged, on statements without \"all\" and \"some\". Agda computed the wet-road example (70 to 90%, then no support after the street cleaner) and proved, for every such map, that the order of known facts never changes what is proved. Scratch file `research/agda-fit-test.agda`."
+    },
+    {
+      "date": "2026-12-22",
+      "by": "owner",
+      "text": "Add the controls that the user and the AI share as machine part 14."
+    },
+    {
+      "date": "2026-12-22",
+      "by": "Claude, inferred",
+      "text": "All 14 parts chosen again together. An MCP Apps panel fills part 14 and no other choice changed. It wins because it uses the connection that part 2 already needs, so only the page itself is ours to write. Next best: the same page served on its own, Datasette, a marimo notebook, or Argdown files, each with one more thing to write. Of 184,320 combinations 6,912 cover every part within the rules. With 1 in 10 judgements changed at random the panel stayed in the best set 85% of the time. Script and output: project file `research/engineering-cover-4.py`. Open to the owner's override. **Provisional placeholder:** still open to change."
+    },
+    {
+      "date": "2026-12-22",
+      "by": "owner",
+      "text": "The 10 jobs stay as agreed. Where a theory pick works differently from a job, the pick is at fault, not the job."
+    },
+    {
+      "date": "2026-12-22",
+      "by": "owner",
+      "text": "Trim to what was actually decided: machine parts cut to 5, with two tests kept apart; theory and software picks in their own list with Claude's assumptions beside them; trial Agda code removed; \"no idea\" is again the whole range 0 to 1; who accepts the AI's readings is undecided; the store also holds proven arguments. Entries above that speak of 13 or 14 parts use the old numbering."
+    },
+    {
+      "date": "2026-12-22",
+      "by": "Claude, inferred",
+      "text": "The MCP Apps panel no longer fills the shared controls, because the user could not operate the machine without an AI app open. That pick is open again."
+    },
+    {
+      "date": "2026-12-22",
+      "by": "owner",
+      "text": "Three open points are engineering details outside the present scope: what fills the shared controls, who accepts the AI's readings, and whether evidence can narrow \"no idea\". They stay noted under Current picks and are not to be raised while choosing covers."
     }
   ],
   "gaps": [
     "Precise theory choices for every slot: only provisional placeholders so far (owner, 2026-12-21).",
-    "The matching table is from general knowledge, not a literature survey."
+    "Candidates A to P are from general knowledge, not a literature survey."
   ],
   "diagram": {
     "nodes": [
@@ -634,7 +788,7 @@
       ],
       [
         "ST",
-        "Store: seen, common sense,<br/>commitments, each with faith",
+        "Store: proven arguments, seen, common sense,<br/>commitments, each with faith",
         "store"
       ],
       [
@@ -722,6 +876,132 @@
         "10",
         ""
       ]
+    ]
+  },
+  "tests": [
+    {
+      "text": "Accuracy bench: hand-checked examples that measure how often the reading is right",
+      "jobs": [
+        "2",
+        "3",
+        "4"
+      ]
+    },
+    {
+      "text": "Order test: checks that the answer is the same in any order, and that not settling is reported",
+      "jobs": [
+        "8"
+      ]
+    }
+  ],
+  "picks": {
+    "note": "What currently fills the skeleton. Everything here is provisional, can be swapped, and is not part of the skeleton. Where a pick works differently from a job, the job is right.",
+    "theories": [
+      {
+        "job": "1",
+        "pick": "F"
+      },
+      {
+        "job": "2",
+        "pick": "X with I's patterns as its templates, carried out by a language model"
+      },
+      {
+        "job": "3",
+        "pick": "R (each statement forces the other), over one shared word list"
+      },
+      {
+        "job": "4",
+        "pick": "R, written by a language model"
+      },
+      {
+        "job": "5",
+        "pick": "X gives the lines, R proves each *forces* and *clash*; *lifts* is *forces* with a doubtful reason in it, *rival* is a clash with an unspoken reason"
+      },
+      {
+        "job": "6",
+        "pick": "Y: only items that take part in a proof count; U only suggests unlinked items"
+      },
+      {
+        "job": "7",
+        "pick": "Y"
+      },
+      {
+        "job": "8",
+        "pick": "Y"
+      },
+      {
+        "job": "9",
+        "pick": "Y"
+      },
+      {
+        "job": "10",
+        "pick": "Y: the smallest sets of items that prove or disprove the point; amounts raised or lowered: gap"
+      }
+    ],
+    "theory_shell": "All theories are defined inside type theory (owner, 2026-12-22).",
+    "mismatches": [
+      "Jobs 3 and 4: R can only tell that two statements mean the same once both are in exact form, so job 3 leans on job 4.",
+      "Jobs 5 and 7: in the pick only *forces* and *clash* are basic. A *lifts* line has no strength of its own; the doubt sits in one of its reasons.",
+      "Job 8: nothing travels in Y. It counts combinations, which gives one answer in any order.",
+      "Job 9: Y finds any group of items that cannot all hold, which may be more than two."
+    ],
+    "theory_open": [
+      "\"Ought\" sentences: R treats \"ought\" as just another word.",
+      "Job 10: no published cover found for how much each item raised or lowered a *range*. Fallback: remove the item and run again.",
+      "Job 6: a store item whose link was never written, and which search misses, is left out silently.",
+      "Every cover with exact statements: keeping one word list as the store grows. Published methods keep names consistent within one text; none was found for a growing store.",
+      "X: a language model has to guess the unspoken reasons. Published tests judged faithfulness to the text mostly with other models.",
+      "X's published automatic method fills in a general \"if these reasons, then this point\" for working back from effect to cause. With that, a rival (the street cleaner) no longer lowers faith. The version that names rivals is one of I's published patterns and must be the one used.",
+      "Y: single numbers can be counted with maintained software, but exact *ranges* need up to twice the runs for every item that has one. A published shortcut may fit (credal sentential decision diagrams, arXiv 2008.08524); not checked.",
+      "Nothing in the working pick has been tried on real text.",
+      "\"No idea\" is the whole range 0 to 1 (owner's decision card, 2026-12-21). Y can hold that in two ways, and both start at 0 to 1: as any number from 0 to 1, which stays at 0 to 1 whatever evidence arrives, or as no number at all, which evidence can narrow. Which one applies is open."
+    ],
+    "software": [
+      {
+        "for": "Part 1, way in for text",
+        "pick": "MarkItDown"
+      },
+      {
+        "for": "Part 2, AI joint",
+        "pick": "The user's own AI app, connected through MCP (an open standard for plugging tools into AI apps)"
+      },
+      {
+        "for": "Part 3, shared controls",
+        "pick": "Open. An MCP Apps panel scored best, but it opens only inside an AI app, so the user could not operate the machine without one. Next in line: a page of our own, Datasette or a marimo notebook"
+      },
+      {
+        "for": "Part 4, store",
+        "pick": "SQLite, with its built-in word search"
+      },
+      {
+        "for": "Part 5, rule-runner",
+        "pick": "Agda holds the rules; Z3 (logic, clashes, journey) and Ganak (faith) apply them quickly"
+      },
+      {
+        "for": "Accuracy bench",
+        "pick": "promptfoo, scored by fixed rules"
+      },
+      {
+        "for": "Order test",
+        "pick": "Hypothesis"
+      }
+    ],
+    "assumptions": [
+      "The engine runs on one person's own computer. SQLite and MarkItDown win only with this and the next two; without them SQLite ties with PostgreSQL, and MarkItDown with Docling and Apache Tika.",
+      "It should install on Windows without extra steps. Ganak has no ready-made Windows install and would need Linux inside Windows, or PySDD with more work on our side.",
+      "It is mostly written in one programming language and needs no server.",
+      "Agda already written in this project counts in Agda's favour. Without that, Agda ties with Lean and Rocq.",
+      "After the owner's rule (least for us to invent or build), ties are broken by orders Claude chose. Theories: half-done jobs, number of pieces, how little tried. Software: extra setup, number of tools, how little tried.",
+      "Z3 and Ganak came first with or without the assumptions above (script: project file `research/review-check.py`). The scores themselves are Claude's judgements from reading."
+    ],
+    "software_open": [
+      "Z3 can run out of time on statements with \"all\" and \"some\". A time-out must be reported, never read as \"not proven\".",
+      "Subscription: reading long texts and running the accuracy bench use up the plan's limits. How much has not been measured.",
+      "The AI company can change the model behind a subscription, so the accuracy bench has to be run again when it does.",
+      "Agda does not check the answers of Z3 or Ganak. On small maps Agda can work the answer out itself and compare; on large maps the two are trusted. Lean, the closest rival to Agda, has published checkers for both kinds of answer.",
+      "Word search misses an item that uses different words for the same thing.",
+      "In a scratch test Agda proved that the order of known facts never changes what is proved. The order of uncertain items is not proved.",
+      "Who accepts the AI's readings is undecided. \"The AI only proposes\" was Claude's wording, not the owner's."
     ]
   }
 }

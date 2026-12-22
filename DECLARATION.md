@@ -1,7 +1,7 @@
 # Declaration
 
 The owner's picture of the project on one screen. Detail lives in [SPEC.md](SPEC.md).
-*Generated from `spec/engine.json` (sha256 `c1d093cdb78d0e413c24e69c8733eca1704546614914107b2b7554fcf6425ab0`), as of 2026-12-22. Do not edit by hand: edit the JSON and run `python3 tools/spec/build.py`.*
+*Generated from `spec/engine.json` (sha256 `f29189cd4afe003bac76787f400f9b56ab46741a97584cad19b0186e22c5d1dc`), as of 2026-12-22. Do not edit by hand: edit the JSON and run `python3 tools/spec/build.py`.*
 
 ## Thesis
 
@@ -29,7 +29,7 @@ The engine, in the owner's words, "formalizes semantic content into proofs and r
 | Slot | A job with a fixed input and output. Any theory that takes in the same and gives out the same can fill it, and can be swapped later. |
 | Theory word | A word that belongs to one particular theory. It is flagged, and its assumptions enter only when that theory is matched to a job. |
 | Verdict | A **degree of faith** in the point, given as a range, such as "between 0.3 and 0.8"; not a yes or no. |
-| Store | What the engine already holds: things seen, general knowledge (common sense), and declared commitments. Items in it can be uncertain. |
+| Store | What the engine already holds: proven arguments, things seen, general knowledge (common sense), and declared commitments. Items in it can be uncertain. |
 | Commitment | Something someone openly declares they will go by (the Thesis's "normative"). Every starting faith traces back to one. |
 | Dot / line | A statement on the map / a relationship between two statements. |
 | Forces / lifts | If the first is true the second must be / the first makes the second more believable. |
@@ -47,11 +47,13 @@ The one diagram is in [SPEC.md](SPEC.md#diagram); GitHub draws it.
 
 ## Bounds
 
+- **Scope: choose covers for the skeleton, do not flesh it out.** A cover is an existing theory or tool that fills a slot. Research and compare covers; do not build the engine. Before each step ask: does this help choose a cover?
 - No grand theory of our own. Borrow established theories.
 - Jobs use only the owner's words or everyday words; theory words are flagged.
 - Nothing is chosen before the whole table is in view.
 - Nothing enters undeclared: starting faith comes from declared commitments.
 - Discussion and dev only. Regenerates freely.
+- Fill-in method: stay as unopinionated as possible, declare every opinionated structure in public, and keep things atomic, so that no two separate things are only instances of one another.
 
 ## Milestone 2
 
