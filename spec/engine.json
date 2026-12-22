@@ -81,6 +81,7 @@
     "**Choose all jobs at once (owner, 2026-12-22):** each choice changes which theories still fit the other jobs, so never fix one job and move on. When two full covers compete, the one with the least for us to invent wins.",
     "**Milestone 2 closed (owner, 2026-12-22):** all 10 jobs written; every job has a provisional placeholder filler (not a final choice); 13 machine parts listed. The next milestone is not set yet.",
     "**Single source:** `spec/engine.json` holds everything below; `tools/spec/build.py` generates this file and DECLARATION.md, and `--check` tells whether they are current.",
+    "**Must run on an AI subscription too (owner, 2026-12-22):** the engine is an add-on for the AI app a person already pays for, not an app of its own. Any new tool must work that way and by pay-per-use.",
     "**Next:** set by the owner. Working pick: X, R and Y, with seven software tools (see Machine parts), all provisional. Type theory does no job of its own in it; it stays only as an optional outer layer where assumptions are declared."
   ],
   "index": [
@@ -503,7 +504,7 @@
         "3",
         "4"
       ],
-      "tool": "A language model, with Pydantic AI holding it to a fixed form"
+      "tool": "An Agent Skill (a folder of instructions and small scripts), run by the user's own AI app"
     },
     {
       "id": 3,
@@ -514,7 +515,7 @@
         "3",
         "4"
       ],
-      "tool": "Inspect"
+      "tool": "skill-creator (promptfoo when AIs from other companies must be tested too)"
     },
     {
       "id": 4,
@@ -523,7 +524,7 @@
       "jobs": [
         "4"
       ],
-      "tool": "SQLite + sqlite-vec"
+      "tool": "SQLite"
     },
     {
       "id": 5,
@@ -542,7 +543,7 @@
       "jobs": [
         "5"
       ],
-      "tool": "SQLite + sqlite-vec"
+      "tool": "SQLite"
     },
     {
       "id": 7,
@@ -552,7 +553,7 @@
         "6",
         "7"
       ],
-      "tool": "SQLite + sqlite-vec"
+      "tool": "SQLite"
     },
     {
       "id": 8,
@@ -561,7 +562,7 @@
       "jobs": [
         "6"
       ],
-      "tool": "SQLite + sqlite-vec"
+      "tool": "SQLite's built-in word search, with the AI app trying several wordings"
     },
     {
       "id": 9,
@@ -570,7 +571,7 @@
       "jobs": [
         "7"
       ],
-      "tool": "SQLite + sqlite-vec"
+      "tool": "SQLite"
     },
     {
       "id": 10,
@@ -579,7 +580,7 @@
       "jobs": [
         "8"
       ],
-      "tool": "Ganak (PySDD where Windows without Linux is a must)"
+      "tool": "Ganak (PySDD when run straight on Windows, outside a Linux box)"
     },
     {
       "id": 11,
@@ -791,7 +792,17 @@
     {
       "date": "2026-12-22",
       "by": "Claude, inferred",
-      "text": "Software for the 13 machine parts, chosen together with the least for us to build first: seven tools, listed per part. All are open source and had a release in 2026. Ours to write: the reading instructions, the store's tables, and the small step that feeds the counter and handles ranges. In 300 random toy maps Ganak and Z3 each gave the same faith as Y's definition. Tables and script: project file `research/engineering-cover.py`. Open to the owner's override. **Provisional placeholder:** still open to change."
+      "text": "Software for the 13 machine parts, chosen together with the least for us to build first: seven tools, listed per part. All are open source and had a release in 2026. Ours to write: the reading instructions, the store's tables, and the small step that feeds the counter and handles ranges. In 300 random toy maps Ganak and Z3 each gave the same faith as Y's definition. Tables and script: project file `research/engineering-cover.py`. Open to the owner's override. **Provisional placeholder:** still open to change. Parts 2, 3, 8 and the store's add-on were re-chosen later the same day; see the last entry."
+    },
+    {
+      "date": "2026-12-22",
+      "by": "owner",
+      "text": "The engine must be able to work as an AI workflow on an AI subscription too. Read as: inside an AI app paid for by a monthly plan, as well as by paying per use."
+    },
+    {
+      "date": "2026-12-22",
+      "by": "Claude, inferred",
+      "text": "Software re-chosen with that rule in, all parts at once. The engine becomes an Agent Skill, an open format for a folder of instructions and scripts that Claude, ChatGPT's desktop app and Codex can run. Out: Pydantic AI and Inspect (both call a model through a pay-per-use key) and sqlite-vec (search by meaning needs a second model that subscriptions do not include). Stay: MarkItDown, SQLite, Z3, Ganak, Hypothesis. In: skill-creator for the accuracy bench. The theories do not change. For pay-per-use, the same folder runs in Claude Code or Codex with a key. Ours to write is the same three things. Of 12,096 full combinations 432 meet the rule. Script and output: project file `research/engineering-cover-2.py`. Open to the owner's override. **Provisional placeholder:** still open to change."
     }
   ],
   "gaps": [
@@ -806,8 +817,14 @@
     "X's published automatic method fills in a general \"if these reasons, then this point\" for working back from effect to cause. With that, a rival (the street cleaner) no longer lowers faith. The version that names rivals is one of I's published patterns and must be the one used.",
     "Y: single numbers can be counted with maintained software, but exact *ranges* need up to twice the runs for every item that has one. A published shortcut may fit (credal sentential decision diagrams, arXiv 2008.08524); not checked.",
     "Nothing in the working pick has been tried on real text.",
-    "Ganak has no ready-made Windows install: use Linux inside Windows, or PySDD with more work on our side.",
-    "Z3 can run out of time on statements with \"all\" and \"some\". A time-out must be reported, never read as \"not proven\"."
+    "Ganak has no ready-made Windows install. It installs in a Linux box, which Claude's chat and Cowork apps provide. Codex runs straight on Windows unless switched to Linux; there, use PySDD with more work on our side.",
+    "Z3 can run out of time on statements with \"all\" and \"some\". A time-out must be reported, never read as \"not proven\".",
+    "Subscription: reading long texts and running the accuracy bench use up the plan's limits. How much has not been measured.",
+    "Subscription: an app of our own may not borrow a user's Claude login (Anthropic's terms), so the engine has to stay an add-on that each user runs in their own AI app.",
+    "The AI app runs the steps, so it could skip one or misquote a result. The answer has to be read from what Z3 and Ganak wrote, not from what the AI says they wrote.",
+    "The AI company can change the model behind a subscription, so the accuracy bench has to be run again when it does.",
+    "Job 6: word search misses an item that uses different words for the same thing, unless the AI app tries those words.",
+    "The store is one file in a folder on the user's computer. How a chat on the web or a phone would keep it from one chat to the next has not been checked."
   ],
   "diagram": {
     "nodes": [

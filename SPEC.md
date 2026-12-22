@@ -1,7 +1,7 @@
 # Spec
 
 Claude's detailed record. The owner reads [DECLARATION.md](DECLARATION.md) instead.
-*Generated from `spec/engine.json` (sha256 `060f6d5c6bc2a8a226fbef8e94cfe7284d93256e4835cbd935aefd7427167cb7`), as of 2026-12-22. Do not edit by hand: edit the JSON and run `python3 tools/spec/build.py`.*
+*Generated from `spec/engine.json` (sha256 `c9b4363e368f0576baf9f87a673e6499e963a9a98680e174c9ab9b1b8c1d29e4`), as of 2026-12-22. Do not edit by hand: edit the JSON and run `python3 tools/spec/build.py`.*
 
 ## Briefing
 
@@ -14,6 +14,7 @@ Milestone 2: The full job list, plus a table of which existing theories cover wh
 - **Choose all jobs at once (owner, 2026-12-22):** each choice changes which theories still fit the other jobs, so never fix one job and move on. When two full covers compete, the one with the least for us to invent wins.
 - **Milestone 2 closed (owner, 2026-12-22):** all 10 jobs written; every job has a provisional placeholder filler (not a final choice); 13 machine parts listed. The next milestone is not set yet.
 - **Single source:** `spec/engine.json` holds everything below; `tools/spec/build.py` generates this file and DECLARATION.md, and `--check` tells whether they are current.
+- **Must run on an AI subscription too (owner, 2026-12-22):** the engine is an add-on for the AI app a person already pays for, not an app of its own. Any new tool must work that way and by pay-per-use.
 - **Next:** set by the owner. Working pick: X, R and Y, with seven software tools (see Machine parts), all provisional. Type theory does no job of its own in it; it stays only as an optional outer layer where assumptions are declared.
 
 ## Index
@@ -120,15 +121,15 @@ A to P: round 1, 2026-12-21, from general knowledge. Q to W: added 2026-12-22 fr
 | # | Side | Part | Jobs | Software (provisional) |
 |---|---|---|---|---|
 | 1 | words | Text and file readers | 1 | MarkItDown (Docling if layouts get complex) |
-| 2 | words | A program that applies the chosen rulebook for jobs 2 to 4: a parser (L, M, N) or a trained model (J, K, O; X in the working pick) | 2, 3, 4 | A language model, with Pydantic AI holding it to a fixed form |
-| 3 | words | An accuracy bench: hand-checked examples that measure how often the reading is right | 2, 3, 4 | Inspect |
-| 4 | words | A rewrite log | 4 | SQLite + sqlite-vec |
+| 2 | words | A program that applies the chosen rulebook for jobs 2 to 4: a parser (L, M, N) or a trained model (J, K, O; X in the working pick) | 2, 3, 4 | An Agent Skill (a folder of instructions and small scripts), run by the user's own AI app |
+| 3 | words | An accuracy bench: hand-checked examples that measure how often the reading is right | 2, 3, 4 | skill-creator (promptfoo when AIs from other companies must be tested too) |
+| 4 | words | A rewrite log | 4 | SQLite |
 | 5 | words | A checker for exact forms and *forces* lines (E; e.g. a proof checker) | 4, 5 | Z3 |
-| 6 | map | A map store: dots, lines, line kinds | 5 | SQLite + sqlite-vec |
-| 7 | map | The knowledge store: things seen, general knowledge, commitments, each with its faith | 6, 7 | SQLite + sqlite-vec |
-| 8 | map | A finder that pulls relevant store items for a map | 6 | SQLite + sqlite-vec |
-| 9 | map | A commitment register: each declared starting faith and who declared it; flags dots with none | 7 | SQLite + sqlite-vec |
-| 10 | map | A travel solver for the chosen theory: a counting program (Y), exact inference (A), an argument-map solver (B) or a reason tracker (D) | 8 | Ganak (PySDD where Windows without Linux is a must) |
+| 6 | map | A map store: dots, lines, line kinds | 5 | SQLite |
+| 7 | map | The knowledge store: things seen, general knowledge, commitments, each with its faith | 6, 7 | SQLite |
+| 8 | map | A finder that pulls relevant store items for a map | 6 | SQLite's built-in word search, with the AI app trying several wordings |
+| 9 | map | A commitment register: each declared starting faith and who declared it; flags dots with none | 7 | SQLite |
+| 10 | map | A travel solver for the chosen theory: a counting program (Y), exact inference (A), an argument-map solver (B) or a reason tracker (D) | 8 | Ganak (PySDD when run straight on Windows, outside a Linux box) |
 | 11 | map | An order test: walks the map in different orders, checks the answers agree, reports when it does not settle | 8 | Hypothesis |
 | 12 | map | A clash reporter for indisputable items | 9 | Z3 |
 | 13 | map | A journey trace | 10 | Z3 |
@@ -172,7 +173,9 @@ A to P: round 1, 2026-12-21, from general knowledge. Q to W: added 2026-12-22 fr
 - By that rule the working pick is X for reading, R for exact statements and Y for faith. It replaces Q, R and S. It came first out of 350 combinations scored on: things to invent, half-done jobs, number of pieces, how little it has been tried. The scores are judgements from reading. With 1 in 10 changed at random it still came first 57% of the time. The method and tables are in the project file `research/joint-cover.py`. Open to the owner's override. **Provisional placeholder:** still open to change. (Claude, inferred, 2026-12-22)
 - Assumptions of the working pick, all borrowed: the five listed under Y, the one under X, and R's true-or-false. "No idea" is an item with no number, which can learn from evidence; the owner's earlier reading, any number from 0 to 1, stays available item by item but never learns. Finiteness for R and no "because not", which were ours, are no longer needed. (Claude, inferred, 2026-12-22)
 - Theory is settled enough to choose the engineering the same way, all parts at once, because the two go hand in hand. (owner, 2026-12-22)
-- Software for the 13 machine parts, chosen together with the least for us to build first: seven tools, listed per part. All are open source and had a release in 2026. Ours to write: the reading instructions, the store's tables, and the small step that feeds the counter and handles ranges. In 300 random toy maps Ganak and Z3 each gave the same faith as Y's definition. Tables and script: project file `research/engineering-cover.py`. Open to the owner's override. **Provisional placeholder:** still open to change. (Claude, inferred, 2026-12-22)
+- Software for the 13 machine parts, chosen together with the least for us to build first: seven tools, listed per part. All are open source and had a release in 2026. Ours to write: the reading instructions, the store's tables, and the small step that feeds the counter and handles ranges. In 300 random toy maps Ganak and Z3 each gave the same faith as Y's definition. Tables and script: project file `research/engineering-cover.py`. Open to the owner's override. **Provisional placeholder:** still open to change. Parts 2, 3, 8 and the store's add-on were re-chosen later the same day; see the last entry. (Claude, inferred, 2026-12-22)
+- The engine must be able to work as an AI workflow on an AI subscription too. Read as: inside an AI app paid for by a monthly plan, as well as by paying per use. (owner, 2026-12-22)
+- Software re-chosen with that rule in, all parts at once. The engine becomes an Agent Skill, an open format for a folder of instructions and scripts that Claude, ChatGPT's desktop app and Codex can run. Out: Pydantic AI and Inspect (both call a model through a pay-per-use key) and sqlite-vec (search by meaning needs a second model that subscriptions do not include). Stay: MarkItDown, SQLite, Z3, Ganak, Hypothesis. In: skill-creator for the accuracy bench. The theories do not change. For pay-per-use, the same folder runs in Claude Code or Codex with a key. Ours to write is the same three things. Of 12,096 full combinations 432 meet the rule. Script and output: project file `research/engineering-cover-2.py`. Open to the owner's override. **Provisional placeholder:** still open to change. (Claude, inferred, 2026-12-22)
 
 ## Declared gaps
 
@@ -187,5 +190,11 @@ A to P: round 1, 2026-12-21, from general knowledge. Q to W: added 2026-12-22 fr
 - X's published automatic method fills in a general "if these reasons, then this point" for working back from effect to cause. With that, a rival (the street cleaner) no longer lowers faith. The version that names rivals is one of I's published patterns and must be the one used.
 - Y: single numbers can be counted with maintained software, but exact *ranges* need up to twice the runs for every item that has one. A published shortcut may fit (credal sentential decision diagrams, arXiv 2008.08524); not checked.
 - Nothing in the working pick has been tried on real text.
-- Ganak has no ready-made Windows install: use Linux inside Windows, or PySDD with more work on our side.
+- Ganak has no ready-made Windows install. It installs in a Linux box, which Claude's chat and Cowork apps provide. Codex runs straight on Windows unless switched to Linux; there, use PySDD with more work on our side.
 - Z3 can run out of time on statements with "all" and "some". A time-out must be reported, never read as "not proven".
+- Subscription: reading long texts and running the accuracy bench use up the plan's limits. How much has not been measured.
+- Subscription: an app of our own may not borrow a user's Claude login (Anthropic's terms), so the engine has to stay an add-on that each user runs in their own AI app.
+- The AI app runs the steps, so it could skip one or misquote a result. The answer has to be read from what Z3 and Ganak wrote, not from what the AI says they wrote.
+- The AI company can change the model behind a subscription, so the accuracy bench has to be run again when it does.
+- Job 6: word search misses an item that uses different words for the same thing, unless the AI app tries those words.
+- The store is one file in a folder on the user's computer. How a chat on the web or a phone would keep it from one chat to the next has not been checked.
