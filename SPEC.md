@@ -1,7 +1,7 @@
 # Spec
 
 Claude's detailed record. The owner reads [DECLARATION.md](DECLARATION.md) instead.
-*Generated from `spec/engine.json` (sha256 `cca40a261b013d1e6b4a5c86026979c2c93bef048e47c3f8e70e559bc27b8c56`), as of 2026-12-22. Do not edit by hand: edit the JSON and run `python3 tools/spec/build.py`.*
+*Generated from `spec/engine.json` (sha256 `5c34bbcc1b86fcefec7d73877647c27d9b21bf5fc1b336749b0671ab39f23d0d`), as of 2026-12-22. Do not edit by hand: edit the JSON and run `python3 tools/spec/build.py`.*
 
 ## Briefing
 
@@ -13,7 +13,7 @@ Milestone 2: The full job list, plus a table of which existing theories cover wh
 - **Method:** jobs come from walking tiny examples by hand, in the owner's or everyday words. Theory words are flagged. Choosing happens only with the whole table in view.
 - **Fill-in method (owner, 2026-12-22):** unopinionated, opinions declared, atomic, with type theory as the outer namespace that the other theories are defined inside. `core/` tried it on an earlier set (first-order logic and weighted rules) that has since been replaced.
 - **Choose all jobs at once (owner, 2026-12-22):** each choice changes which theories still fit the other jobs, so never fix one job and move on. When two full covers compete, the one with the least for us to invent wins.
-- **Milestone 2 closed (owner, 2026-12-22):** all 10 jobs written; every job has a provisional placeholder filler (not a final choice); 13 machine parts listed. The next milestone is not set yet.
+- **Milestone 2 closed (owner, 2026-12-22):** all 10 jobs written; every job has a provisional placeholder filler (not a final choice); 13 machine parts listed. Part 14, the shared controls, was added later the same day. The next milestone is not set yet.
 - **Single source:** `spec/engine.json` holds everything below; `tools/spec/build.py` generates this file and DECLARATION.md, and `--check` tells whether they are current.
 - **Next:** set by the owner. Working pick: X, R and Y, defined inside type theory (Agda), with the software listed under Machine parts, all provisional.
 
@@ -133,6 +133,7 @@ A to P: round 1, 2026-12-21, from general knowledge. Q to W: added 2026-12-22 fr
 | 11 | map | An order test: walks the map in different orders, checks the answers agree, reports when it does not settle | 8 | Agda for a proof about the theory (partly tried, see gaps); Hypothesis to test the running program |
 | 12 | map | A clash reporter for indisputable items | 9 | Z3 |
 | 13 | map | A journey trace | 10 | Z3 |
+| 14 | both | The controls that the user and the AI share: both see the map and change it through the same fixed operations | 1, 2, 3, 4, 5, 6, 7, 8, 9, 10 | An MCP Apps panel (a page the engine shows inside the AI app) |
 
 ## Examples walked
 
@@ -180,6 +181,8 @@ A to P: round 1, 2026-12-21, from general knowledge. Q to W: added 2026-12-22 fr
 - The engine is a machine that the user and an AI operate together. AI, by subscription or not, serves only the parts that cannot work by fixed rules. It is a flexible joint, never a replacement for the engine. (owner, 2026-12-22)
 - Software chosen again under those rules, all parts at once: MCP for the joint, Agda for the rules, and MarkItDown, SQLite, Z3, Ganak, Hypothesis and promptfoo. AI does one of the 13 parts, part 2 (jobs 2 to 4), and only proposes. Agda returns because the owner's method defines the theories inside type theory. Ours to write: the reading instructions, the connection to the AI app, the store's tables, the theories' rules in Agda, and the step that feeds the counter. Of 30,720 combinations 1,728 cover every part within the rules. With 1 in 10 judgements changed at random Agda stayed in the best set 92% of the time. Script and output: project file `research/engineering-cover-3.py`. Open to the owner's override. **Provisional placeholder:** still open to change. (Claude, inferred, 2026-12-22)
 - Fit test: the outer form in `core/Core.agda` takes Y unchanged, on statements without "all" and "some". Agda computed the wet-road example (70 to 90%, then no support after the street cleaner) and proved, for every such map, that the order of known facts never changes what is proved. Scratch file `research/agda-fit-test.agda`; `core/` itself was not touched. (Claude, inferred, 2026-12-22)
+- Add the controls that the user and the AI share as machine part 14. (owner, 2026-12-22)
+- All 14 parts chosen again together. An MCP Apps panel fills part 14 and no other choice changed. It wins because it uses the connection that part 2 already needs, so only the page itself is ours to write. Next best: the same page served on its own, Datasette, a marimo notebook, or Argdown files, each with one more thing to write. Of 184,320 combinations 6,912 cover every part within the rules. With 1 in 10 judgements changed at random the panel stayed in the best set 85% of the time. Script and output: project file `research/engineering-cover-4.py`. Open to the owner's override. **Provisional placeholder:** still open to change. (Claude, inferred, 2026-12-22)
 
 ## Declared gaps
 
@@ -199,6 +202,7 @@ A to P: round 1, 2026-12-21, from general knowledge. Q to W: added 2026-12-22 fr
 - The AI company can change the model behind a subscription, so the accuracy bench has to be run again when it does.
 - Ganak has no ready-made Windows install. The engine runs on the user's own computer, so on Windows it needs Linux inside Windows, or PySDD with more work on our side.
 - Agda does not check the answers of Z3 or Ganak. On small maps Agda can work the answer out itself and compare; on large maps the two are trusted. Lean, the closest rival to Agda, has published checkers for both kinds of answer, but the rules already written in Agda would have to be redone.
-- The 13 machine parts have no entry for the controls that the user and the AI share. The owner's description of the engine calls for one. MCP Apps, a panel shown inside the AI app, is a candidate; it is confirmed for Claude and not for ChatGPT.
+- Part 14: the panel opens only inside an AI app. Working the engine by hand with no AI app open would need the same page served on its own, which is one more thing to write.
+- Part 14: the standard's own guide shows panels from a server on the user's computer in Claude Desktop. ChatGPT supports panels too, but an open report (August to October 2026) says they fail in its desktop app, and ChatGPT on the web cannot reach a server on the user's computer. Nothing was tried by us.
 - Job 6: word search misses an item that uses different words for the same thing. The AI or the user can propose the missing link.
 - The proof that order never matters covers known facts. For the order of uncertain items it is not written yet.
