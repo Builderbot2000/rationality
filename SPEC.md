@@ -1,7 +1,7 @@
 # Spec
 
 Claude's detailed record. The owner reads [DECLARATION.md](DECLARATION.md) instead.
-*Generated from `spec/engine.json` (sha256 `769bb7df59652b511c80013c6f690250cf675c0e35e266d262f0f92a67312b4a`), as of 2026-12-22. Do not edit by hand: edit the JSON and run `python3 tools/spec/build.py`.*
+*Generated from `spec/engine.json` (sha256 `5d9ac9dede3b196e458d31dbe7623ef9b0e784ca5ce09d32426ce9577a843b59`), as of 2026-12-22. Do not edit by hand: edit the JSON and run `python3 tools/spec/build.py`.*
 
 ## Briefing
 
@@ -10,10 +10,11 @@ Milestone 2: The full job list, plus a table of which existing theories cover wh
 - **READ FIRST, scope (owner, 2026-12-22):** we are choosing covers for the skeleton, not fleshing it out. Do not extend `core/`; it is a fit test only.
 - **Direction (owner, 2026-12-21):** list every job the engine must do, fill each job with an established theory, and list the machine parts those theories need. No grand theory of our own.
 - **Method:** jobs come from walking tiny examples by hand, in the owner's or everyday words. Theory words are flagged. Choosing happens only with the whole table in view.
-- **Fill-in method (owner, 2026-12-22):** unopinionated, opinions declared, atomic. `core/` is the first use of it: type theory outside, first-order logic and weighted rules inside.
+- **Fill-in method (owner, 2026-12-22):** unopinionated, opinions declared, atomic. `core/` tried it on an earlier set (first-order logic and weighted rules inside type theory) that has since been replaced.
+- **Choose all jobs at once (owner, 2026-12-22):** each choice changes which theories still fit the other jobs, so never fix one job and move on. When two full covers compete, the one with the least for us to invent wins.
 - **Milestone 2 closed (owner, 2026-12-22):** all 10 jobs written; every job has a provisional placeholder filler (not a final choice); 13 machine parts listed. The next milestone is not set yet.
 - **Single source:** `spec/engine.json` holds everything below; `tools/spec/build.py` generates this file and DECLARATION.md, and `--check` tells whether they are current.
-- **Next:** set by the owner. Working design: Q, R and S inside type theory, provisional.
+- **Next:** set by the owner. Working pick: X, R and Y, provisional. Type theory does no job of its own in it; it stays only as an optional outer layer where assumptions are declared.
 
 ## Index
 
@@ -71,19 +72,19 @@ Each job is a slot with a fixed input and output. A filler may be swapped as lon
 | Job | Takes in | Gives out | Round-1 candidates | Placeholder (provisional) |
 |---|---|---|---|---|
 | 1 Take in | Text or a file | Plain text | F | F |
-| 2 Point and reasons | Plain text | Statements, each marked as a point or a reason, and which reasons back which point | G, H, I, J, Q | Q, applied by a language model |
-| 3 Same meaning | Statements | Groups of statements that mean the same thing | K, L, O, R | R (each statement forces the other), over one shared word list |
-| 4 Exact forms + rewrite log | Statements and groups | One exact form per group, plus the rewrite log | L, M, N, O, E, R | R, written by a language model |
-| 5 Draw the map | Exact forms and the reason links | Dots and lines; a line *forces* only when the checker (machine part 5) proves it, otherwise it *lifts* | A, B, E, P, R, S | R proves *forces* and *clash*; S for every other line |
-| 6 Add relevant store items | The map and the store | The map plus relevant store items as dots, with their faith, and *rival* and *clash* lines | A, B, C, P, S, T, U | T over S's rules; U only suggests unlinked items |
-| 7 Starting faith from commitments | The map, the store and the commitment register | A starting faith on each dot and a strength on each *lifts* line, or a flag where neither the store nor a commitment gives one | A, C, P, S | S |
-| 8 Faith travels until settled | The map with starting faiths | A settled faith on each dot, the same in any walking order; or "does not settle" / "several answers" | A, B, D, P, S | S |
-| 9 Indisputable clash? | The map | Stop, and the two clashing items | A, B, D, P, S | S |
-| 10 Degree of faith + journey | The settled map | Degree of faith in the point, and the journey: what raised it, what lowered it, which commitments it rests on | B, D, S, V, W | V over S's rules, for the degree's sources; amounts raised or lowered: gap |
+| 2 Point and reasons | Plain text | Statements, each marked as a point or a reason, and which reasons back which point | G, H, I, J, Q, X, Z | X with I's patterns as its templates, carried out by a language model |
+| 3 Same meaning | Statements | Groups of statements that mean the same thing | K, L, O, R, Z | R (each statement forces the other), over one shared word list |
+| 4 Exact forms + rewrite log | Statements and groups | One exact form per group, plus the rewrite log | L, M, N, O, E, R, Z | R, written by a language model |
+| 5 Draw the map | Exact forms and the reason links | Dots and lines; a line *forces* only when the checker (machine part 5) proves it, otherwise it *lifts* | A, B, E, P, R, S, Y, X | X gives the lines, R proves each *forces* and *clash*; *lifts* is *forces* with a doubtful reason in it, *rival* is a clash with an unspoken reason |
+| 6 Add relevant store items | The map and the store | The map plus relevant store items as dots, with their faith, and *rival* and *clash* lines | A, B, C, P, S, T, U, Y | Y: only items that take part in a proof count; U only suggests unlinked items |
+| 7 Starting faith from commitments | The map, the store and the commitment register | A starting faith on each dot and a strength on each *lifts* line, or a flag where neither the store nor a commitment gives one | A, C, P, S, Y | Y |
+| 8 Faith travels until settled | The map with starting faiths | A settled faith on each dot, the same in any walking order; or "does not settle" / "several answers" | A, B, D, P, S, Y | Y |
+| 9 Indisputable clash? | The map | Stop, and the two clashing items | A, B, D, P, S, Y | Y |
+| 10 Degree of faith + journey | The settled map | Degree of faith in the point, and the journey: what raised it, what lowered it, which commitments it rests on | B, D, S, V, W, Y | Y: the smallest sets of items that prove or disprove the point; amounts raised or lowered: gap |
 
 ## Matching table
 
-A to P: round 1, 2026-12-21, from general knowledge. Q to W: added 2026-12-22 from published sources; `core/` tries R and S inside type theory. Q, R and S are the working design since 2026-12-22, still provisional. Theory names are theory words, flagged. "Assumes" is the baggage a candidate brings.
+A to P: round 1, 2026-12-21, from general knowledge. Q to W: added 2026-12-22 from published sources; `core/` tries R and S inside type theory. X to Z: added 2026-12-22 from published sources when all jobs were chosen together. X, R and Y are the working pick since 2026-12-22, still provisional. Theory names are theory words, flagged. "Assumes" is the baggage a candidate brings.
 
 | Id | Candidate | Covers | Assumes | Needs from outside |
 |---|---|---|---|---|
@@ -110,13 +111,16 @@ A to P: round 1, 2026-12-21, from general knowledge. Q to W: added 2026-12-22 fr
 | U | Search by meaning (premise retrieval) | 6, only to suggest store items whose link is not yet written | Statistical, can miss items without saying so | A trained model; an accuracy bench |
 | V | Provenance (provenance semirings) | 10: one record of which items were used and how they combined; the journey is read off it | No standard treatment of "because not" | S; a printer for "because" trees |
 | W | Support graphs for probability networks | 10: how strongly each item raised or lowered the point | Single numbers, yes/no statements, a map without circles | Extending to ranges (no published cover found) |
+| X | Argument reconstruction (premise-and-conclusion analysis; theory of dialectical structures) | 2 (reasons, point, and the unspoken reasons), and the lines of 5: an argument *clashes* with another when its point contradicts one of the other's reasons | Every argument can be rewritten so that its reasons force its point (disputed among philosophers) | A language model to do the rewriting; I's patterns as templates, so that working back from an effect to a cause carries the reason "no other explanation is as good"; R to check that the reasons force the point |
+| Y | Probabilistic argumentation (assumption-based reasoning; Haenni, Kohlas, Lehmann) | 5 to 10. R alone, ordinary probability (A) and ranges of probabilities (P) are special settings of it; it is also closely tied to C and D | Each uncertain item either holds or fails; finitely many uncertain items; items unrelated unless linked (a default); combinations that contradict what is known are thrown out; faith is the chance that what is held *proves* the point, not that it is true | Reasons that truly prove things (X or R); a range for each uncertain item, or none ("no idea"); a program for the counting (no maintained one found) |
+| Z | Type theory with records (enthymemes and topoi) | 2, 3 and 4 together | Meaning is a typed record of a situation | Y or another theory for faith; no software found |
 
 ## Machine parts
 
 | # | Side | Part | Jobs |
 |---|---|---|---|
 | 1 | words | Text and file readers | 1 |
-| 2 | words | A program that applies the chosen rulebook for jobs 2 to 4: a parser (L, M, N) or a trained model (J, K, O) | 2, 3, 4 |
+| 2 | words | A program that applies the chosen rulebook for jobs 2 to 4: a parser (L, M, N) or a trained model (J, K, O; X in the working pick) | 2, 3, 4 |
 | 3 | words | An accuracy bench: hand-checked examples that measure how often the reading is right | 2, 3, 4 |
 | 4 | words | A rewrite log | 4 |
 | 5 | words | A checker for exact forms and *forces* lines (E; e.g. a proof checker) | 4, 5 |
@@ -124,7 +128,7 @@ A to P: round 1, 2026-12-21, from general knowledge. Q to W: added 2026-12-22 fr
 | 7 | map | The knowledge store: things seen, general knowledge, commitments, each with its faith | 6, 7 |
 | 8 | map | A finder that pulls relevant store items for a map | 6 |
 | 9 | map | A commitment register: each declared starting faith and who declared it; flags dots with none | 7 |
-| 10 | map | A travel solver for the chosen theory: exact inference (A), an argument-map solver (B) or a reason tracker (D) | 8 |
+| 10 | map | A travel solver for the chosen theory: a counting program (Y), exact inference (A), an argument-map solver (B) or a reason tracker (D) | 8 |
 | 11 | map | An order test: walks the map in different orders, checks the answers agree, reports when it does not settle | 8 |
 | 12 | map | A clash reporter for indisputable items | 9 |
 | 13 | map | A journey trace | 10 |
@@ -163,12 +167,21 @@ A to P: round 1, 2026-12-21, from general knowledge. Q to W: added 2026-12-22 fr
 - Q, R and S, defined inside type theory (`core/`), are the new working design, and its six declared opinions are accepted: two values, finite worlds, nothing from nothing, no "because not", independence, and learning by discarding worlds. They replace the earlier placeholders (I, L, P, D). **Provisional placeholder:** still open to change. (owner, 2026-12-22)
 - Keep to scope: this work chooses covers for the skeleton and does not flesh it out. (owner, 2026-12-22)
 - Where the six opinions come from. Borrowed with the covers: two values (R), nothing from nothing (S), independence (S), learning by discarding worlds (ordinary probability); finiteness is borrowed for S. Ours: finiteness for R, and no "because not" (S allows it; keeping it out is what lets T and V apply cleanly, but then job 8b can report only a wide range or "impossible", never several separate answers). (Claude, inferred, 2026-12-22)
+- The jobs must be chosen together, as a set cover problem, because each choice changes what is available for the others. (owner, 2026-12-22)
+- When two full covers compete, the least for us to invent counts first (decision card). (owner, 2026-12-22)
+- By that rule the working pick is X for reading, R for exact statements and Y for faith. It replaces Q, R and S. It came first out of 350 combinations scored on: things to invent, half-done jobs, number of pieces, how little it has been tried. The scores are judgements from reading. With 1 in 10 changed at random it still came first 53% of the time. The method and tables are in the project file `research/joint-cover.py`. Open to the owner's override. **Provisional placeholder:** still open to change. (Claude, inferred, 2026-12-22)
+- Assumptions of the working pick, all borrowed: the five listed under Y, the one under X, and R's true-or-false. "No idea" is an item with no number, which can learn from evidence; the owner's earlier reading, any number from 0 to 1, stays available item by item but never learns. Finiteness for R and no "because not", which were ours, are no longer needed. (Claude, inferred, 2026-12-22)
 
 ## Declared gaps
 
 - Precise theory choices for every slot: only provisional placeholders so far (owner, 2026-12-21).
 - Candidates A to P are from general knowledge, not a literature survey.
 - "Ought" sentences: R treats "ought" as just another word.
-- `core/` covers jobs 5, 7, 8 and 9, and the degree of faith in 10, on one toy map. It does not read words, find store items or print the journey, and nothing yet checks that every clash between statements was drawn as a rule.
+- `core/` is a fit test of the replaced set (R and S) on one toy map. It does not test the working pick.
 - Job 10: no published cover found for how much each item raised or lowered a *range*. Fallback: remove the item and run again.
 - Job 6: a store item whose link was never written, and which search misses, is left out silently.
+- Every cover with exact statements: keeping one word list as the store grows. Published methods keep names consistent within one text; none was found for a growing store.
+- X: a language model has to guess the unspoken reasons. Published tests judged faithfulness to the text mostly with other models.
+- X's published automatic method fills in a general "if these reasons, then this point" for working back from effect to cause. With that, a rival (the street cleaner) no longer lowers faith. The version that names rivals is one of I's published patterns and must be the one used.
+- Y: no maintained software found, and the work doubles with each uncertain item.
+- Nothing in the working pick has been tried on real text.
