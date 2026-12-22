@@ -1,7 +1,7 @@
 # Spec
 
 Claude's detailed record. The owner reads [DECLARATION.md](DECLARATION.md) instead.
-*Generated from `spec/engine.json` (sha256 `f96f032854251f1096883ce89c3182eaa8bd20310cc099f1294c45d41258c380`), as of 2026-12-22. Do not edit by hand: edit the JSON and run `python3 tools/spec/build.py`.*
+*Generated from `spec/engine.json` (sha256 `f29189cd4afe003bac76787f400f9b56ab46741a97584cad19b0186e22c5d1dc`), as of 2026-12-22. Do not edit by hand: edit the JSON and run `python3 tools/spec/build.py`.*
 
 ## Briefing
 
@@ -200,6 +200,7 @@ Open points:
 - Agda does not check the answers of Z3 or Ganak. On small maps Agda can work the answer out itself and compare; on large maps the two are trusted. Lean, the closest rival to Agda, has published checkers for both kinds of answer.
 - Word search misses an item that uses different words for the same thing.
 - In a scratch test Agda proved that the order of known facts never changes what is proved. The order of uncertain items is not proved.
+- Who accepts the AI's readings is undecided. "The AI only proposes" was Claude's wording, not the owner's.
 
 ## Examples walked
 
@@ -252,9 +253,9 @@ Open points:
 - The 10 jobs stay as agreed. Where a theory pick works differently from a job, the pick is at fault, not the job. (owner, 2026-12-22)
 - Trim to what was actually decided: machine parts cut to 5, with two tests kept apart; theory and software picks in their own list with Claude's assumptions beside them; trial Agda code removed; "no idea" is again the whole range 0 to 1; who accepts the AI's readings is undecided; the store also holds proven arguments. Entries above that speak of 13 or 14 parts use the old numbering. (owner, 2026-12-22)
 - The MCP Apps panel no longer fills the shared controls, because the user could not operate the machine without an AI app open. That pick is open again. (Claude, inferred, 2026-12-22)
+- Three open points are engineering details outside the present scope: what fills the shared controls, who accepts the AI's readings, and whether evidence can narrow "no idea". They stay noted under Current picks and are not to be raised while choosing covers. (owner, 2026-12-22)
 
 ## Declared gaps
 
 - Precise theory choices for every slot: only provisional placeholders so far (owner, 2026-12-21).
 - Candidates A to P are from general knowledge, not a literature survey.
-- Who accepts the AI's readings is undecided. "The AI only proposes" was Claude's wording, not the owner's.

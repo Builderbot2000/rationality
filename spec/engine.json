@@ -768,12 +768,16 @@
       "date": "2026-12-22",
       "by": "Claude, inferred",
       "text": "The MCP Apps panel no longer fills the shared controls, because the user could not operate the machine without an AI app open. That pick is open again."
+    },
+    {
+      "date": "2026-12-22",
+      "by": "owner",
+      "text": "Three open points are engineering details outside the present scope: what fills the shared controls, who accepts the AI's readings, and whether evidence can narrow \"no idea\". They stay noted under Current picks and are not to be raised while choosing covers."
     }
   ],
   "gaps": [
     "Precise theory choices for every slot: only provisional placeholders so far (owner, 2026-12-21).",
-    "Candidates A to P are from general knowledge, not a literature survey.",
-    "Who accepts the AI's readings is undecided. \"The AI only proposes\" was Claude's wording, not the owner's."
+    "Candidates A to P are from general knowledge, not a literature survey."
   ],
   "diagram": {
     "nodes": [
@@ -996,7 +1000,8 @@
       "The AI company can change the model behind a subscription, so the accuracy bench has to be run again when it does.",
       "Agda does not check the answers of Z3 or Ganak. On small maps Agda can work the answer out itself and compare; on large maps the two are trusted. Lean, the closest rival to Agda, has published checkers for both kinds of answer.",
       "Word search misses an item that uses different words for the same thing.",
-      "In a scratch test Agda proved that the order of known facts never changes what is proved. The order of uncertain items is not proved."
+      "In a scratch test Agda proved that the order of known facts never changes what is proved. The order of uncertain items is not proved.",
+      "Who accepts the AI's readings is undecided. \"The AI only proposes\" was Claude's wording, not the owner's."
     ]
   }
 }
