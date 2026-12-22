@@ -68,12 +68,14 @@
       "Jobs use only the owner's words or everyday words; theory words are flagged.",
       "Nothing is chosen before the whole table is in view.",
       "Nothing enters undeclared: starting faith comes from declared commitments.",
-      "Discussion and dev only. Regenerates freely."
+      "Discussion and dev only. Regenerates freely.",
+      "Fill-in method: stay as unopinionated as possible, declare every opinionated structure in public, and keep things atomic, so that no two separate things are only instances of one another."
     ]
   },
   "briefing": [
     "**Direction (owner, 2026-12-21):** list every job the engine must do, fill each job with an established theory, and list the machine parts those theories need. No grand theory of our own.",
     "**Method:** jobs come from walking tiny examples by hand, in the owner's or everyday words. Theory words are flagged. Choosing happens only with the whole table in view.",
+    "**Fill-in method (owner, 2026-12-22):** unopinionated, opinions declared, atomic. `core/` is the first use of it: type theory outside, first-order logic and weighted rules inside.",
     "**Milestone 2 closed (owner, 2026-12-22):** all 10 jobs written; every job has a provisional placeholder filler (not a final choice); 13 machine parts listed. The next milestone is not set yet.",
     "**Single source:** `spec/engine.json` holds everything below; `tools/spec/build.py` generates this file and DECLARATION.md, and `--check` tells whether they are current.",
     "**Next:** set by the owner. Open: the precise theory choice for each slot."
@@ -83,6 +85,11 @@
       "store": "`spec/engine.json`",
       "holds": "The single structured source for the declaration and this spec",
       "reach": "repo; rebuild with `python3 tools/spec/build.py`, verify with `--check`"
+    },
+    {
+      "store": "`core/`",
+      "holds": "The three-layer core in Agda (`Core.agda`), the rain example as tests (`Rain.agda`), and reading copies",
+      "reach": "repo; check with `cd core && agda Rain.agda`"
     },
     {
       "store": "GitHub `Builderbot2000/rationality`, `main`",
@@ -147,7 +154,8 @@
         "G",
         "H",
         "I",
-        "J"
+        "J",
+        "Q"
       ],
       "chosen": "I, applied by O"
     },
@@ -160,7 +168,8 @@
       "candidates": [
         "K",
         "L",
-        "O"
+        "O",
+        "R"
       ],
       "chosen": "L, applied by O"
     },
@@ -175,7 +184,8 @@
         "M",
         "N",
         "O",
-        "E"
+        "E",
+        "R"
       ],
       "chosen": "L, applied by O; E defines the target form"
     },
@@ -189,7 +199,9 @@
         "A",
         "B",
         "E",
-        "P"
+        "P",
+        "R",
+        "S"
       ],
       "chosen": "P for *lifts*, *rival*, *clash*; E for *forces*"
     },
@@ -203,7 +215,8 @@
         "A",
         "B",
         "C",
-        "P"
+        "P",
+        "S"
       ],
       "chosen": "P"
     },
@@ -216,7 +229,8 @@
       "candidates": [
         "A",
         "C",
-        "P"
+        "P",
+        "S"
       ],
       "chosen": "P"
     },
@@ -233,7 +247,8 @@
         "A",
         "B",
         "D",
-        "P"
+        "P",
+        "S"
       ],
       "chosen": "P"
     },
@@ -247,7 +262,8 @@
         "A",
         "B",
         "D",
-        "P"
+        "P",
+        "S"
       ],
       "chosen": "P"
     },
@@ -259,7 +275,8 @@
       "gives": "Degree of faith in the point, and the journey: what raised it, what lowered it, which commitments it rests on",
       "candidates": [
         "B",
-        "D"
+        "D",
+        "S"
       ],
       "chosen": "D for the trace, with P's ranges"
     }
@@ -376,9 +393,30 @@
       "covers": "5 lifts and rivals, 6, 7 (\"no idea\" is the whole range 0 to 1), 8 (the exact answer is a lower and upper bound, the same in any order), 9",
       "assumes": "Faith is a range of probabilities; one rule for updating ranges",
       "needs": "A range for every line, or the whole range where none is declared; exact answers are costly to compute on large maps"
+    },
+    {
+      "id": "Q",
+      "name": "Support/attack labels (argument structure annotation)",
+      "covers": "2 (points, reasons, and which backs or opposes which)",
+      "assumes": "Every sentence that matters is a point or a reason",
+      "needs": "A language model or a person to label; an accuracy bench"
+    },
+    {
+      "id": "R",
+      "name": "First-order logic",
+      "covers": "3 (same meaning: each forces the other), 4 (exact forms), the *forces* and *clash* lines of 5",
+      "assumes": "In a given world a statement holds or it does not",
+      "needs": "A shared word list, an automatic prover"
+    },
+    {
+      "id": "S",
+      "name": "Weighted rules with ranges (probabilistic answer set programming, credal semantics)",
+      "covers": "5 to 10; circles of reasons allowed",
+      "assumes": "Rules are independent unless a rule joins them; nothing holds unless a rule reaches it",
+      "needs": "A range for every rule; a solver (current ones suit small maps)"
     }
   ],
-  "candidates_note": "Round 1, 2026-12-21, from general knowledge; no choice made. Theory names are theory words, flagged. \"Assumes\" is the baggage a candidate brings.",
+  "candidates_note": "A to P: round 1, 2026-12-21, from general knowledge. Q to S: added 2026-12-22 from published sources; `core/` tries R and S inside type theory. No choice made. Theory names are theory words, flagged. \"Assumes\" is the baggage a candidate brings.",
   "machine_parts": [
     {
       "id": 1,
@@ -619,11 +657,23 @@
       "date": "2026-12-22",
       "by": "owner",
       "text": "Milestone 2 closed; PR 6 merged."
+    },
+    {
+      "date": "2026-12-22",
+      "by": "owner",
+      "text": "General method for the fill-in: stay as unopinionated as possible, declare any opinionated structure in public, and keep things as atomic as possible, so that no independent entities are just instances of one another. Type theory is the outer namespace and candidate theories are defined inside it."
+    },
+    {
+      "date": "2026-12-22",
+      "by": "Claude, inferred",
+      "text": "Under that method the map needs one building block, a rule with reasons, a point and a ground. Starting faith, *forces*, *lifts*, *rival*, *clash*, \"no idea\" and \"indisputable\" are all kinds of rule (`core/Core.agda`). Open to the owner's override."
     }
   ],
   "gaps": [
     "Precise theory choices for every slot: only provisional placeholders so far (owner, 2026-12-21).",
-    "The matching table is from general knowledge, not a literature survey."
+    "Candidates A to P are from general knowledge, not a literature survey.",
+    "\"Ought\" sentences: R treats \"ought\" as just another word.",
+    "`core/` covers jobs 5, 7, 8 and 9, and the degree of faith in 10, on one toy map. It does not read words, find store items or print the journey, and nothing yet checks that every clash between statements was drawn as a rule."
   ],
   "diagram": {
     "nodes": [

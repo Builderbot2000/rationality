@@ -1,7 +1,7 @@
 # Spec
 
 Claude's detailed record. The owner reads [DECLARATION.md](DECLARATION.md) instead.
-*Generated from `spec/engine.json` (sha256 `c1d093cdb78d0e413c24e69c8733eca1704546614914107b2b7554fcf6425ab0`), as of 2026-12-22. Do not edit by hand: edit the JSON and run `python3 tools/spec/build.py`.*
+*Generated from `spec/engine.json` (sha256 `feab3c8d4e0bdf23ecab882741e90692f191f6d934ed46a8aad6d733803dcd07`), as of 2026-12-22. Do not edit by hand: edit the JSON and run `python3 tools/spec/build.py`.*
 
 ## Briefing
 
@@ -9,6 +9,7 @@ Milestone 2: The full job list, plus a table of which existing theories cover wh
 
 - **Direction (owner, 2026-12-21):** list every job the engine must do, fill each job with an established theory, and list the machine parts those theories need. No grand theory of our own.
 - **Method:** jobs come from walking tiny examples by hand, in the owner's or everyday words. Theory words are flagged. Choosing happens only with the whole table in view.
+- **Fill-in method (owner, 2026-12-22):** unopinionated, opinions declared, atomic. `core/` is the first use of it: type theory outside, first-order logic and weighted rules inside.
 - **Milestone 2 closed (owner, 2026-12-22):** all 10 jobs written; every job has a provisional placeholder filler (not a final choice); 13 machine parts listed. The next milestone is not set yet.
 - **Single source:** `spec/engine.json` holds everything below; `tools/spec/build.py` generates this file and DECLARATION.md, and `--check` tells whether they are current.
 - **Next:** set by the owner. Open: the precise theory choice for each slot.
@@ -18,6 +19,7 @@ Milestone 2: The full job list, plus a table of which existing theories cover wh
 | Store or service | Holds | How to reach |
 |---|---|---|
 | `spec/engine.json` | The single structured source for the declaration and this spec | repo; rebuild with `python3 tools/spec/build.py`, verify with `--check` |
+| `core/` | The three-layer core in Agda (`Core.agda`), the rain example as tests (`Rain.agda`), and reading copies | repo; check with `cd core && agda Rain.agda` |
 | GitHub `Builderbot2000/rationality`, `main` | Thesis, README, earlier work | `git` / `gh api` |
 | PR 6, branch `claude/project-thread-ihdacj` | This spec, the declaration and `spec/engine.json` for the job-list direction | https://github.com/Builderbot2000/rationality/pull/6 |
 | Project thread "Map the logic engine's slots to existing theories" | The walks and the owner's answers that this spec records | claude.ai project "Rationality" |
@@ -68,19 +70,19 @@ Each job is a slot with a fixed input and output. A filler may be swapped as lon
 | Job | Takes in | Gives out | Round-1 candidates | Placeholder (provisional) |
 |---|---|---|---|---|
 | 1 Take in | Text or a file | Plain text | F | F |
-| 2 Point and reasons | Plain text | Statements, each marked as a point or a reason, and which reasons back which point | G, H, I, J | I, applied by O |
-| 3 Same meaning | Statements | Groups of statements that mean the same thing | K, L, O | L, applied by O |
-| 4 Exact forms + rewrite log | Statements and groups | One exact form per group, plus the rewrite log | L, M, N, O, E | L, applied by O; E defines the target form |
-| 5 Draw the map | Exact forms and the reason links | Dots and lines; a line *forces* only when the checker (machine part 5) proves it, otherwise it *lifts* | A, B, E, P | P for *lifts*, *rival*, *clash*; E for *forces* |
-| 6 Add relevant store items | The map and the store | The map plus relevant store items as dots, with their faith, and *rival* and *clash* lines | A, B, C, P | P |
-| 7 Starting faith from commitments | The map, the store and the commitment register | A starting faith on each dot and a strength on each *lifts* line, or a flag where neither the store nor a commitment gives one | A, C, P | P |
-| 8 Faith travels until settled | The map with starting faiths | A settled faith on each dot, the same in any walking order; or "does not settle" / "several answers" | A, B, D, P | P |
-| 9 Indisputable clash? | The map | Stop, and the two clashing items | A, B, D, P | P |
-| 10 Degree of faith + journey | The settled map | Degree of faith in the point, and the journey: what raised it, what lowered it, which commitments it rests on | B, D | D for the trace, with P's ranges |
+| 2 Point and reasons | Plain text | Statements, each marked as a point or a reason, and which reasons back which point | G, H, I, J, Q | I, applied by O |
+| 3 Same meaning | Statements | Groups of statements that mean the same thing | K, L, O, R | L, applied by O |
+| 4 Exact forms + rewrite log | Statements and groups | One exact form per group, plus the rewrite log | L, M, N, O, E, R | L, applied by O; E defines the target form |
+| 5 Draw the map | Exact forms and the reason links | Dots and lines; a line *forces* only when the checker (machine part 5) proves it, otherwise it *lifts* | A, B, E, P, R, S | P for *lifts*, *rival*, *clash*; E for *forces* |
+| 6 Add relevant store items | The map and the store | The map plus relevant store items as dots, with their faith, and *rival* and *clash* lines | A, B, C, P, S | P |
+| 7 Starting faith from commitments | The map, the store and the commitment register | A starting faith on each dot and a strength on each *lifts* line, or a flag where neither the store nor a commitment gives one | A, C, P, S | P |
+| 8 Faith travels until settled | The map with starting faiths | A settled faith on each dot, the same in any walking order; or "does not settle" / "several answers" | A, B, D, P, S | P |
+| 9 Indisputable clash? | The map | Stop, and the two clashing items | A, B, D, P, S | P |
+| 10 Degree of faith + journey | The settled map | Degree of faith in the point, and the journey: what raised it, what lowered it, which commitments it rests on | B, D, S | D for the trace, with P's ranges |
 
 ## Matching table
 
-Round 1, 2026-12-21, from general knowledge; no choice made. Theory names are theory words, flagged. "Assumes" is the baggage a candidate brings.
+A to P: round 1, 2026-12-21, from general knowledge. Q to S: added 2026-12-22 from published sources; `core/` tries R and S inside type theory. No choice made. Theory names are theory words, flagged. "Assumes" is the baggage a candidate brings.
 
 | Id | Candidate | Covers | Assumes | Needs from outside |
 |---|---|---|---|---|
@@ -100,6 +102,9 @@ Round 1, 2026-12-21, from general knowledge; no choice made. Theory names are th
 | N | Controlled natural language (e.g. Attempto Controlled English) | 4 exactly, by restricting what the writer may say | The writer accepts a restricted English | The rule set, a parser |
 | O | Translation into logic with language models | 3 and 4 broadly | Can be wrong without saying so | A model and a checker |
 | P | Ranges of probabilities (imprecise probability; credal networks) | 5 lifts and rivals, 6, 7 ("no idea" is the whole range 0 to 1), 8 (the exact answer is a lower and upper bound, the same in any order), 9 | Faith is a range of probabilities; one rule for updating ranges | A range for every line, or the whole range where none is declared; exact answers are costly to compute on large maps |
+| Q | Support/attack labels (argument structure annotation) | 2 (points, reasons, and which backs or opposes which) | Every sentence that matters is a point or a reason | A language model or a person to label; an accuracy bench |
+| R | First-order logic | 3 (same meaning: each forces the other), 4 (exact forms), the *forces* and *clash* lines of 5 | In a given world a statement holds or it does not | A shared word list, an automatic prover |
+| S | Weighted rules with ranges (probabilistic answer set programming, credal semantics) | 5 to 10; circles of reasons allowed | Rules are independent unless a rule joins them; nothing holds unless a rule reaches it | A range for every rule; a solver (current ones suit small maps) |
 
 ## Machine parts
 
@@ -148,8 +153,12 @@ Round 1, 2026-12-21, from general knowledge; no choice made. Theory names are th
 - Institution theory was adopted as the logic theory; MMT and Hets were not. (owner, earlier)
 - All theory fill-ins are temporary placeholders; the precise choices are not decided yet. (owner, 2026-12-21)
 - Milestone 2 closed; PR 6 merged. (owner, 2026-12-22)
+- General method for the fill-in: stay as unopinionated as possible, declare any opinionated structure in public, and keep things as atomic as possible, so that no independent entities are just instances of one another. Type theory is the outer namespace and candidate theories are defined inside it. (owner, 2026-12-22)
+- Under that method the map needs one building block, a rule with reasons, a point and a ground. Starting faith, *forces*, *lifts*, *rival*, *clash*, "no idea" and "indisputable" are all kinds of rule (`core/Core.agda`). Open to the owner's override. (Claude, inferred, 2026-12-22)
 
 ## Declared gaps
 
 - Precise theory choices for every slot: only provisional placeholders so far (owner, 2026-12-21).
-- The matching table is from general knowledge, not a literature survey.
+- Candidates A to P are from general knowledge, not a literature survey.
+- "Ought" sentences: R treats "ought" as just another word.
+- `core/` covers jobs 5, 7, 8 and 9, and the degree of faith in 10, on one toy map. It does not read words, find store items or print the journey, and nothing yet checks that every clash between statements was drawn as a rule.

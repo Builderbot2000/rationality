@@ -1,7 +1,7 @@
 # Declaration
 
 The owner's picture of the project on one screen. Detail lives in [SPEC.md](SPEC.md).
-*Generated from `spec/engine.json` (sha256 `c1d093cdb78d0e413c24e69c8733eca1704546614914107b2b7554fcf6425ab0`), as of 2026-12-22. Do not edit by hand: edit the JSON and run `python3 tools/spec/build.py`.*
+*Generated from `spec/engine.json` (sha256 `feab3c8d4e0bdf23ecab882741e90692f191f6d934ed46a8aad6d733803dcd07`), as of 2026-12-22. Do not edit by hand: edit the JSON and run `python3 tools/spec/build.py`.*
 
 ## Thesis
 
@@ -52,6 +52,7 @@ The one diagram is in [SPEC.md](SPEC.md#diagram); GitHub draws it.
 - Nothing is chosen before the whole table is in view.
 - Nothing enters undeclared: starting faith comes from declared commitments.
 - Discussion and dev only. Regenerates freely.
+- Fill-in method: stay as unopinionated as possible, declare every opinionated structure in public, and keep things atomic, so that no two separate things are only instances of one another.
 
 ## Milestone 2
 
