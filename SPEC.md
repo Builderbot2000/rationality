@@ -1,17 +1,17 @@
 # Spec
 
 Claude's detailed record. The owner reads [DECLARATION.md](DECLARATION.md) instead.
-*Generated from `spec/engine.json` (sha256 `fce441dedef502b93d3dede3c2b845a962c85995108bff01ca004ffea7906277`), as of 2026-12-21. Do not edit by hand: edit the JSON and run `python3 tools/spec/build.py`.*
+*Generated from `spec/engine.json` (sha256 `c1d093cdb78d0e413c24e69c8733eca1704546614914107b2b7554fcf6425ab0`), as of 2026-12-22. Do not edit by hand: edit the JSON and run `python3 tools/spec/build.py`.*
 
 ## Briefing
 
-Milestone 2: The full job list, plus a table of which existing theories cover which jobs, with gaps declared. Status: every slot has a provisional placeholder filler; awaiting the owner's look.
+Milestone 2: The full job list, plus a table of which existing theories cover which jobs, with gaps declared. Status: closed 2026-12-22: the owner looked at it and approved merging.
 
 - **Direction (owner, 2026-12-21):** list every job the engine must do, fill each job with an established theory, and list the machine parts those theories need. No grand theory of our own.
 - **Method:** jobs come from walking tiny examples by hand, in the owner's or everyday words. Theory words are flagged. Choosing happens only with the whole table in view.
-- **Milestone 2:** all 10 jobs written; every job has a provisional placeholder filler (not a final choice); 13 machine parts listed.
+- **Milestone 2 closed (owner, 2026-12-22):** all 10 jobs written; every job has a provisional placeholder filler (not a final choice); 13 machine parts listed. The next milestone is not set yet.
 - **Single source:** `spec/engine.json` holds everything below; `tools/spec/build.py` generates this file and DECLARATION.md, and `--check` tells whether they are current.
-- **Next:** the owner looks at the whole thing to close milestone 2; the precise theory choices are still to be made.
+- **Next:** set by the owner. Open: the precise theory choice for each slot.
 
 ## Index
 
@@ -147,6 +147,7 @@ Round 1, 2026-12-21, from general knowledge; no choice made. Theory names are th
 - Job 10 pairs a reason tracker (D) with P: D records what rests on what, P supplies the ranges. Open to the owner's override. **Provisional placeholder:** precise theory choices are not yet decided. (Claude, inferred, 2026-12-21)
 - Institution theory was adopted as the logic theory; MMT and Hets were not. (owner, earlier)
 - All theory fill-ins are temporary placeholders; the precise choices are not decided yet. (owner, 2026-12-21)
+- Milestone 2 closed; PR 6 merged. (owner, 2026-12-22)
 
 ## Declared gaps
 

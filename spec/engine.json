@@ -1,11 +1,11 @@
 {
   "about": "Single source for DECLARATION.md and SPEC.md. Edit this file, then run tools/spec/build.py. Both markdown files are generated views and record this file's SHA-256.",
-  "as_of": "2026-12-21",
+  "as_of": "2026-12-22",
   "milestone": {
     "number": 2,
     "goal": "The full job list, plus a table of which existing theories cover which jobs, with gaps declared.",
     "closes_when": "The owner says they have looked at all of it.",
-    "status": "every slot has a provisional placeholder filler; awaiting the owner's look"
+    "status": "closed 2026-12-22: the owner looked at it and approved merging"
   },
   "declaration": {
     "thesis": [
@@ -74,9 +74,9 @@
   "briefing": [
     "**Direction (owner, 2026-12-21):** list every job the engine must do, fill each job with an established theory, and list the machine parts those theories need. No grand theory of our own.",
     "**Method:** jobs come from walking tiny examples by hand, in the owner's or everyday words. Theory words are flagged. Choosing happens only with the whole table in view.",
-    "**Milestone 2:** all 10 jobs written; every job has a provisional placeholder filler (not a final choice); 13 machine parts listed.",
+    "**Milestone 2 closed (owner, 2026-12-22):** all 10 jobs written; every job has a provisional placeholder filler (not a final choice); 13 machine parts listed. The next milestone is not set yet.",
     "**Single source:** `spec/engine.json` holds everything below; `tools/spec/build.py` generates this file and DECLARATION.md, and `--check` tells whether they are current.",
-    "**Next:** the owner looks at the whole thing to close milestone 2; the precise theory choices are still to be made."
+    "**Next:** set by the owner. Open: the precise theory choice for each slot."
   ],
   "index": [
     {
@@ -614,6 +614,11 @@
       "date": "2026-12-21",
       "by": "owner",
       "text": "All theory fill-ins are temporary placeholders; the precise choices are not decided yet."
+    },
+    {
+      "date": "2026-12-22",
+      "by": "owner",
+      "text": "Milestone 2 closed; PR 6 merged."
     }
   ],
   "gaps": [
