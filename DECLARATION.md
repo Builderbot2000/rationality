@@ -1,38 +1,59 @@
 # Declaration
 
 The owner's picture of the project on one screen. Detail lives in [SPEC.md](SPEC.md).
-*As of 2026-12-20 (milestone 1 opened). Derived from: the Thesis, PR 1 (pair contract), PR 2 (sample chain), the MVP spec doc and the education-engine doc.*
+*Generated from `spec/engine.json` (sha256 `c1d093cdb78d0e413c24e69c8733eca1704546614914107b2b7554fcf6425ab0`), as of 2026-12-22. Do not edit by hand: edit the JSON and run `python3 tools/spec/build.py`.*
 
 ## Thesis
 
-Build a reasoning engine that practises *good reason* as the Thesis of Fundamental Reason defines it: every commitment is declared, nothing enters undeclared, and a claim counts as established only once it is shown. The engine records an argument as claims joined by grounds, checks the strict steps formally, and labels everything else honestly as open. It depends only on the **pair contract**, never on one particular logic. The same graph also drives an **education engine** that teaches an argument by having the learner derive it. The product is the **process**: formalizing any logchain into a record, then evaluating it. The *Holonic Practical Reasoning* chain is only the first test case. Turning prose into formal state always takes judgment, so that judgment is kept in one marked, reviewable step (stage A, recorded as the `formalize-logchain` skill).
+The engine, in the owner's words, "formalizes semantic content into proofs and runs those proofs against an existing universe of proven arguments and observed knowledge to form a rational verdict." The goal now is to **list every job that engine must do**, so that each job can be handed to an established theory someone else already built, and to list the machine parts those theories need in order to run. The owner does not develop a grand theory of their own.
+
+## The jobs (found by walking examples by hand)
+
+1. Take the words in.
+2. Find the point and the reasons given for it.
+3. Tell when two bits of wording mean the same thing.
+4. Rewrite each statement in an exact form, and note which words became what.
+5. Draw the map: each statement is a dot; each line between dots has a kind: *forces*, *lifts*, *rival* or *clash*.
+6. Put the relevant items from the store onto the map, each with its own degree of faith.
+7. Give each dot its starting faith, and each *lifts* line its strength, from an item in the store or a declared commitment; flag any that has none.
+8. Let faith travel along the lines, both ways, until it settles. The answer must not depend on the order the lines are walked.
+   - 8b. If it does not settle, or more than one answer is possible, say so instead of picking one.
+9. If two dots held with indisputable faith clash, stop and report both.
+10. Give the degree of faith in the point, and show the journey that produced it.
 
 ## Nouns (agreed readings)
 
 | Term | Reading |
 |---|---|
-| Logchain | An argument written as a chain of numbered points (the owner's term, 2026-12-20). The sample is the Holonic Practical Reasoning chain. |
-| Record | A logchain stored in the spec's shared schema: its sentences, atomic claims (nodes), derivations and chunks, in one file. It must rebuild its source byte for byte. |
-| Posit | Anything placed in the framework by explicit declaration. Commitments are normative posits, beliefs are descriptive ones. |
-| Pair | An ontology with a compatible epistemology. Current interim pair: dependent type theory modelled by a topos. |
-| Pair contract | `contract/Contract.agda`: the clauses any pair must meet. A pair conforms when its **adapter** inhabits the `Pair` record and Agda accepts it. |
-| Framework | A body of declared assumptions. Frameworks extend one another and always have a shared part. |
-| Node | One claim, each asserting one thing. |
-| Derivation | A step from premises to one conclusion; formally, a ground. Kinds: strict, defeasible, analogical, motivational. |
-| Chunk | A sub-argument folded into one node. |
-| Supplied premise | A premise the source leaves unsaid, added by reconstruction and always flagged as such. |
-| Status | Established, refuted or **open**. Decision claims are also supported, conditional or undetermined. |
-| Formal layer / learner layer | Verdicts on the graph / a learner's memory of it. The learner layer reads the formal layer and never writes it. |
-| Reading copy | The plain-language `.md` beside each `.agda` file. The Agda is the authority. |
+| Job | One thing the engine must be able to do. Written only in the owner's words or everyday words. |
+| Slot | A job with a fixed input and output. Any theory that takes in the same and gives out the same can fill it, and can be swapped later. |
+| Theory word | A word that belongs to one particular theory. It is flagged, and its assumptions enter only when that theory is matched to a job. |
+| Verdict | A **degree of faith** in the point, given as a range, such as "between 0.3 and 0.8"; not a yes or no. |
+| Store | What the engine already holds: things seen, general knowledge (common sense), and declared commitments. Items in it can be uncertain. |
+| Commitment | Something someone openly declares they will go by (the Thesis's "normative"). Every starting faith traces back to one. |
+| Dot / line | A statement on the map / a relationship between two statements. |
+| Forces / lifts | If the first is true the second must be / the first makes the second more believable. |
+| Rival / clash | The two could both be true and share the credit / they cannot both be true. |
+| Declared gap | Something known to be missing or unresolved, left for later on purpose. |
+| Cold reader | A later session or another model with no chat history. It reads `spec/engine.json` first. |
 
 ## Flows
 
-1. **Assess an argument:** ingest prose → split into nodes → reconstruct derivations → *owner reviews* → formalize strict steps → Agda checks → assess (support, gaps, cycles, consistency, disclaimers, independence) → record → map and report.
-2. **Learn an argument** (later): the engine shows premises, the learner derives the conclusion; review follows derivations, and a change to the formal layer brings dependent steps back up.
+The one diagram is in [SPEC.md](SPEC.md#diagram); GitHub draws it.
+
+1. **Find jobs:** walk a tiny example through the engine by hand; each thing that had to happen is a job. Add an example only for a new behaviour.
+2. **Match:** for each established theory, note which jobs it covers, what it assumes, and what it needs from outside. Where theories don't fit together, declare a gap.
+3. **Choose:** only at the end, with the whole table in view. Any chosen theory can be swapped later, because each job has a fixed input and output.
 
 ## Bounds
 
-- Nothing enters undeclared. Classical axioms (excluded middle, choice) only by named declaration.
-- Agda safe mode, no outside library.
-- Open stays open: unchecked steps, gaps and steps needing an extension are never presented as fact.
-- Dev only. Regenerates freely.
+- No grand theory of our own. Borrow established theories.
+- Jobs use only the owner's words or everyday words; theory words are flagged.
+- Nothing is chosen before the whole table is in view.
+- Nothing enters undeclared: starting faith comes from declared commitments.
+- Discussion and dev only. Regenerates freely.
+
+## Milestone 2
+
+The full job list, plus a table of which existing theories cover which jobs, with gaps declared. Closes when: the owner says they have looked at all of it.
+Status: closed 2026-12-22: the owner looked at it and approved merging.

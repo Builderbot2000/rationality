@@ -1,80 +1,155 @@
 # Spec
 
 Claude's detailed record. The owner reads [DECLARATION.md](DECLARATION.md) instead.
+*Generated from `spec/engine.json` (sha256 `c1d093cdb78d0e413c24e69c8733eca1704546614914107b2b7554fcf6425ab0`), as of 2026-12-22. Do not edit by hand: edit the JSON and run `python3 tools/spec/build.py`.*
 
 ## Briefing
 
-*Rewritten 2026-12-20. No milestone has closed yet.*
+Milestone 2: The full job list, plus a table of which existing theories cover which jobs, with gaps declared. Status: closed 2026-12-22: the owner looked at it and approved merging.
 
-- Thesis merged on `main`. Pair contract in Agda (PR 1, open). Sample logchain stored (PR 2, open; merged into this branch).
-- **Milestone 1 (owner, 2026-12-20):** the sample logchain stored in our data format with its full meaning: someone reading only the stored state can rebuild the same arguments in their own words. Claims are atomic. This is stage A of the MVP spec (S1 to S5) for the whole chain. A detour that invented a separate "semantic kernel" format was reverted at the owner's request.
-- **Milestone 1 status: closed 2026-12-20 by delegation.** The owner found the review page too long to read and delegated S5 to Claude's judgment; the reconstruction has not been inspected by the owner. Treat the 164 supplied links as Claude's reading, open to revision.
-- **Built:** `check.py` passes: the source rebuilds byte for byte; 335 sentences, 404 claims (2 supplied premises), 197 derivations (33 stated in the text, 164 supplied by reconstruction), no claim rests on itself. Review page: `logchains/holonic-practical-reasoning/review.md`.
-- **Declared gaps:** sub-argument chunks inside Parts are not built (only Parts). Gaps in defeasible steps are not yet written out as supplied premises (that is S13). The terminology table and references are kept verbatim, not as claims. Storage is JSON, not nanopublications (S18). One kind, `norm`, was added to the S3 list.
+- **Direction (owner, 2026-12-21):** list every job the engine must do, fill each job with an established theory, and list the machine parts those theories need. No grand theory of our own.
+- **Method:** jobs come from walking tiny examples by hand, in the owner's or everyday words. Theory words are flagged. Choosing happens only with the whole table in view.
+- **Milestone 2 closed (owner, 2026-12-22):** all 10 jobs written; every job has a provisional placeholder filler (not a final choice); 13 machine parts listed. The next milestone is not set yet.
+- **Single source:** `spec/engine.json` holds everything below; `tools/spec/build.py` generates this file and DECLARATION.md, and `--check` tells whether they are current.
+- **Next:** set by the owner. Open: the precise theory choice for each slot.
 
 ## Index
 
 | Store or service | Holds | How to reach |
 |---|---|---|
-| GitHub `Builderbot2000/rationality`, `main` | Thesis, README | `git` / `gh api` |
-| PR 1, branch `claude/project-thread-9s7zbj` | `contract/Contract.agda`, `Trivial.agda`, reading copies, `CLAUDE.md`, `tools/check-translations.sh` | https://github.com/Builderbot2000/rationality/pull/1 |
-| PR 2, branch `claude/project-thread-ipy9z5` | `tests/samples/holonic-practical-reasoning-chain.md` (92 points) | https://github.com/Builderbot2000/rationality/pull/2 |
-| Claude Doc: MVP spec | S1–S20, shared schema, report layout, 4 open decisions | https://claude.ai/artifact/8fq8wkQtfRyQNeqdkuCcXM |
-| Claude Doc: education engine | Cognitive-science findings; primitives (node, derivation, chunk, learner state; exercise "Derive") | https://claude.ai/artifact/7TkToQ2EDpnjfnAy4RBCJF |
-| Project files (claude.ai project) | Copies of `Contract.agda`/`.md`; the uploaded chain | `/mnt/project-files/` |
-| Precedents survey | Carnap, Popper/Bartley, Dingler, Myrdal, ATMS, little theories | Project thread "Find precedents for Thesis of Fundamental Reason" (chat only; not yet consolidated) |
-| Agda | Checker. Tested on 2.6.3 only | installed per session |
-| Logchain records | `logchains/<id>/record.json`, the single store (S1 generated; nodes and derivations hand-edited); `review.md` generated; format in `logchains/README.md` | this branch, `claude/project-thread-ebrrpt` (PR 3) |
-| Stage A skill | The formalize-logchain procedure | `.claude/skills/formalize-logchain/SKILL.md` |
-| Logchain tools | `tools/logchain/ingest.py`, `render.py`, `check.py`, `review.py` (Python 3, standard library only) | run from `tools/logchain/` |
-| CI | — | **Declared gap:** none yet (spec S20) |
-| Record store (nanopublication-format files) | — | **Declared gap:** not built (spec S18) |
-| Production | — | Out of scope |
+| `spec/engine.json` | The single structured source for the declaration and this spec | repo; rebuild with `python3 tools/spec/build.py`, verify with `--check` |
+| GitHub `Builderbot2000/rationality`, `main` | Thesis, README, earlier work | `git` / `gh api` |
+| PR 6, branch `claude/project-thread-ihdacj` | This spec, the declaration and `spec/engine.json` for the job-list direction | https://github.com/Builderbot2000/rationality/pull/6 |
+| Project thread "Map the logic engine's slots to existing theories" | The walks and the owner's answers that this spec records | claude.ai project "Rationality" |
+| Earlier work (not in the current picture) | `contract/` (pair contract in Agda, reading copies), `logchains/` and `tools/logchain/` (logchain records), `.claude/skills/formalize-logchain/`, MVP spec and education-engine Claude Docs | repo; Claude Docs links in SPEC.md at commit `3326271` |
+| Agda | Possible checker for exact forms (machine part 5); used by earlier work | installed per session |
+| Translation check | `tools/check-translations.sh`; must pass before commits that touch `.agda` | repo |
+| CI | **Declared gap:** none | — |
+| Production | Out of scope | — |
 
-## Diagram source
-
-GitHub renders this block. *As of 2026-12-20, from the MVP spec doc rev 12 and Contract.agda sha256 `1dad76fd…`.*
+## Diagram
 
 ```mermaid
 flowchart LR
-  T[Thesis posits] --> BF[Base framework]
-  SRC[Source prose] --> N[Nodes]
-  N --> D[Derivations]
-  D --> R{Owner review}
-  R --> FS[Strict steps<br/>formal claim + ground]
-  R --> NS[Other steps<br/>labelled needs extension]
-  BF --> FS
-  C[Pair contract] --> A[Adapter: minimal logic]
-  A --> CHK[Agda checker]
-  FS --> CHK
-  CHK --> FL[Formal layer:<br/>established / refuted / open]
-  NS --> FL
-  FL --> AS[Assessment report]
-  FL --> MAP[Static map]
-  FL -. read only .-> LL[Learner layer]
+  W[Words]
+  ST[(Store: seen, common sense,<br/>commitments, each with faith)]
+  R[Report both items]
+  R2[Say so]
+  J1[1 Take in]
+  J2[2 Point and reasons]
+  J3[3 Same meaning]
+  J4[4 Exact forms + rewrite log]
+  J5[5 Draw the map]
+  J6[6 Add relevant store items]
+  J7[7 Starting faith from commitments]
+  J8[8 Faith travels until settled]
+  J9{9 Indisputable clash?}
+  J10[10 Degree of faith + journey]
+  W --> J1
+  J1 --> J2
+  J2 --> J3
+  J3 --> J4
+  J4 --> J5
+  J5 --> J6
+  ST --> J6
+  J6 --> J7
+  ST --> J7
+  J7 --> J9
+  J9 -- yes --> R
+  J9 -- no --> J8
+  J8 -- doesn't settle /<br/>several answers --> R2
+  J8 --> J10
 ```
+
+## Slots
+
+Each job is a slot with a fixed input and output. A filler may be swapped as long as it meets them.
+
+| Job | Takes in | Gives out | Round-1 candidates | Placeholder (provisional) |
+|---|---|---|---|---|
+| 1 Take in | Text or a file | Plain text | F | F |
+| 2 Point and reasons | Plain text | Statements, each marked as a point or a reason, and which reasons back which point | G, H, I, J | I, applied by O |
+| 3 Same meaning | Statements | Groups of statements that mean the same thing | K, L, O | L, applied by O |
+| 4 Exact forms + rewrite log | Statements and groups | One exact form per group, plus the rewrite log | L, M, N, O, E | L, applied by O; E defines the target form |
+| 5 Draw the map | Exact forms and the reason links | Dots and lines; a line *forces* only when the checker (machine part 5) proves it, otherwise it *lifts* | A, B, E, P | P for *lifts*, *rival*, *clash*; E for *forces* |
+| 6 Add relevant store items | The map and the store | The map plus relevant store items as dots, with their faith, and *rival* and *clash* lines | A, B, C, P | P |
+| 7 Starting faith from commitments | The map, the store and the commitment register | A starting faith on each dot and a strength on each *lifts* line, or a flag where neither the store nor a commitment gives one | A, C, P | P |
+| 8 Faith travels until settled | The map with starting faiths | A settled faith on each dot, the same in any walking order; or "does not settle" / "several answers" | A, B, D, P | P |
+| 9 Indisputable clash? | The map | Stop, and the two clashing items | A, B, D, P | P |
+| 10 Degree of faith + journey | The settled map | Degree of faith in the point, and the journey: what raised it, what lowered it, which commitments it rests on | B, D | D for the trace, with P's ranges |
+
+## Matching table
+
+Round 1, 2026-12-21, from general knowledge; no choice made. Theory names are theory words, flagged. "Assumes" is the baggage a candidate brings.
+
+| Id | Candidate | Covers | Assumes | Needs from outside |
+|---|---|---|---|---|
+| A | Probability networks (Bayesian networks) | 5 lifts and rivals ("explaining away"), 6, 7, 8 (exact inference is order-independent; the fast loopy method may not settle), 9 partly | Faith is one number from 0 to 1; every dot needs a starting number | A strength for every line |
+| B | Argument maps with attacks (structured argumentation) | 5 (strict and defeasible rules, attacks), 8 (grounded reading: always exactly one answer; other readings may give several, fitting 8b), 9, 10 | Answers are in, out or undecided; graded versions less settled | A rule for who wins a clash |
+| C | Belief functions (Dempster–Shafer) | 6, 7 (can state "no starting faith") | One fixed combination rule, known to misbehave under strong clash | Mass assignments for evidence |
+| D | Reason-tracking systems (truth maintenance) | 9 (names the clashing items), 10 | Beliefs are yes or no | A partner theory for degrees |
+| E | Institution theory (adopted earlier) | 4 (what an exact form is), the *forces* line of 5 | Nothing about degrees | — |
+| F | Plain text intake (engineering only) | 1 | Input arrives as text | File and format readers |
+| G | Toulmin's argument layout | 2 (claim, grounds, warrant; "qualifier" is a degree of faith, "rebuttal" a clash) | Every argument has the same few parts | Someone to label the parts |
+| H | Rhetorical Structure Theory | 2 (which sentence supports which) | A text is a tree of relations | Labelled examples or a labeller |
+| I | Argumentation schemes (Walton) | 2, and feeds 6: each pattern's standard questions point to rivals | A fixed catalogue of patterns | The catalogue |
+| J | Argument mining (language processing) | 2 by machine | Statistical, can be wrong | Trained models, training data |
+| K | Coreference and paraphrase detection (language processing) | 3 | Sameness is a judgment and can be wrong | Trained models |
+| L | Discourse Representation Theory | 3 ("it" across sentences) and 4 | Meaning is built up sentence by sentence into one box of facts | A grammar for the language |
+| M | Montague-style semantics | 4 (grammar rules map words to exact forms) | Meaning is built from parts and grammar; covers fragments of a language | A full grammar and lexicon |
+| N | Controlled natural language (e.g. Attempto Controlled English) | 4 exactly, by restricting what the writer may say | The writer accepts a restricted English | The rule set, a parser |
+| O | Translation into logic with language models | 3 and 4 broadly | Can be wrong without saying so | A model and a checker |
+| P | Ranges of probabilities (imprecise probability; credal networks) | 5 lifts and rivals, 6, 7 ("no idea" is the whole range 0 to 1), 8 (the exact answer is a lower and upper bound, the same in any order), 9 | Faith is a range of probabilities; one rule for updating ranges | A range for every line, or the whole range where none is declared; exact answers are costly to compute on large maps |
+
+## Machine parts
+
+| # | Side | Part | Jobs |
+|---|---|---|---|
+| 1 | words | Text and file readers | 1 |
+| 2 | words | A program that applies the chosen rulebook for jobs 2 to 4: a parser (L, M, N) or a trained model (J, K, O) | 2, 3, 4 |
+| 3 | words | An accuracy bench: hand-checked examples that measure how often the reading is right | 2, 3, 4 |
+| 4 | words | A rewrite log | 4 |
+| 5 | words | A checker for exact forms and *forces* lines (E; e.g. a proof checker) | 4, 5 |
+| 6 | map | A map store: dots, lines, line kinds | 5 |
+| 7 | map | The knowledge store: things seen, general knowledge, commitments, each with its faith | 6, 7 |
+| 8 | map | A finder that pulls relevant store items for a map | 6 |
+| 9 | map | A commitment register: each declared starting faith and who declared it; flags dots with none | 7 |
+| 10 | map | A travel solver for the chosen theory: exact inference (A), an argument-map solver (B) or a reason tracker (D) | 8 |
+| 11 | map | An order test: walks the map in different orders, checks the answers agree, reports when it does not settle | 8 |
+| 12 | map | A clash reporter for indisputable items | 9 |
+| 13 | map | A journey trace | 10 |
+
+## Examples walked
+
+1. "The road is wet. If it rained, the road is wet. So it rained." Store: A street cleaner went by. Street cleaners make roads wet. The reasons only lift the point; the cleaner is a rival.
+2. "If it rained, the road is wet. It rained. So the road is wet." Store: Someone saw it rain. The reasons force the point. Variant: Someone saw the road dry: a clash; doubt flows back onto the reasons; the journey loops, so it must settle.
 
 ## Settled decisions
 
-- The product is the formalize-and-evaluate process; the sample chain is a test case (2026-12-20).
-- Stage A is recorded as a skill, `formalize-logchain`, proposed to the owner 2026-12-20 (saved in the repo at `.claude/skills/formalize-logchain/SKILL.md`). Next milestone: the evaluation engine (stage C and beyond), after the skill.
+- Common sense can be in the store. (owner, 2026-12-21)
+- The verdict is a degree of faith. (owner, 2026-12-21)
+- The store can be uncertain. (owner, 2026-12-21)
+- Starting faith traces back to declared commitments (the Thesis's "normative"). (owner, 2026-12-21)
+- A clash is a rival to be weighed, unless both sides are held with indisputable faith. (owner, 2026-12-21)
+- Forcing, lifting, rivals and clashes are one journey of faith on a map. (owner, 2026-12-21)
+- The answer must not depend on the order the map is walked; sequential versus parallel is then only a speed choice. (owner, 2026-12-21)
+- Readings (jobs 2 to 4) follow an established rulebook and count as settled; their accuracy is an engineering problem. (owner, 2026-12-21)
+- Theories in the table may be swapped out; slots have fixed inputs and outputs. (owner, 2026-12-21)
+- Milestone 2 named; the declaration rewritten. (owner, 2026-12-21)
+- The cold reader's source is structured data (`spec/engine.json`); markdown files are generated views. (owner, 2026-12-21)
+- A line the checker cannot prove is drawn as *lifts*, never *forces* (from the Thesis: nothing counts as established until shown). (owner, 2026-12-21)
+- A *lifts* line's strength comes from a store item or a declared commitment, and is flagged otherwise (job 7's rule applied to lines). (owner, 2026-12-21)
+- A degree of faith is a range, such as "between 0.3 and 0.8" (decision card). Candidates A (single number) and B (in/out/undecided) drop to supporting roles. **Provisional placeholder:** precise theory choices are not yet decided. (owner, 2026-12-21)
+- Where no store item or commitment gives a starting faith or a line strength, it is the whole range 0 to 1, and the journey trace still flags it. (Claude, inferred, 2026-12-21)
+- Ranges of probabilities (P) fill jobs 5 to 9 (decision card). Institution theory (E) keeps the *forces* line; plain text intake (F) fills job 1. **Provisional placeholder:** precise theory choices are not yet decided. (owner, 2026-12-21)
+- Jobs 2 to 4 use established rulebooks applied by a language model, with accuracy measured on a bench (decision card). **Provisional placeholder:** precise theory choices are not yet decided. (owner, 2026-12-21)
+- Job 2's rulebook is argumentation schemes (I), because their standard questions feed rivals into job 6. Jobs 3 and 4 use Discourse Representation Theory (L), which handles "it" across sentences and yields forms institution theory (E) can host. Open to the owner's override. **Provisional placeholder:** precise theory choices are not yet decided. (Claude, inferred, 2026-12-21)
+- Job 10 pairs a reason tracker (D) with P: D records what rests on what, P supplies the ranges. Open to the owner's override. **Provisional placeholder:** precise theory choices are not yet decided. (Claude, inferred, 2026-12-21)
+- Institution theory was adopted as the logic theory; MMT and Hets were not. (owner, earlier)
+- All theory fill-ins are temporary placeholders; the precise choices are not decided yet. (owner, 2026-12-21)
+- Milestone 2 closed; PR 6 merged. (owner, 2026-12-22)
 
-- S5 review of the reconstruction delegated to Claude's judgment; the owner prefers not to read long review pages (2026-12-20). Future reviews should be short summaries of what changed or what is doubtful.
+## Declared gaps
 
-- First milestone: the sample logchain stored in our data format, checked for full retention (2026-12-20).
-- "Logchain" names a chain of numbered reasoning points (2026-12-20).
-
-- Reasoning engine and education engine are one system: one graph, separate state layers (2026-12-18).
-- Every `.agda` file has a reading copy kept in step by hash (2026-12-18, rule in `CLAUDE.md` on PR 1).
-- Soundness (contract clause 9) is cited, not proved (2026-12-18).
-- Interim pair: intuitionistic dependent type theory with a topos model (Thesis, 2026-12-17).
-
-## Open
-
-- Whether the terminology table should become claims.
-
-- MVP decisions: slice first (rec. Part VI, points 53–65); first adapter logic (rec. intuitionistic first-order); depth of owner review (rec. part by part); extension E2 inside or after MVP (rec. after).
-- Contract extensions E1–E3 (degrees of support, defeasible grounds, obligation) not formalized.
-- Contract untested on Agda 2.8.
-- Precedents survey not folded into the Thesis's Terms column.
-- Whether Thesis needs to answer Bartley's fideism objection.
+- Precise theory choices for every slot: only provisional placeholders so far (owner, 2026-12-21).
+- The matching table is from general knowledge, not a literature survey.
