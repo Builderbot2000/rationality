@@ -1,7 +1,7 @@
 # Declaration
 
 The owner's picture of the project on one screen. Detail lives in [SPEC.md](SPEC.md).
-*Generated from `spec/engine.json` (sha256 `851baf41affc4e8961eef0b59cdb2dc5c123730285f839a3facd7319fbc7800f`), as of 2026-12-22. Do not edit by hand: edit the JSON and run `python3 tools/spec/build.py`.*
+*Generated from `spec/engine.json` (sha256 `fc6e2e881b84e13725319b035e923fbecb79bae58b9ac6b3cc99cf93deed23f3`), as of 2026-12-22. Do not edit by hand: edit the JSON and run `python3 tools/spec/build.py`.*
 
 ## Thesis
 
@@ -15,7 +15,7 @@ The engine, in the owner's words, "formalizes semantic content into proofs and r
 4. Rewrite each statement in an exact form, and note which words became what.
 5. Draw the map: each statement is a dot; each line between dots has a kind: *forces*, *lifts*, *rival* or *clash*.
 6. Put the relevant items from the store onto the map, each with its own degree of faith.
-7. Give each dot its starting faith, and each *lifts* line its strength, from an item in the store or a declared commitment; flag any that has none.
+7. Give each dot its starting faith from a declared commitment, and each *lifts* line its strength from an item in the store or a declared commitment; flag any that has none.
 8. Let faith travel along the lines, both ways, until it settles. The answer must not depend on the order the lines are walked.
    - 8b. If it does not settle, or more than one answer is possible, say so instead of picking one.
 9. If two dots held with indisputable faith clash, stop and report both.
@@ -31,8 +31,8 @@ The engine, in the owner's words, "formalizes semantic content into proofs and r
 | Verdict | A **degree of faith** in the point, given as a range, such as "between 0.3 and 0.8"; not a yes or no. |
 | Store | What the engine already holds: proven arguments, things seen, general knowledge (common sense), and declared commitments. Items in it can be uncertain. |
 | Commitment | Something someone openly declares they will go by (the Thesis's "normative"). Every starting faith traces back to one. |
-| Dot / line | A statement on the map / a relationship between two statements. |
-| Forces / lifts | If the first is true the second must be / the first makes the second more believable. |
+| Dot / line | A statement on the map / a relationship between statements. Several reasons can share one line to the same point. |
+| Forces / lifts | If all the reasons on the line are true, the point must be / the reasons on the line together make the point more believable. |
 | Rival / clash | The two could both be true and share the credit / they cannot both be true. |
 | Declared gap | Something known to be missing or unresolved, left for later on purpose. |
 | Cold reader | A later session or another model with no chat history. It reads `spec/engine.json` first. |
