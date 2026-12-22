@@ -39,11 +39,11 @@
       ],
       [
         "Dot / line",
-        "A statement on the map / a relationship between two statements."
+        "A statement on the map / a relationship between statements. Several reasons can share one line to the same point."
       ],
       [
         "Forces / lifts",
-        "If the first is true the second must be / the first makes the second more believable."
+        "If all the reasons on the line are true, the point must be / the reasons on the line together make the point more believable."
       ],
       [
         "Rival / clash",
@@ -172,7 +172,7 @@
       "id": "3",
       "name": "Same meaning",
       "text": "Tell when two bits of wording mean the same thing.",
-      "takes": "Statements",
+      "takes": "Statements, both from the text and from the store",
       "gives": "Groups of statements that mean the same thing",
       "candidates": [
         "K",
@@ -212,7 +212,8 @@
         "R",
         "S",
         "Y",
-        "X"
+        "X",
+        "AA"
       ]
     },
     {
@@ -229,21 +230,23 @@
         "S",
         "T",
         "U",
-        "Y"
+        "Y",
+        "AA"
       ]
     },
     {
       "id": "7",
       "name": "Starting faith from commitments",
-      "text": "Give each dot its starting faith, and each *lifts* line its strength, from an item in the store or a declared commitment; flag any that has none.",
+      "text": "Give each dot its starting faith from a declared commitment, and each *lifts* line its strength from an item in the store or a declared commitment; flag any that has none.",
       "takes": "The map, the store and the commitment register",
-      "gives": "A starting faith on each dot and a strength on each *lifts* line, or a flag where neither the store nor a commitment gives one",
+      "gives": "A starting faith on each dot, traced to a declared commitment, and a strength on each *lifts* line; or a flag where there is none",
       "candidates": [
         "A",
         "C",
         "P",
         "S",
-        "Y"
+        "Y",
+        "AA"
       ]
     },
     {
@@ -261,14 +264,15 @@
         "D",
         "P",
         "S",
-        "Y"
+        "Y",
+        "AA"
       ]
     },
     {
       "id": "9",
       "name": "Indisputable clash?",
       "text": "If two dots held with indisputable faith clash, stop and report both.",
-      "takes": "The map",
+      "takes": "The map after faith has travelled",
       "gives": "Stop, and the two clashing items",
       "candidates": [
         "A",
@@ -276,7 +280,8 @@
         "D",
         "P",
         "S",
-        "Y"
+        "Y",
+        "AA"
       ]
     },
     {
@@ -477,9 +482,16 @@
       "covers": "2, 3 and 4 together",
       "assumes": "Meaning is a typed record of a situation",
       "needs": "Y or another theory for faith; no software found"
+    },
+    {
+      "id": "AA",
+      "name": "Logical credal networks",
+      "covers": "5 to 9: a range on any statement, and a range on \"this, given that\", which is a *lifts* line with its own strength; circles of reasons allowed",
+      "assumes": "A statement is unrelated to those it is not linked to, given the ones it is directly linked to",
+      "needs": "R; a journey for job 10 (none published that we found); a faster method, since the exact one is limited to about 11 statements"
     }
   ],
-  "candidates_note": "A to P: round 1, 2026-12-21, from general knowledge. Q to W: added 2026-12-22 from published sources. X to Z: added 2026-12-22 from published sources when all jobs were chosen together. X, R and Y are the working pick since 2026-12-22, still provisional. Theory names are theory words, flagged. \"Assumes\" is the baggage a candidate brings.",
+  "candidates_note": "A to P: round 1, 2026-12-21, from general knowledge. Q to W: added 2026-12-22 from published sources. X to Z: added 2026-12-22 from published sources when all jobs were chosen together. X, R and Y are the working pick since 2026-12-22, still provisional. AA: scored in the joint choice of 2026-12-22, listed here after the re-examination the same day. Theory names are theory words, flagged. \"Assumes\" is the baggage a candidate brings.",
   "machine_parts": [
     {
       "id": 1,
@@ -517,6 +529,7 @@
       "id": 4,
       "text": "One store. It keeps what the noun Store lists, the map, the rewrite log, and who declared each commitment (the commitment register). Finding relevant items and spotting a dot with no starting faith are look-ups in it",
       "jobs": [
+        "3",
         "4",
         "5",
         "6",
@@ -798,6 +811,21 @@
       "date": "2026-12-22",
       "by": "owner",
       "text": "The education engine is a future feature, far off."
+    },
+    {
+      "date": "2026-12-22",
+      "by": "owner",
+      "text": "Job 7 is restored for dots: starting faith comes from a declared commitment, so a store item's faith must trace to one too, or be flagged. Claude had widened this to store items on 2026-12-21 (commit `5f22092`) without telling the owner, who had approved only the rule for line strengths. That rule stays."
+    },
+    {
+      "date": "2026-12-22",
+      "by": "owner",
+      "text": "Three corrections around the jobs, with no other job wording changed: several reasons can share one line; the clash check (job 9) comes after faith has travelled (job 8), as in the job list; \"same meaning\" (job 3) also compares the text with the store."
+    },
+    {
+      "date": "2026-12-22",
+      "by": "owner",
+      "text": "Reasons that the reading step adds are marked as added. Institution theory stays out of the current picks. The faith pick stays, recorded as a close call."
     }
   ],
   "gaps": [
@@ -865,6 +893,11 @@
       ],
       [
         "ST",
+        "3",
+        ""
+      ],
+      [
+        "ST",
         "6",
         ""
       ],
@@ -880,7 +913,7 @@
       ],
       [
         "7",
-        "9",
+        "8",
         ""
       ],
       [
@@ -889,9 +922,9 @@
         "yes"
       ],
       [
-        "9",
         "8",
-        "no"
+        "9",
+        ""
       ],
       [
         "8",
@@ -899,9 +932,9 @@
         "doesn't settle /<br/>several answers"
       ],
       [
-        "8",
+        "9",
         "10",
-        ""
+        "no"
       ]
     ]
   },
@@ -930,7 +963,7 @@
       },
       {
         "job": "2",
-        "pick": "X with I's patterns as its templates, carried out by a language model"
+        "pick": "X with I's patterns as its templates, carried out by a language model; every reason it adds is marked as added, so it is never shown as the writer's own"
       },
       {
         "job": "3",
@@ -973,6 +1006,8 @@
       "Job 9: Y finds any group of items that cannot all hold, which may be more than two."
     ],
     "theory_open": [
+      "Faith theory: Y's first place is a close call. The ranking gave Y full marks on jobs 5 and 7, though it works differently from both. With half marks there, logical credal networks (AA) comes first. Y stays the pick because AA's exact method ran past 24 hours at 12 statements in its own paper. Script: project file `research/reexamination/check.py`.",
+      "Institution theory (E), adopted earlier by the owner, is not in the current picks: R already does its part here.",
       "\"Ought\" sentences: R treats \"ought\" as just another word.",
       "Job 10: no published cover found for how much each item raised or lowered a *range*. Fallback: remove the item and run again.",
       "Job 6: a store item whose link was never written, and which search misses, is left out silently.",

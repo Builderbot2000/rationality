@@ -1,7 +1,7 @@
 # Spec
 
 Claude's detailed record. The owner reads [DECLARATION.md](DECLARATION.md) instead.
-*Generated from `spec/engine.json` (sha256 `851baf41affc4e8961eef0b59cdb2dc5c123730285f839a3facd7319fbc7800f`), as of 2026-12-22. Do not edit by hand: edit the JSON and run `python3 tools/spec/build.py`.*
+*Generated from `spec/engine.json` (sha256 `fc6e2e881b84e13725319b035e923fbecb79bae58b9ac6b3cc99cf93deed23f3`), as of 2026-12-22. Do not edit by hand: edit the JSON and run `python3 tools/spec/build.py`.*
 
 ## Briefing
 
@@ -57,14 +57,15 @@ flowchart LR
   J3 --> J4
   J4 --> J5
   J5 --> J6
+  ST --> J3
   ST --> J6
   J6 --> J7
   ST --> J7
-  J7 --> J9
+  J7 --> J8
   J9 -- yes --> R
-  J9 -- no --> J8
+  J8 --> J9
   J8 -- doesn't settle /<br/>several answers --> R2
-  J8 --> J10
+  J9 -- no --> J10
 ```
 
 ## Slots
@@ -75,13 +76,13 @@ Each job is a slot with a fixed input and output. A filler may be swapped as lon
 |---|---|---|---|
 | 1 Take in | Text or a file | Plain text | F |
 | 2 Point and reasons | Plain text | Statements, each marked as a point or a reason, and which reasons back which point | G, H, I, J, Q, X, Z |
-| 3 Same meaning | Statements | Groups of statements that mean the same thing | K, L, O, R, Z |
+| 3 Same meaning | Statements, both from the text and from the store | Groups of statements that mean the same thing | K, L, O, R, Z |
 | 4 Exact forms + rewrite log | Statements and groups | One exact form per group, plus the rewrite log | L, M, N, O, E, R, Z |
-| 5 Draw the map | Exact forms and the reason links | Dots and lines; a line *forces* only when the checker (machine part 5) proves it, otherwise it *lifts* | A, B, E, P, R, S, Y, X |
-| 6 Add relevant store items | The map and the store | The map plus relevant store items as dots, with their faith, and *rival* and *clash* lines | A, B, C, P, S, T, U, Y |
-| 7 Starting faith from commitments | The map, the store and the commitment register | A starting faith on each dot and a strength on each *lifts* line, or a flag where neither the store nor a commitment gives one | A, C, P, S, Y |
-| 8 Faith travels until settled | The map with starting faiths | A settled faith on each dot, the same in any walking order; or "does not settle" / "several answers" | A, B, D, P, S, Y |
-| 9 Indisputable clash? | The map | Stop, and the two clashing items | A, B, D, P, S, Y |
+| 5 Draw the map | Exact forms and the reason links | Dots and lines; a line *forces* only when the checker (machine part 5) proves it, otherwise it *lifts* | A, B, E, P, R, S, Y, X, AA |
+| 6 Add relevant store items | The map and the store | The map plus relevant store items as dots, with their faith, and *rival* and *clash* lines | A, B, C, P, S, T, U, Y, AA |
+| 7 Starting faith from commitments | The map, the store and the commitment register | A starting faith on each dot, traced to a declared commitment, and a strength on each *lifts* line; or a flag where there is none | A, C, P, S, Y, AA |
+| 8 Faith travels until settled | The map with starting faiths | A settled faith on each dot, the same in any walking order; or "does not settle" / "several answers" | A, B, D, P, S, Y, AA |
+| 9 Indisputable clash? | The map after faith has travelled | Stop, and the two clashing items | A, B, D, P, S, Y, AA |
 | 10 Degree of faith + journey | The settled map | Degree of faith in the point, and the journey: what raised it, what lowered it, which commitments it rests on | B, D, S, V, W, Y |
 
 ## Machine parts
@@ -91,7 +92,7 @@ Each job is a slot with a fixed input and output. A filler may be swapped as lon
 | 1 | A way in for text | 1 |
 | 2 | The AI joint: for reading work that fixed rules cannot do | 2, 3, 4 |
 | 3 | The controls that the user and the AI share to operate the machine | 1, 2, 3, 4, 5, 6, 7, 8, 9, 10 |
-| 4 | One store. It keeps what the noun Store lists, the map, the rewrite log, and who declared each commitment (the commitment register). Finding relevant items and spotting a dot with no starting faith are look-ups in it | 4, 5, 6, 7 |
+| 4 | One store. It keeps what the noun Store lists, the map, the rewrite log, and who declared each commitment (the commitment register). Finding relevant items and spotting a dot with no starting faith are look-ups in it | 3, 4, 5, 6, 7 |
 | 5 | One rule-runner: applies the chosen theories' rules by fixed steps. It is asked whether a line *forces*, what the faith is, whether indisputable items clash, and what the answer rests on | 4, 5, 8, 9, 10 |
 
 Tests run on the machine (not parts of it):
@@ -101,7 +102,7 @@ Tests run on the machine (not parts of it):
 
 ## Matching table
 
-A to P: round 1, 2026-12-21, from general knowledge. Q to W: added 2026-12-22 from published sources. X to Z: added 2026-12-22 from published sources when all jobs were chosen together. X, R and Y are the working pick since 2026-12-22, still provisional. Theory names are theory words, flagged. "Assumes" is the baggage a candidate brings.
+A to P: round 1, 2026-12-21, from general knowledge. Q to W: added 2026-12-22 from published sources. X to Z: added 2026-12-22 from published sources when all jobs were chosen together. X, R and Y are the working pick since 2026-12-22, still provisional. AA: scored in the joint choice of 2026-12-22, listed here after the re-examination the same day. Theory names are theory words, flagged. "Assumes" is the baggage a candidate brings.
 
 | Id | Candidate | Covers | Assumes | Needs from outside |
 |---|---|---|---|---|
@@ -131,6 +132,7 @@ A to P: round 1, 2026-12-21, from general knowledge. Q to W: added 2026-12-22 fr
 | X | Argument reconstruction (premise-and-conclusion analysis; theory of dialectical structures) | 2 (reasons, point, and the unspoken reasons), and the lines of 5: an argument *clashes* with another when its point contradicts one of the other's reasons | Every argument can be rewritten so that its reasons force its point (disputed among philosophers) | A language model to do the rewriting; I's patterns as templates, so that working back from an effect to a cause carries the reason "no other explanation is as good"; R to check that the reasons force the point |
 | Y | Probabilistic argumentation (assumption-based reasoning; Haenni, Kohlas, Lehmann) | 5 to 10. R alone, ordinary probability (A) and ranges of probabilities (P) are special settings of it; it is also closely tied to C and D | Each uncertain item either holds or fails; finitely many uncertain items; items unrelated unless linked (a default); combinations that contradict what is known are thrown out; faith is the chance that what is held *proves* the point, not that it is true | Reasons that truly prove things (X or R); a range for each uncertain item, or none ("no idea"); a program for the counting (a projected weighted model counter such as Ganak) |
 | Z | Type theory with records (enthymemes and topoi) | 2, 3 and 4 together | Meaning is a typed record of a situation | Y or another theory for faith; no software found |
+| AA | Logical credal networks | 5 to 9: a range on any statement, and a range on "this, given that", which is a *lifts* line with its own strength; circles of reasons allowed | A statement is unrelated to those it is not linked to, given the ones it is directly linked to | R; a journey for job 10 (none published that we found); a faster method, since the exact one is limited to about 11 statements |
 
 ## Current picks
 
@@ -143,7 +145,7 @@ All theories are defined inside type theory (owner, 2026-12-22).
 | Job | Pick |
 |---|---|
 | 1 Take in | F |
-| 2 Point and reasons | X with I's patterns as its templates, carried out by a language model |
+| 2 Point and reasons | X with I's patterns as its templates, carried out by a language model; every reason it adds is marked as added, so it is never shown as the writer's own |
 | 3 Same meaning | R (each statement forces the other), over one shared word list |
 | 4 Exact forms + rewrite log | R, written by a language model |
 | 5 Draw the map | X gives the lines, R proves each *forces* and *clash*; *lifts* is *forces* with a doubtful reason in it, *rival* is a clash with an unspoken reason |
@@ -162,6 +164,8 @@ Where the picks work differently from the jobs:
 
 Open points:
 
+- Faith theory: Y's first place is a close call. The ranking gave Y full marks on jobs 5 and 7, though it works differently from both. With half marks there, logical credal networks (AA) comes first. Y stays the pick because AA's exact method ran past 24 hours at 12 statements in its own paper. Script: project file `research/reexamination/check.py`.
+- Institution theory (E), adopted earlier by the owner, is not in the current picks: R already does its part here.
 - "Ought" sentences: R treats "ought" as just another word.
 - Job 10: no published cover found for how much each item raised or lowered a *range*. Fallback: remove the item and run again.
 - Job 6: a store item whose link was never written, and which search misses, is left out silently.
@@ -259,6 +263,9 @@ Open points:
 - The scrollable map (from an everyday question down to the formal conclusion) is a future idea, kept in storage for now. (owner, 2026-12-22)
 - What happens to the store when an observation contradicts it is an engineering detail, yet to be resolved. (owner, 2026-12-22)
 - The education engine is a future feature, far off. (owner, 2026-12-22)
+- Job 7 is restored for dots: starting faith comes from a declared commitment, so a store item's faith must trace to one too, or be flagged. Claude had widened this to store items on 2026-12-21 (commit `5f22092`) without telling the owner, who had approved only the rule for line strengths. That rule stays. (owner, 2026-12-22)
+- Three corrections around the jobs, with no other job wording changed: several reasons can share one line; the clash check (job 9) comes after faith has travelled (job 8), as in the job list; "same meaning" (job 3) also compares the text with the store. (owner, 2026-12-22)
+- Reasons that the reading step adds are marked as added. Institution theory stays out of the current picks. The faith pick stays, recorded as a close call. (owner, 2026-12-22)
 
 ## Declared gaps
 
