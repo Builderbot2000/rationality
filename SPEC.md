@@ -1,7 +1,7 @@
 # Spec
 
 Claude's detailed record. The owner reads [DECLARATION.md](DECLARATION.md) instead.
-*Generated from `spec/engine.json` (sha256 `feab3c8d4e0bdf23ecab882741e90692f191f6d934ed46a8aad6d733803dcd07`), as of 2026-12-22. Do not edit by hand: edit the JSON and run `python3 tools/spec/build.py`.*
+*Generated from `spec/engine.json` (sha256 `c10694cf1d2aa5e406857106da1f0c201e445605aba393d3be757cdaa1130952`), as of 2026-12-22. Do not edit by hand: edit the JSON and run `python3 tools/spec/build.py`.*
 
 ## Briefing
 
@@ -12,7 +12,7 @@ Milestone 2: The full job list, plus a table of which existing theories cover wh
 - **Fill-in method (owner, 2026-12-22):** unopinionated, opinions declared, atomic. `core/` is the first use of it: type theory outside, first-order logic and weighted rules inside.
 - **Milestone 2 closed (owner, 2026-12-22):** all 10 jobs written; every job has a provisional placeholder filler (not a final choice); 13 machine parts listed. The next milestone is not set yet.
 - **Single source:** `spec/engine.json` holds everything below; `tools/spec/build.py` generates this file and DECLARATION.md, and `--check` tells whether they are current.
-- **Next:** set by the owner. Open: the precise theory choice for each slot.
+- **Next:** set by the owner. Working design: Q, R and S inside type theory, provisional.
 
 ## Index
 
@@ -70,19 +70,19 @@ Each job is a slot with a fixed input and output. A filler may be swapped as lon
 | Job | Takes in | Gives out | Round-1 candidates | Placeholder (provisional) |
 |---|---|---|---|---|
 | 1 Take in | Text or a file | Plain text | F | F |
-| 2 Point and reasons | Plain text | Statements, each marked as a point or a reason, and which reasons back which point | G, H, I, J, Q | I, applied by O |
-| 3 Same meaning | Statements | Groups of statements that mean the same thing | K, L, O, R | L, applied by O |
-| 4 Exact forms + rewrite log | Statements and groups | One exact form per group, plus the rewrite log | L, M, N, O, E, R | L, applied by O; E defines the target form |
-| 5 Draw the map | Exact forms and the reason links | Dots and lines; a line *forces* only when the checker (machine part 5) proves it, otherwise it *lifts* | A, B, E, P, R, S | P for *lifts*, *rival*, *clash*; E for *forces* |
-| 6 Add relevant store items | The map and the store | The map plus relevant store items as dots, with their faith, and *rival* and *clash* lines | A, B, C, P, S | P |
-| 7 Starting faith from commitments | The map, the store and the commitment register | A starting faith on each dot and a strength on each *lifts* line, or a flag where neither the store nor a commitment gives one | A, C, P, S | P |
-| 8 Faith travels until settled | The map with starting faiths | A settled faith on each dot, the same in any walking order; or "does not settle" / "several answers" | A, B, D, P, S | P |
-| 9 Indisputable clash? | The map | Stop, and the two clashing items | A, B, D, P, S | P |
-| 10 Degree of faith + journey | The settled map | Degree of faith in the point, and the journey: what raised it, what lowered it, which commitments it rests on | B, D, S | D for the trace, with P's ranges |
+| 2 Point and reasons | Plain text | Statements, each marked as a point or a reason, and which reasons back which point | G, H, I, J, Q | Q, applied by a language model |
+| 3 Same meaning | Statements | Groups of statements that mean the same thing | K, L, O, R | R (each statement forces the other), over one shared word list |
+| 4 Exact forms + rewrite log | Statements and groups | One exact form per group, plus the rewrite log | L, M, N, O, E, R | R, written by a language model |
+| 5 Draw the map | Exact forms and the reason links | Dots and lines; a line *forces* only when the checker (machine part 5) proves it, otherwise it *lifts* | A, B, E, P, R, S | R proves *forces* and *clash*; S for every other line |
+| 6 Add relevant store items | The map and the store | The map plus relevant store items as dots, with their faith, and *rival* and *clash* lines | A, B, C, P, S | S |
+| 7 Starting faith from commitments | The map, the store and the commitment register | A starting faith on each dot and a strength on each *lifts* line, or a flag where neither the store nor a commitment gives one | A, C, P, S | S |
+| 8 Faith travels until settled | The map with starting faiths | A settled faith on each dot, the same in any walking order; or "does not settle" / "several answers" | A, B, D, P, S | S |
+| 9 Indisputable clash? | The map | Stop, and the two clashing items | A, B, D, P, S | S |
+| 10 Degree of faith + journey | The settled map | Degree of faith in the point, and the journey: what raised it, what lowered it, which commitments it rests on | B, D, S | S for the degree; the journey printed from the same rules |
 
 ## Matching table
 
-A to P: round 1, 2026-12-21, from general knowledge. Q to S: added 2026-12-22 from published sources; `core/` tries R and S inside type theory. No choice made. Theory names are theory words, flagged. "Assumes" is the baggage a candidate brings.
+A to P: round 1, 2026-12-21, from general knowledge. Q to S: added 2026-12-22 from published sources; `core/` tries R and S inside type theory. Q, R and S are the working design since 2026-12-22, still provisional. Theory names are theory words, flagged. "Assumes" is the baggage a candidate brings.
 
 | Id | Candidate | Covers | Assumes | Needs from outside |
 |---|---|---|---|---|
@@ -155,6 +155,7 @@ A to P: round 1, 2026-12-21, from general knowledge. Q to S: added 2026-12-22 fr
 - Milestone 2 closed; PR 6 merged. (owner, 2026-12-22)
 - General method for the fill-in: stay as unopinionated as possible, declare any opinionated structure in public, and keep things as atomic as possible, so that no independent entities are just instances of one another. Type theory is the outer namespace and candidate theories are defined inside it. (owner, 2026-12-22)
 - Under that method the map needs one building block, a rule with reasons, a point and a ground. Starting faith, *forces*, *lifts*, *rival*, *clash*, "no idea" and "indisputable" are all kinds of rule (`core/Core.agda`). Open to the owner's override. (Claude, inferred, 2026-12-22)
+- Q, R and S, defined inside type theory (`core/`), are the new working design, and its six declared opinions are accepted: two values, finite worlds, nothing from nothing, no "because not", independence, and learning by discarding worlds. They replace the earlier placeholders (I, L, P, D). **Provisional placeholder:** still open to change. (owner, 2026-12-22)
 
 ## Declared gaps
 

@@ -78,7 +78,7 @@
     "**Fill-in method (owner, 2026-12-22):** unopinionated, opinions declared, atomic. `core/` is the first use of it: type theory outside, first-order logic and weighted rules inside.",
     "**Milestone 2 closed (owner, 2026-12-22):** all 10 jobs written; every job has a provisional placeholder filler (not a final choice); 13 machine parts listed. The next milestone is not set yet.",
     "**Single source:** `spec/engine.json` holds everything below; `tools/spec/build.py` generates this file and DECLARATION.md, and `--check` tells whether they are current.",
-    "**Next:** set by the owner. Open: the precise theory choice for each slot."
+    "**Next:** set by the owner. Working design: Q, R and S inside type theory, provisional."
   ],
   "index": [
     {
@@ -157,7 +157,7 @@
         "J",
         "Q"
       ],
-      "chosen": "I, applied by O"
+      "chosen": "Q, applied by a language model"
     },
     {
       "id": "3",
@@ -171,7 +171,7 @@
         "O",
         "R"
       ],
-      "chosen": "L, applied by O"
+      "chosen": "R (each statement forces the other), over one shared word list"
     },
     {
       "id": "4",
@@ -187,7 +187,7 @@
         "E",
         "R"
       ],
-      "chosen": "L, applied by O; E defines the target form"
+      "chosen": "R, written by a language model"
     },
     {
       "id": "5",
@@ -203,7 +203,7 @@
         "R",
         "S"
       ],
-      "chosen": "P for *lifts*, *rival*, *clash*; E for *forces*"
+      "chosen": "R proves *forces* and *clash*; S for every other line"
     },
     {
       "id": "6",
@@ -218,7 +218,7 @@
         "P",
         "S"
       ],
-      "chosen": "P"
+      "chosen": "S"
     },
     {
       "id": "7",
@@ -232,7 +232,7 @@
         "P",
         "S"
       ],
-      "chosen": "P"
+      "chosen": "S"
     },
     {
       "id": "8",
@@ -250,7 +250,7 @@
         "P",
         "S"
       ],
-      "chosen": "P"
+      "chosen": "S"
     },
     {
       "id": "9",
@@ -265,7 +265,7 @@
         "P",
         "S"
       ],
-      "chosen": "P"
+      "chosen": "S"
     },
     {
       "id": "10",
@@ -278,7 +278,7 @@
         "D",
         "S"
       ],
-      "chosen": "D for the trace, with P's ranges"
+      "chosen": "S for the degree; the journey printed from the same rules"
     }
   ],
   "candidates": [
@@ -416,7 +416,7 @@
       "needs": "A range for every rule; a solver (current ones suit small maps)"
     }
   ],
-  "candidates_note": "A to P: round 1, 2026-12-21, from general knowledge. Q to S: added 2026-12-22 from published sources; `core/` tries R and S inside type theory. No choice made. Theory names are theory words, flagged. \"Assumes\" is the baggage a candidate brings.",
+  "candidates_note": "A to P: round 1, 2026-12-21, from general knowledge. Q to S: added 2026-12-22 from published sources; `core/` tries R and S inside type theory. Q, R and S are the working design since 2026-12-22, still provisional. Theory names are theory words, flagged. \"Assumes\" is the baggage a candidate brings.",
   "machine_parts": [
     {
       "id": 1,
@@ -667,6 +667,11 @@
       "date": "2026-12-22",
       "by": "Claude, inferred",
       "text": "Under that method the map needs one building block, a rule with reasons, a point and a ground. Starting faith, *forces*, *lifts*, *rival*, *clash*, \"no idea\" and \"indisputable\" are all kinds of rule (`core/Core.agda`). Open to the owner's override."
+    },
+    {
+      "date": "2026-12-22",
+      "by": "owner",
+      "text": "Q, R and S, defined inside type theory (`core/`), are the new working design, and its six declared opinions are accepted: two values, finite worlds, nothing from nothing, no \"because not\", independence, and learning by discarding worlds. They replace the earlier placeholders (I, L, P, D). **Provisional placeholder:** still open to change."
     }
   ],
   "gaps": [
