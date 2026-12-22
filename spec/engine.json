@@ -64,6 +64,7 @@
       "**Choose:** only at the end, with the whole table in view. Any chosen theory can be swapped later, because each job has a fixed input and output."
     ],
     "bounds": [
+      "**Scope: choose covers for the skeleton, do not flesh it out.** A cover is an existing theory or tool that fills a slot. Research and compare covers; do not build the engine. Before each step ask: does this help choose a cover?",
       "No grand theory of our own. Borrow established theories.",
       "Jobs use only the owner's words or everyday words; theory words are flagged.",
       "Nothing is chosen before the whole table is in view.",
@@ -73,6 +74,7 @@
     ]
   },
   "briefing": [
+    "**READ FIRST, scope (owner, 2026-12-22):** we are choosing covers for the skeleton, not fleshing it out. Do not extend `core/`; it is a fit test only.",
     "**Direction (owner, 2026-12-21):** list every job the engine must do, fill each job with an established theory, and list the machine parts those theories need. No grand theory of our own.",
     "**Method:** jobs come from walking tiny examples by hand, in the owner's or everyday words. Theory words are flagged. Choosing happens only with the whole table in view.",
     "**Fill-in method (owner, 2026-12-22):** unopinionated, opinions declared, atomic. `core/` is the first use of it: type theory outside, first-order logic and weighted rules inside.",
@@ -216,9 +218,11 @@
         "B",
         "C",
         "P",
-        "S"
+        "S",
+        "T",
+        "U"
       ],
-      "chosen": "S"
+      "chosen": "T over S's rules; U only suggests unlinked items"
     },
     {
       "id": "7",
@@ -276,9 +280,11 @@
       "candidates": [
         "B",
         "D",
-        "S"
+        "S",
+        "V",
+        "W"
       ],
-      "chosen": "S for the degree; the journey printed from the same rules"
+      "chosen": "V over S's rules, for the degree's sources; amounts raised or lowered: gap"
     }
   ],
   "candidates": [
@@ -414,9 +420,37 @@
       "covers": "5 to 10; circles of reasons allowed",
       "assumes": "Rules are independent unless a rule joins them; nothing holds unless a rule reaches it",
       "needs": "A range for every rule; a solver (current ones suit small maps)"
+    },
+    {
+      "id": "T",
+      "name": "Relevance tracing (the relevant ground program of probabilistic logic programming)",
+      "covers": "6: walk the rules backwards from the point and from what was seen; whatever is not reached cannot change the answer (published theorem, for programs without circular \"because not\")",
+      "assumes": "The links between items are already written as rules",
+      "needs": "S; items must share one word list"
+    },
+    {
+      "id": "U",
+      "name": "Search by meaning (premise retrieval)",
+      "covers": "6, only to suggest store items whose link is not yet written",
+      "assumes": "Statistical, can miss items without saying so",
+      "needs": "A trained model; an accuracy bench"
+    },
+    {
+      "id": "V",
+      "name": "Provenance (provenance semirings)",
+      "covers": "10: one record of which items were used and how they combined; the journey is read off it",
+      "assumes": "No standard treatment of \"because not\"",
+      "needs": "S; a printer for \"because\" trees"
+    },
+    {
+      "id": "W",
+      "name": "Support graphs for probability networks",
+      "covers": "10: how strongly each item raised or lowered the point",
+      "assumes": "Single numbers, yes/no statements, a map without circles",
+      "needs": "Extending to ranges (no published cover found)"
     }
   ],
-  "candidates_note": "A to P: round 1, 2026-12-21, from general knowledge. Q to S: added 2026-12-22 from published sources; `core/` tries R and S inside type theory. Q, R and S are the working design since 2026-12-22, still provisional. Theory names are theory words, flagged. \"Assumes\" is the baggage a candidate brings.",
+  "candidates_note": "A to P: round 1, 2026-12-21, from general knowledge. Q to W: added 2026-12-22 from published sources; `core/` tries R and S inside type theory. Q, R and S are the working design since 2026-12-22, still provisional. Theory names are theory words, flagged. \"Assumes\" is the baggage a candidate brings.",
   "machine_parts": [
     {
       "id": 1,
@@ -672,13 +706,25 @@
       "date": "2026-12-22",
       "by": "owner",
       "text": "Q, R and S, defined inside type theory (`core/`), are the new working design, and its six declared opinions are accepted: two values, finite worlds, nothing from nothing, no \"because not\", independence, and learning by discarding worlds. They replace the earlier placeholders (I, L, P, D). **Provisional placeholder:** still open to change."
+    },
+    {
+      "date": "2026-12-22",
+      "by": "owner",
+      "text": "Keep to scope: this work chooses covers for the skeleton and does not flesh it out."
+    },
+    {
+      "date": "2026-12-22",
+      "by": "Claude, inferred",
+      "text": "Where the six opinions come from. Borrowed with the covers: two values (R), nothing from nothing (S), independence (S), learning by discarding worlds (ordinary probability); finiteness is borrowed for S. Ours: finiteness for R, and no \"because not\" (S allows it; keeping it out is what lets T and V apply cleanly, but then job 8b can report only a wide range or \"impossible\", never several separate answers)."
     }
   ],
   "gaps": [
     "Precise theory choices for every slot: only provisional placeholders so far (owner, 2026-12-21).",
     "Candidates A to P are from general knowledge, not a literature survey.",
     "\"Ought\" sentences: R treats \"ought\" as just another word.",
-    "`core/` covers jobs 5, 7, 8 and 9, and the degree of faith in 10, on one toy map. It does not read words, find store items or print the journey, and nothing yet checks that every clash between statements was drawn as a rule."
+    "`core/` covers jobs 5, 7, 8 and 9, and the degree of faith in 10, on one toy map. It does not read words, find store items or print the journey, and nothing yet checks that every clash between statements was drawn as a rule.",
+    "Job 10: no published cover found for how much each item raised or lowered a *range*. Fallback: remove the item and run again.",
+    "Job 6: a store item whose link was never written, and which search misses, is left out silently."
   ],
   "diagram": {
     "nodes": [

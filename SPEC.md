@@ -1,12 +1,13 @@
 # Spec
 
 Claude's detailed record. The owner reads [DECLARATION.md](DECLARATION.md) instead.
-*Generated from `spec/engine.json` (sha256 `c10694cf1d2aa5e406857106da1f0c201e445605aba393d3be757cdaa1130952`), as of 2026-12-22. Do not edit by hand: edit the JSON and run `python3 tools/spec/build.py`.*
+*Generated from `spec/engine.json` (sha256 `769bb7df59652b511c80013c6f690250cf675c0e35e266d262f0f92a67312b4a`), as of 2026-12-22. Do not edit by hand: edit the JSON and run `python3 tools/spec/build.py`.*
 
 ## Briefing
 
 Milestone 2: The full job list, plus a table of which existing theories cover which jobs, with gaps declared. Status: closed 2026-12-22: the owner looked at it and approved merging.
 
+- **READ FIRST, scope (owner, 2026-12-22):** we are choosing covers for the skeleton, not fleshing it out. Do not extend `core/`; it is a fit test only.
 - **Direction (owner, 2026-12-21):** list every job the engine must do, fill each job with an established theory, and list the machine parts those theories need. No grand theory of our own.
 - **Method:** jobs come from walking tiny examples by hand, in the owner's or everyday words. Theory words are flagged. Choosing happens only with the whole table in view.
 - **Fill-in method (owner, 2026-12-22):** unopinionated, opinions declared, atomic. `core/` is the first use of it: type theory outside, first-order logic and weighted rules inside.
@@ -74,15 +75,15 @@ Each job is a slot with a fixed input and output. A filler may be swapped as lon
 | 3 Same meaning | Statements | Groups of statements that mean the same thing | K, L, O, R | R (each statement forces the other), over one shared word list |
 | 4 Exact forms + rewrite log | Statements and groups | One exact form per group, plus the rewrite log | L, M, N, O, E, R | R, written by a language model |
 | 5 Draw the map | Exact forms and the reason links | Dots and lines; a line *forces* only when the checker (machine part 5) proves it, otherwise it *lifts* | A, B, E, P, R, S | R proves *forces* and *clash*; S for every other line |
-| 6 Add relevant store items | The map and the store | The map plus relevant store items as dots, with their faith, and *rival* and *clash* lines | A, B, C, P, S | S |
+| 6 Add relevant store items | The map and the store | The map plus relevant store items as dots, with their faith, and *rival* and *clash* lines | A, B, C, P, S, T, U | T over S's rules; U only suggests unlinked items |
 | 7 Starting faith from commitments | The map, the store and the commitment register | A starting faith on each dot and a strength on each *lifts* line, or a flag where neither the store nor a commitment gives one | A, C, P, S | S |
 | 8 Faith travels until settled | The map with starting faiths | A settled faith on each dot, the same in any walking order; or "does not settle" / "several answers" | A, B, D, P, S | S |
 | 9 Indisputable clash? | The map | Stop, and the two clashing items | A, B, D, P, S | S |
-| 10 Degree of faith + journey | The settled map | Degree of faith in the point, and the journey: what raised it, what lowered it, which commitments it rests on | B, D, S | S for the degree; the journey printed from the same rules |
+| 10 Degree of faith + journey | The settled map | Degree of faith in the point, and the journey: what raised it, what lowered it, which commitments it rests on | B, D, S, V, W | V over S's rules, for the degree's sources; amounts raised or lowered: gap |
 
 ## Matching table
 
-A to P: round 1, 2026-12-21, from general knowledge. Q to S: added 2026-12-22 from published sources; `core/` tries R and S inside type theory. Q, R and S are the working design since 2026-12-22, still provisional. Theory names are theory words, flagged. "Assumes" is the baggage a candidate brings.
+A to P: round 1, 2026-12-21, from general knowledge. Q to W: added 2026-12-22 from published sources; `core/` tries R and S inside type theory. Q, R and S are the working design since 2026-12-22, still provisional. Theory names are theory words, flagged. "Assumes" is the baggage a candidate brings.
 
 | Id | Candidate | Covers | Assumes | Needs from outside |
 |---|---|---|---|---|
@@ -105,6 +106,10 @@ A to P: round 1, 2026-12-21, from general knowledge. Q to S: added 2026-12-22 fr
 | Q | Support/attack labels (argument structure annotation) | 2 (points, reasons, and which backs or opposes which) | Every sentence that matters is a point or a reason | A language model or a person to label; an accuracy bench |
 | R | First-order logic | 3 (same meaning: each forces the other), 4 (exact forms), the *forces* and *clash* lines of 5 | In a given world a statement holds or it does not | A shared word list, an automatic prover |
 | S | Weighted rules with ranges (probabilistic answer set programming, credal semantics) | 5 to 10; circles of reasons allowed | Rules are independent unless a rule joins them; nothing holds unless a rule reaches it | A range for every rule; a solver (current ones suit small maps) |
+| T | Relevance tracing (the relevant ground program of probabilistic logic programming) | 6: walk the rules backwards from the point and from what was seen; whatever is not reached cannot change the answer (published theorem, for programs without circular "because not") | The links between items are already written as rules | S; items must share one word list |
+| U | Search by meaning (premise retrieval) | 6, only to suggest store items whose link is not yet written | Statistical, can miss items without saying so | A trained model; an accuracy bench |
+| V | Provenance (provenance semirings) | 10: one record of which items were used and how they combined; the journey is read off it | No standard treatment of "because not" | S; a printer for "because" trees |
+| W | Support graphs for probability networks | 10: how strongly each item raised or lowered the point | Single numbers, yes/no statements, a map without circles | Extending to ranges (no published cover found) |
 
 ## Machine parts
 
@@ -156,6 +161,8 @@ A to P: round 1, 2026-12-21, from general knowledge. Q to S: added 2026-12-22 fr
 - General method for the fill-in: stay as unopinionated as possible, declare any opinionated structure in public, and keep things as atomic as possible, so that no independent entities are just instances of one another. Type theory is the outer namespace and candidate theories are defined inside it. (owner, 2026-12-22)
 - Under that method the map needs one building block, a rule with reasons, a point and a ground. Starting faith, *forces*, *lifts*, *rival*, *clash*, "no idea" and "indisputable" are all kinds of rule (`core/Core.agda`). Open to the owner's override. (Claude, inferred, 2026-12-22)
 - Q, R and S, defined inside type theory (`core/`), are the new working design, and its six declared opinions are accepted: two values, finite worlds, nothing from nothing, no "because not", independence, and learning by discarding worlds. They replace the earlier placeholders (I, L, P, D). **Provisional placeholder:** still open to change. (owner, 2026-12-22)
+- Keep to scope: this work chooses covers for the skeleton and does not flesh it out. (owner, 2026-12-22)
+- Where the six opinions come from. Borrowed with the covers: two values (R), nothing from nothing (S), independence (S), learning by discarding worlds (ordinary probability); finiteness is borrowed for S. Ours: finiteness for R, and no "because not" (S allows it; keeping it out is what lets T and V apply cleanly, but then job 8b can report only a wide range or "impossible", never several separate answers). (Claude, inferred, 2026-12-22)
 
 ## Declared gaps
 
@@ -163,3 +170,5 @@ A to P: round 1, 2026-12-21, from general knowledge. Q to S: added 2026-12-22 fr
 - Candidates A to P are from general knowledge, not a literature survey.
 - "Ought" sentences: R treats "ought" as just another word.
 - `core/` covers jobs 5, 7, 8 and 9, and the degree of faith in 10, on one toy map. It does not read words, find store items or print the journey, and nothing yet checks that every clash between statements was drawn as a rule.
+- Job 10: no published cover found for how much each item raised or lowered a *range*. Fallback: remove the item and run again.
+- Job 6: a store item whose link was never written, and which search misses, is left out silently.

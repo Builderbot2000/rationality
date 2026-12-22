@@ -1,7 +1,7 @@
 # Declaration
 
 The owner's picture of the project on one screen. Detail lives in [SPEC.md](SPEC.md).
-*Generated from `spec/engine.json` (sha256 `c10694cf1d2aa5e406857106da1f0c201e445605aba393d3be757cdaa1130952`), as of 2026-12-22. Do not edit by hand: edit the JSON and run `python3 tools/spec/build.py`.*
+*Generated from `spec/engine.json` (sha256 `769bb7df59652b511c80013c6f690250cf675c0e35e266d262f0f92a67312b4a`), as of 2026-12-22. Do not edit by hand: edit the JSON and run `python3 tools/spec/build.py`.*
 
 ## Thesis
 
@@ -47,6 +47,7 @@ The one diagram is in [SPEC.md](SPEC.md#diagram); GitHub draws it.
 
 ## Bounds
 
+- **Scope: choose covers for the skeleton, do not flesh it out.** A cover is an existing theory or tool that fills a slot. Research and compare covers; do not build the engine. Before each step ask: does this help choose a cover?
 - No grand theory of our own. Borrow established theories.
 - Jobs use only the owner's words or everyday words; theory words are flagged.
 - Nothing is chosen before the whole table is in view.
