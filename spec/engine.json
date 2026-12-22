@@ -75,14 +75,14 @@
   },
   "briefing": [
     "**READ FIRST, scope (owner, 2026-12-22):** we are choosing covers for the skeleton, not fleshing it out. Do not extend `core/`; it is a fit test only.",
+    "**READ SECOND, what the engine is (owner, 2026-12-20 and 2026-12-22):** a machine that runs by fixed rules, operated by the user and an AI together. AI is a flexible joint for the parts that fixed rules cannot do (machine part 2). It proposes; it never runs or replaces the engine. That joint must work with an AI subscription too.",
     "**Direction (owner, 2026-12-21):** list every job the engine must do, fill each job with an established theory, and list the machine parts those theories need. No grand theory of our own.",
     "**Method:** jobs come from walking tiny examples by hand, in the owner's or everyday words. Theory words are flagged. Choosing happens only with the whole table in view.",
-    "**Fill-in method (owner, 2026-12-22):** unopinionated, opinions declared, atomic. `core/` tried it on an earlier set (first-order logic and weighted rules inside type theory) that has since been replaced.",
+    "**Fill-in method (owner, 2026-12-22):** unopinionated, opinions declared, atomic, with type theory as the outer namespace that the other theories are defined inside. `core/` tried it on an earlier set (first-order logic and weighted rules) that has since been replaced.",
     "**Choose all jobs at once (owner, 2026-12-22):** each choice changes which theories still fit the other jobs, so never fix one job and move on. When two full covers compete, the one with the least for us to invent wins.",
     "**Milestone 2 closed (owner, 2026-12-22):** all 10 jobs written; every job has a provisional placeholder filler (not a final choice); 13 machine parts listed. The next milestone is not set yet.",
     "**Single source:** `spec/engine.json` holds everything below; `tools/spec/build.py` generates this file and DECLARATION.md, and `--check` tells whether they are current.",
-    "**Must run on an AI subscription too (owner, 2026-12-22):** the engine is an add-on for the AI app a person already pays for, not an app of its own. Any new tool must work that way and by pay-per-use.",
-    "**Next:** set by the owner. Working pick: X, R and Y, with seven software tools (see Machine parts), all provisional. Type theory does no job of its own in it; it stays only as an optional outer layer where assumptions are declared."
+    "**Next:** set by the owner. Working pick: X, R and Y, defined inside type theory (Agda), with the software listed under Machine parts, all provisional."
   ],
   "index": [
     {
@@ -117,7 +117,7 @@
     },
     {
       "store": "Agda",
-      "holds": "Possible checker for exact forms (machine part 5); used by earlier work",
+      "holds": "Holds the rules: every theory is defined and every assumption declared in it (machine parts 5 and 11)",
       "reach": "installed per session"
     },
     {
@@ -504,7 +504,7 @@
         "3",
         "4"
       ],
-      "tool": "An Agent Skill (a folder of instructions and small scripts), run by the user's own AI app"
+      "tool": "The user's own AI app, connected to the engine through MCP (an open standard for plugging tools into AI apps). It only proposes; the user can also enter everything by hand"
     },
     {
       "id": 3,
@@ -515,7 +515,7 @@
         "3",
         "4"
       ],
-      "tool": "skill-creator (promptfoo when AIs from other companies must be tested too)"
+      "tool": "promptfoo, scored by fixed rules"
     },
     {
       "id": 4,
@@ -534,7 +534,7 @@
         "4",
         "5"
       ],
-      "tool": "Z3"
+      "tool": "Agda holds the rules; Z3 applies them quickly and is compared with Agda on small maps"
     },
     {
       "id": 6,
@@ -562,7 +562,7 @@
       "jobs": [
         "6"
       ],
-      "tool": "SQLite's built-in word search, with the AI app trying several wordings"
+      "tool": "SQLite's built-in word search"
     },
     {
       "id": 9,
@@ -580,7 +580,7 @@
       "jobs": [
         "8"
       ],
-      "tool": "Ganak (PySDD when run straight on Windows, outside a Linux box)"
+      "tool": "Ganak, following the definition written in Agda (PySDD when run straight on Windows)"
     },
     {
       "id": 11,
@@ -589,7 +589,7 @@
       "jobs": [
         "8"
       ],
-      "tool": "Hypothesis"
+      "tool": "Agda for a proof about the theory (partly tried, see gaps); Hypothesis to test the running program"
     },
     {
       "id": 12,
@@ -802,7 +802,27 @@
     {
       "date": "2026-12-22",
       "by": "Claude, inferred",
-      "text": "Software re-chosen with that rule in, all parts at once. The engine becomes an Agent Skill, an open format for a folder of instructions and scripts that Claude, ChatGPT's desktop app and Codex can run. Out: Pydantic AI and Inspect (both call a model through a pay-per-use key) and sqlite-vec (search by meaning needs a second model that subscriptions do not include). Stay: MarkItDown, SQLite, Z3, Ganak, Hypothesis. In: skill-creator for the accuracy bench. The theories do not change. For pay-per-use, the same folder runs in Claude Code or Codex with a key. Ours to write is the same three things. Of 12,096 full combinations 432 meet the rule. Script and output: project file `research/engineering-cover-2.py`. Open to the owner's override. **Provisional placeholder:** still open to change."
+      "text": "**Replaced, see the entries below.** Software re-chosen for subscriptions, with the engine as a folder of instructions that the AI app carries out. The owner rejected this: it put the AI in charge of the machine. It also left out Agda, which was never compared in either software round."
+    },
+    {
+      "date": "2026-12-20",
+      "by": "owner",
+      "text": "Set the boundary between what counts as interface and what is closed off to internal deterministic runs. (Recorded here on 2026-12-22 because this file did not carry it.)"
+    },
+    {
+      "date": "2026-12-22",
+      "by": "owner",
+      "text": "The engine is a machine that the user and an AI operate together. AI, by subscription or not, serves only the parts that cannot work by fixed rules. It is a flexible joint, never a replacement for the engine."
+    },
+    {
+      "date": "2026-12-22",
+      "by": "Claude, inferred",
+      "text": "Software chosen again under those rules, all parts at once: MCP for the joint, Agda for the rules, and MarkItDown, SQLite, Z3, Ganak, Hypothesis and promptfoo. AI does one of the 13 parts, part 2 (jobs 2 to 4), and only proposes. Agda returns because the owner's method defines the theories inside type theory. Ours to write: the reading instructions, the connection to the AI app, the store's tables, the theories' rules in Agda, and the step that feeds the counter. Of 30,720 combinations 1,728 cover every part within the rules. With 1 in 10 judgements changed at random Agda stayed in the best set 92% of the time. Script and output: project file `research/engineering-cover-3.py`. Open to the owner's override. **Provisional placeholder:** still open to change."
+    },
+    {
+      "date": "2026-12-22",
+      "by": "Claude, inferred",
+      "text": "Fit test: the outer form in `core/Core.agda` takes Y unchanged, on statements without \"all\" and \"some\". Agda computed the wet-road example (70 to 90%, then no support after the street cleaner) and proved, for every such map, that the order of known facts never changes what is proved. Scratch file `research/agda-fit-test.agda`; `core/` itself was not touched."
     }
   ],
   "gaps": [
@@ -817,14 +837,14 @@
     "X's published automatic method fills in a general \"if these reasons, then this point\" for working back from effect to cause. With that, a rival (the street cleaner) no longer lowers faith. The version that names rivals is one of I's published patterns and must be the one used.",
     "Y: single numbers can be counted with maintained software, but exact *ranges* need up to twice the runs for every item that has one. A published shortcut may fit (credal sentential decision diagrams, arXiv 2008.08524); not checked.",
     "Nothing in the working pick has been tried on real text.",
-    "Ganak has no ready-made Windows install. It installs in a Linux box, which Claude's chat and Cowork apps provide. Codex runs straight on Windows unless switched to Linux; there, use PySDD with more work on our side.",
     "Z3 can run out of time on statements with \"all\" and \"some\". A time-out must be reported, never read as \"not proven\".",
     "Subscription: reading long texts and running the accuracy bench use up the plan's limits. How much has not been measured.",
-    "Subscription: an app of our own may not borrow a user's Claude login (Anthropic's terms), so the engine has to stay an add-on that each user runs in their own AI app.",
-    "The AI app runs the steps, so it could skip one or misquote a result. The answer has to be read from what Z3 and Ganak wrote, not from what the AI says they wrote.",
     "The AI company can change the model behind a subscription, so the accuracy bench has to be run again when it does.",
-    "Job 6: word search misses an item that uses different words for the same thing, unless the AI app tries those words.",
-    "The store is one file in a folder on the user's computer. How a chat on the web or a phone would keep it from one chat to the next has not been checked."
+    "Ganak has no ready-made Windows install. The engine runs on the user's own computer, so on Windows it needs Linux inside Windows, or PySDD with more work on our side.",
+    "Agda does not check the answers of Z3 or Ganak. On small maps Agda can work the answer out itself and compare; on large maps the two are trusted. Lean, the closest rival to Agda, has published checkers for both kinds of answer, but the rules already written in Agda would have to be redone.",
+    "The 13 machine parts have no entry for the controls that the user and the AI share. The owner's description of the engine calls for one. MCP Apps, a panel shown inside the AI app, is a candidate; it is confirmed for Claude and not for ChatGPT.",
+    "Job 6: word search misses an item that uses different words for the same thing. The AI or the user can propose the missing link.",
+    "The proof that order never matters covers known facts. For the order of uncertain items it is not written yet."
   ],
   "diagram": {
     "nodes": [
