@@ -81,7 +81,7 @@
     "**Choose all jobs at once (owner, 2026-12-22):** each choice changes which theories still fit the other jobs, so never fix one job and move on. When two full covers compete, the one with the least for us to invent wins.",
     "**Milestone 2 closed (owner, 2026-12-22):** all 10 jobs written; every job has a provisional placeholder filler (not a final choice); 13 machine parts listed. The next milestone is not set yet.",
     "**Single source:** `spec/engine.json` holds everything below; `tools/spec/build.py` generates this file and DECLARATION.md, and `--check` tells whether they are current.",
-    "**Next:** set by the owner. Working pick: X, R and Y, provisional. Type theory does no job of its own in it; it stays only as an optional outer layer where assumptions are declared."
+    "**Next:** set by the owner. Working pick: X, R and Y, with seven software tools (see Machine parts), all provisional. Type theory does no job of its own in it; it stays only as an optional outer layer where assumptions are declared."
   ],
   "index": [
     {
@@ -473,7 +473,7 @@
       "name": "Probabilistic argumentation (assumption-based reasoning; Haenni, Kohlas, Lehmann)",
       "covers": "5 to 10. R alone, ordinary probability (A) and ranges of probabilities (P) are special settings of it; it is also closely tied to C and D",
       "assumes": "Each uncertain item either holds or fails; finitely many uncertain items; items unrelated unless linked (a default); combinations that contradict what is known are thrown out; faith is the chance that what is held *proves* the point, not that it is true",
-      "needs": "Reasons that truly prove things (X or R); a range for each uncertain item, or none (\"no idea\"); a program for the counting (no maintained one found)"
+      "needs": "Reasons that truly prove things (X or R); a range for each uncertain item, or none (\"no idea\"); a program for the counting (a projected weighted model counter such as Ganak)"
     },
     {
       "id": "Z",
@@ -491,7 +491,8 @@
       "text": "Text and file readers",
       "jobs": [
         "1"
-      ]
+      ],
+      "tool": "MarkItDown (Docling if layouts get complex)"
     },
     {
       "id": 2,
@@ -501,7 +502,8 @@
         "2",
         "3",
         "4"
-      ]
+      ],
+      "tool": "A language model, with Pydantic AI holding it to a fixed form"
     },
     {
       "id": 3,
@@ -511,7 +513,8 @@
         "2",
         "3",
         "4"
-      ]
+      ],
+      "tool": "Inspect"
     },
     {
       "id": 4,
@@ -519,7 +522,8 @@
       "text": "A rewrite log",
       "jobs": [
         "4"
-      ]
+      ],
+      "tool": "SQLite + sqlite-vec"
     },
     {
       "id": 5,
@@ -528,7 +532,8 @@
       "jobs": [
         "4",
         "5"
-      ]
+      ],
+      "tool": "Z3"
     },
     {
       "id": 6,
@@ -536,7 +541,8 @@
       "text": "A map store: dots, lines, line kinds",
       "jobs": [
         "5"
-      ]
+      ],
+      "tool": "SQLite + sqlite-vec"
     },
     {
       "id": 7,
@@ -545,7 +551,8 @@
       "jobs": [
         "6",
         "7"
-      ]
+      ],
+      "tool": "SQLite + sqlite-vec"
     },
     {
       "id": 8,
@@ -553,7 +560,8 @@
       "text": "A finder that pulls relevant store items for a map",
       "jobs": [
         "6"
-      ]
+      ],
+      "tool": "SQLite + sqlite-vec"
     },
     {
       "id": 9,
@@ -561,7 +569,8 @@
       "text": "A commitment register: each declared starting faith and who declared it; flags dots with none",
       "jobs": [
         "7"
-      ]
+      ],
+      "tool": "SQLite + sqlite-vec"
     },
     {
       "id": 10,
@@ -569,7 +578,8 @@
       "text": "A travel solver for the chosen theory: a counting program (Y), exact inference (A), an argument-map solver (B) or a reason tracker (D)",
       "jobs": [
         "8"
-      ]
+      ],
+      "tool": "Ganak (PySDD where Windows without Linux is a must)"
     },
     {
       "id": 11,
@@ -577,7 +587,8 @@
       "text": "An order test: walks the map in different orders, checks the answers agree, reports when it does not settle",
       "jobs": [
         "8"
-      ]
+      ],
+      "tool": "Hypothesis"
     },
     {
       "id": 12,
@@ -585,7 +596,8 @@
       "text": "A clash reporter for indisputable items",
       "jobs": [
         "9"
-      ]
+      ],
+      "tool": "Z3"
     },
     {
       "id": 13,
@@ -593,7 +605,8 @@
       "text": "A journey trace",
       "jobs": [
         "10"
-      ]
+      ],
+      "tool": "Z3"
     }
   ],
   "examples": [
@@ -763,12 +776,22 @@
     {
       "date": "2026-12-22",
       "by": "Claude, inferred",
-      "text": "By that rule the working pick is X for reading, R for exact statements and Y for faith. It replaces Q, R and S. It came first out of 350 combinations scored on: things to invent, half-done jobs, number of pieces, how little it has been tried. The scores are judgements from reading. With 1 in 10 changed at random it still came first 53% of the time. The method and tables are in the project file `research/joint-cover.py`. Open to the owner's override. **Provisional placeholder:** still open to change."
+      "text": "By that rule the working pick is X for reading, R for exact statements and Y for faith. It replaces Q, R and S. It came first out of 350 combinations scored on: things to invent, half-done jobs, number of pieces, how little it has been tried. The scores are judgements from reading. With 1 in 10 changed at random it still came first 57% of the time. The method and tables are in the project file `research/joint-cover.py`. Open to the owner's override. **Provisional placeholder:** still open to change."
     },
     {
       "date": "2026-12-22",
       "by": "Claude, inferred",
       "text": "Assumptions of the working pick, all borrowed: the five listed under Y, the one under X, and R's true-or-false. \"No idea\" is an item with no number, which can learn from evidence; the owner's earlier reading, any number from 0 to 1, stays available item by item but never learns. Finiteness for R and no \"because not\", which were ours, are no longer needed."
+    },
+    {
+      "date": "2026-12-22",
+      "by": "owner",
+      "text": "Theory is settled enough to choose the engineering the same way, all parts at once, because the two go hand in hand."
+    },
+    {
+      "date": "2026-12-22",
+      "by": "Claude, inferred",
+      "text": "Software for the 13 machine parts, chosen together with the least for us to build first: seven tools, listed per part. All are open source and had a release in 2026. Ours to write: the reading instructions, the store's tables, and the small step that feeds the counter and handles ranges. In 300 random toy maps Ganak and Z3 each gave the same faith as Y's definition. Tables and script: project file `research/engineering-cover.py`. Open to the owner's override. **Provisional placeholder:** still open to change."
     }
   ],
   "gaps": [
@@ -781,8 +804,10 @@
     "Every cover with exact statements: keeping one word list as the store grows. Published methods keep names consistent within one text; none was found for a growing store.",
     "X: a language model has to guess the unspoken reasons. Published tests judged faithfulness to the text mostly with other models.",
     "X's published automatic method fills in a general \"if these reasons, then this point\" for working back from effect to cause. With that, a rival (the street cleaner) no longer lowers faith. The version that names rivals is one of I's published patterns and must be the one used.",
-    "Y: no maintained software found, and the work doubles with each uncertain item.",
-    "Nothing in the working pick has been tried on real text."
+    "Y: single numbers can be counted with maintained software, but exact *ranges* need up to twice the runs for every item that has one. A published shortcut may fit (credal sentential decision diagrams, arXiv 2008.08524); not checked.",
+    "Nothing in the working pick has been tried on real text.",
+    "Ganak has no ready-made Windows install: use Linux inside Windows, or PySDD with more work on our side.",
+    "Z3 can run out of time on statements with \"all\" and \"some\". A time-out must be reported, never read as \"not proven\"."
   ],
   "diagram": {
     "nodes": [

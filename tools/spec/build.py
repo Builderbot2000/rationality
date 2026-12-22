@@ -82,8 +82,9 @@ def spec(d, digest):
     L += table(['Id', 'Candidate', 'Covers', 'Assumes', 'Needs from outside'],
                [[c['id'], c['name'], c['covers'], c['assumes'], c['needs']] for c in d['candidates']])
     L += ['', '## Machine parts', '']
-    L += table(['#', 'Side', 'Part', 'Jobs'],
-               [[p['id'], p['side'], p['text'], ', '.join(p['jobs'])] for p in d['machine_parts']])
+    L += table(['#', 'Side', 'Part', 'Jobs', 'Software (provisional)'],
+               [[p['id'], p['side'], p['text'], ', '.join(p['jobs']), p.get('tool', '')]
+                for p in d['machine_parts']])
     L += ['', '## Examples walked', '']
     for i, e in enumerate(d['examples'], 1):
         s = f"{i}. \"{e['words']}\" Store: {' '.join(e['store'])} {e['shows']}"

@@ -1,7 +1,7 @@
 # Spec
 
 Claude's detailed record. The owner reads [DECLARATION.md](DECLARATION.md) instead.
-*Generated from `spec/engine.json` (sha256 `5d9ac9dede3b196e458d31dbe7623ef9b0e784ca5ce09d32426ce9577a843b59`), as of 2026-12-22. Do not edit by hand: edit the JSON and run `python3 tools/spec/build.py`.*
+*Generated from `spec/engine.json` (sha256 `060f6d5c6bc2a8a226fbef8e94cfe7284d93256e4835cbd935aefd7427167cb7`), as of 2026-12-22. Do not edit by hand: edit the JSON and run `python3 tools/spec/build.py`.*
 
 ## Briefing
 
@@ -14,7 +14,7 @@ Milestone 2: The full job list, plus a table of which existing theories cover wh
 - **Choose all jobs at once (owner, 2026-12-22):** each choice changes which theories still fit the other jobs, so never fix one job and move on. When two full covers compete, the one with the least for us to invent wins.
 - **Milestone 2 closed (owner, 2026-12-22):** all 10 jobs written; every job has a provisional placeholder filler (not a final choice); 13 machine parts listed. The next milestone is not set yet.
 - **Single source:** `spec/engine.json` holds everything below; `tools/spec/build.py` generates this file and DECLARATION.md, and `--check` tells whether they are current.
-- **Next:** set by the owner. Working pick: X, R and Y, provisional. Type theory does no job of its own in it; it stays only as an optional outer layer where assumptions are declared.
+- **Next:** set by the owner. Working pick: X, R and Y, with seven software tools (see Machine parts), all provisional. Type theory does no job of its own in it; it stays only as an optional outer layer where assumptions are declared.
 
 ## Index
 
@@ -112,26 +112,26 @@ A to P: round 1, 2026-12-21, from general knowledge. Q to W: added 2026-12-22 fr
 | V | Provenance (provenance semirings) | 10: one record of which items were used and how they combined; the journey is read off it | No standard treatment of "because not" | S; a printer for "because" trees |
 | W | Support graphs for probability networks | 10: how strongly each item raised or lowered the point | Single numbers, yes/no statements, a map without circles | Extending to ranges (no published cover found) |
 | X | Argument reconstruction (premise-and-conclusion analysis; theory of dialectical structures) | 2 (reasons, point, and the unspoken reasons), and the lines of 5: an argument *clashes* with another when its point contradicts one of the other's reasons | Every argument can be rewritten so that its reasons force its point (disputed among philosophers) | A language model to do the rewriting; I's patterns as templates, so that working back from an effect to a cause carries the reason "no other explanation is as good"; R to check that the reasons force the point |
-| Y | Probabilistic argumentation (assumption-based reasoning; Haenni, Kohlas, Lehmann) | 5 to 10. R alone, ordinary probability (A) and ranges of probabilities (P) are special settings of it; it is also closely tied to C and D | Each uncertain item either holds or fails; finitely many uncertain items; items unrelated unless linked (a default); combinations that contradict what is known are thrown out; faith is the chance that what is held *proves* the point, not that it is true | Reasons that truly prove things (X or R); a range for each uncertain item, or none ("no idea"); a program for the counting (no maintained one found) |
+| Y | Probabilistic argumentation (assumption-based reasoning; Haenni, Kohlas, Lehmann) | 5 to 10. R alone, ordinary probability (A) and ranges of probabilities (P) are special settings of it; it is also closely tied to C and D | Each uncertain item either holds or fails; finitely many uncertain items; items unrelated unless linked (a default); combinations that contradict what is known are thrown out; faith is the chance that what is held *proves* the point, not that it is true | Reasons that truly prove things (X or R); a range for each uncertain item, or none ("no idea"); a program for the counting (a projected weighted model counter such as Ganak) |
 | Z | Type theory with records (enthymemes and topoi) | 2, 3 and 4 together | Meaning is a typed record of a situation | Y or another theory for faith; no software found |
 
 ## Machine parts
 
-| # | Side | Part | Jobs |
-|---|---|---|---|
-| 1 | words | Text and file readers | 1 |
-| 2 | words | A program that applies the chosen rulebook for jobs 2 to 4: a parser (L, M, N) or a trained model (J, K, O; X in the working pick) | 2, 3, 4 |
-| 3 | words | An accuracy bench: hand-checked examples that measure how often the reading is right | 2, 3, 4 |
-| 4 | words | A rewrite log | 4 |
-| 5 | words | A checker for exact forms and *forces* lines (E; e.g. a proof checker) | 4, 5 |
-| 6 | map | A map store: dots, lines, line kinds | 5 |
-| 7 | map | The knowledge store: things seen, general knowledge, commitments, each with its faith | 6, 7 |
-| 8 | map | A finder that pulls relevant store items for a map | 6 |
-| 9 | map | A commitment register: each declared starting faith and who declared it; flags dots with none | 7 |
-| 10 | map | A travel solver for the chosen theory: a counting program (Y), exact inference (A), an argument-map solver (B) or a reason tracker (D) | 8 |
-| 11 | map | An order test: walks the map in different orders, checks the answers agree, reports when it does not settle | 8 |
-| 12 | map | A clash reporter for indisputable items | 9 |
-| 13 | map | A journey trace | 10 |
+| # | Side | Part | Jobs | Software (provisional) |
+|---|---|---|---|---|
+| 1 | words | Text and file readers | 1 | MarkItDown (Docling if layouts get complex) |
+| 2 | words | A program that applies the chosen rulebook for jobs 2 to 4: a parser (L, M, N) or a trained model (J, K, O; X in the working pick) | 2, 3, 4 | A language model, with Pydantic AI holding it to a fixed form |
+| 3 | words | An accuracy bench: hand-checked examples that measure how often the reading is right | 2, 3, 4 | Inspect |
+| 4 | words | A rewrite log | 4 | SQLite + sqlite-vec |
+| 5 | words | A checker for exact forms and *forces* lines (E; e.g. a proof checker) | 4, 5 | Z3 |
+| 6 | map | A map store: dots, lines, line kinds | 5 | SQLite + sqlite-vec |
+| 7 | map | The knowledge store: things seen, general knowledge, commitments, each with its faith | 6, 7 | SQLite + sqlite-vec |
+| 8 | map | A finder that pulls relevant store items for a map | 6 | SQLite + sqlite-vec |
+| 9 | map | A commitment register: each declared starting faith and who declared it; flags dots with none | 7 | SQLite + sqlite-vec |
+| 10 | map | A travel solver for the chosen theory: a counting program (Y), exact inference (A), an argument-map solver (B) or a reason tracker (D) | 8 | Ganak (PySDD where Windows without Linux is a must) |
+| 11 | map | An order test: walks the map in different orders, checks the answers agree, reports when it does not settle | 8 | Hypothesis |
+| 12 | map | A clash reporter for indisputable items | 9 | Z3 |
+| 13 | map | A journey trace | 10 | Z3 |
 
 ## Examples walked
 
@@ -169,8 +169,10 @@ A to P: round 1, 2026-12-21, from general knowledge. Q to W: added 2026-12-22 fr
 - Where the six opinions come from. Borrowed with the covers: two values (R), nothing from nothing (S), independence (S), learning by discarding worlds (ordinary probability); finiteness is borrowed for S. Ours: finiteness for R, and no "because not" (S allows it; keeping it out is what lets T and V apply cleanly, but then job 8b can report only a wide range or "impossible", never several separate answers). (Claude, inferred, 2026-12-22)
 - The jobs must be chosen together, as a set cover problem, because each choice changes what is available for the others. (owner, 2026-12-22)
 - When two full covers compete, the least for us to invent counts first (decision card). (owner, 2026-12-22)
-- By that rule the working pick is X for reading, R for exact statements and Y for faith. It replaces Q, R and S. It came first out of 350 combinations scored on: things to invent, half-done jobs, number of pieces, how little it has been tried. The scores are judgements from reading. With 1 in 10 changed at random it still came first 53% of the time. The method and tables are in the project file `research/joint-cover.py`. Open to the owner's override. **Provisional placeholder:** still open to change. (Claude, inferred, 2026-12-22)
+- By that rule the working pick is X for reading, R for exact statements and Y for faith. It replaces Q, R and S. It came first out of 350 combinations scored on: things to invent, half-done jobs, number of pieces, how little it has been tried. The scores are judgements from reading. With 1 in 10 changed at random it still came first 57% of the time. The method and tables are in the project file `research/joint-cover.py`. Open to the owner's override. **Provisional placeholder:** still open to change. (Claude, inferred, 2026-12-22)
 - Assumptions of the working pick, all borrowed: the five listed under Y, the one under X, and R's true-or-false. "No idea" is an item with no number, which can learn from evidence; the owner's earlier reading, any number from 0 to 1, stays available item by item but never learns. Finiteness for R and no "because not", which were ours, are no longer needed. (Claude, inferred, 2026-12-22)
+- Theory is settled enough to choose the engineering the same way, all parts at once, because the two go hand in hand. (owner, 2026-12-22)
+- Software for the 13 machine parts, chosen together with the least for us to build first: seven tools, listed per part. All are open source and had a release in 2026. Ours to write: the reading instructions, the store's tables, and the small step that feeds the counter and handles ranges. In 300 random toy maps Ganak and Z3 each gave the same faith as Y's definition. Tables and script: project file `research/engineering-cover.py`. Open to the owner's override. **Provisional placeholder:** still open to change. (Claude, inferred, 2026-12-22)
 
 ## Declared gaps
 
@@ -183,5 +185,7 @@ A to P: round 1, 2026-12-21, from general knowledge. Q to W: added 2026-12-22 fr
 - Every cover with exact statements: keeping one word list as the store grows. Published methods keep names consistent within one text; none was found for a growing store.
 - X: a language model has to guess the unspoken reasons. Published tests judged faithfulness to the text mostly with other models.
 - X's published automatic method fills in a general "if these reasons, then this point" for working back from effect to cause. With that, a rival (the street cleaner) no longer lowers faith. The version that names rivals is one of I's published patterns and must be the one used.
-- Y: no maintained software found, and the work doubles with each uncertain item.
+- Y: single numbers can be counted with maintained software, but exact *ranges* need up to twice the runs for every item that has one. A published shortcut may fit (credal sentential decision diagrams, arXiv 2008.08524); not checked.
 - Nothing in the working pick has been tried on real text.
+- Ganak has no ready-made Windows install: use Linux inside Windows, or PySDD with more work on our side.
+- Z3 can run out of time on statements with "all" and "some". A time-out must be reported, never read as "not proven".
