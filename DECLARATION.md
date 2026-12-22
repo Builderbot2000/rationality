@@ -1,7 +1,7 @@
 # Declaration
 
 The owner's picture of the project on one screen. Detail lives in [SPEC.md](SPEC.md).
-*Generated from `spec/engine.json` (sha256 `5c34bbcc1b86fcefec7d73877647c27d9b21bf5fc1b336749b0671ab39f23d0d`), as of 2026-12-22. Do not edit by hand: edit the JSON and run `python3 tools/spec/build.py`.*
+*Generated from `spec/engine.json` (sha256 `f96f032854251f1096883ce89c3182eaa8bd20310cc099f1294c45d41258c380`), as of 2026-12-22. Do not edit by hand: edit the JSON and run `python3 tools/spec/build.py`.*
 
 ## Thesis
 
@@ -29,7 +29,7 @@ The engine, in the owner's words, "formalizes semantic content into proofs and r
 | Slot | A job with a fixed input and output. Any theory that takes in the same and gives out the same can fill it, and can be swapped later. |
 | Theory word | A word that belongs to one particular theory. It is flagged, and its assumptions enter only when that theory is matched to a job. |
 | Verdict | A **degree of faith** in the point, given as a range, such as "between 0.3 and 0.8"; not a yes or no. |
-| Store | What the engine already holds: things seen, general knowledge (common sense), and declared commitments. Items in it can be uncertain. |
+| Store | What the engine already holds: proven arguments, things seen, general knowledge (common sense), and declared commitments. Items in it can be uncertain. |
 | Commitment | Something someone openly declares they will go by (the Thesis's "normative"). Every starting faith traces back to one. |
 | Dot / line | A statement on the map / a relationship between two statements. |
 | Forces / lifts | If the first is true the second must be / the first makes the second more believable. |

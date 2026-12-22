@@ -65,6 +65,18 @@ def mermaid(d):
     return L + ['```']
 
 
+def picks(d):
+    k, names = d['picks'], {j['id']: j['name'] for j in d['jobs']}
+    L = ['', '## Current picks', '', k['note'], '', '### Theories', '', k['theory_shell'], '']
+    L += table(['Job', 'Pick'], [[f"{t['job']} {names[t['job']]}", t['pick']] for t in k['theories']])
+    L += ['', 'Where the picks work differently from the jobs:', ''] + [f'- {x}' for x in k['mismatches']]
+    L += ['', 'Open points:', ''] + [f'- {x}' for x in k['theory_open']]
+    L += ['', '### Software', ''] + table(['For', 'Pick'], [[s['for'], s['pick']] for s in k['software']])
+    L += ['', "Claude's assumptions behind these picks, not decided by the owner:", ''] + [f'- {x}' for x in k['assumptions']]
+    L += ['', 'Open points:', ''] + [f'- {x}' for x in k['software_open']]
+    return L
+
+
 def spec(d, digest):
     m = d['milestone']
     L = ['# Spec', '', "Claude's detailed record. The owner reads [DECLARATION.md](DECLARATION.md) instead.",
@@ -76,15 +88,16 @@ def spec(d, digest):
     L += ['', '## Diagram', ''] + mermaid(d)
     L += ['', '## Slots', '',
           "Each job is a slot with a fixed input and output. A filler may be swapped as long as it meets them.", '']
-    L += table(['Job', 'Takes in', 'Gives out', 'Round-1 candidates', 'Placeholder (provisional)'],
-               [[f"{j['id']} {j['name']}", j['takes'], j['gives'], ', '.join(j['candidates']), j.get('chosen', 'open')] for j in d['jobs']])
+    L += table(['Job', 'Takes in', 'Gives out', 'Candidates'],
+               [[f"{j['id']} {j['name']}", j['takes'], j['gives'], ', '.join(j['candidates'])] for j in d['jobs']])
+    L += ['', '## Machine parts', '']
+    L += table(['#', 'Part', 'Jobs'], [[p['id'], p['text'], ', '.join(p['jobs'])] for p in d['machine_parts']])
+    L += ['', 'Tests run on the machine (not parts of it):', '']
+    L += [f"- {t['text']} ({'jobs' if len(t['jobs']) > 1 else 'job'} {', '.join(t['jobs'])})" for t in d['tests']]
     L += ['', '## Matching table', '', d['candidates_note'], '']
     L += table(['Id', 'Candidate', 'Covers', 'Assumes', 'Needs from outside'],
                [[c['id'], c['name'], c['covers'], c['assumes'], c['needs']] for c in d['candidates']])
-    L += ['', '## Machine parts', '']
-    L += table(['#', 'Side', 'Part', 'Jobs', 'Software (provisional)'],
-               [[p['id'], p['side'], p['text'], ', '.join(p['jobs']), p.get('tool', '')]
-                for p in d['machine_parts']])
+    L += picks(d)
     L += ['', '## Examples walked', '']
     for i, e in enumerate(d['examples'], 1):
         s = f"{i}. \"{e['words']}\" Store: {' '.join(e['store'])} {e['shows']}"
