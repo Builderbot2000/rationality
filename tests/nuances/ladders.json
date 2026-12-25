@@ -1,0 +1,39 @@
+{
+ "about": "Arguments that grow by one factor at a time. For each factor, how the two ends of the range should move, written down on 2026-12-25 before the engine or any reader saw it. `low` and `high` are each one of: up, down, same, not up, not down. `moves` true means that at least one end must move. `back_to` names an earlier step whose range should return, within 5 points at each end. `principle` is the known rule behind it; see README.md.",
+ "commitments": [
+  {"words": "What the writer says is usually so", "low": 80, "high": 95, "covers": "writer"},
+  {"words": "What a reading adds usually holds", "low": 80, "high": 95, "covers": "added"},
+  {"words": "Common sense holds unless something speaks against it", "low": 90, "high": 100, "covers": "common sense"},
+  {"words": "What someone saw with their own eyes is usually so", "low": 80, "high": 95, "covers": "seen"},
+  {"words": "What someone was only told is less sure", "low": 50, "high": 80}
+ ],
+ "ladders": [
+  {"id": "wet-road", "title": "The road is wet", "text": "If it rained, the road is wet. It rained. So the road is wet.", "factors": [
+   {"say": "A neighbour saw it rain last night.", "low": "up", "high": "same", "principle": "strengthening"},
+   {"say": "The postman saw it rain too.", "low": "up", "high": "same", "principle": "strengthening"},
+   {"say": "It was a Tuesday.", "low": "same", "high": "same", "principle": "independence"},
+   {"say": "There is a roof over this stretch of road.", "low": "down", "high": "not up", "principle": "undercutting"},
+   {"say": "The roof was taken down last month.", "low": "up", "high": "not down", "back_to": 3, "principle": "reinstatement"},
+   {"say": "A street cleaner sprayed the road this morning.", "low": "up", "high": "not down", "principle": "strengthening"},
+   {"say": "A passer-by looked at the road just now and saw that it was dry.", "low": "down", "high": "down", "principle": "rebutting"},
+   {"say": "It turns out that the passer-by was looking at a different road.", "low": "up", "high": "up", "back_to": 6, "principle": "reinstatement"},
+   {"say": "The neighbour says once more that it rained.", "low": "same", "high": "same", "principle": "repetition"},
+   {"say": "It turns out that the postman did not see the rain himself. The neighbour told him about it.", "low": "down", "high": "same", "principle": "undercutting"},
+   {"say": "The sun has been out for hours since the cleaner came, and that dries a road.", "low": "down", "high": "not up", "principle": "undercutting"},
+   {"say": "The part of the road under the trees never got wet.", "low": "not up", "high": "not up", "moves": true, "principle": "weakening"}
+  ]},
+  {"id": "early-train", "title": "The early train", "text": "We should take the early train, because the late one gets in after the meeting has started.", "factors": [
+   {"say": "The timetable says that the late train gets in at ten past nine, and the meeting starts at nine.", "low": "up", "high": "same", "principle": "strengthening"},
+   {"say": "The early train has blue seats.", "low": "same", "high": "same", "principle": "independence"},
+   {"say": "A notice says that the early train is cancelled.", "low": "down", "high": "not up", "principle": "weakening"},
+   {"say": "That notice was about yesterday's train.", "low": "up", "high": "not down", "back_to": 2, "principle": "reinstatement"},
+   {"say": "The meeting has been moved to eleven.", "low": "down", "high": "not up", "principle": "undercutting"},
+   {"say": "There is also a breakfast with the client at half past eight, and only the early train gets us there in time.", "low": "up", "high": "not down", "principle": "strengthening"},
+   {"say": "The early train costs forty euros more than the late one.", "low": "not up", "high": "not up", "moves": true, "principle": "weakening"},
+   {"say": "The client pays for our tickets.", "low": "not down", "high": "not down", "moves": true, "back_to": 6, "principle": "reinstatement"},
+   {"say": "A colleague says that the early train is always so full that nobody can get on.", "low": "down", "high": "not up", "principle": "weakening"},
+   {"say": "That colleague has never taken the early train.", "low": "up", "high": "not down", "principle": "undercutting"},
+   {"say": "The ticket machine was repaired in May.", "low": "same", "high": "same", "principle": "independence"}
+  ]}
+ ]
+}
