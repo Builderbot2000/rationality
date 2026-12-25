@@ -1,2 +1,10 @@
 *.agdai
 _build/
+__pycache__/
+*.egg-info/
+.hypothesis/
+.pytest_cache/
+*.db
+*.db-shm
+*.db-wal
+build/

@@ -1,11 +1,11 @@
 {
   "about": "Single source for DECLARATION.md and SPEC.md. Edit this file, then run tools/spec/build.py. Both markdown files are generated views and record this file's SHA-256.",
-  "as_of": "2026-12-22",
+  "as_of": "2026-12-25",
   "milestone": {
-    "number": 2,
-    "goal": "The full job list, plus a table of which existing theories cover which jobs, with gaps declared.",
-    "closes_when": "The owner says they have looked at all of it.",
-    "status": "closed 2026-12-22: the owner looked at it and approved merging"
+    "number": 3,
+    "goal": "The whole engine, built with the current picks, and the wet-road argument run through it.",
+    "closes_when": "The owner says they have seen how it comes out.",
+    "status": "built 2026-12-25, waiting for the owner to look at it"
   },
   "declaration": {
     "thesis": [
@@ -64,7 +64,7 @@
       "**Choose:** only at the end, with the whole table in view. Any chosen theory can be swapped later, because each job has a fixed input and output."
     ],
     "bounds": [
-      "**Scope: choose covers for the skeleton, do not flesh it out.** A cover is an existing theory or tool that fills a slot. Research and compare covers; do not build the engine. Before each step ask: does this help choose a cover?",
+      "**Scope: build the whole engine with the current picks and see how it comes out.** This replaces the earlier bound of choosing covers without building. The jobs stay fixed, and every pick can still be swapped.",
       "No grand theory of our own. Borrow established theories.",
       "Jobs use only the owner's words or everyday words; theory words are flagged.",
       "Nothing is chosen before the whole table is in view.",
@@ -74,21 +74,31 @@
     ]
   },
   "briefing": [
-    "**READ FIRST, scope (owner, 2026-12-22):** we are choosing covers for the skeleton, not fleshing it out. The 10 jobs are fixed: do not reword or reorder them to suit a pick.",
+    "**READ FIRST, scope (owner, 2026-12-25):** build the whole engine with the current picks and see how it comes out. This replaces the scope of 2026-12-22, which was to choose covers and not build. The 10 jobs stay fixed: do not reword or reorder them to suit a pick.",
     "**READ SECOND, what the engine is (owner, 2026-12-20 and 2026-12-22):** a machine that runs by fixed rules, operated by the user and an AI together. AI is a flexible joint for the parts that fixed rules cannot do (machine part 2). It never runs or replaces the engine. That joint must work with an AI subscription too.",
     "**Direction (owner, 2026-12-21):** list every job the engine must do, fill each job with an established theory, and list the machine parts those theories need. No grand theory of our own.",
     "**Method:** jobs come from walking tiny examples by hand, in the owner's or everyday words. Theory words are flagged. Choosing happens only with the whole table in view.",
     "**Fill-in method (owner, 2026-12-22):** unopinionated, opinions declared, atomic, with type theory as the outer namespace that the other theories are defined inside.",
     "**Choose all jobs at once (owner, 2026-12-22):** each choice changes which theories still fit the other jobs, so never fix one job and move on. When two full covers compete, the one with the least for us to invent wins.",
-    "**Milestone 2 closed (owner, 2026-12-22):** all 10 jobs written, candidate theories matched to them, machine parts listed. The parts were cut from 14 to 5 later the same day, because most were the same part listed again. The next milestone is not set yet.",
+    "**Milestone 2 closed (owner, 2026-12-22):** all 10 jobs written, candidate theories matched to them, machine parts listed. The parts were cut from 14 to 5 later the same day, because most were the same part listed again. Milestone 3 is the built engine, in `engine/`; its README lists the choices made while building.",
     "**Single source:** `spec/engine.json` holds everything below; `tools/spec/build.py` generates this file and DECLARATION.md, and `--check` tells whether they are current.",
-    "**Next:** set by the owner. The skeleton is the jobs and the machine parts. What currently fills them is listed apart, under Current picks, with the assumptions Claude made."
+    "**Next:** set by the owner. Known to be missing: a reading done by a real AI app, and the accuracy bench that would measure such readings."
   ],
   "index": [
     {
       "store": "`spec/engine.json`",
       "holds": "The single structured source for the declaration and this spec",
       "reach": "repo; rebuild with `python3 tools/spec/build.py`, verify with `--check`"
+    },
+    {
+      "store": "`engine/`",
+      "holds": "The built engine. `engine/README.md` says how to start it, which file does which job, the choices made while building, and its limits",
+      "reach": "repo; `python -m engine --help`; tests with `python -m pytest tests/engine`"
+    },
+    {
+      "store": "`examples/`",
+      "holds": "Worked arguments as files of operations: the wet road, the same argument reversed, and a piece of the owner's sample chain",
+      "reach": "`python -m engine load examples/wet-road.json`"
     },
     {
       "store": "Trial Agda code (not in the repo's current files)",
@@ -122,7 +132,7 @@
     },
     {
       "store": "Agda",
-      "holds": "Checks `legacy/contract/`. Current pick for holding the theories' rules (machine part 5)",
+      "holds": "Checks `engine/rules/` and `legacy/contract/`, and recounts small maps",
       "reach": "installed per session"
     },
     {
@@ -555,15 +565,15 @@
         "A street cleaner went by.",
         "Street cleaners make roads wet."
       ],
-      "shows": "The reasons only lift the point; the cleaner is a rival."
+      "shows": "The reasons only lift the point; the cleaner is a rival. In the engine: 70 to 100% before the cleaner, 0 to 100% after."
     },
     {
       "words": "If it rained, the road is wet. It rained. So the road is wet.",
       "store": [
         "Someone saw it rain."
       ],
-      "shows": "The reasons force the point.",
-      "variant": "Someone saw the road dry: a clash; doubt flows back onto the reasons; the journey loops, so it must settle."
+      "shows": "The reasons force the point. In the engine: 72 to 100%.",
+      "variant": "Someone saw the road dry: a clash; doubt flows back onto the reasons; the journey loops, so it must settle. In the engine: 20.4 to 93.1%."
     }
   ],
   "decisions": [
@@ -826,13 +836,29 @@
       "date": "2026-12-22",
       "by": "owner",
       "text": "Reasons that the reading step adds are marked as added. Institution theory stays out of the current picks. The faith pick stays, recorded as a close call."
+    },
+    {
+      "date": "2026-12-25",
+      "by": "owner",
+      "text": "The wet-road argument is the sample to run, and parts will be appended to it later."
+    },
+    {
+      "date": "2026-12-25",
+      "by": "owner",
+      "text": "Stop simulating by hand: build the whole thing and see how it comes out."
+    },
+    {
+      "date": "2026-12-25",
+      "by": "Claude, inferred",
+      "text": "Choices needed to build it, each open to the owner's override: an item with no commitment behind it has no number and does not count; a commitment can back a whole kind of item; who said something is the item's source, not part of the statement; an argument kept in the store is proved again each time; a reading is recorded once it passes the fixed checks; the store does not change when an observation contradicts it. Reasons: `engine/README.md`."
     }
   ],
   "gaps": [
     "Precise theory choices for every slot: only provisional placeholders so far (owner, 2026-12-21).",
     "Candidates A to P are from general knowledge, not a literature survey.",
-    "Engineering detail, unresolved: what happens to the store when an observation contradicts it (owner, 2026-12-22).",
-    "Future ideas in storage, not to be planned now: the endlessly scrollable map from an everyday question to the formal conclusion; the education engine (owner, 2026-12-22)."
+    "Engineering detail, unresolved: what happens to the store when an observation contradicts it (owner, 2026-12-22). The engine leaves the store as it is and weighs both sides.",
+    "Future ideas in storage, not to be planned now: the endlessly scrollable map from an everyday question to the formal conclusion; the education engine (owner, 2026-12-22).",
+    "The accuracy bench is not built, and no AI app has read a text through the engine yet."
   ],
   "diagram": {
     "nodes": [
@@ -1009,14 +1035,15 @@
       "Faith theory: Y's first place is a close call. The ranking gave Y full marks on jobs 5 and 7, though it works differently from both. With half marks there, logical credal networks (AA) comes first. Y stays the pick because AA's exact method ran past 24 hours at 12 statements in its own paper. Script: project file `research/reexamination/check.py`.",
       "Institution theory (E), adopted earlier by the owner, is not in the current picks: R already does its part here.",
       "\"Ought\" sentences: R treats \"ought\" as just another word.",
-      "Job 10: no published cover found for how much each item raised or lowered a *range*. Fallback: remove the item and run again.",
+      "Job 10: no published cover found for how much each item raised or lowered a *range*. The engine uses the fallback: remove the item and count again.",
       "Job 6: a store item whose link was never written, and which search misses, is left out silently.",
       "Every cover with exact statements: keeping one word list as the store grows. Published methods keep names consistent within one text; none was found for a growing store.",
       "X: a language model has to guess the unspoken reasons. Published tests judged faithfulness to the text mostly with other models.",
       "X's published automatic method fills in a general \"if these reasons, then this point\" for working back from effect to cause. With that, a rival (the street cleaner) no longer lowers faith. The version that names rivals is one of I's published patterns and must be the one used.",
-      "Y: single numbers can be counted with maintained software, but exact *ranges* need up to twice the runs for every item that has one. A published shortcut may fit (credal sentential decision diagrams, arXiv 2008.08524); not checked.",
-      "Nothing in the working pick has been tried on real text.",
-      "\"No idea\" is the whole range 0 to 1 (owner's decision card, 2026-12-21). Y can hold that in two ways, and both start at 0 to 1: as any number from 0 to 1, which stays at 0 to 1 whatever evidence arrives, or as no number at all, which evidence can narrow. Which one applies is open."
+      "Y: exact *ranges* need up to twice the runs for every item that has one. The engine needs this only for items that take part in a clash, and stops at 12 of them. A published shortcut may fit (credal sentential decision diagrams, arXiv 2008.08524); not checked.",
+      "The working pick has run on the wet-road argument and on one piece of the owner's sample chain (points 2, 3, 6, 7, 8 and 9), both read by Claude by hand. No reading by an AI app has been tried.",
+      "\"No idea\" is the whole range 0 to 1 (owner's decision card, 2026-12-21). Y can hold that in two ways: as any number from 0 to 1, or as no number at all. The engine uses the second for an item with no commitment behind it, because with the first a bare claim raised the answer. A commitment declared as 0 to 100% still means any number.",
+      "Long arguments: every further reason lowers the low end. In the piece of the owner's chain, seven reasons, five at 80 to 100% and two at 70 to 90%, left the point at 16 to 100%."
     ],
     "software": [
       {
@@ -1029,7 +1056,7 @@
       },
       {
         "for": "Part 3, shared controls",
-        "pick": "Open. An MCP Apps panel scored best, but it opens only inside an AI app, so the user could not operate the machine without one. Next in line: a page of our own, Datasette or a marimo notebook"
+        "pick": "A page of our own, served to this computer only, and a command line. An MCP Apps panel scored best but opens only inside an AI app, so the user could not operate the machine without one"
       },
       {
         "for": "Part 4, store",
@@ -1037,11 +1064,11 @@
       },
       {
         "for": "Part 5, rule-runner",
-        "pick": "Agda holds the rules; Z3 (logic, clashes, journey) and Ganak (faith) apply them quickly"
+        "pick": "Agda holds the rules; Z3 (logic, clashes, journey) and Ganak (faith) apply them quickly. Below 20 items, and where Ganak has no package, a plain exact count of our own is used"
       },
       {
         "for": "Accuracy bench",
-        "pick": "promptfoo, scored by fixed rules"
+        "pick": "promptfoo, scored by fixed rules (not built yet)"
       },
       {
         "for": "Order test",
@@ -1050,7 +1077,7 @@
     ],
     "assumptions": [
       "The engine runs on one person's own computer. SQLite and MarkItDown win only with this and the next two; without them SQLite ties with PostgreSQL, and MarkItDown with Docling and Apache Tika.",
-      "It should install on Windows without extra steps. Ganak has no ready-made Windows install and would need Linux inside Windows, or PySDD with more work on our side.",
+      "It should install on Windows without extra steps. Ganak has no Windows package, so there the engine uses its own exact count, which is slower on large maps. Not tried on Windows.",
       "It is mostly written in one programming language and needs no server.",
       "Agda already written in this project counts in Agda's favour. Without that, Agda ties with Lean and Rocq.",
       "After the owner's rule (least for us to invent or build), ties are broken by orders Claude chose. Theories: half-done jobs, number of pieces, how little tried. Software: extra setup, number of tools, how little tried.",
@@ -1060,10 +1087,10 @@
       "Z3 can run out of time on statements with \"all\" and \"some\". A time-out must be reported, never read as \"not proven\".",
       "Subscription: reading long texts and running the accuracy bench use up the plan's limits. How much has not been measured.",
       "The AI company can change the model behind a subscription, so the accuracy bench has to be run again when it does.",
-      "Agda does not check the answers of Z3 or Ganak. On small maps Agda can work the answer out itself and compare; on large maps the two are trusted. Lean, the closest rival to Agda, has published checkers for both kinds of answer.",
+      "Agda does not check the answers of Z3 or Ganak. On maps of up to 10 items Agda recounts Ganak's part and compares, taking the proofs Z3 found as given; on large maps the two are trusted. Lean, the closest rival to Agda, has published checkers for both kinds of answer.",
       "Word search misses an item that uses different words for the same thing.",
-      "In a scratch test Agda proved that the order of known facts never changes what is proved. The order of uncertain items is not proved.",
-      "Who accepts the AI's readings is undecided. \"The AI only proposes\" was Claude's wording, not the owner's."
+      "In a scratch test Agda proved that the order of known facts never changes what is proved. The order of uncertain items is tested on random cases, not proved.",
+      "Who accepts the AI's readings is undecided. The engine records a reading once it passes the fixed checks, and logs who made every change."
     ]
   }
 }

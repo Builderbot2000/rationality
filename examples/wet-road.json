@@ -1,0 +1,23 @@
+[
+  {"do": "take_in", "as": "text", "title": "The road is wet", "text": "If it rained, the road is wet. It rained. So the road is wet."},
+  {"do": "record_reading", "as": "road", "text_id": "$text.text_id", "title": "The road is wet",
+   "words": [
+     {"name": "Rained", "kind": "claim", "reading": "it rained"},
+     {"name": "Wet", "kind": "claim", "reading": "the road is wet"}],
+   "statements": [
+     {"key": "rule", "words": "If it rained, the road is wet", "exact": "(=> Rained Wet)"},
+     {"key": "rain", "words": "It rained", "exact": "Rained"},
+     {"key": "wet", "words": "the road is wet", "exact": "Wet"}],
+   "steps": [{"reasons": ["rule", "rain"], "point": "wet"}], "point": "wet"},
+  {"do": "work_out", "note": "The text alone", "argument_id": "$road.argument_id"},
+
+  {"do": "declare_commitment", "words": "Common sense holds unless something speaks against it", "low": 90, "high": 100, "declared_by": "example", "covers": "common sense"},
+  {"do": "declare_commitment", "as": "witness", "words": "A direct witness is usually right", "low": 80, "high": 95, "declared_by": "example"},
+  {"do": "add_item", "kind": "common sense", "source": "everyday experience", "words": "Rain wets roads", "exact_form": "(=> Rained Wet)"},
+  {"do": "add_item", "as": "saw_rain", "kind": "seen", "source": "a neighbour", "words": "Someone saw it rain", "exact_form": "Rained", "commitment_id": "$witness.commitment_id"},
+  {"do": "work_out", "note": "Someone saw it rain", "argument_id": "$road.argument_id"},
+
+  {"do": "declare_commitment", "as": "passer", "words": "A passer-by's glance at a road is fairly reliable", "low": 60, "high": 90, "declared_by": "example"},
+  {"do": "add_item", "as": "saw_dry", "kind": "seen", "source": "a passer-by", "words": "Someone saw the road dry", "exact_form": "(not Wet)", "commitment_id": "$passer.commitment_id"},
+  {"do": "work_out", "note": "Someone else saw the road dry", "argument_id": "$road.argument_id"}
+]

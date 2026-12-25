@@ -1,0 +1,307 @@
+"""Tests of the engine. Run from the repository root: python -m pytest tests/engine"""
+import asyncio
+import itertools
+import json
+import shutil
+import threading
+import urllib.error
+import urllib.request
+from pathlib import Path
+
+import pytest
+import z3
+from hypothesis import given, settings, strategies as some
+
+from engine import exact, faith
+from engine.__main__ import load, tell
+from engine.exact import NotWorkedOut, Refused, Word
+from engine.machine import Machine, percent
+from engine.recount import recount
+
+EXAMPLES = Path(__file__).parents[2] / 'examples'
+WET = [{'name': 'Rained', 'kind': 'claim', 'reading': 'it rained'}, {'name': 'Wet', 'kind': 'claim', 'reading': 'the road is wet'}]
+
+
+@pytest.fixture
+def machine(tmp_path):
+    return Machine(tmp_path / 'store.db')
+
+
+def read_wet_road(m, **changes):
+    text = m.take_in(text='If it rained, the road is wet. It rained. So the road is wet.')
+    reading = {'words': WET, 'point': 'wet', 'steps': [{'reasons': ['rule', 'rain'], 'point': 'wet'}], 'statements': [
+        {'key': 'rule', 'words': 'If it rained, the road is wet', 'exact': '(=> Rained Wet)'},
+        {'key': 'rain', 'words': 'It rained', 'exact': 'Rained'},
+        {'key': 'wet', 'words': 'the road is wet', 'exact': 'Wet'}], **changes}
+    return m.record_reading(text['text_id'], **reading)
+
+
+# ---- the worked examples, against the numbers found by hand on 2026-12-25 ----
+
+def test_wet_road(machine):
+    alone, rain, dry = [r for _, r in load(machine, EXAMPLES / 'wet-road.json')]
+    assert alone['faith'] == [0, 100]
+    assert rain['faith'] == [72, 100]
+    assert dry['faith'] == [20.4, 93.1]                 # 20.45 and 93.02, rounded outwards
+    assert next(d for d in dry['dots'] if d['plain'] == 'it rained')['faith'] == [28.5, 94.5]   # doubt flows back
+    assert [l['kind'] for l in dry['lines']] == ['forces', 'clash']
+    assert {m['item']: m['effect'] for m in dry['journey']['moved']} == {3: 'raised', 4: 'raised', 5: 'lowered'}
+    assert '20.4 to 93.1%' in tell(dry)
+
+
+def test_wet_road_reversed(machine):
+    seen, cleaner = [r for _, r in load(machine, EXAMPLES / 'wet-road-reversed.json')]
+    assert seen['faith'] == [70, 100] and cleaner['faith'] == [0, 100]
+    assert [l['kind'] for l in cleaner['lines']] == ['lifts', 'rival']
+    assert len(seen['journey']['given_but_not_needed']) == 1
+
+
+def test_a_piece_of_the_owners_chain(machine):
+    alone, backed, doubted = [r for _, r in load(machine, EXAMPLES / 'keeping-options-open.json')]
+    assert alone['faith'] == [0, 100] and backed['faith'] == [16, 100] and doubted['faith'][0] < 16
+    assert [l['kind'] for l in backed['lines']] == ['forces', 'lifts', 'forces', 'lifts']
+    nobody = next(d for d in backed['dots'] if 'no actor observes the whole landscape' in d['wordings'])
+    assert 'Each actor sees a partial representation' in nobody['wordings']      # two wordings, one dot
+
+
+def test_certain_clash_stops_and_reports_both_sides(machine):
+    arg = read_wet_road(machine)['argument_id']
+    c = machine.declare_commitment('Certain', 100, 100, 'test', covers='writer')['commitment_id']
+    machine.add_item('seen', 'me', 'I saw it dry', exact_form='(not Wet)', commitment_id=c)
+    r = machine.work_out(arg)
+    assert r['status'] == 'clash' and 'faith' not in r
+    assert r['clash'] == [{'about': r['dots'][2]['id'], 'for': [1, 2], 'against': [3]}]
+    assert 'STOP' in tell(r)
+
+
+def test_a_reason_with_no_commitment_does_not_count(machine):
+    arg = read_wet_road(machine)['argument_id']
+    c = machine.declare_commitment('Fairly sure', 60, 90, 'test')['commitment_id']
+    machine.add_item('seen', 'me', 'I saw it dry', exact_form='(not Wet)', commitment_id=c)
+    r = machine.work_out(arg)
+    assert r['faith'] == [0, 40] and r['journey']['unbacked'] == [1, 2]
+
+
+def test_a_time_out_is_reported_and_never_read_as_not_proven(machine, monkeypatch):
+    arg = read_wet_road(machine)['argument_id']
+    machine.declare_commitment('Likely', 80, 90, 'test', covers='writer')
+
+    def slow(*a):
+        raise NotWorkedOut('too slow')
+    monkeypatch.setattr(exact, 'smallest_sets', slow)
+    assert machine.work_out(arg)['status'] == 'not worked out'
+
+
+def test_a_kept_argument_is_proved_again_with_its_doubts(machine):
+    first = read_wet_road(machine)['argument_id']
+    machine.declare_commitment('Likely', 80, 90, 'test', covers='writer')
+    text = machine.take_in(text='The road is wet. If the road is wet, it is slippery. So it is slippery.')
+    second = machine.record_reading(
+        text['text_id'], words=[{'name': 'Slippery', 'kind': 'claim', 'reading': 'the road is slippery'}], point='s', statements=[
+            {'key': 'w', 'words': 'The road is wet', 'exact': 'Wet'}, {'key': 's', 'words': 'it is slippery', 'exact': 'Slippery'},
+            {'key': 'r', 'words': 'If the road is wet, it is slippery', 'exact': '(=> Wet Slippery)'}],
+        steps=[{'reasons': ['w', 'r'], 'point': 's'}])['argument_id']
+    assert machine.work_out(second)['faith'][0] == 64
+    machine.keep_argument(first)
+    r = machine.work_out(second)
+    assert r['faith'][0] == pytest.approx(100 * .8 * (1 - .2 * (1 - .64)), abs=.1)
+    assert {(l['by'], l['kind']) for l in r['lines']} == {('the text', 'forces'), ('the store', 'forces')}
+
+
+# ---- what the machine refuses and remarks on ----
+
+def test_a_quote_must_be_in_the_text(machine):
+    with pytest.raises(Refused, match='not in the text'):
+        read_wet_road(machine, statements=[{'key': 'wet', 'words': 'The road is dry', 'exact': 'Wet'}], steps=[])
+    assert machine.overview()['arguments'] == [] and machine.overview()['words'] == []
+
+
+def test_remarks_on_a_missing_reason_and_on_an_empty_one(machine):
+    said = [{'key': 'rain', 'words': 'It rained', 'exact': 'Rained'}, {'key': 'wet', 'words': 'the road is wet', 'exact': 'Wet'}]
+    step = {'reasons': ['rain'], 'point': 'wet'}
+    assert 'A reason is missing' in read_wet_road(machine, statements=said, steps=[step])['remarks'][0]
+    said.append({'key': 'x', 'words': 'If it rained the road is wet', 'exact': '(or Wet (not Rained))', 'added': True})
+    step = {'reasons': ['rain', 'x'], 'point': 'wet'}
+    assert 'only says' in read_wet_road(machine, statements=said, steps=[step])['remarks'][0]
+
+
+def test_a_failed_change_leaves_nothing_behind(machine):
+    with pytest.raises(Refused, match='own point'):
+        read_wet_road(machine, steps=[{'reasons': ['wet'], 'point': 'wet'}])
+    look = machine.overview()
+    assert look['arguments'] == look['items'] == look['words'] == look['statements'] == []
+
+
+def test_a_word_keeps_its_meaning(machine):
+    read_wet_road(machine)
+    with pytest.raises(Refused, match='already in the word list'):
+        machine.add_item('seen', 'me', 'x', exact_form='Wet', new_words=[{'name': 'Wet', 'kind': 'claim', 'reading': 'the dog is wet'}])
+
+
+@pytest.mark.parametrize('text', ['(> 1 2)', 'Wet Rained', 'Wet) (assert false', '(Dry road)', '(and Wet', '"Wet"', '(+ 1 1)',
+                                  '(forall ((x Bool)) x)', 'Wet ; Rained', ''])
+def test_only_plain_logic_is_read(text):
+    with pytest.raises(Refused):
+        exact.parse(text, [Word(**w, places=0) for w in WET])
+
+
+# ---- the rules themselves, on many random cases ----
+
+NAMES = 'abcd'
+ATOMS = {n: z3.Bool(n) for n in NAMES}
+literal = some.tuples(some.sampled_from(NAMES), some.booleans()).map(lambda t: ATOMS[t[0]] if t[1] else z3.Not(ATOMS[t[0]]))
+statement = some.lists(literal, min_size=1, max_size=3).map(lambda ls: z3.Or(ls) if len(ls) > 1 else ls[0])
+
+
+def holds(a, world):
+    return z3.is_true(z3.simplify(z3.substitute(a, *[(ATOMS[n], z3.BoolVal(v)) for n, v in world.items()])))
+
+
+@settings(max_examples=60, deadline=None)
+@given(some.lists(statement, min_size=1, max_size=5), literal)
+def test_smallest_sets_match_trying_every_world(statements, goal):
+    items = dict(enumerate(statements))
+    worlds = [dict(zip(NAMES, v)) for v in itertools.product([True, False], repeat=len(NAMES))]
+    true_in = {k: {i for i, w in enumerate(worlds) if holds(a, w)} for k, a in items.items()}
+    goal_in = {i for i, w in enumerate(worlds) if holds(goal, w)}
+    every = [frozenset(c) for n in range(len(items) + 1) for c in itertools.combinations(items, n)]
+    proving = [s for s in every if set(range(16)).intersection(*[true_in[k] for k in s]) <= goal_in]
+    assert set(exact.smallest_sets(items, goal)) == {s for s in proving if not any(o < s for o in proving)}
+
+
+a_set = some.frozensets(some.integers(0, 5), min_size=1, max_size=3)
+a_chance = some.integers(0, 10).map(lambda n: n / 10)
+a_range = some.tuples(a_chance, a_chance).map(lambda t: tuple(sorted(t)))
+
+
+def by_hand(sets, clashes, chances):
+    """Count every combination one by one. None if the clashes leave none."""
+    good = total = 0
+    for w in itertools.product([0, 1], repeat=len(chances)):
+        p = 1
+        for i, on in enumerate(w):
+            p *= chances[i] if on else 1 - chances[i]
+        on = {i for i, x in enumerate(w) if x}
+        if not any(c <= on for c in clashes):
+            total += p
+            good += p * any(s <= on for s in sets)
+    return good / total if total > 1e-12 else None
+
+
+@settings(max_examples=150, deadline=None)
+@given(some.lists(a_set, max_size=4), some.lists(a_set, max_size=3), some.lists(a_range, min_size=6, max_size=6),
+       some.lists(some.floats(0, 1), min_size=6, max_size=6))
+def test_the_lowest_chance_is_the_lowest(sets, clashes, ranges, where):
+    found = faith.lowest_chance(sets, clashes, ranges)
+    ends = [by_hand(sets, clashes, e) for e in itertools.product(*ranges)]
+    ends = [e for e in ends if e is not None]
+    assert found is not None or not ends
+    if ends:
+        assert found == pytest.approx(min(ends), abs=1e-9)
+        inside = by_hand(sets, clashes, [l + (h - l) * w for (l, h), w in zip(ranges, where)])
+        assert inside is None or inside >= found - 1e-6
+
+
+@pytest.mark.skipif(not faith.WeightedCounter, reason='Ganak is not installed')
+@settings(max_examples=60, deadline=None)
+@given(some.lists(some.frozensets(some.integers(0, 24), min_size=1, max_size=4), min_size=1, max_size=12),
+       some.lists(some.integers(1, 9).map(lambda n: n / 10), min_size=25, max_size=25))
+def test_ganak_and_the_plain_count_agree(sets, chances):
+    simple = faith._simplest(sets, chances)
+    assert faith._ganak_count(simple, chances) == pytest.approx(faith._plain_count(simple, chances, {}), abs=1e-9)
+
+
+@settings(max_examples=15, deadline=None)
+@given(some.permutations(range(4)))
+def test_the_order_of_the_store_does_not_change_the_answer(order):
+    m = Machine(':memory:')
+    arg = read_wet_road(m)['argument_id']
+    c = [m.declare_commitment(f'c{i}', l, h, 'test')['commitment_id'] for i, (l, h) in enumerate([(80, 95), (90, 100), (60, 90), (30, 50)])]
+    things = [('Rained', c[0]), ('(=> Rained Wet)', c[1]), ('(not Wet)', c[2]), ('(not Rained)', c[3])]
+    for i in order:
+        m.add_item('seen', f's{i}', f'thing {i}', exact_form=things[i][0], commitment_id=things[i][1])
+    r = m.work_out(arg)
+    assert r['faith'] == EXPECTED.setdefault('answer', r['faith'])
+    assert sorted(x['kind'] for x in r['lines']) == EXPECTED.setdefault('lines', sorted(x['kind'] for x in r['lines']))
+
+
+EXPECTED = {}
+
+
+def test_rounding_never_claims_more_than_was_found():
+    assert percent(.2045454, .9302325) == [20.4, 93.1] and percent(.72, 1.0) == [72, 100] and percent(0.0, 0.0) == [0, 0]
+
+
+@pytest.mark.skipif(not shutil.which('agda'), reason='Agda is not installed')
+@pytest.mark.parametrize('example', ['wet-road.json', 'wet-road-reversed.json'])
+def test_agda_counts_the_same(machine, example):
+    for _, r in load(machine, EXAMPLES / example):
+        assert recount(r).startswith('Agda agrees')
+        if r['faith'] != [0, 100]:
+            assert recount({**r, 'faith': [r['faith'][0] + 5, 100]}).startswith('AGDA DISAGREES')
+
+
+# ---- the controls: the AI app and the page work the same machine ----
+
+def test_an_ai_app_can_read_and_work_out(machine):
+    from mcp import Client
+    from engine.joint import build
+
+    async def app():
+        async with Client(build(machine)) as c:
+            async def call(tool, **given):
+                r = await c.call_tool(tool, given)
+                text = r.content[0].text
+                return (r.is_error, text if r.is_error else json.loads(text))
+            assert 'From effect to cause' in (await c.call_tool('reading_rules', {})).content[0].text
+            _, text = await call('take_in', text='It rained. If it rained, the road is wet. So the road is wet.')
+            reading = dict(text_id=text['text_id'], words=[{**w, 'places': 0} for w in WET], point='wet', statements=[
+                {'key': 'rain', 'words': 'It rained', 'exact': 'Rained'}, {'key': 'wet', 'words': 'the road is wet', 'exact': 'Wet'},
+                {'key': 'rule', 'words': 'If it rained, the road is wet', 'exact': '(=> Rained Wet)'}],
+                steps=[{'reasons': ['rain', 'rule'], 'point': 'wet'}])
+            bad, why = await call('record_reading', **{**reading, 'point': 'dry'})
+            assert bad and "key 'dry'" in why
+            _, read = await call('record_reading', **reading)
+            assert read['remarks'] == []
+            _, answer = await call('work_out', argument_id=read['argument_id'])
+            assert answer['faith'] == [0, 100]
+    asyncio.run(app())
+    assert {c['via'] for c in machine.store.all('SELECT via FROM changes')} == {'AI app'}
+
+
+def test_the_page_answers_this_computer_only(machine):
+    from engine import page
+    load(machine, EXAMPLES / 'wet-road.json')
+    threading.Thread(target=page.serve, args=(machine, 8799, False), daemon=True).start()
+
+    def ask(path, body=None, **headers):
+        r = urllib.request.Request(f'http://127.0.0.1:8799{path}', data=body and json.dumps(body).encode(), headers=headers)
+        for _ in range(50):
+            try:
+                with urllib.request.urlopen(r, timeout=5) as f:
+                    return f.status, f.read().decode()
+            except urllib.error.HTTPError as e:
+                return e.code, e.read().decode()
+            except urllib.error.URLError:
+                threading.Event().wait(.05)
+        raise AssertionError('the page did not start')
+    js = {'Content-Type': 'application/json'}
+    assert ask('/')[0] == 200
+    assert ask('/state', Host='elsewhere.example')[0] == 403
+    assert ask('/do', {'do': 'work_out', 'argument_id': 1}, **{'Content-Type': 'text/plain'})[0] == 400
+    assert ask('/do', {'do': '_add_words', 'words': []}, **js)[0] == 400
+    assert json.loads(ask('/do', {'do': 'change_item', 'item_id': 5, 'used': False}, **js)[1]) == {'item_id': 5, 'used': 0}
+    assert json.loads(ask('/do', {'do': 'work_out', 'argument_id': 1}, **js)[1])['faith'] == [72, 100]
+    assert len(json.loads(ask('/state')[1])['maps']['1']) == 4
+
+
+def test_a_saved_page_cannot_be_broken_out_of(machine, tmp_path):
+    from engine import page
+    machine.take_in(text='x</script><script>alert(1)</script>')
+    page.save(machine, tmp_path / 'p.html')
+    assert '</script><script>alert' not in (tmp_path / 'p.html').read_text(encoding='utf-8')
+
+
+def test_a_file_is_taken_in(machine, tmp_path):
+    (tmp_path / 'a.html').write_text('<h1>Road</h1><p>It rained.</p>', encoding='utf-8')
+    assert 'It rained.' in machine.take_in(file=str(tmp_path / 'a.html'))['body']

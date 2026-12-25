@@ -1,0 +1,25 @@
+[
+  {"do": "take_in", "as": "text", "title": "So it rained", "text": "The road is wet. If it rained, the road is wet. So it rained."},
+  {"do": "record_reading", "as": "rained", "text_id": "$text.text_id", "title": "So it rained",
+   "words": [
+     {"name": "Rained", "kind": "claim", "reading": "it rained"},
+     {"name": "Wet", "kind": "claim", "reading": "the road is wet"},
+     {"name": "OtherWetting", "kind": "claim", "reading": "something other than rain wetted the road"}],
+   "statements": [
+     {"key": "wet", "words": "The road is wet", "exact": "Wet"},
+     {"key": "rule", "words": "If it rained, the road is wet", "exact": "(=> Rained Wet)"},
+     {"key": "only", "words": "Nothing but rain explains the wet road", "exact": "(and (=> Wet (or Rained OtherWetting)) (not OtherWetting))", "added": true},
+     {"key": "rain", "words": "it rained", "exact": "Rained"}],
+   "steps": [{"reasons": ["wet", "rule", "only"], "point": "rain"}], "point": "rain"},
+
+  {"do": "declare_commitment", "as": "sight", "words": "I trust what I see myself", "low": 100, "high": 100, "declared_by": "example"},
+  {"do": "declare_commitment", "words": "Common sense holds unless something speaks against it", "low": 90, "high": 100, "declared_by": "example", "covers": "common sense"},
+  {"do": "declare_commitment", "words": "Reasons left unsaid usually hold", "low": 70, "high": 90, "declared_by": "example", "covers": "added"},
+  {"do": "add_item", "kind": "seen", "source": "I looked at the road", "words": "I see the road is wet", "exact_form": "Wet", "commitment_id": "$sight.commitment_id"},
+  {"do": "work_out", "note": "The road is seen to be wet", "argument_id": "$rained.argument_id"},
+
+  {"do": "add_item", "kind": "seen", "source": "I saw it pass", "words": "A street cleaner went by", "exact_form": "CleanerPassed", "commitment_id": "$sight.commitment_id",
+   "new_words": [{"name": "CleanerPassed", "kind": "claim", "reading": "a street cleaner went by"}]},
+  {"do": "add_item", "kind": "common sense", "source": "everyday experience", "words": "Street cleaners make roads wet", "exact_form": "(=> CleanerPassed OtherWetting)"},
+  {"do": "work_out", "note": "A street cleaner went by", "argument_id": "$rained.argument_id"}
+]
