@@ -40,6 +40,7 @@ For another app, add a server with the command `python`, the arguments `-m engin
 ## How to read an answer
 
 - **"72 to 100%"**: the low end is how far the backed reasons prove the point. The high end is how far nothing proves the opposite. So 100% at the top means only that nothing speaks against it.
+- **What lies between the two ends is open**: neither proved nor disproved. "2.6 to 100%" means that hardly anything is left that speaks for the point, and that nothing speaks against it. It does not mean "probably".
 - **No commitment behind it**: the item is shown but does not count. Until you declare a commitment, every answer is 0 to 100%.
 - **Stop**: items you hold as certain (100 to 100%) clash. Both sides are named, and there is no answer until you change one.
 - **Not worked out**: the limits were reached. This never means "not proven".
@@ -69,15 +70,21 @@ These were open, and each can be changed.
 6. **What a writer grants against their own point has a place of its own.** "The ferry is often late, but the train waits" records the late ferry as speaking against the point, and as answered. It takes something from the point only if it proves the opposite.
 7. **What a reading puts in no step counts for nothing**, such as an aside or a repetition. It stays in the rewrite log.
 8. **When an observation contradicts the store, the store does not change.** The two are weighed against each other in every answer.
+9. **An item can be spoken against as an item**: "item 7 cannot be relied on here". So an exception, such as a roof over the road, sets back the one reason it hits. It is no evidence that the road is dry, and it casts no doubt on the rain. If the exception falls in turn, the reason counts again. This is how the argumentation theory already picked treats such attacks (its *grounded semantics*); the first build had left it out.
+10. **How much a drawback weighs is declared by the user.** Until then it is shown and not counted, by the same rule as choice 1.
+11. **One source that says the same thing twice counts once.**
 
 ## Known limits
 
-- Readings have been measured on 18 short texts, read by Claude subagents: [results](../tests/readings/README.md). Long texts and the owner's own AI app have not been tried.
+- Readings have been measured on 18 short texts, and three arguments that grew by 11 or 12 remarks, read by Claude subagents: [readings](../tests/readings/README.md), [nuances](../tests/nuances/README.md). Long texts and the owner's own AI app have not been tried.
 - How low the bottom end is depends on how many unsaid reasons the reader adds, so two good readings of one text can give different ranges.
 - An added reason holds both the link and "nothing stops it". The two cannot be backed or doubted apart.
-- At most 12 items with a range may take part in clashes on one map. Beyond that it says "not worked out".
+- Up to 22 separate uncertainties can bear on one answer, after items that act as one have been put together. Beyond that it depends on how many of them clash, and the engine may say "not worked out". The largest map tried had 27 items, and took about 10 seconds.
+- An answer is about the whole statement. "The part under the trees never got wet" does not make "the road is wet" partly true; the reader leaves it out or words the point more finely.
+- The engine has no clock. That something came later has to be said as "this no longer holds".
+- An objection that was taken back leaves a small dent, because taking it back is itself only as sure as the commitment behind it. Declare that commitment as certain, and the dent is gone.
 - Z3 gets 5 seconds per question and 60 seconds per search.
-- "If a, then b" also counts as proved when b is proved by other means. That is how first-order logic reads "if". Such links are not drawn, but they do count in that statement's own faith.
+- "If a, then b" also counts as proved when b is proved by other means. That is how first-order logic reads "if". Such links are not drawn, but they do count in that statement's own faith, so the faith shown for a link can rise when its conclusion gains support from elsewhere.
 - Agda recounts maps of up to 10 items. It takes the proofs that Z3 found as given.
 
 ## Tests
@@ -86,6 +93,7 @@ These were open, and each can be changed.
 pip install -e ".[test]"
 python -m pytest tests/engine
 python tests/readings/score.py tests/readings/recorded/*.json
+python tests/nuances/score.py
 ```
 
-The second line scores the recorded readings; see [how often a reading is right](../tests/readings/README.md).
+The second line scores the recorded readings; see [how often a reading is right](../tests/readings/README.md). The third scores the arguments that grew one remark at a time; see [does the answer follow a nuance](../tests/nuances/README.md).

@@ -4,7 +4,7 @@ import json
 import sys
 
 from .exact import Refused
-from .machine import Machine
+from .machine import Machine, in_words
 
 # The operations a file of steps may use: the same ones the page and the AI app have.
 OPERATIONS = ('take_in', 'record_reading', 'declare_commitment', 'withdraw_commitment', 'add_item', 'change_item',
@@ -53,9 +53,7 @@ def tell(r):
                 out += [f"STOP. Both sides are held as certain, about \"{dots[c['about']]['plain']}\":",
                         '  for:     ' + ' + '.join(map(name, c['for'])), '  against: ' + ' + '.join(map(name, c['against']))]
         return '\n'.join(out)
-    low, high = r['faith']
-    out.append(f'Faith: {low:g} to {high:g}%. At least {low:g}% speaks for it and at least {round(100 - high, 1):g}% against it; '
-               f'the rest, {round(high - low, 1):g}%, is open.')
+    out.append(f"Faith: {r['faith'][0]:g} to {r['faith'][1]:g}%. {in_words(r['faith'])}")
     for l in r['lines']:
         if 'on_items' in l:
             out.append('  ' + ' + '.join(f"\"{dots[x]['plain']}\"" for x in l['reasons']) + ' speaks against relying on '

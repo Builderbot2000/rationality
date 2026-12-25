@@ -467,7 +467,7 @@ def test_an_ai_app_can_read_and_work_out(machine):
             _, read = await call('record_reading', **reading)
             assert read['remarks'] == []
             _, answer = await call('work_out', argument_id=read['argument_id'])
-            assert answer['faith'] == [0, 100]
+            assert answer['faith'] == [0, 100] and answer['in_words'].endswith('the rest, 100%, is open.')
             _, better = await call('correct_word', name='Wet', reading='this road is wet')
             assert len(better['changed']) == 2 and len((await call('look'))[1]['words']) == 2
     asyncio.run(app())

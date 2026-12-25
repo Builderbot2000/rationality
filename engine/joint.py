@@ -10,6 +10,7 @@ from mcp.server.mcpserver.exceptions import ToolError
 from pydantic import BaseModel, Field
 
 from .exact import Refused
+from .machine import in_words
 
 VIA = 'AI app'
 RULEBOOK = os.path.join(os.path.dirname(__file__), 'reading.md')
@@ -136,7 +137,8 @@ def build(machine):
     @server.tool()
     def work_out(argument_id: int) -> dict:
         """Work out an argument: the map, the degree of faith in its point, and the journey that produced it."""
-        return do('work_out', argument_id=argument_id, via=VIA)
+        found = do('work_out', argument_id=argument_id, via=VIA)
+        return {**({'in_words': in_words(found['faith'])} if found.get('faith') else {}), **found}
 
     @server.prompt(title='Read a text')
     def read_a_text(text_id: str) -> str:

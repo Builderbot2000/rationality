@@ -31,6 +31,13 @@ def percent(low, high):
     return [math.floor(low * 1000 + 1e-6) / 10, math.ceil(high * 1000 - 1e-6) / 10]
 
 
+def in_words(found):
+    """What a range says, without the reader having to know how its two ends come about."""
+    low, high = found
+    return (f'At least {low:g}% speaks for it and at least {round(100 - high, 1):g}% against it; '
+            f'the rest, {round(high - low, 1):g}%, is open.')
+
+
 class Machine:
     def __init__(self, path):
         self.store = Store(path)
