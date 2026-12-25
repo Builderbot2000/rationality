@@ -1,0 +1,16 @@
+{"ladder": "wet-road", "reader": "Claude, a fresh subagent", "engine": "with reasons that can be set back, before the other mends",
+ "steps": [
+  {"status": "answered", "faith": [64.0, 100.0]},
+  {"status": "answered", "faith": [76.8, 100.0]},
+  {"status": "answered", "faith": [79.3, 100.0]},
+  {"status": "answered", "faith": [79.3, 100.0]},
+  {"status": "answered", "faith": [3.9, 100.0]},
+  {"status": "answered", "faith": [64.2, 100.0]},
+  {"status": "answered", "faith": [89.9, 100.0]},
+  {"status": "answered", "faith": [31.0, 98.4]},
+  {"status": "answered", "faith": [87.9, 100.0]},
+  {"status": "answered", "faith": [87.9, 100.0]},
+  {"status": "answered", "faith": [87.2, 100.0]},
+  {"status": "answered", "faith": [3.6, 37.3]},
+  {"status": "answered", "faith": [3.6, 37.3]}
+]}

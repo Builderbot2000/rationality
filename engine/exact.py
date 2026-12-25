@@ -3,6 +3,10 @@
 An exact statement is one formula in SMT-LIB notation, e.g. (=> (Rained road) (Wet road)).
 It may use only and, or, not, =>, =, forall, exists and the words in the store's word list.
 There is one kind of thing, `Thing`. Nothing numeric is allowed.
+
+One more word is built in for every item in the store: `Item7` says that item 7 can be relied on here. It may only
+be denied, as in (not Item7) or (=> Roofed (not Item7)). So a statement can speak against relying on an item,
+and never the other way round: that an item is in the store is no reason to doubt what speaks against it.
 """
 import re
 import time
@@ -15,6 +19,9 @@ CHECK_MS = 5_000          # longest single question put to Z3
 SEARCH_SECONDS = 60       # longest search for all the smallest sets
 RESERVED = {'and', 'or', 'not', 'forall', 'exists', 'true', 'false', 'let', 'ite', 'xor', 'distinct',
             'assert', 'as', 'par', 'Thing', 'Bool', 'Int', 'Real', 'Array', 'String', 'match'}
+
+
+ITEM = re.compile(r'Item([0-9]+)')
 
 
 class Refused(ValueError):
@@ -35,6 +42,8 @@ class Word:
     def check(self):
         if not re.fullmatch(r'[A-Za-z][A-Za-z0-9_]*', self.name) or self.name in RESERVED:
             raise Refused(f"'{self.name}' cannot be used as a word: use letters, digits and _, and no logic keyword.")
+        if ITEM.fullmatch(self.name):
+            raise Refused(f"'{self.name}' already stands for an item in the store.")
         if self.kind not in ('thing', 'claim'):
             raise Refused(f"The word '{self.name}' must be of kind 'thing' or 'claim'.")
         if self.places < 0 or (self.kind == 'thing' and self.places):
@@ -62,6 +71,7 @@ def parse(text, words):
     if depth:
         raise Refused(f'Unbalanced brackets: {text}')
     decls = {w.name: w.symbol() if w.places or w.kind == 'thing' else z3.Bool(w.name) for w in words}
+    decls |= {t: z3.Bool(t) for t in re.findall(r'\w+', body) if ITEM.fullmatch(t)}
     try:
         found = z3.parse_smt2_string(f'(assert {body})', sorts={'Thing': THING}, decls=decls)
     except z3.Z3Exception as e:
@@ -69,12 +79,39 @@ def parse(text, words):
     if len(found) != 1:
         raise Refused(f'Write exactly one formula: {text}')
     _allow(found[0], set(decls))
+    if not _only_denied(found[0]):
+        raise Refused(f'An item may only be denied, as in (not Item7) or (=> Reason (not Item7)): {text}')
     return found[0]
 
 
 def _message(e):
     raw = e.args[0] if e.args else e
     return (raw.decode() if isinstance(raw, bytes) else str(raw)).strip()
+
+
+def item_word(id):
+    """The claim that this item can be relied on."""
+    return z3.Bool(f'Item{id}')
+
+
+def items_in(a):
+    """The ids of the items that a statement speaks against."""
+    return {int(m[1]) for m in map(ITEM.fullmatch, claims_in(a)) if m}
+
+
+def _only_denied(a, denied=False):
+    if not items_in(a):
+        return True
+    k, sub = a.decl().kind() if z3.is_app(a) else None, a.children()
+    if k == z3.Z3_OP_UNINTERPRETED:
+        return denied
+    if k == z3.Z3_OP_NOT:
+        return _only_denied(sub[0], not denied)
+    if k == z3.Z3_OP_IMPLIES:
+        return _only_denied(sub[0], not denied) and _only_denied(sub[1], denied)
+    if z3.is_quantifier(a) or k in (z3.Z3_OP_AND, z3.Z3_OP_OR):
+        return all(_only_denied(c, denied) for c in ([a.body()] if z3.is_quantifier(a) else sub))
+    return False                    # "exactly when" says it both ways
 
 
 LOGIC = {z3.Z3_OP_AND, z3.Z3_OP_OR, z3.Z3_OP_NOT, z3.Z3_OP_IMPLIES, z3.Z3_OP_EQ, z3.Z3_OP_IFF,
@@ -116,8 +153,9 @@ def claims_in(a):
     return out
 
 
-def read_back(a, words):
-    """Say an exact statement in plain words. Fixed rules, so it shows what was really written down."""
+def read_back(a, words, items={}):
+    """Say an exact statement in plain words. Fixed rules, so it shows what was really written down.
+    `items` gives the words of the items it may speak of."""
     reading = {w.name: w.reading for w in words}
 
     def say(x, bound, inner=False):
@@ -129,12 +167,16 @@ def read_back(a, words):
         if z3.is_var(x):
             return bound[-1 - z3.get_var_index(x)]
         k, sub = x.decl().kind(), x.children()
+        if k == z3.Z3_OP_UNINTERPRETED and items_in(x) and not sub:
+            return f'"{items[min(items_in(x))]}" can be relied on here'
         if k == z3.Z3_OP_UNINTERPRETED:
             return reading[x.decl().name()].format(*[say(c, bound) for c in sub])
         if k == z3.Z3_OP_TRUE:
             return 'something always true'
         if k == z3.Z3_OP_FALSE:
             return 'something always false'
+        if k == z3.Z3_OP_NOT and items_in(sub[0]) and not sub[0].children():
+            return say(sub[0], bound).replace(' can be relied', ' cannot be relied')
         if k == z3.Z3_OP_NOT:
             return f'it is not so that {say(sub[0], bound, True)}'
         if k == z3.Z3_OP_IMPLIES:
@@ -184,8 +226,9 @@ def linked(start, statements):
         reach |= set().union(*[words[k] for k in more])
 
 
-def smallest_sets(statements, goal):
+def smallest_sets(statements, goal, apart_from=()):
     """Every smallest set of the given statements that proves the goal, whatever order they come in.
+    Sets that hold one of `apart_from` are not looked at.
 
     The search is the published MARCO method: a second solver proposes sets not yet covered; each one is
     either shrunk to a smallest proving set or grown to a largest non-proving one, and then ruled out."""
@@ -194,6 +237,7 @@ def smallest_sets(statements, goal):
     s = _solver()
     s.add(z3.Not(goal), *[z3.Implies(on[k], statements[k]) for k in ids])
     unseen, found, stop = z3.Solver(), [], time.monotonic() + SEARCH_SECONDS
+    unseen.add(*[z3.Or([z3.Not(on[k]) for k in a]) for a in apart_from if all(k in on for k in a)])
     while unseen.check() == z3.sat:
         if time.monotonic() > stop:
             raise NotWorkedOut(f'There were too many ways to prove things to list in {SEARCH_SECONDS} seconds.')

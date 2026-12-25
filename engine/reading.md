@@ -60,6 +60,31 @@ Pick the pattern the writer uses and add its unsaid reason. Name what could real
 | From a need: "we want this, and only that brings it, so that must be done" | We want this, and it cannot be had without that | `(=> (and Wanted (=> Had Done)) MustDo)`, with `Wanted` and `(=> Had Done)` as reasons |
 | From what is so to what should be done: "it still works, so do not throw it away" | What still works should not be thrown away unless something calls for it, and nothing does | the shape of cause to effect, with one word for what calls for it |
 
+## When something is added to an argument
+
+The user says one more thing about an argument that the engine already holds. Put in what was said, then call `work_out`, which lists every item with its id. First ask what the new thing bears on. The examples add to "the lamp is on, so Rosa is at home".
+
+| What was added | Example | How to put it in |
+|---|---|---|
+| A ground for or against a statement on the map | "Her sister saw her at home" | an item that says that statement or its opposite: `AtHome` |
+| The same, by way of a link | "Her coat is gone" | the fact `CoatGone`, and the link `(=> CoatGone (not AtHome))` |
+| A reason not to rely on a link here | "The lamp is on a timer" | the fact `OnTimer`, and `(=> OnTimer (not Item2))`, where item 2 is the link from the lamp to Rosa |
+| A reason not to rely on a source, or on an earlier fact | "Her sister was at the wrong house"; "she only had it from Rosa's brother"; "the timer is broken" | `(not Item5)`, where item 5 is what the sister saw, or the fact that there is a timer |
+| The same thing again from the same source, or something with no bearing | "Her sister says it again"; "the lamp is green" | leave it out, and say so |
+
+`Item2` is a built-in word for "item 2 can be relied on here". It can only be denied. Deny the item outright when the new thing says no more than that the item is wrong or no longer so. Use a fact and a link when the fact may matter elsewhere.
+
+- **Speak against the item, not against the point.** "The lamp is on a timer" says that the lamp tells us nothing. It does not say that Rosa is out. Deny the point only when the new thing is itself a ground for the opposite. If it is both, put in both.
+- **News beats an assumption.** When the news is at odds with a link, or with a reason that a reading added, speak against that item. Do not write that its opposite follows, or the engine weighs the assumption against the news as equals and comes to doubt things that nobody disputes.
+- **Name every item it hits.** Two items may state the same link, and a later event may overtake several: `(=> OnTimer (and (not Item2) (not Item6)))`. The other way round, when you add a new reason, ask whether something said earlier speaks against it too.
+- **As few items as will do.** One link for one remark is mostly enough. Leave out what follows but does not bear on the point.
+- **Never undo things yourself.** Do not switch items off, and do not replace the reading, to make room for what was added. The engine works out what no longer counts, so that the answer shows why it changed. Switch an item off only when the user asks for it.
+- **How much a drawback weighs is for the user to say.** "But the taxi is dearer" is a drawback of "we should take the taxi". Put in the fact, and a link of the kind `commitment` that speaks against relying on what leads to "should": `(=> Dearer (not Item2))`. Name the commitment in which the user said how much such a thing counts. If there is none, leave it without: the map then shows the drawback but does not count it, and you ask the user. What takes the drawback away speaks against that link.
+- **What cannot be done** is no drawback. It speaks against relying on every link that leads to "should".
+- **A part of the whole.** Would the user still say the point, just as it is worded? "The attic lamp is off" is a ground against "all the lamps are on".
+- **Who says it** decides the kind. `seen`, with who saw it as the source, for what someone saw. `writer`, with the user as the source, for what the user tells you. `added` for a link that you supply yourself.
+- **Do not steer.** Put in what was said, also when the answer then looks wrong to you, and tell the user what looks wrong.
+
 ## What not to do
 
 - Do not add a commitment or a percentage that the user did not declare. If one is missing, say so and ask.

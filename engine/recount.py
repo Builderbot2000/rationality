@@ -30,7 +30,8 @@ def recount(result):
     total = 100 * math.lcm(*[Fraction(str(x)).denominator for r in ranges.values() for x in r])
     ends = list(itertools.product(*[sorted(set(r)) for r in ranges.values()]))
     counts = _run([number[k] for k in ranges], total, ends,
-                  [[[number[k] for k in s] for s in p[part]] for part in ('clashes', 'proving', 'opposing')])
+                  [[[number[k] for k in s] for s in p[part]] for part in ('clashes', 'proving', 'opposing')],
+                  [(number[int(k)], [number[j] for j in s]) for k, sets in p.get('against', {}).items() for s in sets])
     left = [(pro, con, every) for pro, con, every in counts if every]
     if not left:
         agda = None
@@ -45,13 +46,14 @@ def recount(result):
     return f"{'Agda agrees' if agree else 'AGDA DISAGREES'}: {said}, over {len(ends)} counts."
 
 
-def _run(items, total, ends, sets):
+def _run(items, total, ends, sets, against):
     def lst(xs):
         return '(' + ' ∷ '.join([*map(str, xs), '[]']) + ')'
     clashes, proving, opposing = (lst([lst(s) for s in part]) for part in sets)
+    doubts = lst([f'({i} , {lst(s)})' for i, s in against])
     rows = [lst([f'({i} , {int(Fraction(str(p)) * total / 100)})' for i, p in zip(items, e)]) for e in ends]
     code = ('{-# OPTIONS --safe --without-K #-}\nmodule Recount where\nopen import Rules\nopen import Agda.Builtin.List\n'
-            f'answers = map (Faith.count {total} {clashes} {proving} {opposing})\n  {lst(rows)}\n')
+            f'answers = map (Faith.count {total} {doubts} {clashes} {proving} {opposing})\n  {lst(rows)}\n')
     with tempfile.TemporaryDirectory() as d:
         shutil.copy(RULES, d)
         with open(os.path.join(d, 'Recount.agda'), 'w', encoding='utf-8') as f:

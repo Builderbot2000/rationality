@@ -62,7 +62,7 @@ body.saved .live{display:none}
 <form id="f-item"><b>Add something to the store</b>
 <label>Statement<select id="i-statement" name="statement_id"></select></label>
 <div class="two"><label>It is<select id="i-opposite" name="opposite"><option value="">so</option><option value="1">not so</option></select></label>
-<label>Kind<select id="i-kind" name="kind"><option>seen</option><option>common sense</option><option>commitment</option></select></label></div>
+<label>Kind<select id="i-kind" name="kind"><option value="writer">in my own name</option><option>seen</option><option>common sense</option><option>commitment</option></select></label></div>
 <label>In your words<input id="i-words" name="words" required></label><label>Who or what it comes from<input id="i-source" name="source" required></label>
 <label>Backed by<select id="i-commitment" name="commitment_id"></select></label><button class="go">Add</button></form>
 <form id="f-text"><b>Take in a text</b><label>Paste it<textarea id="t-text" name="text"></textarea></label><label>Or a file<input id="t-file" type="file" name="file"></label><button>Take in</button>
@@ -80,9 +80,10 @@ const $=i=>document.getElementById(i),esc=s=>String(s??'').replace(/[&<>"']/g,c=
 const saved=JSON.parse($('saved').textContent);let S,arg,shown=null;
 document.body.classList.toggle('saved',!!saved);
 const n=x=>String(+(+x).toFixed(1)),range=r=>`${n(r[0])} to ${n(r[1])}%`;
+const split=r=>`At least ${n(r[0])}% speaks for it and at least ${n(100-r[1])}% against it. The rest, ${n(r[1]-r[0])}%, is open.`;
 const bar=(r,c='')=>`<div class="bar ${c} ${r[0]==0&&r[1]==100?'none':''}"><i style="left:${r[0]}%;width:${r[1]-r[0]}%"></i></div>`;
 const cap=s=>s?s[0].toUpperCase()+s.slice(1):s;
-const name=d=>cap(d.wordings[0]||d.plain);
+const name=d=>cap(d.wordings[0]||(d.plain.includes('relied on here')&&d.items[0]?.words)||d.plain);
 async function load(){try{S=saved||await(await fetch('state')).json();draw()}catch(e){$('say').textContent='The machine does not answer. Is it still running?'}}
 async function act(o){$('say').textContent='';const r=await fetch('do',{method:'POST',headers:{'Content-Type':'application/json'},body:JSON.stringify(o)}),j=await r.json();
  if(!r.ok){$('say').textContent=j.refused;return null}return j}
@@ -101,15 +102,15 @@ function draw(){
  $('title').textContent=a?cap(a.point):'No argument yet';
  if(!M.length){$('verdict').innerHTML=a?`<p>Not worked out yet.</p><button class="go live" data-work="1">Work it out</button>`:'<p>Take in a text, then let your AI app read it.</p>';return}
  const at=shown??M.length-1,m=M[at];
- const v={answered:()=>`<small>Degree of faith</small><div class="big">${range(m.faith)}</div>${bar(m.faith)}<div class="scale"><span>0%</span><span>100%</span></div>`,
+ const v={answered:()=>`<small>Degree of faith</small><div class="big">${range(m.faith)}</div>${bar(m.faith)}<div class="scale"><span>0%</span><span>100%</span></div><p>${split(m.faith)}</p>`,
   clash:()=>`<div class="big">Stop</div>${m.clash.map(c=>`<p>${c.about==null?'These are held as certain and cannot all hold: '+c.cannot_all_hold.map(k=>say(m,k)).join('; '):`Both sides are held as certain. For: ${c.for.map(k=>say(m,k)).join('; ')}. Against: ${c.against.map(k=>say(m,k)).join('; ')}`}.</p>`).join('')}`,
   'not worked out':()=>`<div class="big">Not worked out</div><p>${esc(m.why)}</p>`}[m.status]();
  $('verdict').innerHTML=v;
  if(M.length>1)$('past').innerHTML=`<small>How the answer changed</small>`+M.map((p,i)=>`<button data-map="${i}" aria-pressed="${i==at}"><span>${esc(since(p,i))}</span>${p.faith?`<span>${range(p.faith)}${bar(p.faith,'thin')}</span>`:`<span>${p.status=='clash'?'Stop: a certain clash':'Not worked out'}</span>`}</button>`).join('');
  if(!m.dots)return;$('mapband').hidden=false;map(m);
- if(m.journey){$('why').hidden=false;const J=m.journey,w={raised:['up','raised it'],lowered:['down','lowered it'],widened:['','made it wider'],narrowed:['','made it narrower']};
+ if(m.journey){$('why').hidden=false;const J=m.journey,w={raised:['up','raised it'],lowered:['down','lowered it'],widened:['','made it wider'],narrowed:['','made it narrower'],'kept it from stopping':['','kept it from stopping']};
   const mv=J.moved.filter(x=>w[x.effect]);
-  $('moved').innerHTML=mv.map(x=>`<li><span class="${w[x.effect][0]}">${cap(w[x.effect][1])}:</span> ${say(m,x.item)}<br><small>Without it: ${range(x.without)}</small></li>`).join('')||'<li>Nothing in the store moves it.</li>';
+  $('moved').innerHTML=mv.map(x=>`<li><span class="${w[x.effect][0]}">${cap(w[x.effect][1])}:</span> ${say(m,x.item)}<br><small>Without it: ${x.without?range(x.without):'the machine would stop at a certain clash'}</small></li>`).join('')||'<li>Nothing in the store moves it.</li>';
   $('rests').innerHTML=J.commitments.map(c=>`<li>${esc(c.words)}: <b>${range([c.low,c.high])}</b><br><small>Declared by ${esc(c.declared_by)}</small></li>`).join('')||'<li>No declared commitment, so there is no idea either way.</li>';
   const dot=i=>name(m.dots.find(d=>d.id==i));
   $('notes').innerHTML=[J.unbacked.length&&`<p><span class="flag">No commitment behind</span> ${J.unbacked.map(k=>say(m,k)).join('; ')}. Shown on the map, not counted.</p>`,
@@ -127,14 +128,14 @@ function map(m){
  const against=new Set(m.lines.filter(l=>l.kind=='clash'||l.kind=='rival').flatMap(l=>l.reasons)),top=Math.max(...Object.values(depth)),rows=[];
  for(let k=top;k>=0;k--)rows.push(m.dots.filter(d=>depth[d.id]==k));
  const wide=Math.max(...rows.map(r=>r.length));$('map').style.minWidth=wide>2?wide*(innerWidth<600&&wide<4?112:165)+'px':'';
- $('map').innerHTML='<svg aria-hidden="true"></svg>'+rows.map(r=>`<div class="row">${r.map(d=>`<div class="dot ${d.is_point?'point':''} ${against.has(d.id)?'against':''}" id="d${d.id}"><b>${esc(name(d))}</b>${d.faith?`<small>${range(d.faith)}</small>${bar(d.faith,'thin')}`:''}${d.items.length?`<ul>${d.items.map(i=>`<li class="${i.commitment?'':'off'}">${i.words==d.wordings[0]?'':esc(cap(i.words))+'<br>'}<small>${esc(cap(i.source))}</small><br>${i.commitment?range(i.range):'<span class="flag">no commitment behind it</span>'}</li>`).join('')}</ul>`:''}</div>`).join('')}</div>`).join('');
+ $('map').innerHTML='<svg aria-hidden="true"></svg>'+rows.map(r=>`<div class="row">${r.map(d=>`<div class="dot ${d.is_point?'point':''} ${against.has(d.id)?'against':''}" id="d${d.id}"><b>${esc(name(d))}</b>${d.faith?`<small>${range(d.faith)}</small>${bar(d.faith,'thin')}`:''}${d.items.length?`<ul>${d.items.map(i=>`<li class="${i.commitment?'':'off'}">${cap(i.words)==name(d)?'':esc(cap(i.words))+'<br>'}<small>${esc(cap(i.source))}</small><br>${i.commitment?range(i.range):'<span class="flag">no commitment behind it</span>'}${m.lines.filter(l=>l.on_items?.includes(i.id)).map(l=>`<br><small><span class="flag">Set back by:</span> ${l.reasons.map(x=>esc(name(m.dots.find(d=>d.id==x)))).join('; ')}</small>`).join('')}</li>`).join('')}</ul>`:''}</div>`).join('')}</div>`).join('');
  $('map').setAttribute('aria-label',m.lines.map(l=>`${l.reasons.map(x=>name(m.dots.find(d=>d.id==x))).join(' and ')} ${l.kind} ${name(m.dots.find(d=>d.id==l.point))}`).join('. '));
  lines=()=>{const b=$('map').getBoundingClientRect(),svg=$('map').firstChild,box=i=>{const r=$('d'+i).getBoundingClientRect();return{x:r.left-b.left+r.width/2,t:r.top-b.top,b:r.bottom-b.top}};
   svg.innerHTML=m.lines.map(l=>{const bad=!['forces','lifts'].includes(l.kind),c=l.kind=='granted'?'var(--soft)':bad?'var(--stop)':'var(--water)',p=box(l.point),R=l.reasons.map(box),dash=['lifts','rival','granted'].includes(l.kind)?'stroke-dasharray="7 6"':'';
    const side=bad?26:l.reasons.length?-10:0,jx=R.reduce((s,r)=>s+r.x,0)/R.length*.35+p.x*.65+side,jy=p.t-26;
    return R.map(r=>`<path d="M${r.x} ${r.b}C${r.x} ${(r.b+jy)/2+10},${jx} ${jy-26},${jx} ${jy}" fill="none" stroke="${c}" stroke-width="2.5" ${dash}/>`).join('')+
    `<path d="M${jx} ${jy}L${jx} ${p.t-2}" stroke="${c}" stroke-width="2.5"/><path d="M${jx-6} ${p.t-10}L${jx} ${p.t-1}L${jx+6} ${p.t-10}" fill="none" stroke="${c}" stroke-width="2.5"/>
-   <text class="lab" x="${jx+(bad?10:-10)}" y="${jy+8}" text-anchor="${bad?'start':'end'}" fill="${c}">${{forces:'forces',lifts:'lifts',clash:'clashes',rival:'rival',granted:'granted'}[l.kind]}</text>`}).join('')};
+   <text class="lab" x="${jx+(bad?10:-10)}" y="${jy+8}" text-anchor="${bad?'start':'end'}" fill="${c}">${l.on_items?'sets back':{forces:'forces',lifts:'lifts',clash:'clashes',rival:'rival',granted:'granted'}[l.kind]}</text>`}).join('')};
  lines();const w=$('mapwrap'),q=$('d'+P);w.scrollLeft=q.offsetLeft+q.offsetWidth/2-w.clientWidth/2}
 let lines=()=>{};const watch=new ResizeObserver(()=>lines());watch.observe($('map'));
 function controls(){if(saved)return;const O=(l,z='')=>z+l.map(([v,t])=>`<option value="${v}">${esc(t)}</option>`).join('');

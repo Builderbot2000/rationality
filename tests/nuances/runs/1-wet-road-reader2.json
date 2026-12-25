@@ -1,0 +1,16 @@
+{"ladder": "wet-road", "reader": "Claude Sonnet, a fresh subagent", "engine": "as merged in pull request 10",
+ "steps": [
+  {"status": "answered", "faith": [64.0, 100.0]},
+  {"status": "answered", "faith": [76.8, 100.0]},
+  {"status": "answered", "faith": [79.3, 100.0]},
+  {"status": "answered", "faith": [79.3, 100.0]},
+  {"status": "answered", "faith": [16.1, 88.9]},
+  {"status": "answered", "faith": [79.3, 100.0], "by_hand": ["switched off item 5"]},
+  {"status": "answered", "faith": [94.2, 100.0]},
+  {"status": "answered", "faith": [44.9, 99.1]},
+  {"status": "answered", "faith": [94.2, 100.0], "by_hand": ["switched off item 10"]},
+  {"status": "answered", "faith": [94.2, 100.0]},
+  {"status": "answered", "faith": [93.5, 100.0], "by_hand": ["switched off item 4"]},
+  {"status": "answered", "faith": [14.2, 88.2], "by_hand": ["switched off item 9"]},
+  {"status": "answered", "faith": [14.2, 88.2]}
+]}

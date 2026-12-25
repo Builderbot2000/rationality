@@ -1,5 +1,6 @@
 """The ten jobs, as operations on one store. The page, the command line and the AI app all call these same
 operations, so the user and the AI work the same machine. `via` records which of them made a change."""
+import itertools
 import json
 import math
 import re
@@ -10,10 +11,10 @@ from . import exact, faith
 from .exact import NotWorkedOut, Refused, Word
 from .store import Store
 
-# Kinds of item. The first two come from a text; the rest are put in the store directly.
+# Kinds of item. A reading of a text makes the first two; all of them can be put in the store directly.
 KINDS = {
-    'writer': "a reason the writer gives",
-    'added': "a reason the reading added, because the writer left it unsaid",
+    'writer': "something the writer says",
+    'added': "a reason that whoever did the reading added, because it was left unsaid",
     'seen': "something someone saw",
     'common sense': "general knowledge",
     'commitment': "something someone declares they go by",
@@ -60,9 +61,9 @@ class Machine:
         changed = []
         with self.store.change(via, 'corrected a word', {'name': name, 'from': old.reading, 'to': reading}):
             self.store.db.execute('UPDATE words SET reading=? WHERE name=?', (reading, name))
-            words = self.words()
+            words, items = self.words(), self._item_words()
             for id, a in self._parsed().items():
-                plain, before = exact.read_back(a, words), self._need('statements', id)['plain']
+                plain, before = exact.read_back(a, words, items), self._need('statements', id)['plain']
                 if plain != before:
                     self.store.set('statements', id, plain=plain)
                     self.store.db.execute('UPDATE search SET plain=? WHERE statement_id=? AND plain=?', (plain, id, before))
@@ -74,15 +75,20 @@ class Machine:
         rows = self.store.all('SELECT * FROM statements')
         return {r['id']: exact.parse(r['exact'], words) for r in rows if ids is None or r['id'] in ids}
 
+    def _item_words(self):
+        return {i['id']: i['words'].strip(' .') for i in self.store.all('SELECT id, words FROM items')}
+
     def _statement(self, text):
         """The id of this statement. If the store already holds one with the same meaning, that one is used."""
-        words = self.words()
+        words, items = self.words(), self._item_words()
         new = exact.parse(text, words)
+        for k in exact.items_in(new) - items.keys():
+            raise Refused(f'There is no item {k}.')
         claims = exact.claims_in(new)
         for id, old in self._parsed().items():
             if old.eq(new) or (exact.claims_in(old) & claims and self._same(old, new)):
                 return id
-        plain = exact.read_back(new, words)
+        plain = exact.read_back(new, words, items)
         id = self.store.add('statements', exact=' '.join(text.split()), plain=plain)
         self.store.add('search', plain=plain, statement_id=id)
         return id
@@ -141,7 +147,7 @@ class Machine:
             if replaces is not None:
                 self.store.set('arguments', replaces, replaced=1)
                 self.store.db.execute('UPDATE items SET kept=0 WHERE argument_id=?', (replaces,))
-            ids = {}
+            ids, item = {}, {}
             for k, s in by_key.items():
                 ids[k] = self._statement(s['exact'])
                 self._rewrite(s['words'], ids[k], via, text_id, bool(s.get('added')))
@@ -157,17 +163,29 @@ class Machine:
                     continue
                 held.add(ids[k])
                 kind = 'added' if s.get('added') else 'writer'
-                self.store.add('items', statement_id=ids[k], words=s['words'], kind=kind, argument_id=arg,
-                               source='added by the reading' if s.get('added') else f"the text \"{text['title']}\"")
+                item[ids[k]] = self.store.add('items', statement_id=ids[k], words=s['words'], kind=kind, argument_id=arg, source=(
+                    'added by the reading' if s.get('added') else f"the text \"{text['title']}\""))
         remarks, proved = self.check_reading(arg)
         aside = [s['words'] for k, s in by_key.items() if ids[k] not in given | concluded | {ids[point]}]
+        lost = self._still_doubted(replaces) if replaces is not None else []
+        if lost:
+            remarks.append('Items in the store still speak against these items of the replaced reading, and no longer do anything: '
+                           + '; '.join(f'item {k}, "{w}"' for k, w in lost) + '. Say it again about the new items.')
         if aside:
             remarks.append('In no step, so they count for nothing: ' + '; '.join(f'"{w}"' for w in aside) + '. '
                            'That is right for an aside. A reason needs a step, also one that speaks against the point.')
         return {'argument_id': arg, 'remarks': remarks, 'proved': proved, 'read_back': [
             {'key': k, 'words': s['words'], 'added': bool(s.get('added')),
              'exact_form_says': self.store.one('SELECT plain FROM statements WHERE id=?', ids[k])['plain'],
+             'item_id': item.get(ids[k]),
              'same_as': [j for j in by_key if j != k and ids[j] == ids[k]]} for k, s in by_key.items()]}
+
+    def _still_doubted(self, argument_id):
+        st = self._parsed()
+        spoken = set().union(*[exact.items_in(st[i['statement_id']]) for i in self.store.all(
+            'SELECT statement_id FROM items WHERE used AND (argument_id IS NULL OR kept)')])
+        return [(i['id'], i['words']) for i in self.store.all('SELECT id, words FROM items WHERE argument_id=?', argument_id)
+                if i['id'] in spoken]
 
     def check_reading(self, argument_id):
         """What fixed rules can say about a reading: remarks on what is missing, which do not block it, and which
@@ -288,9 +306,10 @@ class Machine:
     def add_item(self, kind, source, words=None, exact_form=None, statement_id=None, opposite=False,
                  commitment_id=None, new_words=(), via='user'):
         """Put something in the store: either a new statement (words and exact_form), or one the store already
-        holds (statement_id), or that one's opposite. Whether an item may be doubted is its commitment's matter."""
-        if kind not in KINDS or kind in ('writer', 'added'):
-            raise Refused(f"The kind must be one of: {', '.join(k for k in KINDS if k not in ('writer', 'added'))}.")
+        holds (statement_id), or that one's opposite. Whether an item may be doubted is its commitment's matter.
+        A source that says the same thing twice is still one source, so it counts once."""
+        if kind not in KINDS:
+            raise Refused(f"The kind must be one of: {', '.join(KINDS)}.")
         if (statement_id is None) == (exact_form is None):
             raise Refused('Give either an exact form or the id of a statement in the store.')
         if commitment_id is not None:
@@ -302,6 +321,11 @@ class Machine:
             sid = self._statement(f'(not {exact_form})' if opposite else exact_form)
             plain = self.store.one('SELECT plain FROM statements WHERE id=?', sid)['plain']
             self._rewrite(words or plain, sid, via)
+            twice = next((i for i in self.store.all('SELECT id, source FROM items WHERE statement_id=? AND used AND argument_id IS NULL', sid)
+                          if i['source'].strip().lower() == source.strip().lower()), None)
+            if twice:
+                return {'item_id': twice['id'], 'statement_id': sid, 'exact_form_says': plain,
+                        'note': 'This source already says this in the store, so nothing was added: it counts once.'}
             id = self.store.add('items', statement_id=sid, words=words or plain, kind=kind, source=source, commitment_id=commitment_id)
         return {'item_id': id, 'statement_id': sid, 'exact_form_says': plain}
 
@@ -424,30 +448,39 @@ class Machine:
         # all, so it can neither prove nor weaken anything. Job 6: of the rest, only items that could take part
         # in a proof about this map are looked at.
         backed = {k: st[i['statement_id']] for k, i in items.items() if i['commitment']}
-        near = exact.linked([st[x] for x in shown], backed)
+        near = set()
+        while True:
+            more = exact.linked([st[x] for x in shown] + [exact.item_word(k) for k in near | own], backed)
+            if more == near:
+                break
+            near = more
         pool = {k: st[items[k]['statement_id']] for k in near}
-        clashes = exact.smallest_sets(pool, FALSE)
+        clashes, find = self._finder(pool, {k: items[k]['statement_id'] for k in pool})
+        # What speaks against relying on an item, apart from sets that clash and so prove anything at all.
+        doubted = set().union(*[exact.items_in(a) for a in pool.values()]) & pool.keys()
+        against = {k: find(z3.Not(exact.item_word(k))) for k in doubted}
         proving, opposing = {}, {}
 
         def look_up(d):
             if d not in proving:
-                proving[d] = [s for s in exact.smallest_sets(pool, st[d]) if s not in clashes]
-                opposing[d] = [s for s in exact.smallest_sets(pool, z3.Not(st[d])) if s not in clashes]
+                proving[d], opposing[d] = find(st[d]), find(z3.Not(st[d]))
         for d in shown:
             look_up(d)
         counted = (own & pool.keys()).union(*proving[point], *opposing[point])
-        clashes = faith.touching([counted], clashes)
-        counted = counted.union(*clashes)
-        # An uncounted item is still shown where it says the same as a dot on the map.
-        on_map = counted | {k for k, i in items.items() if k not in pool and i['statement_id'] in shown}
-        for k in counted:
+        counted = faith.near(counted, clashes, against)
+        clashes = [c for c in clashes if c <= counted]
+        # An uncounted item is still shown where it says the same as a dot on the map, or speaks against an item there.
+        on_map = counted | {k for k, i in items.items() if not i['commitment']
+                            and (i['statement_id'] in shown or exact.items_in(st[i['statement_id']]) & counted)}
+        for k in on_map:
             look_up(items[k]['statement_id'])
 
         ranges = {k: (items[k]['range'][0] / 100, items[k]['range'][1] / 100) for k in pool}
         of = {k: i['statement_id'] for k, i in items.items()}
         dots = sorted({of[k] for k in on_map} | shown)
         added = {of[k] for k in on_map if items[k]['kind'] == 'added'}
-        lines = self._lines(st, steps, dots, proving, opposing, clashes, of, items, added)
+        lines = self._lines(st, steps, dots, proving, opposing, clashes,
+                            {k: against[k] for k in counted & against.keys()}, of, items, added)
 
         def about(d):
             return [self._item_view(items[k]) for k in sorted(on_map) if of[k] == d]
@@ -457,20 +490,44 @@ class Machine:
                       'is_point': d == point, 'items': about(d)} for d in dots],
             'lines': lines,
             'proofs': {'proving': _lists(proving[point]), 'opposing': _lists(opposing[point]), 'clashes': _lists(clashes),
+                       'against': {k: _lists(against[k]) for k in sorted(counted & against.keys())},
                        'ranges': {k: items[k]['range'] for k in sorted(counted)}},
         }
         # Job 9: indisputable items that clash stop the machine.
-        certain = faith.certain_clash(clashes, ranges)
+        certain = faith.certain_clash(clashes, ranges, against)
         if certain:
             first = sorted(dots, key=lambda d: (d != point, d not in {s['point'] for s in steps}, d))
             return {'status': 'clash', 'clash': [self._sides(c, first, proving, opposing) for c in certain], **result}
         # Job 8: settled faith on each dot. Job 10: the answer and its journey.
         for d in result['dots']:
-            d['faith'] = percent(*faith.faith(proving[d['id']], opposing[d['id']], clashes, ranges))
-        answer = faith.faith(proving[point], opposing[point], clashes, ranges)
+            d['faith'] = percent(*faith.faith(proving[d['id']], opposing[d['id']], clashes, ranges, against))
+        answer = faith.faith(proving[point], opposing[point], clashes, ranges, against)
         return {'status': 'answered', 'faith': percent(*answer),
-                'journey': self._journey(arg, answer, proving[point], opposing[point], clashes, ranges, items, on_map, counted),
+                'journey': self._journey(arg, answer, proving[point], opposing[point], clashes, against, ranges, items, on_map, counted),
                 **result}
+
+    @staticmethod
+    def _finder(pool, says):
+        """The smallest sets of items that clash, and a search for the smallest sets that prove a goal without
+        clashing. Two things keep the search short, and neither changes what is found: items that say the same are
+        looked at as one, and statements that share no word with the question, even through others, are left out."""
+        who = {}
+        for k in sorted(pool):
+            who.setdefault(says[k], []).append(k)
+        said = {d: pool[k[0]] for d, k in who.items()}
+
+        def items(sets):
+            return [frozenset(c) for s in sets for c in itertools.product(*[who[d] for d in sorted(s)])]
+        clashes, left = [], set(said)
+        while left:
+            d = min(left)
+            group = exact.linked([said[d]], said) | {d}
+            clashes += exact.smallest_sets({k: said[k] for k in group}, FALSE)
+            left -= group
+
+        def find(goal):
+            return items(exact.smallest_sets({k: said[k] for k in exact.linked([goal], said)}, goal, clashes))
+        return items(clashes), find
 
     def _item_view(self, i):
         c = i['commitment']
@@ -482,12 +539,13 @@ class Machine:
         return [r['words'] for r in self.store.all(
             'SELECT words FROM rewrites WHERE statement_id=? AND text_id=? GROUP BY words ORDER BY min(id)', d, arg['text_id'])]
 
-    def _lines(self, st, steps, dots, proving, opposing, clashes, of, items, added):
+    def _lines(self, st, steps, dots, proving, opposing, clashes, against, of, items, added):
         """Job 5. A line forces when reasons that were actually given prove its point. It lifts when the proof
         needs an added reason, or when no proof was found. A line is granted when the writer grants a reason against
         the point that does not prove the opposite, for instance because the writer also gives what stops it. A clash
         is two dots, or two groups, that cannot both hold. It is a rival when it goes through an added reason, such as
-        "nothing else explains it"."""
+        "nothing else explains it". A clash with `on_items` goes one way: its reasons speak against relying on those
+        items of the dot, and nothing speaks back."""
         lines, seen = [], set()
 
         def draw(kind, reasons, point, by, **more):
@@ -524,9 +582,15 @@ class Machine:
                     [st[e], *[st[of[k]] for k in m - a]], st[d]) for e in dots for a in proving[e])
                 if not by_way:
                     draw(kind_of(group, d), group, d, 'the store', proved=True)
+        doubts = {}
+        for k in sorted(against):
+            for s in against[k]:
+                doubts.setdefault((frozenset(of[j] for j in s), of[k]), []).append(k)
+        for (reasons, d), hit in doubts.items():
+            lines.append({'kind': 'clash', 'reasons': sorted(reasons), 'point': d, 'by': 'the store', 'on_items': hit})
         points = {l['point'] for l in lines}
         for c in clashes:
-            if any(l['kind'] == 'clash' and set(l['reasons']) <= {of[k] for k in c} for l in lines if l['by'] == 'the text'):
+            if any(l['kind'] == 'clash' and 'on_items' not in l and set(l['reasons']) <= {of[k] for k in c} for l in lines if l['by'] == 'the text'):
                 continue                 # the text itself already draws this clash
             head_on = [(d, of[k]) for d in points for k in c
                        if exact.proves([st[of[k]]], z3.Not(st[d])) and any(p <= c - {k} for p in proving[d])]
@@ -548,17 +612,20 @@ class Machine:
                     return {'about': d, 'for': sorted(a), 'against': sorted(clash - a)}
         return {'about': None, 'cannot_all_hold': sorted(clash)}
 
-    def _journey(self, arg, answer, proving, opposing, clashes, ranges, items, on_map, counted):
+    def _journey(self, arg, answer, proving, opposing, clashes, against, ranges, items, on_map, counted):
         """What raised the answer and what lowered it: each item is left out in turn and the answer counted again."""
         moved = []
         for k in sorted(counted):
-            without = faith.faith(proving, opposing, clashes, {**ranges, k: (0.0, 0.0)})
+            without = faith.faith(proving, opposing, clashes, {**ranges, k: (0.0, 0.0)}, against)
+            if without is None:                    # it is what keeps two indisputable items from clashing
+                moved.append({'item': k, 'effect': 'kept it from stopping', 'low': None, 'high': None, 'without': None})
+                continue
             low, high = (round((a - b) * 100, 1) + 0.0 for a, b in zip(answer, without))
             effect = ('raised' if min(low, high) >= 0 and max(low, high) > 0 else
                       'lowered' if max(low, high) <= 0 and min(low, high) < 0 else
                       'widened' if low < 0 < high else 'narrowed' if high < 0 < low else 'no effect')
             moved.append({'item': k, 'effect': effect, 'low': low, 'high': high, 'without': percent(*without)})
-        busy = set().union(*proving, *opposing, *clashes)
+        busy = set().union(*proving, *opposing, *clashes, *[s for k in counted for s in against.get(k, ())])
         used = {items[k]['commitment']['id']: items[k]['commitment'] for k in sorted(counted & busy)}
         near = {i['statement_id'] for k, i in items.items() if k in on_map}
         point = self.store.one('SELECT plain FROM statements WHERE id=?', arg['point'])['plain']

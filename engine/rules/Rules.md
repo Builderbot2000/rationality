@@ -1,7 +1,7 @@
 # The rules of the engine, in plain language
 
 > **Reading copy of [`Rules.agda`](Rules.agda).** The Agda file is the authority; if the two ever disagree, the Agda file is right and this one is out of date.
-> Translates `Rules.agda` with SHA-256 `cf4277f4b63dd53aa34598dab3fd6d13c0e1e4d91ace42f574f61abb5565996e`.
+> Translates `Rules.agda` with SHA-256 `29b8473a67c1b6e64ac871bffc496db21f3b8f2db249af376c43f683603ead3b`.
 
 ## What this file does
 
@@ -40,4 +40,20 @@ This is probabilistic argumentation. Its pieces are:
 
 Every way for the items to be reliable or not is listed, with its weight. Items are reliable or not independently of each other. An item that cannot be relied on is simply not used; its statement does not become false.
 
-Ways in which a clash holds are thrown out. The count then gives three weights: the ways that prove the point, the ways that prove its opposite, and all the ways that are left. The first divided by the last is the low end of faith. One minus the second divided by the last is the high end.
+### When an item is set aside
+
+Some items do not speak about the point, but about another item: "the passer-by was looking at a different road". The file calls this a **doubt**: an item, together with a set of items that proves that it cannot be relied on here.
+
+In each way, the file works out which items **stand**. It begins with nothing and goes round by round. In each round it adds the items that are defended by what stands already: every doubt about them has a part that is itself set aside. When nothing more can be added, it stops. This is the known "grounded semantics" of the logician Phan Minh Dung. As many rounds as there are items are always enough, so that is the number the file runs.
+
+Three small examples are proved in the file:
+
+- If item 1 speaks against item 0, item 0 is set aside.
+- If item 2 then speaks against item 1, item 0 stands again.
+- If items 0 and 1 speak against each other, neither stands.
+
+A doubt goes one way. The item that is doubted gives no reason to doubt what speaks against it.
+
+### The count
+
+In each way, only the items that stand are used. Ways in which a clash then holds are thrown out. The count then gives three weights: the ways that prove the point, the ways that prove its opposite, and all the ways that are left. The first divided by the last is the low end of faith. One minus the second divided by the last is the high end.
