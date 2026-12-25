@@ -1,5 +1,5 @@
 {
- "about": "Arguments that grow by one factor at a time. For each factor, how the two ends of the range should move, written down on 2026-12-25 before the engine or any reader saw it. `low` and `high` are each one of: up, down, same, not up, not down. `moves` true means that at least one end must move. `back_to` names an earlier step whose range should return, within 5 points at each end. `principle` is the known rule behind it; see README.md.",
+ "about": "Arguments that grow by one factor at a time. For each factor, how the two ends of the range should move, written down on 2026-12-25 before the engine or any reader saw it, unless `written` says otherwise. `low` and `high` are each one of: up, down, same, not up, not down. `moves` true means that at least one end must move. `back_to` names an earlier step whose range should return, within 5 points at each end. `principle` is the known rule behind it; see README.md.",
  "commitments": [
   {"words": "What the writer says is usually so", "low": 80, "high": 95, "covers": "writer"},
   {"words": "What a reading adds usually holds", "low": 80, "high": 95, "covers": "added"},
@@ -34,6 +34,21 @@
    {"say": "A colleague says that the early train is always so full that nobody can get on.", "low": "down", "high": "not up", "principle": "weakening"},
    {"say": "That colleague has never taken the early train.", "low": "up", "high": "not down", "principle": "undercutting"},
    {"say": "The ticket machine was repaired in May.", "low": "same", "high": "same", "principle": "independence"}
+  ]},
+  {"id": "garden-party", "title": "The party in the garden", "written": "on 2026-12-25, after the engine and its rulebook had been mended with the two arguments above, and before any reader saw it",
+   "text": "We should have the party in the garden. The forecast says that Saturday will be dry, and on a dry day everybody would rather be outside.", "factors": [
+   {"say": "The garden is far from the kitchen, so we would have to carry the food a long way.", "low": "same", "high": "same", "principle": "undeclared", "note": "a drawback, but the user has not said how much it weighs, so it is shown and not counted"},
+   {"say": "Carrying things a long way does count for something with me, but not for much: 20 to 30 percent.", "low": "down", "high": "not up", "principle": "weakening", "note": "small: the low end should keep more than half of what it was"},
+   {"say": "My brother says that he will carry all the food.", "low": "up", "high": "not down", "back_to": 1, "principle": "reinstatement"},
+   {"say": "Nina read the forecast this morning, and it says now that it will rain all Saturday.", "low": "down", "high": "not up", "principle": "weakening"},
+   {"say": "Nina was reading the forecast for another town.", "low": "up", "high": "not down", "back_to": 3, "principle": "reinstatement"},
+   {"say": "The garden gate is green.", "low": "same", "high": "same", "principle": "independence"},
+   {"say": "As I said, the forecast says that Saturday will be dry.", "low": "same", "high": "same", "principle": "repetition"},
+   {"say": "The garden gate is locked and nobody has the key, so we cannot get in.", "low": "down", "high": "not up", "principle": "undercutting"},
+   {"say": "The key has turned up.", "low": "up", "high": "not down", "back_to": 7, "principle": "reinstatement"},
+   {"say": "The only other place is the flat, and Grandma cannot climb the stairs to it.", "low": "up", "high": "not down", "principle": "strengthening"},
+   {"say": "A lift was put in last week, so nobody has to climb those stairs any more.", "low": "down", "high": "not up", "back_to": 9, "principle": "undercutting"},
+   {"say": "My sister looked at the weather maps herself, and she too says that Saturday will be dry.", "low": "up", "high": "not down", "principle": "strengthening"}
   ]}
  ]
 }
