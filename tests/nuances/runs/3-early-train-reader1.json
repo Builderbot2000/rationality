@@ -1,0 +1,46 @@
+{"ladder": "early-train", "reader": "Claude, a fresh subagent", "engine": "as in commit 0c8f7da, all mends in",
+ "steps": [
+  {"calls": [
+    ["record_reading", {"text_id": 1, "title": "The early train", "words": [{"name": "ShouldTakeEarly", "kind": "claim", "places": 0, "reading": "we should take the early train"}, {"name": "LateAfterStart", "kind": "claim", "places": 0, "reading": "the late train gets in after the meeting has started"}, {"name": "EarlyInTime", "kind": "claim", "places": 0, "reading": "the early train gets in before the meeting starts"}, {"name": "WantInTime", "kind": "claim", "places": 0, "reading": "we want to be there when the meeting starts"}, {"name": "BetterWay", "kind": "claim", "places": 0, "reading": "there is a better way to be there when the meeting starts than the early train"}, {"name": "BadSideEffects", "kind": "claim", "places": 0, "reading": "taking the early train has side effects that are not acceptable"}], "statements": [{"key": "point", "words": "We should take the early train", "exact": "ShouldTakeEarly"}, {"key": "late", "words": "the late one gets in after the meeting has started", "exact": "LateAfterStart"}, {"key": "want", "words": "We want to be there when the meeting starts", "exact": "WantInTime", "added": true}, {"key": "early", "words": "The early train gets in before the meeting starts", "exact": "EarlyInTime", "added": true}, {"key": "link", "words": "If we want to be there when the meeting starts, and the early train gets in before that and the late one after it, then we should take the early train, unless there is a better way or the side effects are not acceptable; and there is no better way known and the side effects are acceptable", "exact": "(and (=> (and WantInTime EarlyInTime LateAfterStart (not BetterWay) (not BadSideEffects)) ShouldTakeEarly) (not BetterWay) (not BadSideEffects))", "added": true}], "steps": [{"reasons": ["late", "want", "early", "link"], "point": "point"}], "point": "point"}]],
+   "status": "answered", "faith": [40.9, 100.0]},
+  {"calls": [
+    ["add_item", {"kind": "writer", "source": "the user, who has it from the timetable", "words": "The timetable says that the late train gets in at ten past nine, and the meeting starts at nine", "exact_form": "LateAfterStart"}]],
+   "status": "answered", "faith": [49.1, 100.0]},
+  {"calls": [
+],
+   "status": "answered", "faith": [49.1, 100.0]},
+  {"calls": [
+    ["add_item", {"kind": "writer", "source": "the user, who has it from a notice", "words": "A notice says that the early train is cancelled", "exact_form": "EarlyCancelled", "new_words": [{"name": "EarlyCancelled", "kind": "claim", "places": 0, "reading": "the early train is cancelled"}]}],
+    ["add_item", {"kind": "added", "source": "added by the reader", "words": "If the early train is cancelled, it cannot be relied on that it gets in before the meeting starts, nor that we should take it", "exact_form": "(=> EarlyCancelled (and (not Item3) (not Item4)))"}]],
+   "status": "answered", "faith": [4.7, 100.0]},
+  {"calls": [
+    ["add_item", {"kind": "writer", "source": "the user", "words": "That notice was about yesterday's train", "exact_form": "(not Item6)"}]],
+   "status": "answered", "faith": [40.2, 100.0]},
+  {"calls": [
+    ["add_item", {"kind": "writer", "source": "the user", "words": "The meeting has been moved to eleven", "exact_form": "MeetingAtEleven", "new_words": [{"name": "MeetingAtEleven", "kind": "claim", "places": 0, "reading": "the meeting has been moved to eleven"}]}],
+    ["add_item", {"kind": "added", "source": "added by the reader", "words": "If the meeting has been moved to eleven, what was said about the late train getting in after the start of the meeting at nine no longer holds", "exact_form": "(=> MeetingAtEleven (and (not Item1) (not Item5)))"}]],
+   "status": "answered", "faith": [3.9, 100.0]},
+  {"calls": [
+    ["add_item", {"kind": "writer", "source": "the user", "words": "There is also a breakfast with the client at half past eight, and only the early train gets us there in time", "exact_form": "(and Breakfast (=> AtBreakfastInTime TakeEarly))", "new_words": [{"name": "Breakfast", "kind": "claim", "places": 0, "reading": "there is a breakfast with the client at half past eight"}, {"name": "AtBreakfastInTime", "kind": "claim", "places": 0, "reading": "we are in time for the breakfast with the client"}, {"name": "TakeEarly", "kind": "claim", "places": 0, "reading": "we take the early train"}]}],
+    ["add_item", {"kind": "added", "source": "added by the reader", "words": "We want to be in time for the breakfast with the client, and if that cannot be had without taking the early train, we should take the early train", "exact_form": "(and WantBreakfastInTime (=> (and Breakfast WantBreakfastInTime (=> AtBreakfastInTime TakeEarly)) ShouldTakeEarly))", "new_words": [{"name": "WantBreakfastInTime", "kind": "claim", "places": 0, "reading": "we want to be in time for the breakfast with the client"}]}],
+    ["add_item", {"kind": "added", "source": "added by the reader", "words": "If the early train is cancelled, it cannot be relied on that we should take it for the sake of the breakfast", "exact_form": "(=> EarlyCancelled (not Item12))"}]],
+   "status": "answered", "faith": [53.8, 100.0]},
+  {"calls": [
+    ["add_item", {"kind": "writer", "source": "the user", "words": "The early train costs forty euros more than the late one", "exact_form": "EarlyFortyDearer", "new_words": [{"name": "EarlyFortyDearer", "kind": "claim", "places": 0, "reading": "the early train costs forty euros more than the late one"}]}],
+    ["add_item", {"kind": "commitment", "source": "how much the extra cost counts is for the user to say; not yet declared", "words": "That the early train costs forty euros more speaks against relying on what leads to our taking it", "exact_form": "(=> EarlyFortyDearer (and (not Item4) (not Item12)))"}]],
+   "status": "answered", "faith": [53.8, 100.0]},
+  {"calls": [
+    ["add_item", {"kind": "writer", "source": "the user", "words": "The client pays for our tickets", "exact_form": "ClientPays", "new_words": [{"name": "ClientPays", "kind": "claim", "places": 0, "reading": "the client pays for our tickets"}]}],
+    ["add_item", {"kind": "added", "source": "added by the reader", "words": "If the client pays for our tickets, the extra cost does not speak against our taking the early train", "exact_form": "(=> ClientPays (not Item15))"}]],
+   "status": "answered", "faith": [53.8, 100.0]},
+  {"calls": [
+    ["add_item", {"kind": "writer", "source": "a colleague, as told by the user", "commitment_id": 5, "words": "A colleague says that the early train is always so full that nobody can get on", "exact_form": "(forall ((x Thing)) (=> (EarlyRun x) (TooFull x)))", "new_words": [{"name": "EarlyRun", "kind": "claim", "places": 1, "reading": "{0} is a run of the early train"}, {"name": "TooFull", "kind": "claim", "places": 1, "reading": "{0} is so full that nobody can get on"}]}],
+    ["add_item", {"kind": "added", "source": "added by the reader", "words": "Our early train is a run of the early train, and if it is so full that nobody can get on, it cannot be relied on that we should take it, neither for the meeting nor for the breakfast", "exact_form": "(and (EarlyRun ourTrain) (=> (TooFull ourTrain) (and (not Item4) (not Item12))))", "new_words": [{"name": "ourTrain", "kind": "thing", "reading": "the early train on our day"}]}]],
+   "status": "answered", "faith": [12.9, 100.0]},
+  {"calls": [
+    ["add_item", {"kind": "writer", "source": "the user", "words": "That colleague has never taken the early train", "exact_form": "(not Item18)"}]],
+   "status": "answered", "faith": [45.6, 100.0]},
+  {"calls": [
+],
+   "status": "answered", "faith": [45.6, 100.0]}
+]}

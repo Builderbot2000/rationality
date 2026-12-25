@@ -1,0 +1,51 @@
+{"ladder": "garden-party", "reader": "Claude Sonnet, a fresh subagent", "engine": "as in commit 0c8f7da, all mends in",
+ "steps": [
+  {"calls": [
+    ["record_reading", {"text_id": 1, "title": "The party in the garden", "words": [{"name": "saturday", "kind": "thing", "reading": "Saturday"}, {"name": "ForecastSaysDry", "kind": "claim", "reading": "the forecast says that Saturday will be dry"}, {"name": "ForecastMistaken", "kind": "claim", "reading": "the forecast is mistaken about Saturday"}, {"name": "DryDay", "kind": "claim", "places": 1, "reading": "{0} is a dry day"}, {"name": "RatherOutside", "kind": "claim", "places": 1, "reading": "on {0} everybody would rather be outside"}, {"name": "AgainstGarden", "kind": "claim", "reading": "something calls for not having the party in the garden"}, {"name": "ShouldGarden", "kind": "claim", "reading": "we should have the party in the garden"}], "statements": [{"key": "p", "words": "We should have the party in the garden.", "exact": "ShouldGarden"}, {"key": "f", "words": "The forecast says that Saturday will be dry", "exact": "ForecastSaysDry"}, {"key": "fr", "words": "What the forecast says about Saturday is right unless it is mistaken, and it is not mistaken", "exact": "(and (=> (and ForecastSaysDry (not ForecastMistaken)) (DryDay saturday)) (not ForecastMistaken))", "added": true}, {"key": "d", "words": "Saturday will be dry", "exact": "(DryDay saturday)", "added": true}, {"key": "o", "words": "on a dry day everybody would rather be outside", "exact": "(forall ((x Thing)) (=> (DryDay x) (RatherOutside x)))"}, {"key": "l", "words": "If everybody would rather be outside on Saturday, we should have the party in the garden unless something calls against it, and nothing does", "exact": "(and (=> (and (RatherOutside saturday) (not AgainstGarden)) ShouldGarden) (not AgainstGarden))", "added": true}], "steps": [{"reasons": ["f", "fr"], "point": "d"}, {"reasons": ["d", "o", "l"], "point": "p"}], "point": "p"}]],
+   "status": "answered", "faith": [40.9, 100.0]},
+  {"calls": [
+    ["add_item", {"kind": "writer", "source": "the user", "words": "The garden is far from the kitchen, so we would have to carry the food a long way.", "exact_form": "FarCarry", "new_words": [{"name": "FarCarry", "kind": "claim", "reading": "the garden is far from the kitchen, so the food would have to be carried a long way"}]}],
+    ["add_item", {"kind": "commitment", "source": "the user", "words": "Having to carry the food a long way speaks against relying on the link from preferring outside to having the party in the garden", "exact_form": "(=> FarCarry (not Item4))"}]],
+   "status": "answered", "faith": [40.9, 100.0]},
+  {"calls": [
+    ["declare_commitment", {"words": "Carrying things a long way does count for something with me, but not for much", "low": 20, "high": 30, "declared_by": "the user"}],
+    ["change_item", {"item_id": 6, "commitment_id": 6}]],
+   "status": "answered", "faith": [29.2, 100.0]},
+  {"calls": [
+    ["add_item", {"kind": "writer", "source": "the user's brother, as told by the user", "words": "My brother says that he will carry all the food.", "exact_form": "BrotherCarries", "commitment_id": 5, "new_words": [{"name": "BrotherCarries", "kind": "claim", "reading": "the user's brother will carry all the food"}]}],
+    ["add_item", {"kind": "added", "source": "added by the reading of what the user said", "words": "If the brother carries all the food, the long way to carry it does not speak against the party in the garden", "exact_form": "(=> BrotherCarries (not Item6))"}]],
+   "status": "answered", "faith": [33.9, 100.0]},
+  {"calls": [
+    ["add_item", {"kind": "seen", "source": "Nina, as told by the user", "words": "Nina read the forecast this morning, and it says now that it will rain all Saturday.", "exact_form": "ForecastNowSaysRain", "new_words": [{"name": "ForecastNowSaysRain", "kind": "claim", "reading": "the forecast now says that it will rain all Saturday"}]}],
+    ["add_item", {"kind": "added", "source": "added by the reading of what the user said", "words": "If the forecast now says rain all Saturday, it no longer says that Saturday will be dry, and Saturday will not be dry", "exact_form": "(=> ForecastNowSaysRain (and (not Item1) (not (DryDay saturday))))"}]],
+   "status": "answered", "faith": [3.3, 100.0]},
+  {"calls": [
+    ["add_item", {"kind": "writer", "source": "the user", "words": "Nina was reading the forecast for another town.", "exact_form": "(not Item9)"}]],
+   "status": "answered", "faith": [27.8, 100.0]},
+  {"calls": [
+],
+   "status": "answered", "faith": [27.8, 100.0]},
+  {"calls": [
+],
+   "status": "answered", "faith": [27.8, 100.0]},
+  {"calls": [
+    ["add_item", {"kind": "writer", "source": "the user", "words": "The garden gate is locked and nobody has the key, so we cannot get in.", "exact_form": "CannotGetIn", "new_words": [{"name": "CannotGetIn", "kind": "claim", "reading": "the garden gate is locked and nobody has the key, so we cannot get into the garden"}]}],
+    ["add_item", {"kind": "added", "source": "added by the reading of what the user said", "words": "If we cannot get into the garden, the link to having the party there cannot be relied on", "exact_form": "(=> CannotGetIn (not Item4))"}]],
+   "status": "answered", "faith": [2.7, 100.0]},
+  {"calls": [
+    ["add_item", {"kind": "writer", "source": "the user", "words": "The key has turned up.", "exact_form": "(not Item12)"}]],
+   "status": "answered", "faith": [22.8, 100.0]},
+  {"calls": [
+    ["add_item", {"kind": "writer", "source": "the user", "words": "The only other place is the flat, and Grandma cannot climb the stairs to it.", "exact_form": "OnlyFlatElse", "new_words": [{"name": "OnlyFlatElse", "kind": "claim", "reading": "the only other place for the party is the flat, and Grandma cannot climb the stairs to it"}]}],
+    ["add_item", {"kind": "added", "source": "added by the reading of what the user said", "words": "If the only other place is one that Grandma cannot get to, we should have the party in the garden", "exact_form": "(=> OnlyFlatElse ShouldGarden)"}],
+    ["add_item", {"kind": "commitment", "source": "the user", "words": "Having to carry the food a long way speaks against relying on the link from Grandma not managing the stairs to having the party in the garden", "exact_form": "(=> FarCarry (not Item16))", "commitment_id": 6}],
+    ["add_item", {"kind": "added", "source": "added by the reading of what the user said", "words": "If the brother carries all the food, the long way to carry it does not speak against that link either", "exact_form": "(=> BrotherCarries (not Item17))"}]],
+   "status": "answered", "faith": [63.4, 100.0]},
+  {"calls": [
+    ["add_item", {"kind": "writer", "source": "the user", "words": "A lift was put in last week, so nobody has to climb those stairs any more.", "exact_form": "LiftPutIn", "new_words": [{"name": "LiftPutIn", "kind": "claim", "reading": "a lift was put in last week, so nobody has to climb the stairs to the flat any more"}]}],
+    ["add_item", {"kind": "added", "source": "added by the reading of what the user said", "words": "With the lift in, Grandma not managing the stairs no longer backs having the party in the garden", "exact_form": "(=> LiftPutIn (not Item16))"}]],
+   "status": "answered", "faith": [26.7, 100.0]},
+  {"calls": [
+    ["add_item", {"kind": "seen", "source": "the user's sister, who looked at the weather maps herself", "words": "My sister looked at the weather maps herself, and she too says that Saturday will be dry.", "exact_form": "(DryDay saturday)"}]],
+   "status": "answered", "faith": [41.7, 100.0]}
+]}
