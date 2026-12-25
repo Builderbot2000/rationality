@@ -1,11 +1,11 @@
 # Spec
 
 Claude's detailed record. The owner reads [DECLARATION.md](DECLARATION.md) instead.
-*Generated from `spec/engine.json` (sha256 `73c70b69bb227345fd609cfc734aa8b2728e1836f033b1c8d4dff85871a43c1d`), as of 2026-12-25. Do not edit by hand: edit the JSON and run `python3 tools/spec/build.py`.*
+*Generated from `spec/engine.json` (sha256 `48494f2820547b5e339ce6f708be2628009b5937c067b4724b61c56e47bdd8cf`), as of 2026-12-25. Do not edit by hand: edit the JSON and run `python3 tools/spec/build.py`.*
 
 ## Briefing
 
-Milestone 3: The whole engine, built with the current picks, and the wet-road argument run through it. Status: built 2026-12-25, waiting for the owner to look at it.
+Milestone 4: The built engine passes performance criteria in how it follows nuances that are added to an argument one at a time: the verdict changes shape as it should. (The owner calls this the second milestone, counted from the built engine.) Status: criteria proposed by Claude on 2026-12-25, not settled by the owner; on an argument that was new to the readers, both followed 11 of 12 remarks (`tests/nuances/README.md`).
 
 - **READ FIRST, scope (owner, 2026-12-25):** build the whole engine with the current picks and see how it comes out. This replaces the scope of 2026-12-22, which was to choose covers and not build. The 10 jobs stay fixed: do not reword or reorder them to suit a pick.
 - **READ SECOND, what the engine is (owner, 2026-12-20 and 2026-12-22):** a machine that runs by fixed rules, operated by the user and an AI together. AI is a flexible joint for the parts that fixed rules cannot do (machine part 2). It never runs or replaces the engine. That joint must work with an AI subscription too.
@@ -13,9 +13,9 @@ Milestone 3: The whole engine, built with the current picks, and the wet-road ar
 - **Method:** jobs come from walking tiny examples by hand, in the owner's or everyday words. Theory words are flagged. Choosing happens only with the whole table in view.
 - **Fill-in method (owner, 2026-12-22):** unopinionated, opinions declared, atomic, with type theory as the outer namespace that the other theories are defined inside.
 - **Choose all jobs at once (owner, 2026-12-22):** each choice changes which theories still fit the other jobs, so never fix one job and move on. When two full covers compete, the one with the least for us to invent wins.
-- **Milestone 2 closed (owner, 2026-12-22):** all 10 jobs written, candidate theories matched to them, machine parts listed. The parts were cut from 14 to 5 later the same day, because most were the same part listed again. Milestone 3 is the built engine, in `engine/`; its README lists the choices made while building.
+- **Milestone 2 closed (owner, 2026-12-22):** all 10 jobs written, candidate theories matched to them, machine parts listed. The parts were cut from 14 to 5 later the same day, because most were the same part listed again. Milestone 3, the built engine in `engine/`, was merged on the owner's word on 2026-12-25; its README lists the choices made while building.
 - **Single source:** `spec/engine.json` holds everything below; `tools/spec/build.py` generates this file and DECLARATION.md, and `--check` tells whether they are current.
-- **Next:** set by the owner. Readings by Claude subagents have been measured on short texts (`tests/readings/README.md`). Known to be missing: long texts, and a reading done by the owner's own AI app.
+- **Next:** the owner settles the pass criteria for milestone 4, proposed in `tests/nuances/README.md`, and may add remarks or arguments of their own. Known to be missing: long texts, a reading done by the owner's own AI app, statements that are partly true, and time.
 
 ## Index
 
@@ -24,6 +24,7 @@ Milestone 3: The whole engine, built with the current picks, and the wet-road ar
 | `spec/engine.json` | The single structured source for the declaration and this spec | repo; rebuild with `python3 tools/spec/build.py`, verify with `--check` |
 | `engine/` | The built engine. `engine/README.md` says how to start it, which file does which job, the choices made while building, and its limits | repo; `python -m engine --help`; tests with `python -m pytest tests/engine` |
 | `tests/readings/` | The accuracy bench: texts with their right answers, the readings made so far, and the results | repo; `python tests/readings/score.py tests/readings/recorded/*.json` |
+| `tests/nuances/` | Arguments that grow one remark at a time, with the expected change of the answer after each, the runs made so far, and the results | repo; `python tests/nuances/score.py` |
 | `examples/` | Worked arguments as files of operations: the wet road, the same argument reversed, and a piece of the owner's sample chain | `python -m engine load examples/wet-road.json` |
 | Trial Agda code (not in the repo's current files) | A fit test of an earlier set of theories, since replaced; removed on 2026-12-22 | commit `f6e1fb0`, folder `core/`; project files `research/core-trial/` and `research/agda-fit-test.agda` |
 | GitHub `Builderbot2000/rationality`, `main` | The current design, the Thesis, the sample chain and `legacy/` | `git` / `gh api` |
@@ -175,8 +176,9 @@ Open points:
 - Every cover with exact statements: keeping one word list as the store grows. Published methods keep names consistent within one text; none was found for a growing store.
 - X: a language model has to guess the unspoken reasons. Published tests judged faithfulness to the text mostly with other models.
 - X's published automatic method fills in a general "if these reasons, then this point" for working back from effect to cause. With that, a rival (the street cleaner) no longer lowers faith. The version that names rivals is one of I's published patterns and must be the one used.
-- Y: exact *ranges* need up to twice the runs for every item that has one. The engine needs this only for items that take part in a clash, and stops at 12 of them. A published shortcut may fit (credal sentential decision diagrams, arXiv 2008.08524); not checked.
-- The working pick has run on the wet-road argument and on one piece of the owner's sample chain (points 2, 3, 6, 7, 8 and 9), both read by Claude by hand. No reading by an AI app has been tried.
+- Y: exact *ranges* need up to twice the runs for every item that has one. The engine needs this only for items that can move the answer both ways, and first puts together items that act as one. A published shortcut may fit (credal sentential decision diagrams, arXiv 2008.08524); not checked.
+- Y: what happens when an item is itself spoken against is settled by grounded semantics (Dung), applied to each possible situation, as in published probabilistic argumentation.
+- The working pick has run on the wet-road argument, on one piece of the owner's sample chain (points 2, 3, 6, 7, 8 and 9), on 18 short texts and on three arguments that grew by one remark at a time. No reading by the owner's own AI app has been tried.
 - "No idea" is the whole range 0 to 1 (owner's decision card, 2026-12-21). Y can hold that in two ways: as any number from 0 to 1, or as no number at all. The engine uses the second for an item with no commitment behind it, because with the first a bare claim raised the answer. A commitment declared as 0 to 100% still means any number.
 - Long arguments: every further reason lowers the low end. In the piece of the owner's chain, seven reasons, five at 80 to 100% and two at 70 to 90%, left the point at 16 to 100%.
 
@@ -188,7 +190,7 @@ Open points:
 | Part 2, AI joint | The user's own AI app, connected through MCP (an open standard for plugging tools into AI apps) |
 | Part 3, shared controls | A page of our own, served to this computer only, and a command line. An MCP Apps panel scored best but opens only inside an AI app, so the user could not operate the machine without one |
 | Part 4, store | SQLite, with its built-in word search |
-| Part 5, rule-runner | Agda holds the rules; Z3 (logic, clashes, journey) and Ganak (faith) apply them quickly. Below 20 items, and where Ganak has no package, a plain exact count of our own is used |
+| Part 5, rule-runner | Agda holds the rules; Z3 (logic, clashes, journey) and Ganak (faith) apply them quickly. Up to 22 uncertain items, and where Ganak has no package, a plain exact count of our own is used (NumPy) |
 | Accuracy bench | A small script of our own, scored by fixed rules (`tests/readings/`). promptfoo was the earlier pick; it calls AI models itself, while here the readers were Claude subagents that work through the engine's own connection |
 | Order test | Hypothesis |
 
@@ -275,6 +277,9 @@ Open points:
 - Choices needed to build it, each open to the owner's override: an item with no commitment behind it has no number and does not count; a commitment can back a whole kind of item; who said something is the item's source, not part of the statement; an argument kept in the store is proved again each time; a reading is recorded once it passes the fixed checks; the store does not change when an observation contradicts it. Reasons: `engine/README.md`. (Claude, inferred, 2026-12-25)
 - Claude's subagents may be used as the reader. (owner, 2026-12-25)
 - Found necessary by the subagents' readings, and open to the owner's override: what a writer grants against the point is recorded as speaking against it, and takes something from the point only if it proves the opposite; what a reading puts in no step counts for nothing; a better reading can replace an earlier one. (Claude, inferred, 2026-12-25)
+- The built engine may be merged into `main` (PR 10). (owner, 2026-12-25)
+- Second milestone: an engine that passes performance criteria in assessing nuances added to an argument step by step, starting with factors that make the argument more complex, to see if it still captures the change of shape in its verdict. (owner, 2026-12-25)
+- Found necessary by the first arguments that grew, and open to the owner's override: an item can be spoken against as an item, so an exception sets back one reason and is no evidence for the opposite (part of the faith theory already picked, left out of the first build); how much a drawback weighs is for the user to declare; one source that says the same thing twice counts once. (Claude, inferred, 2026-12-25)
 
 ## Declared gaps
 
@@ -283,3 +288,4 @@ Open points:
 - Engineering detail, unresolved: what happens to the store when an observation contradicts it (owner, 2026-12-22). The engine leaves the store as it is and weighs both sides.
 - Future ideas in storage, not to be planned now: the endlessly scrollable map from an everyday question to the formal conclusion; the education engine (owner, 2026-12-22).
 - The accuracy bench covers 18 short texts with answers written by Claude. Long texts, the owner's own AI app, and a check of the answers by someone else are missing.
+- Nuances: no statement can be partly true, and the engine has no clock, so "later" has to be said as "this no longer holds". Three arguments that grew have been tried, all written by Claude.
