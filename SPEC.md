@@ -1,34 +1,37 @@
 # Spec
 
 Claude's detailed record. The owner reads [DECLARATION.md](DECLARATION.md) instead.
-*Generated from `spec/engine.json` (sha256 `fc6e2e881b84e13725319b035e923fbecb79bae58b9ac6b3cc99cf93deed23f3`), as of 2026-12-22. Do not edit by hand: edit the JSON and run `python3 tools/spec/build.py`.*
+*Generated from `spec/engine.json` (sha256 `73c70b69bb227345fd609cfc734aa8b2728e1836f033b1c8d4dff85871a43c1d`), as of 2026-12-25. Do not edit by hand: edit the JSON and run `python3 tools/spec/build.py`.*
 
 ## Briefing
 
-Milestone 2: The full job list, plus a table of which existing theories cover which jobs, with gaps declared. Status: closed 2026-12-22: the owner looked at it and approved merging.
+Milestone 3: The whole engine, built with the current picks, and the wet-road argument run through it. Status: built 2026-12-25, waiting for the owner to look at it.
 
-- **READ FIRST, scope (owner, 2026-12-22):** we are choosing covers for the skeleton, not fleshing it out. The 10 jobs are fixed: do not reword or reorder them to suit a pick.
+- **READ FIRST, scope (owner, 2026-12-25):** build the whole engine with the current picks and see how it comes out. This replaces the scope of 2026-12-22, which was to choose covers and not build. The 10 jobs stay fixed: do not reword or reorder them to suit a pick.
 - **READ SECOND, what the engine is (owner, 2026-12-20 and 2026-12-22):** a machine that runs by fixed rules, operated by the user and an AI together. AI is a flexible joint for the parts that fixed rules cannot do (machine part 2). It never runs or replaces the engine. That joint must work with an AI subscription too.
 - **Direction (owner, 2026-12-21):** list every job the engine must do, fill each job with an established theory, and list the machine parts those theories need. No grand theory of our own.
 - **Method:** jobs come from walking tiny examples by hand, in the owner's or everyday words. Theory words are flagged. Choosing happens only with the whole table in view.
 - **Fill-in method (owner, 2026-12-22):** unopinionated, opinions declared, atomic, with type theory as the outer namespace that the other theories are defined inside.
 - **Choose all jobs at once (owner, 2026-12-22):** each choice changes which theories still fit the other jobs, so never fix one job and move on. When two full covers compete, the one with the least for us to invent wins.
-- **Milestone 2 closed (owner, 2026-12-22):** all 10 jobs written, candidate theories matched to them, machine parts listed. The parts were cut from 14 to 5 later the same day, because most were the same part listed again. The next milestone is not set yet.
+- **Milestone 2 closed (owner, 2026-12-22):** all 10 jobs written, candidate theories matched to them, machine parts listed. The parts were cut from 14 to 5 later the same day, because most were the same part listed again. Milestone 3 is the built engine, in `engine/`; its README lists the choices made while building.
 - **Single source:** `spec/engine.json` holds everything below; `tools/spec/build.py` generates this file and DECLARATION.md, and `--check` tells whether they are current.
-- **Next:** set by the owner. The skeleton is the jobs and the machine parts. What currently fills them is listed apart, under Current picks, with the assumptions Claude made.
+- **Next:** set by the owner. Readings by Claude subagents have been measured on short texts (`tests/readings/README.md`). Known to be missing: long texts, and a reading done by the owner's own AI app.
 
 ## Index
 
 | Store or service | Holds | How to reach |
 |---|---|---|
 | `spec/engine.json` | The single structured source for the declaration and this spec | repo; rebuild with `python3 tools/spec/build.py`, verify with `--check` |
+| `engine/` | The built engine. `engine/README.md` says how to start it, which file does which job, the choices made while building, and its limits | repo; `python -m engine --help`; tests with `python -m pytest tests/engine` |
+| `tests/readings/` | The accuracy bench: texts with their right answers, the readings made so far, and the results | repo; `python tests/readings/score.py tests/readings/recorded/*.json` |
+| `examples/` | Worked arguments as files of operations: the wet road, the same argument reversed, and a piece of the owner's sample chain | `python -m engine load examples/wet-road.json` |
 | Trial Agda code (not in the repo's current files) | A fit test of an earlier set of theories, since replaced; removed on 2026-12-22 | commit `f6e1fb0`, folder `core/`; project files `research/core-trial/` and `research/agda-fit-test.agda` |
 | GitHub `Builderbot2000/rationality`, `main` | The current design, the Thesis, the sample chain and `legacy/` | `git` / `gh api` |
 | PRs 6 and 7 (merged into `main`) | How this spec, the declaration and `spec/engine.json` came about | https://github.com/Builderbot2000/rationality/pull/6 and https://github.com/Builderbot2000/rationality/pull/7 |
 | Project thread "Map the logic engine's slots to existing theories" | The walks and the owner's answers that this spec records | claude.ai project "Rationality" |
 | **Legacy** (not in the current design; do not build on it) | `legacy/`: the pair contract, the first logchain format, its tools and its skill. Also the Claude Docs and project files marked LEGACY | repo, start at `legacy/README.md` |
 | Education engine research (future feature, far off) | Cognitive science findings for a later education engine | https://claude.ai/artifact/7TkToQ2EDpnjfnAy4RBCJF |
-| Agda | Checks `legacy/contract/`. Current pick for holding the theories' rules (machine part 5) | installed per session |
+| Agda | Checks `engine/rules/` and `legacy/contract/`, and recounts small maps | installed per session |
 | Translation check | `tools/check-translations.sh`; must pass before commits that touch `.agda` | repo |
 | CI | **Declared gap:** none | — |
 | Production | Out of scope | — |
@@ -167,14 +170,15 @@ Open points:
 - Faith theory: Y's first place is a close call. The ranking gave Y full marks on jobs 5 and 7, though it works differently from both. With half marks there, logical credal networks (AA) comes first. Y stays the pick because AA's exact method ran past 24 hours at 12 statements in its own paper. Script: project file `research/reexamination/check.py`.
 - Institution theory (E), adopted earlier by the owner, is not in the current picks: R already does its part here.
 - "Ought" sentences: R treats "ought" as just another word.
-- Job 10: no published cover found for how much each item raised or lowered a *range*. Fallback: remove the item and run again.
+- Job 10: no published cover found for how much each item raised or lowered a *range*. The engine uses the fallback: remove the item and count again.
 - Job 6: a store item whose link was never written, and which search misses, is left out silently.
 - Every cover with exact statements: keeping one word list as the store grows. Published methods keep names consistent within one text; none was found for a growing store.
 - X: a language model has to guess the unspoken reasons. Published tests judged faithfulness to the text mostly with other models.
 - X's published automatic method fills in a general "if these reasons, then this point" for working back from effect to cause. With that, a rival (the street cleaner) no longer lowers faith. The version that names rivals is one of I's published patterns and must be the one used.
-- Y: single numbers can be counted with maintained software, but exact *ranges* need up to twice the runs for every item that has one. A published shortcut may fit (credal sentential decision diagrams, arXiv 2008.08524); not checked.
-- Nothing in the working pick has been tried on real text.
-- "No idea" is the whole range 0 to 1 (owner's decision card, 2026-12-21). Y can hold that in two ways, and both start at 0 to 1: as any number from 0 to 1, which stays at 0 to 1 whatever evidence arrives, or as no number at all, which evidence can narrow. Which one applies is open.
+- Y: exact *ranges* need up to twice the runs for every item that has one. The engine needs this only for items that take part in a clash, and stops at 12 of them. A published shortcut may fit (credal sentential decision diagrams, arXiv 2008.08524); not checked.
+- The working pick has run on the wet-road argument and on one piece of the owner's sample chain (points 2, 3, 6, 7, 8 and 9), both read by Claude by hand. No reading by an AI app has been tried.
+- "No idea" is the whole range 0 to 1 (owner's decision card, 2026-12-21). Y can hold that in two ways: as any number from 0 to 1, or as no number at all. The engine uses the second for an item with no commitment behind it, because with the first a bare claim raised the answer. A commitment declared as 0 to 100% still means any number.
+- Long arguments: every further reason lowers the low end. In the piece of the owner's chain, seven reasons, five at 80 to 100% and two at 70 to 90%, left the point at 16 to 100%.
 
 ### Software
 
@@ -182,16 +186,16 @@ Open points:
 |---|---|
 | Part 1, way in for text | MarkItDown |
 | Part 2, AI joint | The user's own AI app, connected through MCP (an open standard for plugging tools into AI apps) |
-| Part 3, shared controls | Open. An MCP Apps panel scored best, but it opens only inside an AI app, so the user could not operate the machine without one. Next in line: a page of our own, Datasette or a marimo notebook |
+| Part 3, shared controls | A page of our own, served to this computer only, and a command line. An MCP Apps panel scored best but opens only inside an AI app, so the user could not operate the machine without one |
 | Part 4, store | SQLite, with its built-in word search |
-| Part 5, rule-runner | Agda holds the rules; Z3 (logic, clashes, journey) and Ganak (faith) apply them quickly |
-| Accuracy bench | promptfoo, scored by fixed rules |
+| Part 5, rule-runner | Agda holds the rules; Z3 (logic, clashes, journey) and Ganak (faith) apply them quickly. Below 20 items, and where Ganak has no package, a plain exact count of our own is used |
+| Accuracy bench | A small script of our own, scored by fixed rules (`tests/readings/`). promptfoo was the earlier pick; it calls AI models itself, while here the readers were Claude subagents that work through the engine's own connection |
 | Order test | Hypothesis |
 
 Claude's assumptions behind these picks, not decided by the owner:
 
 - The engine runs on one person's own computer. SQLite and MarkItDown win only with this and the next two; without them SQLite ties with PostgreSQL, and MarkItDown with Docling and Apache Tika.
-- It should install on Windows without extra steps. Ganak has no ready-made Windows install and would need Linux inside Windows, or PySDD with more work on our side.
+- It should install on Windows without extra steps. Ganak has no Windows package, so there the engine uses its own exact count, which is slower on large maps. Not tried on Windows.
 - It is mostly written in one programming language and needs no server.
 - Agda already written in this project counts in Agda's favour. Without that, Agda ties with Lean and Rocq.
 - After the owner's rule (least for us to invent or build), ties are broken by orders Claude chose. Theories: half-done jobs, number of pieces, how little tried. Software: extra setup, number of tools, how little tried.
@@ -202,15 +206,15 @@ Open points:
 - Z3 can run out of time on statements with "all" and "some". A time-out must be reported, never read as "not proven".
 - Subscription: reading long texts and running the accuracy bench use up the plan's limits. How much has not been measured.
 - The AI company can change the model behind a subscription, so the accuracy bench has to be run again when it does.
-- Agda does not check the answers of Z3 or Ganak. On small maps Agda can work the answer out itself and compare; on large maps the two are trusted. Lean, the closest rival to Agda, has published checkers for both kinds of answer.
+- Agda does not check the answers of Z3 or Ganak. On maps of up to 10 items Agda recounts Ganak's part and compares, taking the proofs Z3 found as given; on large maps the two are trusted. Lean, the closest rival to Agda, has published checkers for both kinds of answer.
 - Word search misses an item that uses different words for the same thing.
-- In a scratch test Agda proved that the order of known facts never changes what is proved. The order of uncertain items is not proved.
-- Who accepts the AI's readings is undecided. "The AI only proposes" was Claude's wording, not the owner's.
+- In a scratch test Agda proved that the order of known facts never changes what is proved. The order of uncertain items is tested on random cases, not proved.
+- Who accepts the AI's readings is undecided. The engine records a reading once it passes the fixed checks, and logs who made every change.
 
 ## Examples walked
 
-1. "The road is wet. If it rained, the road is wet. So it rained." Store: A street cleaner went by. Street cleaners make roads wet. The reasons only lift the point; the cleaner is a rival.
-2. "If it rained, the road is wet. It rained. So the road is wet." Store: Someone saw it rain. The reasons force the point. Variant: Someone saw the road dry: a clash; doubt flows back onto the reasons; the journey loops, so it must settle.
+1. "The road is wet. If it rained, the road is wet. So it rained." Store: A street cleaner went by. Street cleaners make roads wet. The reasons only lift the point; the cleaner is a rival. In the engine: 70 to 100% before the cleaner, 0 to 100% after.
+2. "If it rained, the road is wet. It rained. So the road is wet." Store: Someone saw it rain. The reasons force the point. In the engine: 72 to 100%. Variant: Someone saw the road dry: a clash; doubt flows back onto the reasons; the journey loops, so it must settle. In the engine: 20.4 to 93.1%.
 
 ## Settled decisions
 
@@ -266,10 +270,16 @@ Open points:
 - Job 7 is restored for dots: starting faith comes from a declared commitment, so a store item's faith must trace to one too, or be flagged. Claude had widened this to store items on 2026-12-21 (commit `5f22092`) without telling the owner, who had approved only the rule for line strengths. That rule stays. (owner, 2026-12-22)
 - Three corrections around the jobs, with no other job wording changed: several reasons can share one line; the clash check (job 9) comes after faith has travelled (job 8), as in the job list; "same meaning" (job 3) also compares the text with the store. (owner, 2026-12-22)
 - Reasons that the reading step adds are marked as added. Institution theory stays out of the current picks. The faith pick stays, recorded as a close call. (owner, 2026-12-22)
+- The wet-road argument is the sample to run, and parts will be appended to it later. (owner, 2026-12-25)
+- Stop simulating by hand: build the whole thing and see how it comes out. (owner, 2026-12-25)
+- Choices needed to build it, each open to the owner's override: an item with no commitment behind it has no number and does not count; a commitment can back a whole kind of item; who said something is the item's source, not part of the statement; an argument kept in the store is proved again each time; a reading is recorded once it passes the fixed checks; the store does not change when an observation contradicts it. Reasons: `engine/README.md`. (Claude, inferred, 2026-12-25)
+- Claude's subagents may be used as the reader. (owner, 2026-12-25)
+- Found necessary by the subagents' readings, and open to the owner's override: what a writer grants against the point is recorded as speaking against it, and takes something from the point only if it proves the opposite; what a reading puts in no step counts for nothing; a better reading can replace an earlier one. (Claude, inferred, 2026-12-25)
 
 ## Declared gaps
 
 - Precise theory choices for every slot: only provisional placeholders so far (owner, 2026-12-21).
 - Candidates A to P are from general knowledge, not a literature survey.
-- Engineering detail, unresolved: what happens to the store when an observation contradicts it (owner, 2026-12-22).
+- Engineering detail, unresolved: what happens to the store when an observation contradicts it (owner, 2026-12-22). The engine leaves the store as it is and weighs both sides.
 - Future ideas in storage, not to be planned now: the endlessly scrollable map from an everyday question to the formal conclusion; the education engine (owner, 2026-12-22).
+- The accuracy bench covers 18 short texts with answers written by Claude. Long texts, the owner's own AI app, and a check of the answers by someone else are missing.

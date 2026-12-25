@@ -1,0 +1,226 @@
+[
+ {
+  "do": "take_in",
+  "as": "text",
+  "title": "Keeping options open",
+  "text": "**2. The value of an opportunity depends on the decision-maker's position.**  \nAn opportunity is not valuable in the abstract alone. Its accessibility and value depend on the actor's capabilities, relationships, resources, location, information, and timing. The same opportunity can be attractive to one actor and inaccessible or irrelevant to another.\n\n**3. Because actors occupy different positions, opportunity is unevenly distributed.**  \nPeople and organizations in the same historical period can encounter very different sets of possibilities. Aggregate descriptions such as “there is plenty of opportunity” or “there is no opportunity” conceal this positional variation.\n\n**6. Opportunities are also temporary.**  \nA window of opportunity can open, change in value, attract competitors, and close. Its existence at one moment does not guarantee that it will remain accessible when an actor is ready to pursue it. The “temporary buff” analogy captures this time sensitivity; the established expression is *window of opportunity*.\n\n**7. Because opportunity is uneven and temporary, no actor observes the whole landscape.**  \nEach actor sees a partial representation shaped by their position and the limits of their information. They may recognize nearby possibilities while remaining unaware of opportunities elsewhere or of changes not yet visible to them.\n\n**8. Partial observation makes forecasting structurally limited.**  \nA forecast is based on a representation of the system at a particular time. The system may change before the forecast can be acted upon, including in ways that invalidate the assumptions on which the forecast depended. The problem is therefore not only forecast error; it is also changing conditions and changing models.\n\n**9. Since the future cannot be fully anticipated, preserving optionality becomes attractive.**  \nKeeping several possible paths open can increase the chance of being positioned to exploit an opportunity that could not have been predicted in advance. In established terminology, this connects to *real options* and *option value*."
+ },
+ {
+  "do": "record_reading",
+  "as": "open",
+  "text_id": "$text.text_id",
+  "title": "Keeping options open",
+  "words": [
+   {
+    "name": "Actor",
+    "kind": "claim",
+    "places": 1,
+    "reading": "{0} is an actor"
+   },
+   {
+    "name": "PositionsDiffer",
+    "kind": "claim",
+    "places": 2,
+    "reading": "{0} and {1} occupy different positions"
+   },
+   {
+    "name": "OpportunitiesDiffer",
+    "kind": "claim",
+    "places": 2,
+    "reading": "{0} and {1} have different opportunities"
+   },
+   {
+    "name": "Temporary",
+    "kind": "claim",
+    "reading": "opportunities are temporary"
+   },
+   {
+    "name": "SeesAll",
+    "kind": "claim",
+    "places": 1,
+    "reading": "{0} observes the whole landscape of opportunity"
+   },
+   {
+    "name": "SurveysEverything",
+    "kind": "claim",
+    "places": 1,
+    "reading": "{0} can survey every position at every moment"
+   },
+   {
+    "name": "ForecastLimited",
+    "kind": "claim",
+    "reading": "forecasting is structurally limited"
+   },
+   {
+    "name": "SystemMayChange",
+    "kind": "claim",
+    "reading": "the system may change before a forecast can be acted upon"
+   },
+   {
+    "name": "OpenPathsHelp",
+    "kind": "claim",
+    "reading": "keeping several paths open raises the chance of meeting an unpredicted opportunity"
+   },
+   {
+    "name": "CostOutweighs",
+    "kind": "claim",
+    "reading": "the cost of keeping paths open outweighs what it brings"
+   },
+   {
+    "name": "OptionsAttractive",
+    "kind": "claim",
+    "reading": "preserving optionality is attractive"
+   }
+  ],
+  "statements": [
+   {
+    "key": "depends",
+    "words": "The value of an opportunity depends on the decision-maker's position",
+    "exact": "(forall ((x Thing) (y Thing)) (=> (PositionsDiffer x y) (OpportunitiesDiffer x y)))"
+   },
+   {
+    "key": "positions",
+    "words": "actors occupy different positions",
+    "exact": "(exists ((x Thing) (y Thing)) (and (Actor x) (Actor y) (PositionsDiffer x y)))"
+   },
+   {
+    "key": "uneven",
+    "words": "opportunity is unevenly distributed",
+    "exact": "(exists ((x Thing) (y Thing)) (and (Actor x) (Actor y) (OpportunitiesDiffer x y)))"
+   },
+   {
+    "key": "temporary",
+    "words": "Opportunities are also temporary",
+    "exact": "Temporary"
+   },
+   {
+    "key": "survey",
+    "words": "Where opportunity is uneven and temporary, only someone who can survey every position at every moment sees all of it, and no actor can",
+    "exact": "(and (=> (and (exists ((x Thing) (y Thing)) (and (Actor x) (Actor y) (OpportunitiesDiffer x y))) Temporary) (forall ((x Thing)) (=> (SeesAll x) (SurveysEverything x)))) (forall ((x Thing)) (=> (Actor x) (not (SurveysEverything x)))))",
+    "added": true
+   },
+   {
+    "key": "nobody",
+    "words": "no actor observes the whole landscape",
+    "exact": "(forall ((x Thing)) (=> (Actor x) (not (SeesAll x))))"
+   },
+   {
+    "key": "partial",
+    "words": "Each actor sees a partial representation",
+    "exact": "(not (exists ((x Thing)) (and (Actor x) (SeesAll x))))"
+   },
+   {
+    "key": "makes",
+    "words": "Partial observation makes forecasting structurally limited",
+    "exact": "(=> (forall ((x Thing)) (=> (Actor x) (not (SeesAll x)))) ForecastLimited)"
+   },
+   {
+    "key": "change",
+    "words": "The system may change before the forecast can be acted upon",
+    "exact": "SystemMayChange"
+   },
+   {
+    "key": "limited",
+    "words": "the future cannot be fully anticipated",
+    "exact": "ForecastLimited"
+   },
+   {
+    "key": "helps",
+    "words": "Keeping several possible paths open can increase the chance of being positioned to exploit an opportunity that could not have been predicted in advance",
+    "exact": "OpenPathsHelp"
+   },
+   {
+    "key": "worth",
+    "words": "What helps against an unforeseeable future is attractive unless its cost outweighs it, and here it does not",
+    "exact": "(and (=> (and ForecastLimited OpenPathsHelp (not CostOutweighs)) OptionsAttractive) (not CostOutweighs))",
+    "added": true
+   },
+   {
+    "key": "attractive",
+    "words": "preserving optionality becomes attractive",
+    "exact": "OptionsAttractive"
+   }
+  ],
+  "steps": [
+   {
+    "reasons": [
+     "depends",
+     "positions"
+    ],
+    "point": "uneven"
+   },
+   {
+    "reasons": [
+     "uneven",
+     "temporary",
+     "survey"
+    ],
+    "point": "nobody"
+   },
+   {
+    "reasons": [
+     "nobody",
+     "makes",
+     "change"
+    ],
+    "point": "limited"
+   },
+   {
+    "reasons": [
+     "limited",
+     "helps",
+     "worth"
+    ],
+    "point": "attractive"
+   }
+  ],
+  "point": "attractive"
+ },
+ {
+  "do": "work_out",
+  "argument_id": "$open.argument_id",
+  "note": "The text alone"
+ },
+ {
+  "do": "declare_commitment",
+  "words": "I take the writer's own reasons as likely",
+  "low": 80,
+  "high": 100,
+  "declared_by": "example",
+  "covers": "writer"
+ },
+ {
+  "do": "declare_commitment",
+  "words": "Reasons left unsaid usually hold",
+  "low": 70,
+  "high": 90,
+  "declared_by": "example",
+  "covers": "added"
+ },
+ {
+  "do": "work_out",
+  "argument_id": "$open.argument_id",
+  "note": "With example commitments"
+ },
+ {
+  "do": "declare_commitment",
+  "as": "doubt",
+  "words": "My own books are fairly reliable",
+  "low": 60,
+  "high": 90,
+  "declared_by": "example"
+ },
+ {
+  "do": "add_item",
+  "kind": "seen",
+  "source": "my own books",
+  "words": "Keeping three paths open cost more than it brought",
+  "exact_form": "CostOutweighs",
+  "commitment_id": "$doubt.commitment_id"
+ },
+ {
+  "do": "work_out",
+  "argument_id": "$open.argument_id",
+  "note": "The cost turned out higher than the gain"
+ }
+]

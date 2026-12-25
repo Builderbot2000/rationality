@@ -1,7 +1,7 @@
 # Declaration
 
 The owner's picture of the project on one screen. Detail lives in [SPEC.md](SPEC.md).
-*Generated from `spec/engine.json` (sha256 `fc6e2e881b84e13725319b035e923fbecb79bae58b9ac6b3cc99cf93deed23f3`), as of 2026-12-22. Do not edit by hand: edit the JSON and run `python3 tools/spec/build.py`.*
+*Generated from `spec/engine.json` (sha256 `73c70b69bb227345fd609cfc734aa8b2728e1836f033b1c8d4dff85871a43c1d`), as of 2026-12-25. Do not edit by hand: edit the JSON and run `python3 tools/spec/build.py`.*
 
 ## Thesis
 
@@ -47,7 +47,7 @@ The one diagram is in [SPEC.md](SPEC.md#diagram); GitHub draws it.
 
 ## Bounds
 
-- **Scope: choose covers for the skeleton, do not flesh it out.** A cover is an existing theory or tool that fills a slot. Research and compare covers; do not build the engine. Before each step ask: does this help choose a cover?
+- **Scope: build the whole engine with the current picks and see how it comes out.** This replaces the earlier bound of choosing covers without building. The jobs stay fixed, and every pick can still be swapped.
 - No grand theory of our own. Borrow established theories.
 - Jobs use only the owner's words or everyday words; theory words are flagged.
 - Nothing is chosen before the whole table is in view.
@@ -55,7 +55,7 @@ The one diagram is in [SPEC.md](SPEC.md#diagram); GitHub draws it.
 - Discussion and dev only. Regenerates freely.
 - Fill-in method: stay as unopinionated as possible, declare every opinionated structure in public, and keep things atomic, so that no two separate things are only instances of one another.
 
-## Milestone 2
+## Milestone 3
 
-The full job list, plus a table of which existing theories cover which jobs, with gaps declared. Closes when: the owner says they have looked at all of it.
-Status: closed 2026-12-22: the owner looked at it and approved merging.
+The whole engine, built with the current picks, and the wet-road argument run through it. Closes when: the owner says they have seen how it comes out.
+Status: built 2026-12-25, waiting for the owner to look at it.
