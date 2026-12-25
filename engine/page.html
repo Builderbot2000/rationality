@@ -113,6 +113,8 @@ function draw(){
   $('rests').innerHTML=J.commitments.map(c=>`<li>${esc(c.words)}: <b>${range([c.low,c.high])}</b><br><small>Declared by ${esc(c.declared_by)}</small></li>`).join('')||'<li>No declared commitment, so there is no idea either way.</li>';
   const dot=i=>name(m.dots.find(d=>d.id==i));
   $('notes').innerHTML=[J.unbacked.length&&`<p><span class="flag">No commitment behind</span> ${J.unbacked.map(k=>say(m,k)).join('; ')}. Shown on the map, not counted.</p>`,
+   J.circle?.length&&`<p><span class="flag">Argued in a circle:</span> ${J.circle.map(i=>esc(dot(i))).join('; ')}. A circle earns no faith.</p>`,
+   ...(J.granted||[]).map(g=>`<p>The writer grants this against the point: ${g.reasons.map(i=>esc(dot(i))).join('; ')}.${g.answered_by.length?` And answers it with: ${g.answered_by.map(i=>esc(dot(i))).join('; ')}.`:''}</p>`),
    J.given_but_not_needed.length&&`<p>The writer also gives this, but the proof does not need it: ${J.given_but_not_needed.map(i=>esc(dot(i))).join('; ')}.</p>`,
    J.maybe_related.length&&`<p>In the store and maybe related, but no proof links it: ${J.maybe_related.map(f=>esc(cap(f.plain))).join('; ')}.</p>`].filter(Boolean).join('')}
 }
@@ -128,11 +130,11 @@ function map(m){
  $('map').innerHTML='<svg aria-hidden="true"></svg>'+rows.map(r=>`<div class="row">${r.map(d=>`<div class="dot ${d.is_point?'point':''} ${against.has(d.id)?'against':''}" id="d${d.id}"><b>${esc(name(d))}</b>${d.faith?`<small>${range(d.faith)}</small>${bar(d.faith,'thin')}`:''}${d.items.length?`<ul>${d.items.map(i=>`<li class="${i.commitment?'':'off'}">${i.words==d.wordings[0]?'':esc(cap(i.words))+'<br>'}<small>${esc(cap(i.source))}</small><br>${i.commitment?range(i.range):'<span class="flag">no commitment behind it</span>'}</li>`).join('')}</ul>`:''}</div>`).join('')}</div>`).join('');
  $('map').setAttribute('aria-label',m.lines.map(l=>`${l.reasons.map(x=>name(m.dots.find(d=>d.id==x))).join(' and ')} ${l.kind} ${name(m.dots.find(d=>d.id==l.point))}`).join('. '));
  lines=()=>{const b=$('map').getBoundingClientRect(),svg=$('map').firstChild,box=i=>{const r=$('d'+i).getBoundingClientRect();return{x:r.left-b.left+r.width/2,t:r.top-b.top,b:r.bottom-b.top}};
-  svg.innerHTML=m.lines.map(l=>{const bad=l.kind=='clash'||l.kind=='rival',c=bad?'var(--stop)':'var(--water)',p=box(l.point),R=l.reasons.map(box),dash=l.kind=='lifts'||l.kind=='rival'?'stroke-dasharray="7 6"':'';
+  svg.innerHTML=m.lines.map(l=>{const bad=!['forces','lifts'].includes(l.kind),c=l.kind=='granted'?'var(--soft)':bad?'var(--stop)':'var(--water)',p=box(l.point),R=l.reasons.map(box),dash=['lifts','rival','granted'].includes(l.kind)?'stroke-dasharray="7 6"':'';
    const side=bad?26:l.reasons.length?-10:0,jx=R.reduce((s,r)=>s+r.x,0)/R.length*.35+p.x*.65+side,jy=p.t-26;
    return R.map(r=>`<path d="M${r.x} ${r.b}C${r.x} ${(r.b+jy)/2+10},${jx} ${jy-26},${jx} ${jy}" fill="none" stroke="${c}" stroke-width="2.5" ${dash}/>`).join('')+
    `<path d="M${jx} ${jy}L${jx} ${p.t-2}" stroke="${c}" stroke-width="2.5"/><path d="M${jx-6} ${p.t-10}L${jx} ${p.t-1}L${jx+6} ${p.t-10}" fill="none" stroke="${c}" stroke-width="2.5"/>
-   <text class="lab" x="${jx+(bad?10:-10)}" y="${jy+8}" text-anchor="${bad?'start':'end'}" fill="${c}">${{forces:'forces',lifts:'lifts',clash:'clashes',rival:'rival'}[l.kind]}</text>`}).join('')};
+   <text class="lab" x="${jx+(bad?10:-10)}" y="${jy+8}" text-anchor="${bad?'start':'end'}" fill="${c}">${{forces:'forces',lifts:'lifts',clash:'clashes',rival:'rival',granted:'granted'}[l.kind]}</text>`}).join('')};
  lines();const w=$('mapwrap'),q=$('d'+P);w.scrollLeft=q.offsetLeft+q.offsetWidth/2-w.clientWidth/2}
 let lines=()=>{};const watch=new ResizeObserver(()=>lines());watch.observe($('map'));
 function controls(){if(saved)return;const O=(l,z='')=>z+l.map(([v,t])=>`<option value="${v}">${esc(t)}</option>`).join('');

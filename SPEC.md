@@ -1,7 +1,7 @@
 # Spec
 
 Claude's detailed record. The owner reads [DECLARATION.md](DECLARATION.md) instead.
-*Generated from `spec/engine.json` (sha256 `198513b8303ae83ab3b2d185ca283ea2b85c9ceba932d69a2e20a81107805ca5`), as of 2026-12-25. Do not edit by hand: edit the JSON and run `python3 tools/spec/build.py`.*
+*Generated from `spec/engine.json` (sha256 `73c70b69bb227345fd609cfc734aa8b2728e1836f033b1c8d4dff85871a43c1d`), as of 2026-12-25. Do not edit by hand: edit the JSON and run `python3 tools/spec/build.py`.*
 
 ## Briefing
 
@@ -15,7 +15,7 @@ Milestone 3: The whole engine, built with the current picks, and the wet-road ar
 - **Choose all jobs at once (owner, 2026-12-22):** each choice changes which theories still fit the other jobs, so never fix one job and move on. When two full covers compete, the one with the least for us to invent wins.
 - **Milestone 2 closed (owner, 2026-12-22):** all 10 jobs written, candidate theories matched to them, machine parts listed. The parts were cut from 14 to 5 later the same day, because most were the same part listed again. Milestone 3 is the built engine, in `engine/`; its README lists the choices made while building.
 - **Single source:** `spec/engine.json` holds everything below; `tools/spec/build.py` generates this file and DECLARATION.md, and `--check` tells whether they are current.
-- **Next:** set by the owner. Known to be missing: a reading done by a real AI app, and the accuracy bench that would measure such readings.
+- **Next:** set by the owner. Readings by Claude subagents have been measured on short texts (`tests/readings/README.md`). Known to be missing: long texts, and a reading done by the owner's own AI app.
 
 ## Index
 
@@ -23,6 +23,7 @@ Milestone 3: The whole engine, built with the current picks, and the wet-road ar
 |---|---|---|
 | `spec/engine.json` | The single structured source for the declaration and this spec | repo; rebuild with `python3 tools/spec/build.py`, verify with `--check` |
 | `engine/` | The built engine. `engine/README.md` says how to start it, which file does which job, the choices made while building, and its limits | repo; `python -m engine --help`; tests with `python -m pytest tests/engine` |
+| `tests/readings/` | The accuracy bench: texts with their right answers, the readings made so far, and the results | repo; `python tests/readings/score.py tests/readings/recorded/*.json` |
 | `examples/` | Worked arguments as files of operations: the wet road, the same argument reversed, and a piece of the owner's sample chain | `python -m engine load examples/wet-road.json` |
 | Trial Agda code (not in the repo's current files) | A fit test of an earlier set of theories, since replaced; removed on 2026-12-22 | commit `f6e1fb0`, folder `core/`; project files `research/core-trial/` and `research/agda-fit-test.agda` |
 | GitHub `Builderbot2000/rationality`, `main` | The current design, the Thesis, the sample chain and `legacy/` | `git` / `gh api` |
@@ -188,7 +189,7 @@ Open points:
 | Part 3, shared controls | A page of our own, served to this computer only, and a command line. An MCP Apps panel scored best but opens only inside an AI app, so the user could not operate the machine without one |
 | Part 4, store | SQLite, with its built-in word search |
 | Part 5, rule-runner | Agda holds the rules; Z3 (logic, clashes, journey) and Ganak (faith) apply them quickly. Below 20 items, and where Ganak has no package, a plain exact count of our own is used |
-| Accuracy bench | promptfoo, scored by fixed rules (not built yet) |
+| Accuracy bench | A small script of our own, scored by fixed rules (`tests/readings/`). promptfoo was the earlier pick; it calls AI models itself, while here the readers were Claude subagents that work through the engine's own connection |
 | Order test | Hypothesis |
 
 Claude's assumptions behind these picks, not decided by the owner:
@@ -272,6 +273,8 @@ Open points:
 - The wet-road argument is the sample to run, and parts will be appended to it later. (owner, 2026-12-25)
 - Stop simulating by hand: build the whole thing and see how it comes out. (owner, 2026-12-25)
 - Choices needed to build it, each open to the owner's override: an item with no commitment behind it has no number and does not count; a commitment can back a whole kind of item; who said something is the item's source, not part of the statement; an argument kept in the store is proved again each time; a reading is recorded once it passes the fixed checks; the store does not change when an observation contradicts it. Reasons: `engine/README.md`. (Claude, inferred, 2026-12-25)
+- Claude's subagents may be used as the reader. (owner, 2026-12-25)
+- Found necessary by the subagents' readings, and open to the owner's override: what a writer grants against the point is recorded as speaking against it, and takes something from the point only if it proves the opposite; what a reading puts in no step counts for nothing; a better reading can replace an earlier one. (Claude, inferred, 2026-12-25)
 
 ## Declared gaps
 
@@ -279,4 +282,4 @@ Open points:
 - Candidates A to P are from general knowledge, not a literature survey.
 - Engineering detail, unresolved: what happens to the store when an observation contradicts it (owner, 2026-12-22). The engine leaves the store as it is and weighs both sides.
 - Future ideas in storage, not to be planned now: the endlessly scrollable map from an everyday question to the formal conclusion; the education engine (owner, 2026-12-22).
-- The accuracy bench is not built, and no AI app has read a text through the engine yet.
+- The accuracy bench covers 18 short texts with answers written by Claude. Long texts, the owner's own AI app, and a check of the answers by someone else are missing.

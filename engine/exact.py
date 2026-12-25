@@ -94,6 +94,14 @@ def _allow(a, names):
         _allow(c, names)
 
 
+def names_in(a):
+    """Every word from the word list that a statement uses, things as well as claims."""
+    if z3.is_quantifier(a):
+        return names_in(a.body())
+    own = {a.decl().name()} if z3.is_app(a) and a.decl().kind() == z3.Z3_OP_UNINTERPRETED else set()
+    return own.union(*[names_in(c) for c in a.children()])
+
+
 def claims_in(a):
     """The claim words a statement uses, plus '=' if it uses equality between things."""
     if z3.is_quantifier(a):

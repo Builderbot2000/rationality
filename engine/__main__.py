@@ -8,7 +8,7 @@ from .machine import Machine
 
 # The operations a file of steps may use: the same ones the page and the AI app have.
 OPERATIONS = ('take_in', 'record_reading', 'declare_commitment', 'withdraw_commitment', 'add_item', 'change_item',
-              'keep_argument', 'work_out')
+              'keep_argument', 'correct_word', 'work_out')
 
 
 def load(machine, path):
@@ -55,12 +55,18 @@ def tell(r):
         return '\n'.join(out)
     out.append(f"Faith: {r['faith'][0]:g} to {r['faith'][1]:g}%")
     for l in r['lines']:
-        link = {'forces': 'forces', 'lifts': 'lifts', 'clash': 'clashes with', 'rival': 'is a rival, against'}[l['kind']]
+        link = {'forces': 'forces', 'lifts': 'lifts', 'clash': 'clashes with', 'rival': 'is a rival, against',
+                'granted': 'is granted by the writer, but does not disprove'}[l['kind']]
         out.append('  ' + ' + '.join(f"\"{dots[x]['plain']}\"" for x in l['reasons']) + f" {link} \"{dots[l['point']]['plain']}\"")
     for m in r['journey']['moved']:
         out.append(f"  {m['effect']:<9} {name(m['item'])}; without it {m['without'][0]:g} to {m['without'][1]:g}%")
     for k in r['journey']['unbacked']:
         out.append(f'  no commitment behind {name(k)}')
+    for d in r['journey']['circle']:
+        out.append(f"  argued in a circle: \"{dots[d]['plain']}\"")
+    for g in r['journey']['granted']:
+        said, answer = (' and '.join(f"\"{(dots[d]['wordings'] or [dots[d]['plain']])[0]}\"" for d in ds) for ds in (g['reasons'], g['answered_by']))
+        out.append(f'  the writer grants {said}' + (f', and answers it with {answer}' if answer else ''))
     for d in r['journey']['given_but_not_needed']:
         out.append(f"  given, but the proof does not need it: \"{dots[d]['plain']}\"")
     return '\n'.join(out)

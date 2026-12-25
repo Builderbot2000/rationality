@@ -13,9 +13,11 @@ CREATE TABLE IF NOT EXISTS rewrites(id INTEGER PRIMARY KEY, text_id INTEGER REFE
   statement_id INTEGER NOT NULL REFERENCES statements(id), added INTEGER NOT NULL, via TEXT NOT NULL,
   at TEXT NOT NULL DEFAULT (datetime('now')));
 CREATE TABLE IF NOT EXISTS arguments(id INTEGER PRIMARY KEY, title TEXT NOT NULL, text_id INTEGER REFERENCES texts(id),
-  point INTEGER NOT NULL REFERENCES statements(id));
+  point INTEGER NOT NULL REFERENCES statements(id), replaced INTEGER NOT NULL DEFAULT 0);
+-- against: the writer grants that these reasons speak against the point
 CREATE TABLE IF NOT EXISTS steps(argument_id INTEGER NOT NULL REFERENCES arguments(id), n INTEGER NOT NULL,
-  point INTEGER NOT NULL REFERENCES statements(id), reasons TEXT NOT NULL, PRIMARY KEY(argument_id, n));
+  point INTEGER NOT NULL REFERENCES statements(id), reasons TEXT NOT NULL,
+  against INTEGER NOT NULL DEFAULT 0, PRIMARY KEY(argument_id, n));
 -- covers: the kind of item this commitment backs when the item names no commitment of its own
 CREATE TABLE IF NOT EXISTS commitments(id INTEGER PRIMARY KEY, words TEXT NOT NULL, low REAL NOT NULL, high REAL NOT NULL,
   declared_by TEXT NOT NULL, covers TEXT, withdrawn INTEGER NOT NULL DEFAULT 0, CHECK(0 <= low AND low <= high AND high <= 100));

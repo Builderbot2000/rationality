@@ -82,7 +82,7 @@
     "**Choose all jobs at once (owner, 2026-12-22):** each choice changes which theories still fit the other jobs, so never fix one job and move on. When two full covers compete, the one with the least for us to invent wins.",
     "**Milestone 2 closed (owner, 2026-12-22):** all 10 jobs written, candidate theories matched to them, machine parts listed. The parts were cut from 14 to 5 later the same day, because most were the same part listed again. Milestone 3 is the built engine, in `engine/`; its README lists the choices made while building.",
     "**Single source:** `spec/engine.json` holds everything below; `tools/spec/build.py` generates this file and DECLARATION.md, and `--check` tells whether they are current.",
-    "**Next:** set by the owner. Known to be missing: a reading done by a real AI app, and the accuracy bench that would measure such readings."
+    "**Next:** set by the owner. Readings by Claude subagents have been measured on short texts (`tests/readings/README.md`). Known to be missing: long texts, and a reading done by the owner's own AI app."
   ],
   "index": [
     {
@@ -94,6 +94,11 @@
       "store": "`engine/`",
       "holds": "The built engine. `engine/README.md` says how to start it, which file does which job, the choices made while building, and its limits",
       "reach": "repo; `python -m engine --help`; tests with `python -m pytest tests/engine`"
+    },
+    {
+      "store": "`tests/readings/`",
+      "holds": "The accuracy bench: texts with their right answers, the readings made so far, and the results",
+      "reach": "repo; `python tests/readings/score.py tests/readings/recorded/*.json`"
     },
     {
       "store": "`examples/`",
@@ -851,6 +856,16 @@
       "date": "2026-12-25",
       "by": "Claude, inferred",
       "text": "Choices needed to build it, each open to the owner's override: an item with no commitment behind it has no number and does not count; a commitment can back a whole kind of item; who said something is the item's source, not part of the statement; an argument kept in the store is proved again each time; a reading is recorded once it passes the fixed checks; the store does not change when an observation contradicts it. Reasons: `engine/README.md`."
+    },
+    {
+      "date": "2026-12-25",
+      "by": "owner",
+      "text": "Claude's subagents may be used as the reader."
+    },
+    {
+      "date": "2026-12-25",
+      "by": "Claude, inferred",
+      "text": "Found necessary by the subagents' readings, and open to the owner's override: what a writer grants against the point is recorded as speaking against it, and takes something from the point only if it proves the opposite; what a reading puts in no step counts for nothing; a better reading can replace an earlier one."
     }
   ],
   "gaps": [
@@ -858,7 +873,7 @@
     "Candidates A to P are from general knowledge, not a literature survey.",
     "Engineering detail, unresolved: what happens to the store when an observation contradicts it (owner, 2026-12-22). The engine leaves the store as it is and weighs both sides.",
     "Future ideas in storage, not to be planned now: the endlessly scrollable map from an everyday question to the formal conclusion; the education engine (owner, 2026-12-22).",
-    "The accuracy bench is not built, and no AI app has read a text through the engine yet."
+    "The accuracy bench covers 18 short texts with answers written by Claude. Long texts, the owner's own AI app, and a check of the answers by someone else are missing."
   ],
   "diagram": {
     "nodes": [
@@ -1068,7 +1083,7 @@
       },
       {
         "for": "Accuracy bench",
-        "pick": "promptfoo, scored by fixed rules (not built yet)"
+        "pick": "A small script of our own, scored by fixed rules (`tests/readings/`). promptfoo was the earlier pick; it calls AI models itself, while here the readers were Claude subagents that work through the engine's own connection"
       },
       {
         "for": "Order test",

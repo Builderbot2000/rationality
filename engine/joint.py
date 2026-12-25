@@ -32,6 +32,7 @@ class Said(BaseModel):
 class Step(BaseModel):
     reasons: list[str] = Field(description='Keys of the reasons')
     point: str = Field(description='Key of the point they back')
+    against: bool = Field(False, description='True if the writer grants that these reasons speak against the point')
 
 
 def rulebook():
@@ -46,10 +47,10 @@ def build(machine):
         'Report its answer as it stands, with what it rests on and what has no commitment behind it.'))
     one_at_a_time = threading.Lock()
 
-    def do(name, **given):
+    def do(what, /, **given):          # `/`: a tool may itself take something called `what`
         with one_at_a_time:
             try:
-                return getattr(machine, name)(**given)
+                return getattr(machine, what)(**given)
             except Refused as e:
                 raise ToolError(str(e)) from None
 
@@ -60,8 +61,15 @@ def build(machine):
 
     @server.tool()
     def look() -> dict:
-        """Everything the store holds: texts (and which are still unread), arguments, commitments, items, words."""
-        return do('overview')
+        """What the store holds: the texts still to be read, the arguments, the commitments, the word list, and the
+        items that count for every question. Use `find` for statements."""
+        s = do('overview')
+        return {'unread_texts': [{'id': t['id'], 'title': t['title'], 'body': t['body']} for t in s['texts'] if not t['read']],
+                'read_texts': [{'id': t['id'], 'title': t['title']} for t in s['texts'] if t['read']],
+                'arguments': s['arguments'], 'words': s['words'],
+                'commitments': [{k: c[k] for k in ('id', 'words', 'low', 'high', 'declared_by', 'covers')} for c in s['commitments']],
+                'items': [{k: i[k] for k in ('id', 'plain', 'words', 'kind', 'source', 'range', 'used')}
+                          for i in s['items'] if i['argument_id'] is None or i['kept']]}
 
     @server.tool()
     def find(words: str) -> list[dict]:
@@ -75,11 +83,18 @@ def build(machine):
 
     @server.tool()
     def record_reading(text_id: int, words: list[NewWord], statements: list[Said], steps: list[Step],
-                       point: Annotated[str, Field(description='Key of the main point')], title: str | None = None) -> dict:
-        """Record your reading of a text as one argument. It is checked, and each exact form is said back in plain words."""
+                       point: Annotated[str, Field(description='Key of the main point')], title: str | None = None,
+                       replaces: Annotated[int | None, Field(description='Id of your earlier reading that this one replaces')] = None) -> dict:
+        """Record your reading of a text as one argument. It is checked: `remarks` says what is missing, `proved` which
+        steps hold, and each exact form is said back in plain words. A text with several points can have several readings."""
         return do('record_reading', text_id=text_id, words=[w.model_dump() for w in words],
                   statements=[s.model_dump() for s in statements], steps=[s.model_dump() for s in steps],
-                  point=point, title=title, via=VIA)
+                  point=point, title=title, replaces=replaces, via=VIA)
+
+    @server.tool()
+    def correct_word(name: str, reading: str) -> dict:
+        """Put a word's plain reading better, without changing what it means. Every statement that uses it is said again."""
+        return do('correct_word', name=name, reading=reading, via=VIA)
 
     @server.tool()
     def declare_commitment(words: str, low: float, high: float, declared_by: str,

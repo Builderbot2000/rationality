@@ -27,8 +27,8 @@ def machine(tmp_path):
     return Machine(tmp_path / 'store.db')
 
 
-def read_wet_road(m, **changes):
-    text = m.take_in(text='If it rained, the road is wet. It rained. So the road is wet.')
+def read_wet_road(m, text_id=None, **changes):
+    text = {'text_id': text_id} if text_id else m.take_in(text='If it rained, the road is wet. It rained. So the road is wet.')
     reading = {'words': WET, 'point': 'wet', 'steps': [{'reasons': ['rule', 'rain'], 'point': 'wet'}], 'statements': [
         {'key': 'rule', 'words': 'If it rained, the road is wet', 'exact': '(=> Rained Wet)'},
         {'key': 'rain', 'words': 'It rained', 'exact': 'Rained'},
@@ -122,12 +122,109 @@ def test_remarks_on_a_missing_reason_and_on_an_empty_one(machine):
     assert 'A reason is missing' in read_wet_road(machine, statements=said, steps=[step])['remarks'][0]
     said.append({'key': 'x', 'words': 'If it rained the road is wet', 'exact': '(or Wet (not Rained))', 'added': True})
     step = {'reasons': ['rain', 'x'], 'point': 'wet'}
-    assert 'only says' in read_wet_road(machine, statements=said, steps=[step])['remarks'][0]
+    read = read_wet_road(machine, statements=said, steps=[step])
+    assert read['remarks'] == [] and 'names nothing that could stop' in read['proved'][0]
+
+
+def test_a_circle_is_recorded_and_earns_nothing(machine):
+    machine.declare_commitment('Likely', 80, 90, 'test', covers='writer')
+    said = [{'key': 'rain', 'words': 'It rained', 'exact': 'Rained'}, {'key': 'wet', 'words': 'the road is wet', 'exact': 'Wet'}]
+    for steps in ([{'reasons': ['wet'], 'point': 'wet'}],
+                  [{'reasons': ['wet'], 'point': 'rain'}, {'reasons': ['rain'], 'point': 'wet'}]):
+        read = read_wet_road(machine, statements=said if len(steps) > 1 else said[1:], steps=steps)
+        assert any('a reason for itself' in x for x in read['remarks'])
+        r = machine.work_out(read['argument_id'])
+        assert r['faith'] == [0, 100] and r['journey']['circle'] and 'circle' in tell(r)
+
+
+def test_reasons_granted_against_the_point(machine):
+    """"The bus is mostly full on Mondays, and it was Monday. But the school was closed, so it was not full.\""""
+    text = machine.take_in(text='The bus is mostly full on Mondays, and it was Monday. But the school was closed, so it was not full.')
+    words = [{'name': n, 'kind': 'claim', 'reading': r} for n, r in
+             (('Monday', 'it was Monday'), ('Full', 'the bus was full'), ('SchoolClosed', 'the school was closed'))]
+    reading = {'words': words, 'point': 'not', 'steps': [
+        {'reasons': ['closed', 'link'], 'point': 'not'}, {'reasons': ['mostly', 'monday'], 'point': 'not', 'against': True}], 'statements': [
+        {'key': 'mostly', 'words': 'The bus is mostly full on Mondays', 'exact': '(=> Monday Full)'},
+        {'key': 'monday', 'words': 'it was Monday', 'exact': 'Monday'},
+        {'key': 'closed', 'words': 'the school was closed', 'exact': 'SchoolClosed'},
+        {'key': 'link', 'words': 'With the school closed, the bus was not full', 'exact': '(=> SchoolClosed (not Full))', 'added': True},
+        {'key': 'not', 'words': 'it was not full', 'exact': '(not Full)'}]}
+    read = machine.record_reading(text['text_id'], **reading)
+    assert read['proved'][1] == "Step 2: the writer's own reasons prove the opposite of the point."
+    machine.declare_commitment('Likely', 80, 90, 'test', covers='writer')
+    machine.declare_commitment('Mostly', 70, 80, 'test', covers='added')
+    r = machine.work_out(read['argument_id'])
+    assert [l['kind'] for l in r['lines'] if l['by'] == 'the text'] == ['lifts', 'clash']
+    # by hand: .56 * .19 / (1 - .56 * .81), and 1 - .64 * .28 / (1 - .64 * .72)
+    assert r['faith'] == [19.4, 66.8]
+    del reading['words'], reading['steps'][1]['reasons'][0], reading['statements'][0]   # a mere fact, with no link to the point
+    read = machine.record_reading(text['text_id'], **reading)
+    assert read['remarks'] == [] and 'takes nothing from it' in read['proved'][1]
+    assert machine.work_out(read['argument_id'])['faith'] == [56, 100]
+
+
+def test_a_reason_granted_and_answered(machine):
+    """The writer's own reason stops the granted one, so the two do not contradict each other and the point loses nothing."""
+    text = machine.take_in(text='I came late, but a friend kept my seat, so I will sit.')
+    words = [{'name': n, 'kind': 'claim', 'reading': r} for n, r in
+             (('Late', 'I came late'), ('SeatKept', 'a friend kept my seat'), ('Sit', 'I will sit'))]
+
+    def reading(link):
+        return dict(point='sit', steps=[{'reasons': ['kept', 'why'], 'point': 'sit'}, {'reasons': ['late', 'link'], 'point': 'sit', 'against': True}],
+                    statements=[{'key': 'late', 'words': 'I came late', 'exact': 'Late'}, {'key': 'kept', 'words': 'a friend kept my seat', 'exact': 'SeatKept'},
+                                {'key': 'sit', 'words': 'I will sit', 'exact': 'Sit'}, {'key': 'link', 'words': 'Who comes late does not sit', 'exact': link, 'added': True},
+                                {'key': 'why', 'words': 'Whoever has a kept seat sits', 'exact': '(=> SeatKept Sit)', 'added': True}])
+    machine.declare_commitment('Likely', 80, 90, 'test', covers='writer')
+    machine.declare_commitment('Mostly', 70, 80, 'test', covers='added')
+    wrong = machine.record_reading(text['text_id'], words=words, **reading('(and (=> (and Late (not SeatKept)) (not Sit)) (not SeatKept))'))
+    assert "contradicts the writer's own reasons" in wrong['remarks'][0]
+    read = machine.record_reading(text['text_id'], replaces=wrong['argument_id'], **reading('(=> (and Late (not SeatKept)) (not Sit))'))
+    assert read['remarks'] == [] and 'is answered by "a friend kept my seat"' in read['proved'][1]
+    r = machine.work_out(read['argument_id'])
+    assert r['faith'] == [56, 100] and [l['kind'] for l in r['lines']] == ['lifts', 'granted']
+    assert 'is granted by the writer' in tell(r) and 'the writer grants "I came late", and answers it with "a friend kept my seat"' in tell(r)
+    assert r['journey']['maybe_related'] == []                     # the replaced reading is not offered
+    assert len(machine.overview()['statements']) == 5              # the link that only the replaced reading used is gone
+
+
+def test_a_better_reading_replaces_the_first(machine):
+    first, other = read_wet_road(machine), machine.take_in(text='It rained.')
+    second = read_wet_road(machine, machine.overview()['arguments'][0]['text_id'], replaces=first['argument_id'], words=[])
+    look = machine.overview()
+    assert [a['id'] for a in look['arguments']] == [second['argument_id']]
+    assert {i['argument_id'] for i in look['items']} == {second['argument_id']}
+    with pytest.raises(Refused, match='not a reading of text'):
+        machine.record_reading(other['text_id'], replaces=first['argument_id'], point='a', steps=[],
+                               statements=[{'key': 'a', 'words': 'It rained', 'exact': 'Rained'}])
+
+
+def test_an_aside_counts_for_nothing(machine):
+    text = machine.take_in(text='If it rained, the road is wet. It rained. So the road is wet. Rain is lovely.')
+    said = [('rule', 'If it rained, the road is wet', '(=> Rained Wet)'), ('rain', 'It rained', 'Rained'), ('wet', 'the road is wet', 'Wet'),
+            ('aside', 'Rain is lovely', 'Lovely')]
+    read = machine.record_reading(text['text_id'], words=WET + [{'name': 'Lovely', 'kind': 'claim', 'reading': 'rain is lovely'}],
+                                  statements=[dict(zip(('key', 'words', 'exact'), s)) for s in said],
+                                  steps=[{'reasons': ['rule', 'rain'], 'point': 'wet'}], point='wet')
+    assert any('count for nothing: "Rain is lovely"' in x for x in read['remarks'])
+    assert [i['words'] for i in machine.overview()['items']] == ['If it rained, the road is wet', 'It rained']
+
+
+def test_a_word_can_be_put_better(machine):
+    read_wet_road(machine)
+    out = machine.correct_word('Rained', 'it rained last night')
+    assert [c['exact_form_says'] for c in out['changed']] == ['if it rained last night, then the road is wet', 'it rained last night']
+    assert machine.find('last night')
+    read_wet_road(machine, 1, replaces=1, words=[{'name': 'Poured', 'kind': 'claim', 'reading': 'it poured'}, {'name': 'Slick', 'kind': 'claim', 'reading': 'the road is wet'}], statements=[
+        {'key': 'rule', 'words': 'If it rained, the road is wet', 'exact': '(=> Poured Slick)'}, {'key': 'rain', 'words': 'It rained', 'exact': 'Poured'},
+        {'key': 'wet', 'words': 'the road is wet', 'exact': 'Slick'}])
+    assert [w['name'] for w in machine.overview()['words']] == ['Poured', 'Slick'] and not machine.find('last night')
+    with pytest.raises(Refused, match='no word'):
+        machine.correct_word('Snowed', 'it snowed')
 
 
 def test_a_failed_change_leaves_nothing_behind(machine):
-    with pytest.raises(Refused, match='own point'):
-        read_wet_road(machine, steps=[{'reasons': ['wet'], 'point': 'wet'}])
+    with pytest.raises(Refused, match='at least one reason'):
+        read_wet_road(machine, steps=[{'reasons': [], 'point': 'wet'}])
     look = machine.overview()
     assert look['arguments'] == look['items'] == look['words'] == look['statements'] == []
 
@@ -265,6 +362,8 @@ def test_an_ai_app_can_read_and_work_out(machine):
             assert read['remarks'] == []
             _, answer = await call('work_out', argument_id=read['argument_id'])
             assert answer['faith'] == [0, 100]
+            _, better = await call('correct_word', name='Wet', reading='this road is wet')
+            assert len(better['changed']) == 2 and len((await call('look'))[1]['words']) == 2
     asyncio.run(app())
     assert {c['via'] for c in machine.store.all('SELECT via FROM changes')} == {'AI app'}
 

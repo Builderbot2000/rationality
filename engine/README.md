@@ -66,11 +66,15 @@ These were open, and each can be changed.
 3. **Who said something is the item's source**, not part of the exact statement. "A neighbour saw it rain" is the statement "it rained" with the source "a neighbour".
 4. **An argument kept in the store is proved again each time** from its reasons. Its point never becomes a fact of its own, so its doubts travel with it.
 5. **A reading is recorded as soon as it passes the fixed checks.** Nobody has to accept it first. Every change is logged with who made it: page, AI app or file.
-6. **When an observation contradicts the store, the store does not change.** The two are weighed against each other in every answer.
+6. **What a writer grants against their own point has a place of its own.** "The ferry is often late, but the train waits" records the late ferry as speaking against the point, and as answered. It takes something from the point only if it proves the opposite.
+7. **What a reading puts in no step counts for nothing**, such as an aside or a repetition. It stays in the rewrite log.
+8. **When an observation contradicts the store, the store does not change.** The two are weighed against each other in every answer.
 
 ## Known limits
 
-- No AI app has done a reading through it yet, outside of tests, so how often readings are right is not measured. The accuracy bench is not built.
+- Readings have been measured on 18 short texts, read by Claude subagents: [results](../tests/readings/README.md). Long texts and the owner's own AI app have not been tried.
+- How low the bottom end is depends on how many unsaid reasons the reader adds, so two good readings of one text can give different ranges.
+- An added reason holds both the link and "nothing stops it". The two cannot be backed or doubted apart.
 - At most 12 items with a range may take part in clashes on one map. Beyond that it says "not worked out".
 - Z3 gets 5 seconds per question and 60 seconds per search.
 - "If a, then b" also counts as proved when b is proved by other means. That is how first-order logic reads "if". Such links are not drawn, but they do count in that statement's own faith.
@@ -81,4 +85,7 @@ These were open, and each can be changed.
 ```
 pip install -e ".[test]"
 python -m pytest tests/engine
+python tests/readings/score.py tests/readings/recorded/*.json
 ```
+
+The second line scores the recorded readings; see [how often a reading is right](../tests/readings/README.md).
