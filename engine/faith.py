@@ -10,30 +10,21 @@ Faith in a point is then:
   high = 1 minus the lowest chance that they prove its opposite.
 Nothing travels step by step: situations are counted, so there is one answer in any order.
 
-Before counting, items that act as one are taken together, which changes no answer (`_smaller`).
-
 A "set" below is a smallest set of items that proves something. `against` maps an item to the sets that prove
-that it cannot be relied on. Small maps are counted by listing every situation, large ones by Ganak.
+that it cannot be relied on. The situations are not listed one by one but held in a decision diagram, a known way
+to write down a yes-or-no function so that situations that end alike are kept once (`dd`).
 """
-import itertools
-from functools import lru_cache
-from graphlib import CycleError, TopologicalSorter
+import time
+from functools import lru_cache, reduce
 
 import numpy as np
-
-try:
-    from pyganak import WeightedCounter
-except ImportError:            # Ganak has no Windows package
-    WeightedCounter = None
+from dd.bdd import BDD
 
 from .exact import NotWorkedOut
 
-LIST_UP_TO = 22          # uncertain items left after `_smaller`; each one doubles the list of situations
-MOST_ENDS = 12           # for Ganak: items tried at both ends of their range; each one doubles the number of counts
-
-
-def _uncertain(item, ranges):
-    return ranges[item] not in ((0, 0), (1, 1))
+SECONDS = 20             # for one question
+PIECES = 200_000         # of one diagram
+EXACT = 1e-14            # what rounding may be off by
 
 
 def near(start, clashes, against):
@@ -52,183 +43,129 @@ def near(start, clashes, against):
         if not more:
             return reach
         reach = reach.union(*more)
-        left = [c for c in left if not c & reach]
+        left = [c for c in left if c not in more]
+
+
+TOO_MANY = ('The chances could not be worked out within the limits: too many uncertain items bear on the point at once. '
+            'Fewer of them, or some held as certain, would help.')
 
 
 def lowest_chance(sets, clashes, ranges, against={}):
     """The lowest chance, over every setting inside the ranges, that some set can be relied on in full.
-
-    The lowest value lies at the ends of the ranges: the share is a ratio of two sums, each linear in one item's
-    chance taken alone. Ends that leave no possible situation are skipped; next to them the share is constant
-    along each range, so nothing is missed. Returns None if every setting is impossible."""
+    Returns None if no setting leaves a possible situation."""
     sets = [s for s in sets if not any(c <= s for c in clashes)]
     if not sets:
         return 0.0
-    items = near(set().union(*sets), clashes, against)
-    items, sets, clashes, ranges, against = _smaller(items, sets, [c for c in clashes if c <= items], ranges, against)
-    count = _by_listing if sum(_uncertain(i, ranges) for i in items) <= LIST_UP_TO else _by_ganak
-    found = [proven / possible for proven, possible in count(items, sets, clashes, ranges, against) if possible > 0]
-    return min(1.0, max(0.0, min(found))) if found else None
-
-
-# ---- fewer items, same answer ----
-
-def _smaller(items, sets, clashes, ranges, against):
-    """Take items together that act as one. These are the usual reductions for the reliability of a network:
-      in a row:     items that only ever occur together hold when all of them do;
-      side by side: items that can stand in for each other everywhere hold when any of them does;
-      a dead end:   what speaks against one item only, and does nothing else, is worked into that item's chance.
-    Each is exact, and a product or its complement is lowest and highest at the ends of the ranges."""
-    ranges = {i: tuple(ranges[i]) for i in items}
-    groups = {'sets': set(sets), 'clashes': set(clashes), **{i: set(against[i]) for i in items if against.get(i)}}
-
-    def together(found, joined):
-        first, *rest = sorted(found)
-        for r in rest:
-            ranges[first] = tuple(joined(a, b) for a, b in zip(ranges[first], ranges.pop(r)))
-        return set(rest)
-
-    while True:
-        free = [i for i in ranges if i not in groups]
-        row, side = {}, {}
-        for i in free:
-            row.setdefault(frozenset((g, s) for g, ss in groups.items() for s in ss if i in s), []).append(i)
-            side.setdefault(frozenset((g, s - {i}) for g, ss in groups.items() for s in ss if i in s), []).append(i)
-        gone = next((together(f, lambda a, b: a * b) for f in row.values() if len(f) > 1), None)
-        if gone:
-            for g in groups:
-                groups[g] = {s - gone for s in groups[g]}
-            continue
-        gone = next((together(f, lambda a, b: 1 - (1 - a) * (1 - b)) for f in side.values() if len(f) > 1), None)
-        if gone:
-            for g in groups:
-                groups[g] = {s for s in groups[g] if not s & gone}
-            continue
-        for d in [g for g in groups if g not in ('sets', 'clashes')]:
-            doubters = set().union(*groups[d])
-            if not any(i in groups for i in doubters) and not any(s & doubters for g, ss in groups.items() if g != d for s in ss):
-                most, least = ([held / every for held, every in _by_listing(
-                    sorted(doubters), groups[d], [], {i: (ranges[i][end],) * 2 for i in doubters}, {})][0] for end in (1, 0))
-                ranges[d] = (ranges[d][0] * (1 - most), ranges[d][1] * (1 - least))
-                for i in doubters:
-                    del ranges[i]
-                del groups[d]
-                break
-        else:
-            return (sorted(ranges), list(groups.pop('sets')), list(groups.pop('clashes')), ranges, groups)
-
-
-# ---- small maps: list every situation ----
-
-def _holds(sets, live, nothing):
-    out = nothing
-    for s in sets:
-        out = out | np.logical_and.reduce([live[i] for i in s])
-    return out
-
-
-def _left_standing(on, against, nothing):
-    def safe(live):
-        return {i: on[i] & ~_holds(against.get(i, ()), live, nothing) for i in on}
-    live = {i: nothing if against.get(i) else on[i] for i in on}
-    while True:
-        after = safe(safe(live))
-        if all((after[i] == live[i]).all() for i in on):
-            return live
-        live = after
-
-
-@lru_cache(maxsize=64)
-def _situations(items, sets, clashes, against):
-    """Two tables over every situation, one axis for each item (0: not to be relied on, 1: to be relied on):
-    where the items left prove the point, and where they prove nothing about it but do not clash either. With
-    them, for each item, which end of its range gives the lowest share: 0, 1, or None if both must be tried."""
-    n = len(items)
-    row = np.arange(2 ** n)
-    nothing = np.zeros(len(row), bool)
-    live = _left_standing({i: (row >> k) & 1 == 1 for k, i in enumerate(reversed(items))}, dict(against), nothing)
-    possible, proven = ~_holds(clashes, live, nothing), _holds(sets, live, nothing)
-    proven, rest = (t.reshape((2,) * n) for t in (possible & proven, possible & ~proven))
-
-    def end(axis):
-        (p0, p1), (r0, r1) = ((t.take(0, axis), t.take(1, axis)) for t in (proven, rest))
-        if (p0 <= p1).all() and (r1 <= r0).all():
-            return 0                    # relying on it only ever helps
-        return 1 if (p1 <= p0).all() and (r0 <= r1).all() else None
-    return proven, rest, [end(a) for a in range(n)]
-
-
-def _by_listing(items, sets, clashes, ranges, against):
-    proven, rest, best = _situations(tuple(items), frozenset(sets), frozenset(clashes),
-                                     frozenset((i, frozenset(s)) for i, s in against.items()))
-
-    def add_up(best):                   # one total for each way to set the ranges at the ends to be tried
-        ends = [sorted(set(ranges[i])) if b is None else [ranges[i][b]] for i, b in zip(items, best)]
-        totals, left = [proven.astype(float), rest.astype(float)], list(range(len(items)))
-        for axis in sorted(left, key=lambda a: len(ends[a])):       # one end first: that halves the tables
-            at = left.index(axis)
-            left.remove(axis)
-            totals = [np.stack([(1 - p) * t.take(0, at) + p * t.take(1, at) for p in ends[axis]], -1) for t in totals]
-        return [(p, p + r) for p, r in zip(*(t.ravel().tolist() for t in totals))]
-    found = add_up(best)
-    # An end that leaves no possible situation says nothing. If that is all there is, try every end.
-    return found if any(every > 0 for _, every in found) else add_up([None] * len(items))
-
-
-# ---- large maps: the same situations, written as clauses for Ganak ----
-
-def _clauses(items, against):
-    """Clauses that say which items are left standing. Returns them, the literal of each item, and the last number."""
-    number = {i: n for n, i in enumerate(items, 1)}
-    clauses, new = [], itertools.count(len(items) + 1)
-
-    def stands(i, literal):
-        me, hit = next(new), []
-        for s in against[i]:
-            whole = next(new)
-            clauses.extend([[-whole, literal[j]] for j in s] + [[whole, *[-literal[j] for j in s]], [-me, -whole]])
-            hit.append(whole)
-        clauses.extend([[-me, number[i]], [me, -number[i], *hit]])
-        return me
-    doubted = {i: {j for s in against[i] for j in s if against.get(j)} for i in items if against.get(i)}
-    literal = dict(number)
+    items = sorted(near(set().union(*sets), clashes, against))
     try:
-        for i in TopologicalSorter(doubted).static_order():
-            literal[i] = stands(i, literal)
-    except CycleError:              # items that speak against each other in a ring: Dung's rounds, from below
-        never = next(new)
-        clauses.append([-never])
-        literal = {**number, **dict.fromkeys(doubted, never)}
-        for _ in range(2 * len(doubted)):
-            literal = {**number, **{i: stands(i, literal) for i in doubted}}
-    return clauses, literal, next(new) - 1
+        diagram = _diagram(tuple(items), frozenset(sets), frozenset(c for c in clashes if c <= set(items)),
+                           frozenset((i, frozenset(against[i])) for i in items if against.get(i)))
+    except RuntimeError as full:                            # dd gives up at PIECES
+        raise NotWorkedOut(TOO_MANY) from full
+    return _lowest_share(diagram, np.array([ranges[i] for i in items], float))
 
 
-def _by_ganak(items, sets, clashes, ranges, against):
-    if not WeightedCounter:
-        raise NotWorkedOut(f'More than {LIST_UP_TO} uncertain items bear on the answer, which needs Ganak, and Ganak is not installed.')
-    stirring = set().union(*clashes, *[s for i in items for s in against.get(i, ())], [i for i in items if against.get(i)])
-    both = [i for i in items if i in stirring and ranges[i][0] != ranges[i][1]]
-    if len(both) > MOST_ENDS:
-        raise NotWorkedOut(f'{len(items)} separate uncertainties bear on the answer. Up to {LIST_UP_TO} can always be worked out, more only when '
-                           f'few of them clash. Items switched off by the user, or held as certain, no longer count towards this.')
-    base, literal, last = _clauses(items, {i: against[i] for i in items if against.get(i)})
+@lru_cache(maxsize=256)
+def _diagram(items, sets, clashes, against):
+    """Every situation, sorted into three: the items left prove the point (1), they do not (2), they clash (0).
+    Returns rows (item, row if it cannot be relied on, row if it can), each after the rows it names. Rows 0 to 2
+    are the three endings, and the last row is where to start."""
+    d, against = BDD(), dict(against)
+    d.max_nodes = PIECES
+    d.declare(*map(str, items))
+    true, false = d.true, d.false                           # the opposite of a function is its number with a minus
+    on = {i: d.var(str(i)) for i in items}
 
-    def none_of(groups, chances):
-        c = WeightedCounter()
-        c.new_vars(last)
-        c.add_clauses(base + [[-literal[i] for i in s] for s in groups]
-                      + [[n if chances[i] else -n] for n, i in enumerate(items, 1) if chances[i] in (0, 1)])
-        for n in range(1, last + 1):
-            p = chances[items[n - 1]] if n <= len(items) else 0
-            c.set_lit_weight(n, p if 0 < p < 1 else 1.0)
-            c.set_lit_weight(-n, 1 - p if 0 < p < 1 else 1.0)
-        return c.count()
-    chances = {i: ranges[i][0] for i in items}          # an item that is in no clash and no doubt can only help
-    for ends in itertools.product(*[ranges[i] for i in both]):
-        chances.update(zip(both, ends))
-        possible = none_of(clashes, chances)
-        yield possible - none_of([*clashes, *sets], chances), possible
+    def holds(groups, live):
+        whole = [reduce(lambda a, i: d.apply('and', a, live[i]), s, true) for s in groups]
+        return reduce(lambda a, b: d.apply('or', a, b), whole, false)
+
+    def safe(live):
+        return {i: d.apply('and', on[i], -holds(against[i], live)) if i in against else on[i] for i in on}
+    live = {i: false if i in against else on[i] for i in on}
+    while (after := safe(safe(live))) != live:              # Dung's rounds, from what nothing attacks
+        live = after
+    possible, proved = -holds(clashes, live), holds(sets, live)
+    rows, known = [None] * 3, {}
+
+    def row(yes, no):
+        if yes == true or no == true or yes == no == false:
+            return 1 if yes == true else 2 if no == true else 0
+        if (yes, no) not in known:
+            level = min(d.succ(yes)[0], d.succ(no)[0])
+            ways = [[f, f] if d.succ(f)[0] > level else [g if f > 0 else -g for g in d.succ(f)[1:]] for f in (yes, no)]
+            down, up = map(row, *ways)
+            rows.append((level, down, up))
+            known[yes, no] = len(rows) - 1
+        return known[yes, no]
+    return rows, row(d.apply('and', possible, proved), d.apply('and', possible, -proved))
+
+
+def _lowest_share(diagram, ranges):
+    """The lowest share of the possible situations that prove the point.
+
+    The share is a ratio of two sums, each linear in one item's chance taken alone, so its lowest value lies where
+    every item is at an end of its range. A first good setting is found item by item. Then every other setting is
+    ruled out in whole boxes (branch and bound): a box is split until its bound shows that it holds nothing lower."""
+    rows, start = diagram
+    if start < 3:
+        return [None, 1.0, 0.0][start]
+
+    def share(chances):                                     # one setting in each column
+        value = [np.zeros((2, chances.shape[1])) for _ in range(3)] + [None] * (len(rows) - 3)
+        value[1][0], value[2][1] = 1, 1
+        for n, (i, down, up) in enumerate(rows[3:], 3):
+            value[n] = value[down] + chances[i] * (value[up] - value[down])
+        proved, not_proved = value[start]
+        with np.errstate(invalid='ignore', divide='ignore'):
+            return np.where(proved + not_proved > 0, proved / (proved + not_proved), np.inf)
+
+    def bound(low, high, best):
+        """For each box, no setting in it brings (1 - best) * proved - best * not proved below this. Also the item to
+        split on, or -1 when one setting reaches the bound, and that setting."""
+        boxes = np.arange(low.shape[1])
+        value = [np.full(len(boxes), v) for v in (0.0, 1 - best, -best)] + [None] * (len(rows) - 3)
+        pull = np.zeros((2, *low.shape))                    # how much each item's low and high end are wanted
+        for n, (i, down, up) in enumerate(rows[3:], 3):
+            step = value[up] - value[down]
+            value[n] = value[down] + np.where(step < 0, high[i], low[i]) * step
+            pull[0, i] += np.maximum(step, 0)
+            pull[1, i] += np.maximum(-step, 0)
+        torn = np.where(high > low, pull.min(axis=0), 0)
+        split = torn.argmax(axis=0)
+        return value[start], np.where(torn[split, boxes] > 0, split, -1), np.where(pull[1] > pull[0], high, low)
+
+    at = ranges.mean(axis=1)
+    best = share(at[:, None])[0]
+    if best == np.inf:
+        return None
+    while True:
+        for i in range(len(ranges)):
+            tries = np.repeat(at[:, None], 2, axis=1)
+            tries[i] = ranges[i]
+            at = tries[:, share(tries).argmin()]
+        if (now := share(at[:, None])[0]) >= best - EXACT:
+            break
+        best = now
+    best, stop = min(best, now), time.monotonic() + SECONDS
+    boxes, at_once = [(ranges[:, :1], ranges[:, 1:])], max(1, min(4096, 4_000_000 // len(rows)))
+    while boxes:
+        if time.monotonic() > stop:
+            raise NotWorkedOut(TOO_MANY)
+        low, high = boxes.pop()
+        if low.shape[1] > at_once:
+            boxes.append((low[:, at_once:], high[:, at_once:]))
+            low, high = low[:, :at_once], high[:, :at_once]
+        least, split, setting = bound(low, high, best)
+        best = min(best, share(setting).min())
+        left = (least < -EXACT) & (split >= 0)
+        if left.any():
+            low, high, split = low[:, left], high[:, left], split[left]
+            here = np.arange(len(split))
+            below, above = high.copy(), low.copy()
+            below[split, here], above[split, here] = low[split, here], high[split, here]
+            boxes.append((np.hstack([low, above]), np.hstack([below, high])))
+    return float(min(1.0, max(0.0, best)))
 
 
 def certain_clash(clashes, ranges, against={}):

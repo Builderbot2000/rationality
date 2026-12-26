@@ -1,13 +1,13 @@
 # The rules of the engine, in plain language
 
 > **Reading copy of [`Rules.agda`](Rules.agda).** The Agda file is the authority; if the two ever disagree, the Agda file is right and this one is out of date.
-> Translates `Rules.agda` with SHA-256 `29b8473a67c1b6e64ac871bffc496db21f3b8f2db249af376c43f683603ead3b`.
+> Translates `Rules.agda` with SHA-256 `195fa77b161002e22801ea5615ab2b4e1749d23fd297f3cbb3524b22fb897f5a`.
 
 ## What this file does
 
 It says what the engine's two theories mean: exact statements, and degrees of faith. Both are defined inside Agda, a proof checker in which a claim counts only when a proof of it has been built. Nothing is assumed beyond Agda's own rules.
 
-Two faster programs apply these rules in daily use: Z3 decides what is proved, and Ganak counts. The command `python -m engine recount` makes Agda count a map again with the rules in this file.
+Two faster programs apply these rules in daily use: Z3 decides what is proved, and dd counts. The command `python -m engine recount` makes Agda count a map again with the rules in this file.
 
 ## Small tools
 
