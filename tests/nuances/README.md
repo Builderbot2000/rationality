@@ -73,10 +73,11 @@ The readers were fresh Claude subagents that saw only the engine's tools, its ru
 | 4 | the rulebook has a row for each type | **the neighbours are away**, new | **12 of 12** | **12 of 12** |
 | 4 | the same | **the old piano**, new | **12 of 12** | **12 of 12** |
 | 5 | the same, as merged in pull request 11 | **keeping options open**, new: first try for the pass mark | **12 of 16** | **15 of 16** |
+| 6 | the size limit and one rule mended | **a later start for the school**, new: second try | **16 of 16** | **16 of 16** |
 
 Reader 2 was a smaller model (Claude Sonnet).
 
-**Rounds 1 to 3 on the wet road and the early train are no fair test.** The engine and its rulebook were mended with those two, so they show that the mends work and no more. The other three arguments were new to the readers when they were run.
+**Rounds 1 to 3 on the wet road and the early train are no fair test.** The engine and its rulebook were mended with those two, so they show that the mends work and no more. The other arguments were new to the readers when they were run.
 
 Round 4 covers all 16 types, none of them twice in one argument. The example commitments there include one for what counts only in part, 20 to 50%.
 
@@ -92,6 +93,8 @@ What went wrong in round 3:
 - **"My brother says that he will carry all the food"** won back 40% of what the long way to the kitchen had cost, not 60%. Both readers filed a promise under "what someone was only told", which is backed at 50 to 80%, so the engine did as it was told.
 - **"Forty euros more"** and **"the client pays"** change nothing, because in that argument nobody declares how much money counts. That is the engine's rule. The expectation was written down before the rule was put in words, and it was left as it was.
 
+**Round 6 passed the mark.** The expected moves were recorded in commit `731b09a`, and nothing in the engine or the rulebook changed from then until both readers were done.
+
 **Round 5 did not pass.** Two causes, both mended after it:
 
 - **From remark 13 on, reader 1 got no answer** ("not worked out"). The engine could not count that many uncertain items. It now keeps the situations in a decision diagram. The same reading, put in again, gets an answer at every step and has 16 of 16. That does not count as a pass, since it was mended with this very run.
@@ -103,7 +106,9 @@ Things to know before relying on these numbers:
 - **Changed after seeing results:** check 4 was added after round 1; without it, both readers have 11 of 12 there. Check 3 first asked for the old range back within 5 points. That is stricter than the example commitments allow, since the correction itself is only 80 to 95% sure. By that rule both garden readers have 10 of 12. By direction alone, both have 12 of 12.
 - **The rulebook names the 16 types and how to put each in**, with other examples than those in the test. So round 4 shows that readers can tell the types apart and the engine can follow them. It does not show what happens with a remark of a type that is not on the list.
 - Claude wrote the arguments, the expectations, the rulebook and the example commitments, and the readers were Claude too.
-- **Only the direction is checked, and how much comes back. Sizes are not, and the readers of round 4 found some odd:**
+- **Only the direction is checked, and how much comes back. Sizes are not, and the readers found some odd:**
+  - With reader 2 of round 6, "the school is no longer free to set its hours" took the low end from 22.8 to 22.7%. It counts as right, because it went down, but a school that may not decide should fall much further, as it did with reader 1 (22.7 to 1.8%). Reader 2 only took back the earlier "it is free", which had counted as a small extra backing.
+  - By the last remark of round 6 hardly anything was left that could fall: 0.1 to 0% at the low end with reader 1.
   - When a ground against the point meets the reasons for it, the engine also comes to doubt facts that nobody disputed. After the low price of the piano was turned round, "it is cheap" fell from 64.8 to 34.7% at the low end. The engine throws out the situations that cannot be, and every fact in them pays.
   - "Matters far more to me than that trouble" won back only part of what the trouble had cost, because the ranking is itself 80 to 95% sure.
   - Both readings of one text can be right and start far apart: the piano began at 82.4% with one reader and 40.9% with the other, who joined the two reasons into one.
