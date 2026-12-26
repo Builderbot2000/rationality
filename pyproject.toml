@@ -9,9 +9,10 @@ description = "A machine that reasons by fixed rules from declared commitments"
 requires-python = ">=3.10"
 dependencies = [
   "z3-solver>=4.13",
+  "numpy>=1.26",
   "mcp>=2.3,<3",
   "markitdown[docx,pdf]>=0.1.4",
-  # Ganak has no package for Windows or older Macs; the engine then counts by itself, exactly but more slowly.
+  # Ganak has no package for Windows or older Macs; the engine then answers only up to 22 uncertain items.
   "pyganak>=2.11; sys_platform == 'linux' or (sys_platform == 'darwin' and platform_machine == 'arm64')",
 ]
 

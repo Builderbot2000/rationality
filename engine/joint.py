@@ -10,6 +10,7 @@ from mcp.server.mcpserver.exceptions import ToolError
 from pydantic import BaseModel, Field
 
 from .exact import Refused
+from .machine import in_words
 
 VIA = 'AI app'
 RULEBOOK = os.path.join(os.path.dirname(__file__), 'reading.md')
@@ -43,7 +44,7 @@ def rulebook():
 def build(machine):
     server = MCPServer('rationality', instructions=(
         'A machine that reasons by fixed rules from declared commitments. Your part is reading: call '
-        'reading_rules before you read a text. Faith, proofs and clashes come from work_out only. '
+        'reading_rules before you read a text or add something to an argument. Faith, proofs and clashes come from work_out only. '
         'Report its answer as it stands, with what it rests on and what has no commitment behind it.'))
     one_at_a_time = threading.Lock()
 
@@ -56,7 +57,7 @@ def build(machine):
 
     @server.tool()
     def reading_rules() -> str:
-        """The rulebook for reading a text into exact statements. Read it before your first reading."""
+        """The rulebook for reading a text into exact statements. Read it before your first reading, and before you add something to an argument."""
         return rulebook()
 
     @server.tool()
@@ -112,17 +113,20 @@ def build(machine):
         return do('withdraw_commitment', commitment_id=commitment_id, via=VIA)
 
     @server.tool()
-    def add_item(kind: Literal['seen', 'common sense', 'commitment'], source: str, words: str,
+    def add_item(kind: Literal['seen', 'common sense', 'commitment', 'writer', 'added'], source: str, words: str,
                  exact_form: str | None = None, statement_id: int | None = None, opposite: bool = False,
                  commitment_id: int | None = None, new_words: list[NewWord] = []) -> dict:
         """Put something in the store. Give an exact form, or the id of a statement the store already holds
-        (with opposite=true for its opposite). `source` says who saw it or where it comes from."""
+        (with opposite=true for its opposite). `source` says who saw it or where it comes from; the kind `writer` is
+        for what the user says in their own name, `added` for a link that you supply yourself. To speak against
+        relying on item 7, deny it: (not Item7), or (=> Reason (not Item7))."""
         return do('add_item', kind=kind, source=source, words=words, exact_form=exact_form, statement_id=statement_id,
                   opposite=opposite, commitment_id=commitment_id, new_words=[w.model_dump() for w in new_words], via=VIA)
 
     @server.tool()
     def change_item(item_id: int, used: bool | None = None, commitment_id: int | None = None) -> dict:
-        """Switch an item off or on, or name the commitment that backs it (0 for none of its own)."""
+        """Switch an item off or on, or name the commitment that backs it (0 for none of its own). Switch an item off
+        only if the user asks for that; what makes it unreliable goes in with add_item."""
         return do('change_item', item_id=item_id, used=used, commitment_id=commitment_id, via=VIA)
 
     @server.tool()
@@ -133,7 +137,8 @@ def build(machine):
     @server.tool()
     def work_out(argument_id: int) -> dict:
         """Work out an argument: the map, the degree of faith in its point, and the journey that produced it."""
-        return do('work_out', argument_id=argument_id, via=VIA)
+        found = do('work_out', argument_id=argument_id, via=VIA)
+        return {**({'in_words': in_words(found['faith'])} if found.get('faith') else {}), **found}
 
     @server.prompt(title='Read a text')
     def read_a_text(text_id: str) -> str:

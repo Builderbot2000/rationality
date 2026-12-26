@@ -1,0 +1,45 @@
+{"ladder": "wet-road", "reader": "Claude, a fresh subagent", "engine": "as in commit 0c8f7da, all mends in",
+ "steps": [
+  {"calls": [
+    ["record_reading", {"text_id": 1, "title": "The road is wet", "words": [{"name": "Rained", "kind": "claim", "places": 0, "reading": "it rained"}, {"name": "Wet", "kind": "claim", "places": 0, "reading": "the road is wet"}], "statements": [{"key": "link", "words": "If it rained, the road is wet.", "exact": "(=> Rained Wet)"}, {"key": "rained", "words": "It rained.", "exact": "Rained"}, {"key": "wet", "words": "the road is wet", "exact": "Wet"}], "steps": [{"reasons": ["link", "rained"], "point": "wet"}], "point": "wet"}]],
+   "status": "answered", "faith": [64.0, 100.0]},
+  {"calls": [
+    ["add_item", {"kind": "seen", "source": "a neighbour", "words": "A neighbour saw it rain last night.", "exact_form": "Rained"}]],
+   "status": "answered", "faith": [76.8, 100.0]},
+  {"calls": [
+    ["add_item", {"kind": "seen", "source": "the postman", "words": "The postman saw it rain too.", "exact_form": "Rained"}]],
+   "status": "answered", "faith": [79.3, 100.0]},
+  {"calls": [
+],
+   "status": "answered", "faith": [79.3, 100.0]},
+  {"calls": [
+    ["add_item", {"kind": "writer", "source": "the user", "words": "There is a roof over this stretch of road.", "exact_form": "Roofed", "new_words": [{"name": "Roofed", "kind": "claim", "places": 0, "reading": "there is a roof over this stretch of road"}]}],
+    ["add_item", {"kind": "added", "source": "the reader (link supplied by the app)", "words": "If there is a roof over this stretch of road, then that it rained does not tell us here that the road is wet.", "exact_form": "(=> Roofed (not Item1))"}]],
+   "status": "answered", "faith": [7.7, 100.0]},
+  {"calls": [
+    ["add_item", {"kind": "writer", "source": "the user", "words": "The roof was taken down last month.", "exact_form": "(not Item5)"}]],
+   "status": "answered", "faith": [65.0, 100.0]},
+  {"calls": [
+    ["add_item", {"kind": "writer", "source": "the user", "words": "A street cleaner sprayed the road this morning.", "exact_form": "Sprayed", "new_words": [{"name": "Sprayed", "kind": "claim", "places": 0, "reading": "a street cleaner sprayed the road this morning"}]}],
+    ["add_item", {"kind": "added", "source": "the reader (link supplied by the app)", "words": "If a street cleaner sprayed the road this morning, the road is wet.", "exact_form": "(=> Sprayed Wet)"}]],
+   "status": "answered", "faith": [87.4, 100.0]},
+  {"calls": [
+    ["add_item", {"kind": "seen", "source": "a passer-by", "words": "A passer-by looked at the road just now and saw that it was dry.", "exact_form": "(not Wet)"}]],
+   "status": "answered", "faith": [25.7, 97.0]},
+  {"calls": [
+    ["add_item", {"kind": "writer", "source": "the user", "words": "It turns out that the passer-by was looking at a different road.", "exact_form": "(not Item10)"}]],
+   "status": "answered", "faith": [84.9, 100.0]},
+  {"calls": [
+],
+   "status": "answered", "faith": [84.9, 100.0]},
+  {"calls": [
+    ["add_item", {"kind": "writer", "source": "the user", "words": "It turns out that the postman did not see the rain himself. The neighbour told him about it.", "exact_form": "(not Item4)"}]],
+   "status": "answered", "faith": [84.0, 100.0]},
+  {"calls": [
+    ["add_item", {"kind": "writer", "source": "the user", "words": "The sun has been out for hours since the cleaner came.", "exact_form": "SunForHours", "new_words": [{"name": "SunForHours", "kind": "claim", "places": 0, "reading": "the sun has been out for hours since the cleaner came"}]}],
+    ["add_item", {"kind": "writer", "source": "the user", "words": "That dries a road: after hours of sun, neither the earlier rain nor the spraying shows that the road is wet, and the road is dry.", "exact_form": "(=> SunForHours (and (not Item1) (not Item9) (not Wet)))"}]],
+   "status": "answered", "faith": [6.9, 35.1]},
+  {"calls": [
+],
+   "status": "answered", "faith": [6.9, 35.1]}
+]}

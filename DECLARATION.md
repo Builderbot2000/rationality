@@ -1,7 +1,7 @@
 # Declaration
 
 The owner's picture of the project on one screen. Detail lives in [SPEC.md](SPEC.md).
-*Generated from `spec/engine.json` (sha256 `73c70b69bb227345fd609cfc734aa8b2728e1836f033b1c8d4dff85871a43c1d`), as of 2026-12-25. Do not edit by hand: edit the JSON and run `python3 tools/spec/build.py`.*
+*Generated from `spec/engine.json` (sha256 `b96cc455b53111d18d12e5596fb889f249a1bf3faf09385099b413a4af399917`), as of 2026-12-26. Do not edit by hand: edit the JSON and run `python3 tools/spec/build.py`.*
 
 ## Thesis
 
@@ -55,7 +55,7 @@ The one diagram is in [SPEC.md](SPEC.md#diagram); GitHub draws it.
 - Discussion and dev only. Regenerates freely.
 - Fill-in method: stay as unopinionated as possible, declare every opinionated structure in public, and keep things atomic, so that no two separate things are only instances of one another.
 
-## Milestone 3
+## Milestone 4
 
-The whole engine, built with the current picks, and the wet-road argument run through it. Closes when: the owner says they have seen how it comes out.
-Status: built 2026-12-25, waiting for the owner to look at it.
+The built engine passes performance criteria in how it follows nuances that are added to an argument one at a time: the verdict changes shape as it should. (The owner calls this the second milestone, counted from the built engine.) Closes when: the engine gets 9 in 10 remarks right on an argument the owner writes, put in by fresh readers (owner, 2026-12-26).
+Status: waiting for the owner's argument. On two arguments Claude wrote, which cover 16 types of remark and were new to the readers, two readers each followed 24 of 24 remarks (`tests/nuances/README.md`).

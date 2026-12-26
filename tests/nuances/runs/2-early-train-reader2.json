@@ -1,0 +1,15 @@
+{"ladder": "early-train", "reader": "Claude Sonnet, a fresh subagent", "engine": "with reasons that can be set back, before the other mends",
+ "steps": [
+  {"status": "answered", "faith": [40.9, 100.0]},
+  {"status": "answered", "faith": [46.8, 100.0]},
+  {"status": "answered", "faith": [46.8, 100.0]},
+  {"status": "answered", "faith": [8.6, 85.0]},
+  {"status": "answered", "faith": [43.2, 99.9]},
+  {"status": "answered", "faith": [2.1, 99.9]},
+  {"status": "answered", "faith": [56.1, 100.0]},
+  {"status": "not worked out", "faith": null},
+  {"status": "not worked out", "faith": null},
+  {"status": "not worked out", "faith": null},
+  {"status": "not worked out", "faith": null},
+  {"status": "not worked out", "faith": null}
+]}

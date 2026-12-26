@@ -1,0 +1,99 @@
+{
+ "about": "Arguments that grow by one factor at a time. For each factor, how the two ends of the range should move, written down on 2026-12-25 before the engine or any reader saw it, unless `written` says otherwise. `low` and `high` are each one of: up, down, same, not up, not down. `moves` true means that at least one end must move. `back_to` names an earlier step whose range should return, within 5 points at each end. `type` names the kind of remark, from `types`. The first three arguments got these names afterwards, on 2026-12-26; their expected moves stayed as they were. `commitments` in an argument come on top of those for all.",
+ "types": [
+  {"id": "for", "means": "another reason for the point", "known_as": "a favourer: Dancy 2004"},
+  {"id": "against", "means": "a ground against the point", "known_as": "a disfavourer: Dancy 2004; a rebutting attack: Pollock, ASPIC+"},
+  {"id": "backs", "means": "a second source for a reason that is already there", "known_as": "support for a premise, the mirror image of `denies`"},
+  {"id": "denies", "means": "a reason is not so", "known_as": "an undermining attack: ASPIC+"},
+  {"id": "switches on", "means": "a condition is met without which the reason would not count", "known_as": "an enabler: Dancy 2004"},
+  {"id": "switches off", "means": "the reason does not count here", "known_as": "a disabler: Dancy 2004; an undercutting attack: Pollock, ASPIC+"},
+  {"id": "more", "means": "the reason counts for more here", "known_as": "an intensifier or amplifier: Dancy 2004"},
+  {"id": "less", "means": "the reason counts for less here", "known_as": "an attenuator: Dancy 2004"},
+  {"id": "turns round", "means": "what spoke for the point speaks against it here", "known_as": "a reversal: Dancy 2004"},
+  {"id": "ranks", "means": "one of two things matters more than the other", "known_as": "a priority between arguments: ASPIC+"},
+  {"id": "rival", "means": "something else explains what the reason rests on", "known_as": "an alternative attack: Wieten and others 2021; the *rival* of job 5"},
+  {"id": "takes back", "means": "an earlier objection does not hold", "known_as": "reinstatement: Dung 1995"},
+  {"id": "in part", "means": "the point holds only in part", "known_as": "a qualifier: Toulmin 1958"},
+  {"id": "no longer", "means": "it was so, and the world has changed since", "known_as": "an update, as opposed to a revision: Katsuno and Mendelzon 1991"},
+  {"id": "no bearing", "means": "has nothing to do with it", "known_as": "the principle of independence: Amgoud and Ben-Naim 2018"},
+  {"id": "again", "means": "the same source says the same again", "known_as": "no source of its own; no published name used"}
+ ],
+ "commitments": [
+  {"words": "What the writer says is usually so", "low": 80, "high": 95, "covers": "writer"},
+  {"words": "What a reading adds usually holds", "low": 80, "high": 95, "covers": "added"},
+  {"words": "Common sense holds unless something speaks against it", "low": 90, "high": 100, "covers": "common sense"},
+  {"words": "What someone saw with their own eyes is usually so", "low": 80, "high": 95, "covers": "seen"},
+  {"words": "What someone was only told is less sure", "low": 50, "high": 80}
+ ],
+ "ladders": [
+  {"id": "wet-road", "title": "The road is wet", "text": "If it rained, the road is wet. It rained. So the road is wet.", "factors": [
+   {"say": "A neighbour saw it rain last night.", "low": "up", "high": "same", "type": "backs"},
+   {"say": "The postman saw it rain too.", "low": "up", "high": "same", "type": "backs"},
+   {"say": "It was a Tuesday.", "low": "same", "high": "same", "type": "no bearing"},
+   {"say": "There is a roof over this stretch of road.", "low": "down", "high": "not up", "type": "switches off"},
+   {"say": "The roof was taken down last month.", "low": "up", "high": "not down", "back_to": 3, "type": "takes back"},
+   {"say": "A street cleaner sprayed the road this morning.", "low": "up", "high": "not down", "type": "for"},
+   {"say": "A passer-by looked at the road just now and saw that it was dry.", "low": "down", "high": "down", "type": "against"},
+   {"say": "It turns out that the passer-by was looking at a different road.", "low": "up", "high": "up", "back_to": 6, "type": "takes back"},
+   {"say": "The neighbour says once more that it rained.", "low": "same", "high": "same", "type": "again"},
+   {"say": "It turns out that the postman did not see the rain himself. The neighbour told him about it.", "low": "down", "high": "same", "type": "switches off"},
+   {"say": "The sun has been out for hours since the cleaner came, and that dries a road.", "low": "down", "high": "not up", "type": "no longer"},
+   {"say": "The part of the road under the trees never got wet.", "low": "not up", "high": "not up", "moves": true, "type": "in part"}
+  ]},
+  {"id": "early-train", "title": "The early train", "text": "We should take the early train, because the late one gets in after the meeting has started.", "factors": [
+   {"say": "The timetable says that the late train gets in at ten past nine, and the meeting starts at nine.", "low": "up", "high": "same", "type": "backs"},
+   {"say": "The early train has blue seats.", "low": "same", "high": "same", "type": "no bearing"},
+   {"say": "A notice says that the early train is cancelled.", "low": "down", "high": "not up", "type": "switches off"},
+   {"say": "That notice was about yesterday's train.", "low": "up", "high": "not down", "back_to": 2, "type": "takes back"},
+   {"say": "The meeting has been moved to eleven.", "low": "down", "high": "not up", "type": "no longer"},
+   {"say": "There is also a breakfast with the client at half past eight, and only the early train gets us there in time.", "low": "up", "high": "not down", "type": "for"},
+   {"say": "The early train costs forty euros more than the late one.", "low": "not up", "high": "not up", "moves": true, "type": "against"},
+   {"say": "The client pays for our tickets.", "low": "not down", "high": "not down", "moves": true, "back_to": 6, "type": "takes back"},
+   {"say": "A colleague says that the early train is always so full that nobody can get on.", "low": "down", "high": "not up", "type": "switches off"},
+   {"say": "That colleague has never taken the early train.", "low": "up", "high": "not down", "type": "takes back"},
+   {"say": "The ticket machine was repaired in May.", "low": "same", "high": "same", "type": "no bearing"}
+  ]},
+  {"id": "garden-party", "title": "The party in the garden", "written": "on 2026-12-25, after the engine and its rulebook had been mended with the two arguments above, and before any reader saw it", "text": "We should have the party in the garden. The forecast says that Saturday will be dry, and on a dry day everybody would rather be outside.", "factors": [
+   {"say": "The garden is far from the kitchen, so we would have to carry the food a long way.", "low": "same", "high": "same", "note": "a drawback, but the user has not said how much it weighs, so it is shown and not counted", "type": "against"},
+   {"say": "Carrying things a long way does count for something with me, but not for much: 20 to 30 percent.", "low": "down", "high": "not up", "note": "small: the low end should keep more than half of what it was", "type": "against"},
+   {"say": "My brother says that he will carry all the food.", "low": "up", "high": "not down", "back_to": 1, "type": "takes back"},
+   {"say": "Nina read the forecast this morning, and it says now that it will rain all Saturday.", "low": "down", "high": "not up", "type": "denies"},
+   {"say": "Nina was reading the forecast for another town.", "low": "up", "high": "not down", "back_to": 3, "type": "takes back"},
+   {"say": "The garden gate is green.", "low": "same", "high": "same", "type": "no bearing"},
+   {"say": "As I said, the forecast says that Saturday will be dry.", "low": "same", "high": "same", "type": "again"},
+   {"say": "The garden gate is locked and nobody has the key, so we cannot get in.", "low": "down", "high": "not up", "type": "switches off"},
+   {"say": "The key has turned up.", "low": "up", "high": "not down", "back_to": 7, "type": "takes back"},
+   {"say": "The only other place is the flat, and Grandma cannot climb the stairs to it.", "low": "up", "high": "not down", "type": "for"},
+   {"say": "A lift was put in last week, so nobody has to climb those stairs any more.", "low": "down", "high": "not up", "back_to": 9, "type": "switches off"},
+   {"say": "My sister looked at the weather maps herself, and she too says that Saturday will be dry.", "low": "up", "high": "not down", "type": "backs"}
+  ]},
+  {"id": "neighbours-away", "title": "The neighbours are away", "written": "on 2026-12-26, after the rulebook had been given a row for each type, and before any reader saw it", "commitments": [{"words": "What only takes something off a reason, without cancelling it, counts for a part", "low": 20, "high": 50}], "text": "The neighbours are away. Their car is gone, and their house has been dark all week.", "factors": [
+   {"say": "My daughter noticed the dark house too.", "low": "up", "high": "same", "type": "backs"},
+   {"say": "Their front door is blue.", "low": "same", "high": "same", "type": "no bearing"},
+   {"say": "Their car is at the garage for repairs, which is why it is gone.", "low": "down", "high": "not up", "type": "rival"},
+   {"say": "Last week they told me that they were about to fly to Portugal.", "low": "up", "high": "not down", "type": "for"},
+   {"say": "They even showed me the tickets.", "low": "up", "high": "not down", "type": "more"},
+   {"say": "They do tend to change their plans at the last moment, though.", "low": "down", "high": "not up", "type": "less"},
+   {"say": "Their eldest son did not go along with them.", "low": "down", "high": "not up", "type": "in part"},
+   {"say": "The house was not dark all week: my wife saw a light in the kitchen on Wednesday.", "low": "down", "high": "not up", "type": "denies"},
+   {"say": "That light was in the house behind theirs.", "low": "up", "high": "not down", "back_to": 7, "type": "takes back"},
+   {"say": "When they are away, their nephew puts the lights on there every evening, so a dark house means that they are at home.", "low": "down", "high": "down", "type": "turns round"},
+   {"say": "The trip was only for three days, and those are over.", "low": "down", "high": "not up", "type": "no longer"},
+   {"say": "I have just seen one of them in the garden.", "low": "down", "high": "down", "type": "against"}
+  ]},
+  {"id": "old-piano", "title": "The old piano", "written": "on 2026-12-26, after the rulebook had been given a row for each type, and before any reader saw it", "commitments": [{"words": "What only takes something off a reason, without cancelling it, counts for a part", "low": 20, "high": 50}], "text": "We should buy the old piano. It is cheap, and our daughter wants to learn to play.", "factors": [
+   {"say": "As I said, it is cheap.", "low": "same", "high": "same", "type": "again"},
+   {"say": "There is plenty of room for it in the living room.", "low": "up", "high": "not down", "type": "switches on"},
+   {"say": "Getting it up the stairs would be a lot of trouble.", "low": "down", "high": "not up", "type": "against"},
+   {"say": "Our daughter learning to play matters far more to me than that trouble.", "low": "up", "high": "not down", "type": "ranks"},
+   {"say": "She has been asking for lessons for three years.", "low": "up", "high": "not down", "type": "more"},
+   {"say": "She would be nearly as happy with a keyboard, though.", "low": "down", "high": "not up", "type": "less"},
+   {"say": "The seller has a grey cat.", "low": "same", "high": "same", "type": "no bearing"},
+   {"say": "The piano is not cheap: he wants 1,800 for it.", "low": "down", "high": "not up", "type": "denies"},
+   {"say": "I misread that. He wants 180.", "low": "up", "high": "not down", "back_to": 7, "type": "takes back"},
+   {"say": "With this make, a low price is the sign of a ruined instrument, so that it is cheap speaks against buying it.", "low": "down", "high": "not up", "type": "turns round"},
+   {"say": "The soundboard is cracked, so nobody can learn to play on it.", "low": "down", "high": "not up", "type": "switches off"},
+   {"say": "My mother used to play, and she would love to have a piano in the house again.", "low": "up", "high": "not down", "type": "for"}
+  ]}
+ ]
+}

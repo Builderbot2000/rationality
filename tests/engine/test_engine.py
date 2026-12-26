@@ -187,6 +187,70 @@ def test_a_reason_granted_and_answered(machine):
     assert len(machine.overview()['statements']) == 5              # the link that only the replaced reading used is gone
 
 
+def backed(m, *covers):
+    for kind in covers or ('writer', 'added', 'seen', 'common sense'):
+        m.declare_commitment(f'Mostly so: {kind}', 80, 90, 'test', covers=kind)
+
+
+def faith_in(result, plain):
+    return next(d['faith'] for d in result['dots'] if d['plain'] == plain)
+
+
+def test_an_exception_lowers_the_point_and_costs_nothing_else(machine):
+    """A roof speaks against relying on the link from rain to a wet road. Nothing speaks against the roof or the rain."""
+    arg = read_wet_road(machine)['argument_id']
+    backed(machine)
+    before = machine.work_out(arg)
+    rule = next(i['id'] for d in before['dots'] for i in d['items'] if i['words'].startswith('If'))
+    roofed = [{'name': 'Roofed', 'kind': 'claim', 'reading': 'there is a roof over the road'}]
+    roof = machine.add_item('seen', 'me', 'There is a roof', exact_form='Roofed', new_words=roofed)['item_id']
+    machine.add_item('common sense', 'everyone', 'A roof keeps the rain off', exact_form=f'(=> Roofed (not Item{rule}))')
+    with_roof = machine.work_out(arg)
+    assert before['faith'] == [64, 100] and with_roof['faith'] == [12.1, 100]                 # .8 * .8 * (1 - .9 * .9)
+    assert faith_in(with_roof, 'there is a roof over the road') == [80, 100] == faith_in(with_roof, 'it rained')
+    line = next(l for l in with_roof['lines'] if 'on_items' in l)
+    assert line['kind'] == 'clash' and line['on_items'] == [rule] and 'speaks against relying on' in tell(with_roof)
+    # The roof is gone, so the reason to rely on it is gone too, and the point comes back.
+    machine.add_item('seen', 'me', 'The roof was taken down', exact_form=f'(not Item{roof})')
+    back = machine.work_out(arg)
+    assert back['faith'] == [53.6, 100]                                                        # .64 * (1 - .9 * .9 * (1 - .8))
+    assert not shutil.which('agda') or recount(back).startswith('Agda agrees')
+
+
+def test_two_who_call_each_other_unreliable_both_fall_silent(machine):
+    arg = read_wet_road(machine)['argument_id']
+    backed(machine, 'seen')
+    lies = [{'name': f'{n}Lies', 'kind': 'claim', 'reading': f'{n} is lying'} for n in ('Ann', 'Bob')]
+    ann = machine.add_item('seen', 'Ann', 'The road is wet and Bob is lying', exact_form='(and Wet BobLies)', new_words=lies)['item_id']
+    bob = machine.add_item('seen', 'Bob', 'Ann is lying', exact_form='AnnLies')['item_id']
+    machine.add_item('seen', 'me', 'Do not rely on Ann if she is lying', exact_form=f'(=> AnnLies (not Item{ann}))')
+    assert machine.work_out(arg)['faith'] == [15.2, 100]                                       # .8 * (1 - .9 * .9)
+    machine.add_item('seen', 'me', 'Do not rely on Bob if he is lying', exact_form=f'(=> BobLies (not Item{bob}))')
+    assert machine.work_out(arg)['faith'] == [15.2, 100]              # Ann cannot clear herself by calling Bob a liar
+
+
+def test_an_item_may_only_be_denied(machine):
+    read_wet_road(machine)
+    for form in ('Item1', '(= Wet Item1)', '(not (not Item1))', '(or Wet Item1)'):
+        with pytest.raises(Refused, match='only be denied'):
+            machine.add_item('seen', 'me', 'x', exact_form=form)
+    with pytest.raises(Refused, match='no item 99'):
+        machine.add_item('seen', 'me', 'x', exact_form='(not Item99)')
+    with pytest.raises(Refused, match='already stands for an item'):
+        machine.add_item('seen', 'me', 'x', exact_form='Item3', new_words=[{'name': 'Item3', 'kind': 'claim', 'reading': 'x'}])
+
+
+def test_one_source_counts_once(machine):
+    arg = read_wet_road(machine)['argument_id']
+    backed(machine)
+    machine.add_item('seen', 'A neighbour', 'saw it rain', exact_form='Rained')
+    once = machine.work_out(arg)['faith']
+    assert 'counts once' in machine.add_item('seen', 'a neighbour', 'says it again', exact_form='Rained')['note']
+    assert machine.work_out(arg)['faith'] == once
+    machine.add_item('seen', 'the postman', 'saw it too', exact_form='Rained')
+    assert machine.work_out(arg)['faith'][0] > once[0]
+
+
 def test_a_better_reading_replaces_the_first(machine):
     first, other = read_wet_road(machine), machine.take_in(text='It rained.')
     second = read_wet_road(machine, machine.overview()['arguments'][0]['text_id'], replaces=first['argument_id'], words=[])
@@ -207,6 +271,22 @@ def test_an_aside_counts_for_nothing(machine):
                                   steps=[{'reasons': ['rule', 'rain'], 'point': 'wet'}], point='wet')
     assert any('count for nothing: "Rain is lovely"' in x for x in read['remarks'])
     assert [i['words'] for i in machine.overview()['items']] == ['If it rained, the road is wet', 'It rained']
+
+
+def test_a_drawback_weighs_what_the_user_says(machine):
+    machine.declare_commitment('the writer', 80, 95, 'test', covers='writer')
+    size = machine.declare_commitment('Extra cost counts a little', 20, 30, 'test')['commitment_id']
+    arg = read_wet_road(machine)['argument_id']             # stands in for "we should take the taxi, because..."
+    before = machine.work_out(arg)
+    machine.add_item('writer', 'the user', 'it is dearer', exact_form='Dearer',
+                     new_words=[{'name': 'Dearer', 'kind': 'claim', 'reading': 'it is dearer'}])
+    link = machine.add_item('commitment', 'the user', 'that it is dearer speaks against it', exact_form='(=> Dearer (not Item1))')['item_id']
+    unsized = machine.work_out(arg)
+    assert unsized['faith'] == before['faith'] and unsized['journey']['unbacked'] == [link]
+    machine.change_item(link, commitment_id=size)
+    sized = machine.work_out(arg)
+    assert before['faith'] == [64, 100] and sized['faith'] == [percent(.64 * (1 - .95 * .3), 1)[0], 100]
+    assert 'At least 45.7% speaks for it and at least 0% against it; the rest, 54.3%, is open.' in tell(sized)
 
 
 def test_a_word_can_be_put_better(machine):
@@ -266,19 +346,45 @@ def test_smallest_sets_match_trying_every_world(statements, goal):
     assert set(exact.smallest_sets(items, goal)) == {s for s in proving if not any(o < s for o in proving)}
 
 
+@settings(max_examples=60, deadline=None)
+@given(some.lists(statement, min_size=1, max_size=6), literal)
+def test_the_short_cuts_in_the_search_change_nothing(statements, goal):
+    pool = dict(enumerate(statements))
+    clashes, find = Machine._finder(pool, {k: str(a) for k, a in pool.items()})
+    every = set(exact.smallest_sets(pool, z3.BoolVal(False)))
+    assert set(clashes) == every and len(clashes) == len(every)
+    assert set(find(goal)) == {s for s in exact.smallest_sets(pool, goal) if not any(c <= s for c in every)}
+
+
 a_set = some.frozensets(some.integers(0, 5), min_size=1, max_size=3)
 a_chance = some.integers(0, 10).map(lambda n: n / 10)
 a_range = some.tuples(a_chance, a_chance).map(lambda t: tuple(sorted(t)))
 
 
-def by_hand(sets, clashes, chances):
-    """Count every combination one by one. None if the clashes leave none."""
+some_doubts = some.dictionaries(some.integers(0, 5), some.lists(a_set, min_size=1, max_size=2), max_size=4)
+
+
+def standing(on, against):
+    """Dung's grounded semantics, by labelling: in when every attack on it is broken, out when some attack stands."""
+    label = {i: 'out' for i in range(6) if i not in on}
+    while True:
+        new = {i: ('in' if all(any(label.get(j) == 'out' for j in s) for s in against.get(i, ())) else
+                   'out' if any(all(label.get(j) == 'in' for j in s) for s in against.get(i, ())) else None)
+               for i in on if i not in label}
+        new = {i: l for i, l in new.items() if l}
+        if not new:
+            return {i for i, l in label.items() if l == 'in'}
+        label |= new
+
+
+def by_hand(sets, clashes, chances, against):
+    """Count every situation one by one. None if the clashes leave none."""
     good = total = 0
     for w in itertools.product([0, 1], repeat=len(chances)):
         p = 1
         for i, on in enumerate(w):
             p *= chances[i] if on else 1 - chances[i]
-        on = {i for i, x in enumerate(w) if x}
+        on = standing({i for i, x in enumerate(w) if x}, against)
         if not any(c <= on for c in clashes):
             total += p
             good += p * any(s <= on for s in sets)
@@ -287,25 +393,25 @@ def by_hand(sets, clashes, chances):
 
 @settings(max_examples=150, deadline=None)
 @given(some.lists(a_set, max_size=4), some.lists(a_set, max_size=3), some.lists(a_range, min_size=6, max_size=6),
-       some.lists(some.floats(0, 1), min_size=6, max_size=6))
-def test_the_lowest_chance_is_the_lowest(sets, clashes, ranges, where):
-    found = faith.lowest_chance(sets, clashes, ranges)
-    ends = [by_hand(sets, clashes, e) for e in itertools.product(*ranges)]
+       some.lists(some.floats(0, 1), min_size=6, max_size=6), some_doubts)
+def test_the_lowest_chance_is_the_lowest(sets, clashes, ranges, where, against):
+    found = faith.lowest_chance(sets, clashes, ranges, against)
+    ends = [by_hand(sets, clashes, e, against) for e in itertools.product(*ranges)]
     ends = [e for e in ends if e is not None]
     assert found is not None or not ends
     if ends:
         assert found == pytest.approx(min(ends), abs=1e-9)
-        inside = by_hand(sets, clashes, [l + (h - l) * w for (l, h), w in zip(ranges, where)])
+        inside = by_hand(sets, clashes, [l + (h - l) * w for (l, h), w in zip(ranges, where)], against)
         assert inside is None or inside >= found - 1e-6
 
 
 @pytest.mark.skipif(not faith.WeightedCounter, reason='Ganak is not installed')
-@settings(max_examples=60, deadline=None)
-@given(some.lists(some.frozensets(some.integers(0, 24), min_size=1, max_size=4), min_size=1, max_size=12),
-       some.lists(some.integers(1, 9).map(lambda n: n / 10), min_size=25, max_size=25))
-def test_ganak_and_the_plain_count_agree(sets, chances):
-    simple = faith._simplest(sets, chances)
-    assert faith._ganak_count(simple, chances) == pytest.approx(faith._plain_count(simple, chances, {}), abs=1e-9)
+@settings(max_examples=100, deadline=None)
+@given(some.lists(a_set, min_size=1, max_size=4), some.lists(a_set, max_size=3), some.lists(a_chance, min_size=6, max_size=6), some_doubts)
+def test_ganak_and_the_list_of_situations_agree(sets, clashes, chances, against):
+    given_these = (range(6), sets, clashes, [(c, c) for c in chances], against)
+    for a, b in zip(faith._by_ganak(*given_these), faith._by_listing(*given_these), strict=True):
+        assert a == pytest.approx(b, abs=1e-9)
 
 
 @settings(max_examples=15, deadline=None)
@@ -361,7 +467,7 @@ def test_an_ai_app_can_read_and_work_out(machine):
             _, read = await call('record_reading', **reading)
             assert read['remarks'] == []
             _, answer = await call('work_out', argument_id=read['argument_id'])
-            assert answer['faith'] == [0, 100]
+            assert answer['faith'] == [0, 100] and answer['in_words'].endswith('the rest, 100%, is open.')
             _, better = await call('correct_word', name='Wet', reading='this road is wet')
             assert len(better['changed']) == 2 and len((await call('look'))[1]['words']) == 2
     asyncio.run(app())

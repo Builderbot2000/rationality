@@ -4,7 +4,7 @@ import json
 import sys
 
 from .exact import Refused
-from .machine import Machine
+from .machine import Machine, in_words
 
 # The operations a file of steps may use: the same ones the page and the AI app have.
 OPERATIONS = ('take_in', 'record_reading', 'declare_commitment', 'withdraw_commitment', 'add_item', 'change_item',
@@ -53,13 +53,18 @@ def tell(r):
                 out += [f"STOP. Both sides are held as certain, about \"{dots[c['about']]['plain']}\":",
                         '  for:     ' + ' + '.join(map(name, c['for'])), '  against: ' + ' + '.join(map(name, c['against']))]
         return '\n'.join(out)
-    out.append(f"Faith: {r['faith'][0]:g} to {r['faith'][1]:g}%")
+    out.append(f"Faith: {r['faith'][0]:g} to {r['faith'][1]:g}%. {in_words(r['faith'])}")
     for l in r['lines']:
+        if 'on_items' in l:
+            out.append('  ' + ' + '.join(f"\"{dots[x]['plain']}\"" for x in l['reasons']) + ' speaks against relying on '
+                       + ' and on '.join(map(name, l['on_items'])))
+            continue
         link = {'forces': 'forces', 'lifts': 'lifts', 'clash': 'clashes with', 'rival': 'is a rival, against',
                 'granted': 'is granted by the writer, but does not disprove'}[l['kind']]
         out.append('  ' + ' + '.join(f"\"{dots[x]['plain']}\"" for x in l['reasons']) + f" {link} \"{dots[l['point']]['plain']}\"")
     for m in r['journey']['moved']:
-        out.append(f"  {m['effect']:<9} {name(m['item'])}; without it {m['without'][0]:g} to {m['without'][1]:g}%")
+        without = f"{m['without'][0]:g} to {m['without'][1]:g}%" if m['without'] else 'the machine would stop at a certain clash'
+        out.append(f"  {m['effect']:<9} {name(m['item'])}; without it {without}")
     for k in r['journey']['unbacked']:
         out.append(f'  no commitment behind {name(k)}')
     for d in r['journey']['circle']:

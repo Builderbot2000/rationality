@@ -217,17 +217,58 @@ module Faith where
     map (λ x → (i ∷ fst x) , (p * snd x)) (ways total is) ++
     map (λ x → fst x , ((total - p) * snd x)) (ways total is)
 
-  -- Ways in which a clash holds are thrown out. The answer is three
-  -- weights: the ways that prove the point, those that prove its
-  -- opposite, and all that are left.
-  count : Nat → (clashes proving opposing : List ItemSet) →
+  -- What speaks against relying on an item: a set of items that proves
+  -- that it cannot be relied on here.
+  Doubt : Set
+  Doubt = Item × ItemSet
+
+  keep : (Item → Bool) → List Item → List Item
+  keep p []       = []
+  keep p (i ∷ is) = if p i then i ∷ keep p is else keep p is
+
+  -- The items of w that no doubt touches, if only the items of s count
+  -- as grounds for a doubt.
+  untouched : List Doubt → (w s : List Item) → List Item
+  untouched ds w s =
+    keep (λ i → not (any (λ d → (fst d == i) and all (has s) (snd d)) ds)) w
+
+  -- The items of w that stand. A doubt falls away when one of its own
+  -- items does not stand. This is Dung's grounded semantics: begin with
+  -- nothing, and keep adding what is defended by what stands already.
+  -- Every round but the last adds an item, so as many rounds as there
+  -- are items are enough.
+  standing : List Doubt → List Item → List Item
+  standing ds w = rounds w
+    where
+      rounds : List Item → List Item
+      rounds []      = []
+      rounds (_ ∷ n) = untouched ds w (untouched ds w (rounds n))
+
+  -- 1 speaks against 0, so 0 does not stand.
+  set-aside : standing ((0 , 1 ∷ []) ∷ []) (0 ∷ 1 ∷ []) ≡ 1 ∷ []
+  set-aside = refl
+
+  -- 2 speaks against 1, so 0 stands again.
+  back-again : standing ((0 , 1 ∷ []) ∷ (1 , 2 ∷ []) ∷ []) (0 ∷ 1 ∷ 2 ∷ [])
+             ≡ 0 ∷ 2 ∷ []
+  back-again = refl
+
+  -- 0 and 1 speak against each other, so neither stands.
+  in-a-ring : standing ((0 , 1 ∷ []) ∷ (1 , 0 ∷ []) ∷ []) (0 ∷ 1 ∷ []) ≡ []
+  in-a-ring = refl
+
+  -- In each way, only the items that stand are used. Ways in which a
+  -- clash then holds are thrown out. The answer is three weights: the
+  -- ways that prove the point, those that prove its opposite, and all
+  -- that are left.
+  count : Nat → List Doubt → (clashes proving opposing : List ItemSet) →
           List (Item × Nat) → Nat × (Nat × Nat)
-  count total clashes proving opposing chances =
+  count total doubts clashes proving opposing chances =
       weight (λ w → possible w and holds w proving) ws
     , (weight (λ w → possible w and holds w opposing) ws
     ,  weight possible ws)
     where
       ws : List (List Item × Nat)
-      ws = ways total chances
+      ws = map (λ x → standing doubts (fst x) , snd x) (ways total chances)
       possible : List Item → Bool
       possible w = not (holds w clashes)
