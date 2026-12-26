@@ -7,7 +7,7 @@
 --   Two fillings of it: `Exact` (first-order logic) and `Faith`
 --   (probabilistic argumentation).
 --
--- Z3 and Ganak apply these rules quickly. This file says what they mean,
+-- Z3 and dd apply these rules quickly. This file says what they mean,
 -- and `python -m engine recount` makes Agda count a map again with them.
 ------------------------------------------------------------------------
 

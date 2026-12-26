@@ -1,0 +1,70 @@
+{"ladder": "later-school-start", "reader": "Claude, a fresh subagent", "engine": "as merged in pull request 11, then the size limit and one rule mended (731b09a)",
+ "steps": [
+  {"calls": [
+    ["record_reading", {"text_id": 1, "title": "A later start for the school", "words": [{"name": "ShouldStartLater", "kind": "claim", "places": 0, "reading": "our school should start an hour later"}, {"name": "PupilsTired", "kind": "claim", "places": 0, "reading": "the pupils come to class tired"}, {"name": "StartLater", "kind": "claim", "places": 0, "reading": "our school starts an hour later"}, {"name": "SleepLonger", "kind": "claim", "places": 0, "reading": "the pupils can sleep longer"}, {"name": "BetterWay", "kind": "claim", "places": 0, "reading": "there is a better way than a later start to help the tired pupils"}, {"name": "BadSideEffects", "kind": "claim", "places": 0, "reading": "a later start has side effects that are not acceptable"}], "statements": [{"key": "point", "words": "Our school should start an hour later.", "exact": "ShouldStartLater"}, {"key": "tired", "words": "The pupils come to class tired", "exact": "PupilsTired"}, {"key": "sleep", "words": "a later start would let them sleep longer", "exact": "(=> StartLater SleepLonger)"}, {"key": "link", "words": "If the pupils come to class tired and a later start would let them sleep longer, then the school should start an hour later, unless there is a better way or the side effects are not acceptable; and there is no better way, and the side effects are acceptable.", "exact": "(and (=> (and PupilsTired (=> StartLater SleepLonger) (not BetterWay) (not BadSideEffects)) ShouldStartLater) (not BetterWay) (not BadSideEffects))", "added": true}], "steps": [{"reasons": ["tired", "sleep", "link"], "point": "point"}], "point": "point"}]],
+   "status": "answered", "faith": [51.2, 100.0]},
+  {"calls": [
+],
+   "status": "answered", "faith": [51.2, 100.0]},
+  {"calls": [
+    ["add_item", {"kind": "seen", "source": "the school nurse", "words": "The school nurse sees it too: every morning she has tired pupils in front of her.", "exact_form": "PupilsTired"}]],
+   "status": "answered", "faith": [61.4, 100.0]},
+  {"calls": [
+    ["add_item", {"kind": "writer", "source": "the user", "words": "Parents who start work early would have to find someone to look after their children for that hour.", "exact_form": "ParentsNeedCare", "new_words": [{"name": "ParentsNeedCare", "kind": "claim", "places": 0, "reading": "with a later start, parents who start work early would have to find someone to look after their children for that hour"}]}],
+    ["add_item", {"kind": "commitment", "source": "the user", "commitment_id": 6, "words": "That parents who start work early would have to find someone to look after their children takes something off the reason for a later start.", "exact_form": "(=> ParentsNeedCare (not Item3))"}]],
+   "status": "answered", "faith": [32.2, 100.0]},
+  {"calls": [
+    ["add_item", {"kind": "writer", "source": "the user", "words": "That the pupils can learn well matters far more to me than that trouble for the parents.", "exact_form": "(=> LearnWell (not Item6))", "new_words": [{"name": "LearnWell", "kind": "claim", "places": 0, "reading": "a later start helps the pupils to learn well"}]}],
+    ["add_item", {"kind": "added", "source": "added by the reading", "words": "If the pupils come to class tired and a later start would let them sleep longer, then a later start helps the pupils to learn well.", "exact_form": "(=> (and PupilsTired (=> StartLater SleepLonger)) LearnWell)"}]],
+   "status": "answered", "faith": [50.9, 100.0]},
+  {"calls": [
+],
+   "status": "answered", "faith": [50.9, 100.0]},
+  {"calls": [
+    ["add_item", {"kind": "writer", "source": "the user", "words": "The hardest subjects are all taught in the first lesson, which is just when being tired does the most harm.", "exact_form": "HardestFirst", "new_words": [{"name": "HardestFirst", "kind": "claim", "places": 0, "reading": "the hardest subjects are all taught in the first lesson, which is just when being tired does the most harm"}]}],
+    ["add_item", {"kind": "added", "source": "added by the reading", "words": "If the hardest subjects are all taught in the first lesson, when being tired does the most harm, then it follows all the more from the pupils' tiredness, and from the longer sleep that a later start would let them have, that the school should start an hour later.", "exact_form": "(=> HardestFirst (=> (and PupilsTired (=> StartLater SleepLonger)) ShouldStartLater))"}],
+    ["add_item", {"kind": "commitment", "source": "the user", "commitment_id": 6, "words": "That parents who start work early would have to find someone to look after their children takes something off this further reason for a later start too.", "exact_form": "(=> ParentsNeedCare (not Item10))"}],
+    ["add_item", {"kind": "writer", "source": "the user", "words": "That the pupils can learn well matters far more to me than that trouble for the parents.", "exact_form": "(=> LearnWell (not Item11))"}]],
+   "status": "answered", "faith": [63.6, 100.0]},
+  {"calls": [
+    ["add_item", {"kind": "writer", "source": "the user", "words": "Some of them would simply go to bed later, so part of the extra sleep would be lost.", "exact_form": "SomeBedLater", "new_words": [{"name": "SomeBedLater", "kind": "claim", "places": 0, "reading": "with a later start, some of the pupils would simply go to bed later, so that part of the extra sleep would be lost"}]}],
+    ["add_item", {"kind": "commitment", "source": "the user", "commitment_id": 6, "words": "That some of the pupils would simply go to bed later takes something off the claim that a later start would let them sleep longer.", "exact_form": "(=> SomeBedLater (not Item2))"}]],
+   "status": "answered", "faith": [33.4, 100.0]},
+  {"calls": [
+    ["add_item", {"kind": "writer", "source": "the user", "words": "The school is free to set its own hours.", "exact_form": "FreeToSetHours", "new_words": [{"name": "FreeToSetHours", "kind": "claim", "places": 0, "reading": "our school is free to set its own hours"}]}],
+    ["add_item", {"kind": "added", "source": "added by the reading", "words": "If the school is free to set its own hours, then the pupils' tiredness, and the longer sleep that a later start would let them have, do count for the school starting an hour later.", "exact_form": "(=> FreeToSetHours (=> (and PupilsTired (=> StartLater SleepLonger)) ShouldStartLater))"}],
+    ["add_item", {"kind": "commitment", "source": "the user", "commitment_id": 6, "words": "That parents who start work early would have to find someone to look after their children takes something off the reason for a later start, also where the school's freedom to set its hours backs it.", "exact_form": "(=> ParentsNeedCare (not Item16))"}],
+    ["add_item", {"kind": "writer", "source": "the user", "words": "That the pupils can learn well matters far more to me than that trouble for the parents.", "exact_form": "(=> LearnWell (not Item17))"}]],
+   "status": "answered", "faith": [36.5, 100.0]},
+  {"calls": [
+    ["add_item", {"kind": "writer", "source": "the pupils asked in the survey", "commitment_id": 5, "words": "In a survey, nine out of ten pupils said that they were not tired in class at all.", "exact_form": "(not PupilsTired)"}]],
+   "status": "answered", "faith": [31.5, 100.0]},
+  {"calls": [
+    ["add_item", {"kind": "writer", "source": "the user", "words": "I mixed something up. That survey was done at another school.", "exact_form": "(not Item19)"}]],
+   "status": "answered", "faith": [36.3, 100.0]},
+  {"calls": [
+    ["add_item", {"kind": "writer", "source": "the user", "words": "They are tired because the classrooms are so badly aired.", "exact_form": "TiredFromBadAir", "new_words": [{"name": "TiredFromBadAir", "kind": "claim", "places": 0, "reading": "the pupils are tired because the classrooms are so badly aired"}]}],
+    ["add_item", {"kind": "added", "source": "added by the reading", "words": "If the pupils are tired because the classrooms are so badly aired, then their tiredness and the longer sleep do not show that the school should start later, nor that a later start helps them to learn well.", "exact_form": "(=> TiredFromBadAir (and (not Item3) (not Item8) (not Item10) (not Item16)))"}]],
+   "status": "answered", "faith": [3.5, 100.0]},
+  {"calls": [
+    ["add_item", {"kind": "writer", "source": "the user", "words": "An hour later there is hardly any traffic around the school, so the way there would be safer.", "exact_form": "SaferWay", "new_words": [{"name": "SaferWay", "kind": "claim", "places": 0, "reading": "an hour later there is hardly any traffic around the school, so that with a later start the way there would be safer"}]}],
+    ["add_item", {"kind": "added", "source": "added by the reading", "words": "If the way to school would be safer with a later start, then the school should start an hour later.", "exact_form": "(=> SaferWay ShouldStartLater)"}],
+    ["add_item", {"kind": "commitment", "source": "the user", "commitment_id": 6, "words": "That parents who start work early would have to find someone to look after their children takes something off the safer way as a reason for a later start too.", "exact_form": "(=> ParentsNeedCare (not Item24))"}],
+    ["add_item", {"kind": "writer", "source": "the user", "words": "That the pupils can learn well matters far more to me than that trouble for the parents.", "exact_form": "(=> LearnWell (not Item25))"}]],
+   "status": "answered", "faith": [35.9, 100.0]},
+  {"calls": [
+    ["add_item", {"kind": "writer", "source": "the user", "words": "A later start is right for the older classes only, not for the youngest.", "exact_form": "OnlyOlderClasses", "new_words": [{"name": "OnlyOlderClasses", "kind": "claim", "places": 0, "reading": "a later start is right for the older classes only, not for the youngest"}]}],
+    ["add_item", {"kind": "commitment", "source": "the user", "commitment_id": 6, "words": "That a later start is right for the older classes only takes something off the point that the school should start an hour later.", "exact_form": "(=> OnlyOlderClasses (not ShouldStartLater))"}]],
+   "status": "answered", "faith": [22.7, 96.9]},
+  {"calls": [
+    ["add_item", {"kind": "writer", "source": "the user", "words": "Since this week the school is no longer free to set its hours. The town now sets them for every school.", "exact_form": "TownSetsHours", "new_words": [{"name": "TownSetsHours", "kind": "claim", "places": 0, "reading": "since this week the town sets the hours of every school, so that our school is no longer free to set its own"}]}],
+    ["add_item", {"kind": "added", "source": "added by the reading", "words": "If the town now sets the hours of every school, then it no longer holds that our school is free to set its own, and no reason given here shows that our school should start an hour later, because the school cannot do so.", "exact_form": "(=> TownSetsHours (and (not Item15) (not Item3) (not Item10) (not Item16) (not Item24)))"}]],
+   "status": "answered", "faith": [1.8, 88.3]},
+  {"calls": [
+    ["add_item", {"kind": "writer", "source": "the user", "words": "Nearly all of our pupils come on the one early bus, which will not change, so they would have to get up at the same time as now.", "exact_form": "SameEarlyBus", "new_words": [{"name": "SameEarlyBus", "kind": "claim", "places": 0, "reading": "nearly all of our pupils come on the one early bus, which will not change, so that even with a later start they would have to get up at the same time as now"}]}],
+    ["add_item", {"kind": "added", "source": "added by the reading", "words": "If nearly all of the pupils come on the one early bus, which will not change, then a later start would not let them sleep longer, and as they would still be on their way at the same time as now, it would not make their way safer either.", "exact_form": "(=> SameEarlyBus (and (not Item2) (not Item23)))"}]],
+   "status": "answered", "faith": [0.1, 85.5]},
+  {"calls": [
+    ["add_item", {"kind": "writer", "source": "the user", "words": "At their age, sleeping longer in the morning spoils the next night's sleep, so that they could sleep longer speaks against a later start.", "exact_form": "(and (not Item3) (not Item8) (not Item10) (not Item16) (=> (=> StartLater SleepLonger) (not ShouldStartLater)))"}]],
+   "status": "answered", "faith": [0.0, 82.3]}
+]}

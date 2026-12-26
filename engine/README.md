@@ -54,7 +54,7 @@ For another app, add a server with the command `python`, the arguments `-m engin
 | 3, 5, 9 | `exact.py` | Z3 |
 | 6 | `machine.py`, `exact.py` | Z3; SQLite's word search only suggests |
 | 7 | `machine.py` | the commitments in the store |
-| 8, 9, 10 | `faith.py` | Ganak on large maps, a plain exact count on small ones |
+| 8, 9, 10 | `faith.py` | dd (decision diagrams), and a small search of our own for the lowest chance |
 | all | `store.py`, `page.py`, `page.html` | SQLite |
 | the rules themselves | `rules/Rules.agda`, with a plain copy in `rules/Rules.md` | Agda |
 
@@ -76,12 +76,13 @@ These were open, and each can be changed.
 
 ## Known limits
 
-- Readings have been measured on 18 short texts, and five arguments that grew by 11 or 12 remarks, read by Claude subagents: [readings](../tests/readings/README.md), [nuances](../tests/nuances/README.md). Long texts and the owner's own AI app have not been tried.
+- Readings have been measured on 18 short texts, and seven arguments that grew by 11 to 16 remarks, read by Claude subagents: [readings](../tests/readings/README.md), [nuances](../tests/nuances/README.md). Long texts and the owner's own AI app have not been tried.
 - How low the bottom end is depends on how many unsaid reasons the reader adds, so two good readings of one text can give different ranges.
 - An added reason holds both the link and "nothing stops it". The two cannot be backed or doubted apart.
-- Up to 22 separate uncertainties can bear on one answer, after items that act as one have been put together. Beyond that it depends on how many of them clash, and the engine may say "not worked out". The largest map tried had 27 items, and took about 10 seconds.
+- How many uncertain items can bear on one answer depends on how they hang together, not only on how many there are. When it gets too much, the engine says "not worked out". The largest map from a real reading had 33 items and took about 10 seconds; 60 items that hang together simply take less than a second.
 - Nothing is half true. "The part under the trees never got wet" goes in as a ground against "the road is wet" that counts only in part, and how much is for you to declare.
 - When a ground against the point meets the reasons for it, the engine also comes to doubt facts that nobody disputed, because the situations in which all of them hold are thrown out.
+- The size of a change can be odd even where its direction is right. "We are free to do it" counts as a small extra backing, so when only that is taken back, the answer hardly falls.
 - The engine has no clock. That something came later has to be said as "this no longer holds".
 - An objection that was taken back leaves a small dent, because taking it back is itself only as sure as the commitment behind it. Declare that commitment as certain, and the dent is gone.
 - Z3 gets 5 seconds per question and 60 seconds per search.
