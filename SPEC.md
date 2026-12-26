@@ -1,11 +1,11 @@
 # Spec
 
 Claude's detailed record. The owner reads [DECLARATION.md](DECLARATION.md) instead.
-*Generated from `spec/engine.json` (sha256 `48494f2820547b5e339ce6f708be2628009b5937c067b4724b61c56e47bdd8cf`), as of 2026-12-25. Do not edit by hand: edit the JSON and run `python3 tools/spec/build.py`.*
+*Generated from `spec/engine.json` (sha256 `900a95407fe9743e869922e4fb6c2165a267be56751166ee1a6bdbbfa82c3ed8`), as of 2026-12-26. Do not edit by hand: edit the JSON and run `python3 tools/spec/build.py`.*
 
 ## Briefing
 
-Milestone 4: The built engine passes performance criteria in how it follows nuances that are added to an argument one at a time: the verdict changes shape as it should. (The owner calls this the second milestone, counted from the built engine.) Status: criteria proposed by Claude on 2026-12-25, not settled by the owner; on an argument that was new to the readers, both followed 11 of 12 remarks (`tests/nuances/README.md`).
+Milestone 4: The built engine passes performance criteria in how it follows nuances that are added to an argument one at a time: the verdict changes shape as it should. (The owner calls this the second milestone, counted from the built engine.) Status: waiting for the owner's argument. On an argument Claude wrote, new to the readers, both followed 11 of 12 remarks (`tests/nuances/README.md`).
 
 - **READ FIRST, scope (owner, 2026-12-25):** build the whole engine with the current picks and see how it comes out. This replaces the scope of 2026-12-22, which was to choose covers and not build. The 10 jobs stay fixed: do not reword or reorder them to suit a pick.
 - **READ SECOND, what the engine is (owner, 2026-12-20 and 2026-12-22):** a machine that runs by fixed rules, operated by the user and an AI together. AI is a flexible joint for the parts that fixed rules cannot do (machine part 2). It never runs or replaces the engine. That joint must work with an AI subscription too.
@@ -15,7 +15,7 @@ Milestone 4: The built engine passes performance criteria in how it follows nuan
 - **Choose all jobs at once (owner, 2026-12-22):** each choice changes which theories still fit the other jobs, so never fix one job and move on. When two full covers compete, the one with the least for us to invent wins.
 - **Milestone 2 closed (owner, 2026-12-22):** all 10 jobs written, candidate theories matched to them, machine parts listed. The parts were cut from 14 to 5 later the same day, because most were the same part listed again. Milestone 3, the built engine in `engine/`, was merged on the owner's word on 2026-12-25; its README lists the choices made while building.
 - **Single source:** `spec/engine.json` holds everything below; `tools/spec/build.py` generates this file and DECLARATION.md, and `--check` tells whether they are current.
-- **Next:** the owner settles the pass criteria for milestone 4, proposed in `tests/nuances/README.md`, and may add remarks or arguments of their own. Known to be missing: long texts, a reading done by the owner's own AI app, statements that are partly true, and time.
+- **Next:** run the owner's own argument for milestone 4 once they send it, without touching the engine or the rulebook in between (`tests/nuances/README.md`). Known to be missing: long texts, a reading done by the owner's own AI app, statements that are partly true, and time.
 
 ## Index
 
@@ -280,6 +280,7 @@ Open points:
 - The built engine may be merged into `main` (PR 10). (owner, 2026-12-25)
 - Second milestone: an engine that passes performance criteria in assessing nuances added to an argument step by step, starting with factors that make the argument more complex, to see if it still captures the change of shape in its verdict. (owner, 2026-12-25)
 - Found necessary by the first arguments that grew, and open to the owner's override: an item can be spoken against as an item, so an exception sets back one reason and is no evidence for the opposite (part of the faith theory already picked, left out of the first build); how much a drawback weighs is for the user to declare; one source that says the same thing twice counts once. (Claude, inferred, 2026-12-25)
+- Pass mark for milestone 4: 9 in 10 remarks right, on an argument the owner writes, with the owner saying which way each remark should move the answer. (owner, 2026-12-26)
 
 ## Declared gaps
 

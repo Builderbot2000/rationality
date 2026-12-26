@@ -16,7 +16,9 @@ python tests/nuances/score.py --replay                               round 3 aga
 
 ## What counts as right
 
-A remark is right only if all of these hold. The owner has not settled them yet.
+**The pass mark (owner, 2026-12-26): 9 in 10 remarks right, on an argument the owner writes.** The owner sends a short argument and about ten remarks, and says which way each should move the answer. Fresh readers then put it in. The engine and the rulebook are not touched between seeing that argument and running it.
+
+A remark is right only if all of these hold. The pass mark is the owner's; these finer checks are Claude's proposal, which the owner has not commented on.
 
 1. Both ends of the range go the way that was written down.
 2. A remark with no bearing, or one that only repeats, changes nothing at all.

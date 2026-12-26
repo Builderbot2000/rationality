@@ -1,7 +1,7 @@
 # Declaration
 
 The owner's picture of the project on one screen. Detail lives in [SPEC.md](SPEC.md).
-*Generated from `spec/engine.json` (sha256 `48494f2820547b5e339ce6f708be2628009b5937c067b4724b61c56e47bdd8cf`), as of 2026-12-25. Do not edit by hand: edit the JSON and run `python3 tools/spec/build.py`.*
+*Generated from `spec/engine.json` (sha256 `900a95407fe9743e869922e4fb6c2165a267be56751166ee1a6bdbbfa82c3ed8`), as of 2026-12-26. Do not edit by hand: edit the JSON and run `python3 tools/spec/build.py`.*
 
 ## Thesis
 
@@ -57,5 +57,5 @@ The one diagram is in [SPEC.md](SPEC.md#diagram); GitHub draws it.
 
 ## Milestone 4
 
-The built engine passes performance criteria in how it follows nuances that are added to an argument one at a time: the verdict changes shape as it should. (The owner calls this the second milestone, counted from the built engine.) Closes when: the owner has settled the criteria, and the engine meets them.
-Status: criteria proposed by Claude on 2026-12-25, not settled by the owner; on an argument that was new to the readers, both followed 11 of 12 remarks (`tests/nuances/README.md`).
+The built engine passes performance criteria in how it follows nuances that are added to an argument one at a time: the verdict changes shape as it should. (The owner calls this the second milestone, counted from the built engine.) Closes when: the engine gets 9 in 10 remarks right on an argument the owner writes, put in by fresh readers (owner, 2026-12-26).
+Status: waiting for the owner's argument. On an argument Claude wrote, new to the readers, both followed 11 of 12 remarks (`tests/nuances/README.md`).
