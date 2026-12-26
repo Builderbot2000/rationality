@@ -3,11 +3,13 @@
     python tests/nuances/score.py                   score every run in runs/
     python tests/nuances/score.py runs/NAME.json    show one run, factor by factor
     python tests/nuances/score.py --replay          put every recorded call into the engine as it is now, and score that
+    python tests/nuances/score.py --types           score by type of remark; can go with --replay
 
 A run holds, for each step, what the reader called (`calls`, where that was recorded), the answer, and what was
 undone by hand. Step 0 is the text alone; step 3 is the answer after the third factor."""
 import json
 import sys
+from collections import Counter
 from pathlib import Path
 
 HERE = Path(__file__).parent
@@ -22,6 +24,10 @@ CLOSE = 0.05                    # ranges are given to one decimal, so this is "n
 
 def ladder(name):
     return next(l for l in LADDERS['ladders'] if l['id'] == name)
+
+
+def commitments(ladder):
+    return LADDERS['commitments'] + ladder.get('commitments', [])
 
 
 def went(before, after):
@@ -66,7 +72,7 @@ def score(run):
 def replay(run, until=None):
     """The same calls, put into a fresh store of the engine as it is now."""
     machine, l, steps = Machine(':memory:'), ladder(run['ladder']), []
-    for c in LADDERS['commitments']:
+    for c in commitments(l):
         machine.declare_commitment(c['words'], c['low'], c['high'], 'the user', covers=c.get('covers'))
     machine.take_in(text=l['text'], title=l['title'])
     for step in run['steps'][:until]:
@@ -88,7 +94,8 @@ def show(run):
 
 
 def main():
-    names = [a for a in sys.argv[1:] if a != '--replay']
+    names = [a for a in sys.argv[1:] if not a.startswith('--')]
+    right, tried = Counter(), Counter()
     for path in [Path(n) for n in names] or sorted((HERE / 'runs').glob('*.json')):
         run = json.loads(path.read_text(encoding='utf-8'))
         if '--replay' in sys.argv:
@@ -96,9 +103,15 @@ def main():
                 continue
             run = replay(run)
         results = score(run)
+        types = [f['type'] for f in ladder(run['ladder'])['factors']]
+        tried.update(types)
+        right.update(t for t, wrong in zip(types, results) if not wrong)
         print(f"{path.stem:<32} {sum(not w for w in results):>2} of {len(results)} factors right")
         if names:
             show(run)
+    if '--types' in sys.argv:
+        for t in LADDERS['types']:
+            print(f"{t['id']:<14}{right[t['id']]:>3} of {tried[t['id']]:<4}{t['means']}")
 
 
 if __name__ == '__main__':

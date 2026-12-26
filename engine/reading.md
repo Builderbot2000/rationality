@@ -64,13 +64,24 @@ Pick the pattern the writer uses and add its unsaid reason. Name what could real
 
 The user says one more thing about an argument that the engine already holds. Put in what was said, then call `work_out`, which lists every item with its id. First ask what the new thing bears on. The examples add to "the lamp is on, so Rosa is at home".
 
-| What was added | Example | How to put it in |
+| What the new thing does | Example | How to put it in |
 |---|---|---|
-| A ground for or against a statement on the map | "Her sister saw her at home" | an item that says that statement or its opposite: `AtHome` |
-| The same, by way of a link | "Her coat is gone" | the fact `CoatGone`, and the link `(=> CoatGone (not AtHome))` |
-| A reason not to rely on a link here | "The lamp is on a timer" | the fact `OnTimer`, and `(=> OnTimer (not Item2))`, where item 2 is the link from the lamp to Rosa |
-| A reason not to rely on a source, or on an earlier fact | "Her sister was at the wrong house"; "she only had it from Rosa's brother"; "the timer is broken" | `(not Item5)`, where item 5 is what the sister saw, or the fact that there is a timer |
-| The same thing again from the same source, or something with no bearing | "Her sister says it again"; "the lamp is green" | leave it out, and say so |
+| Gives another reason for the point | "Her coat is on its hook" | the fact `CoatHere`, and the link `(=> CoatHere AtHome)` |
+| Is a ground against the point | "Her sister has just met her in town"; "her bicycle is gone" | an item that says the opposite, `(not AtHome)`; or the fact, and `(=> BicycleGone (not AtHome))` |
+| Backs a reason that is already there | "Her brother saw the lamp too" | the same statement again, `LampOn`, with the new source |
+| Denies what a reason says | "The lamp is not on" | `(not LampOn)`, which is then weighed against those who say that it is on |
+| Says that a condition is met without which a reason would not count | "Nobody else has a key" | the fact `NoOtherKey`, and a link that backs the link: `(=> NoOtherKey (=> LampOn AtHome))` |
+| Makes a reason count for more | "The lamp went on only a minute ago" | the same way: `(=> JustNow (=> LampOn AtHome))` |
+| Makes a reason count for less | "She does forget to switch it off now and then" | the fact `Forgets`, and `(=> Forgets (not Item2))`, where item 2 is the link from the lamp to Rosa. It **counts only in part**: see below |
+| Makes a reason not count here at all | "The lamp is on a timer" | the fact `OnTimer`, and `(=> OnTimer (not Item2))` |
+| Turns a reason round | "Fast rides make me ill, so that the taxi is fast speaks against it" | the link is denied and its opposite said: `(and (not Item2) (=> Fast (not TakeTaxi)))` |
+| Explains a reason in another way | "The lamp is on because the cleaner is in" | the fact `CleanerIn`, and `(=> CleanerIn (not Item2))` |
+| Says which of two things matters more | "Being there in time matters more to me than the fare" | as long as the first holds, the second does not speak: `(=> InTime (not Item7))`, where item 7 is the link by which the fare speaks against the taxi |
+| Says that the point holds only in part | "She is at home, but only in the mornings" | the fact, and `(=> OnlyMornings (not AtHome))`. It **counts only in part**: see below |
+| Says that something was so, but no longer is | "She drove off an hour ago" | the fact `DroveOff`, and `(not Item5)` for every item that it overtakes: `(=> DroveOff (not Item5))` |
+| Takes back something said earlier, or shows its source to be wrong | "The timer is broken"; "her sister was at the wrong house"; "she only had it from Rosa's brother" | `(not Item5)`, where item 5 is the fact that there is a timer, or what the sister saw |
+| Says the same again, from the same source | "Her sister says it again" | leave it out, and say so |
+| Has no bearing | "The lamp is green" | leave it out, and say so |
 
 `Item2` is a built-in word for "item 2 can be relied on here". It can only be denied. Deny the item outright when the new thing says no more than that the item is wrong or no longer so. Use a fact and a link when the fact may matter elsewhere.
 
@@ -79,9 +90,9 @@ The user says one more thing about an argument that the engine already holds. Pu
 - **Name every item it hits.** Two items may state the same link, and a later event may overtake several: `(=> OnTimer (and (not Item2) (not Item6)))`. The other way round, when you add a new reason, ask whether something said earlier speaks against it too.
 - **As few items as will do.** One link for one remark is mostly enough. Leave out what follows but does not bear on the point.
 - **Never undo things yourself.** Do not switch items off, and do not replace the reading, to make room for what was added. The engine works out what no longer counts, so that the answer shows why it changed. Switch an item off only when the user asks for it.
-- **How much a drawback weighs is for the user to say.** "But the taxi is dearer" is a drawback of "we should take the taxi". Put in the fact, and a link of the kind `commitment` that speaks against relying on what leads to "should": `(=> Dearer (not Item2))`. Name the commitment in which the user said how much such a thing counts. If there is none, leave it without: the map then shows the drawback but does not count it, and you ask the user. What takes the drawback away speaks against that link.
+- **What counts only in part** takes something off without cancelling it. A drawback is one too: "the taxi is dearer" takes something off "we should take the taxi", so put in the fact, and a link that speaks against relying on what leads to "should": `(=> Dearer (not Item2))`. Give the link the kind `commitment`, and name the commitment in which the user said how much such a thing counts, because that is for the user to say. If there is none, leave it without: the map then shows it but does not count it, and you ask the user. What takes a drawback away speaks against that link.
 - **What cannot be done** is no drawback. It speaks against relying on every link that leads to "should".
-- **A part of the whole.** Would the user still say the point, just as it is worded? "The attic lamp is off" is a ground against "all the lamps are on".
+- **A part of the whole.** Would the user still say the point, just as it is worded? "The attic lamp is off" is a full ground against "all the lamps are on". Against "the lamps are on" it counts only in part.
 - **Who says it** decides the kind. `seen`, with who saw it as the source, for what someone saw. `writer`, with the user as the source, for what the user tells you. `writer` too for what the user passes on from someone else, with that person as the source; name the commitment for things one was only told, if the user has declared one. `added` for a link that you supply yourself.
 - **Do not steer.** Put in what was said, also when the answer then looks wrong to you, and tell the user what looks wrong.
 
