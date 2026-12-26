@@ -56,7 +56,7 @@ A remark is right only if all of these hold. The pass mark is the owner's; these
 
 The directions follow published principles for how the strength of an argument should respond to support and attack (Amgoud and Ben-Naim 2018), and the known difference between a reason for the opposite and a reason not to rely on a link (Pollock's *rebutting* and *undercutting*).
 
-## Results, 2026-12-25
+## Results, 2026-12-25 and 26
 
 The readers were fresh Claude subagents that saw only the engine's tools, its rulebook, and one remark at a time.
 
@@ -70,6 +70,7 @@ The readers were fresh Claude subagents that saw only the engine's tools, its ru
 | 3 | the same | **the party in the garden**, new | **11 of 12** | **11 of 12** |
 | 4 | the rulebook has a row for each type | **the neighbours are away**, new | **12 of 12** | **12 of 12** |
 | 4 | the same | **the old piano**, new | **12 of 12** | **12 of 12** |
+| 5 | the same, as merged in pull request 11 | **keeping options open**, new: first try for the pass mark | **12 of 16** | **15 of 16** |
 
 Reader 2 was a smaller model (Claude Sonnet).
 
@@ -88,6 +89,12 @@ What went wrong in round 3:
 - **"The part of the road under the trees never got wet"** changed nothing. Since round 4 the rulebook treats such a remark as a ground against the point that counts only in part.
 - **"My brother says that he will carry all the food"** won back 40% of what the long way to the kitchen had cost, not 60%. Both readers filed a promise under "what someone was only told", which is backed at 50 to 80%, so the engine did as it was told.
 - **"Forty euros more"** and **"the client pays"** change nothing, because in that argument nobody declares how much money counts. That is the engine's rule. The expectation was written down before the rule was put in words, and it was left as it was.
+
+**Round 5 did not pass.** Two causes, both mended after it:
+
+- **From remark 13 on, reader 1 got no answer** ("not worked out"). The engine could not count that many uncertain items. It now keeps the situations in a decision diagram. The same reading, put in again, gets an answer at every step and has 16 of 16. That does not count as a pass, since it was mended with this very run.
+- **"New openings turn up without warning"** changed nothing with reader 2, who wrote the link that backs a reason so that it leaned on the same assumption as the reason itself. The rulebook now says to leave such exceptions out.
+- While mending, a test on random cases also found a slip that had been there since the first build: a clash that hangs on another clash could be left out of the count. No recorded answer changes by its mending.
 
 Things to know before relying on these numbers:
 

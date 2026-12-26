@@ -1,0 +1,70 @@
+{"ladder": "keeping-options-open", "reader": "Claude, a fresh subagent", "engine": "as merged in pull request 11",
+ "steps": [
+  {"calls": [
+    ["record_reading", {"text_id": 1, "title": "Keeping options open is attractive", "words": [{"name": "FullyForeseeable", "kind": "claim", "places": 0, "reading": "the future can be fully anticipated"}, {"name": "OpenPathsRaiseChance", "kind": "claim", "places": 0, "reading": "keeping several possible paths open can increase the chance of being positioned to exploit an opportunity that could not have been predicted in advance"}, {"name": "OptionalityAttractive", "kind": "claim", "places": 0, "reading": "preserving optionality is attractive"}, {"name": "CostsTooMuch", "kind": "claim", "places": 0, "reading": "keeping several paths open costs more than it is worth"}, {"name": "BetterWay", "kind": "claim", "places": 0, "reading": "there is a better way to be ready for opportunities that nobody could predict"}], "statements": [{"key": "future", "words": "the future cannot be fully anticipated", "exact": "(not FullyForeseeable)"}, {"key": "chance", "words": "Keeping several possible paths open can increase the chance of being positioned to exploit an opportunity that could not have been predicted in advance.", "exact": "OpenPathsRaiseChance"}, {"key": "link", "words": "If the future cannot be fully anticipated and keeping several paths open can raise the chance of being placed to use an unforeseen opportunity, then preserving optionality is attractive, unless it costs more than it is worth or there is a better way; and neither is so.", "exact": "(and (=> (and (not FullyForeseeable) OpenPathsRaiseChance (not CostsTooMuch) (not BetterWay)) OptionalityAttractive) (not CostsTooMuch) (not BetterWay))", "added": true}, {"key": "point", "words": "preserving optionality becomes attractive", "exact": "OptionalityAttractive"}], "steps": [{"reasons": ["future", "chance", "link"], "point": "point"}], "point": "point"}]],
+   "status": "answered", "faith": [51.2, 100.0]},
+  {"calls": [
+    ["add_item", {"kind": "writer", "source": "a study of careers, passed on by the user", "words": "people who kept several paths open caught more of the chances that nobody had foreseen", "exact_form": "OpenPathsRaiseChance", "commitment_id": 5}]],
+   "status": "answered", "faith": [57.6, 100.0]},
+  {"calls": [
+],
+   "status": "answered", "faith": [57.6, 100.0]},
+  {"calls": [
+],
+   "status": "answered", "faith": [57.6, 100.0]},
+  {"calls": [
+    ["add_item", {"kind": "writer", "source": "the user", "words": "In my field, new openings turn up without warning almost every month", "exact_form": "OpeningsWithoutWarning", "new_words": [{"name": "OpeningsWithoutWarning", "kind": "claim", "places": 0, "reading": "in the user's field, new openings turn up without warning almost every month"}]}],
+    ["add_item", {"kind": "added", "source": "added by the reader", "words": "If new openings turn up without warning almost every month, the future cannot be fully anticipated", "exact_form": "(=> OpeningsWithoutWarning (not FullyForeseeable))"}]],
+   "status": "answered", "faith": [66.8, 100.0]},
+  {"calls": [
+    ["add_item", {"kind": "writer", "source": "the user", "words": "Maintaining several paths consumes resources, time and attention", "exact_form": "PathsConsumeResources", "new_words": [{"name": "PathsConsumeResources", "kind": "claim", "places": 0, "reading": "maintaining several paths consumes resources, time and attention"}]}],
+    ["add_item", {"kind": "commitment", "source": "the user's commitment on what counts only in part", "words": "That maintaining several paths consumes resources, time and attention takes something off the step to \"optionality is attractive\"", "exact_form": "(=> PathsConsumeResources (not Item3))", "commitment_id": 6}]],
+   "status": "answered", "faith": [35.0, 100.0]},
+  {"calls": [
+    ["add_item", {"kind": "writer", "source": "the user", "words": "Catching the one big chance matters far more to me than that cost", "exact_form": "(=> OpenPathsRaiseChance (not Item8))"}]],
+   "status": "answered", "faith": [60.4, 100.0]},
+  {"calls": [
+    ["add_item", {"kind": "writer", "source": "the user", "words": "Skills and relationships often do not carry over to another field", "exact_form": "(not SkillsCarryOver)", "new_words": [{"name": "SkillsCarryOver", "kind": "claim", "places": 0, "reading": "skills and relationships carry over to another field"}]}],
+    ["add_item", {"kind": "commitment", "source": "the user's commitment on what counts only in part", "words": "Since skills and relationships often do not carry over, a path that was kept open may be worth little when it is needed, which takes something off the step to \"optionality is attractive\"", "exact_form": "(=> (not SkillsCarryOver) (not Item3))", "commitment_id": 6}]],
+   "status": "answered", "faith": [31.7, 100.0]},
+  {"calls": [
+    ["add_item", {"kind": "writer", "source": "the user", "words": "I do have the savings that it takes to keep more than one path going", "exact_form": "HasSavings", "new_words": [{"name": "HasSavings", "kind": "claim", "places": 0, "reading": "the user has the savings that it takes to keep more than one path going"}]}],
+    ["add_item", {"kind": "added", "source": "added by the reader", "words": "With the savings that it takes, the raised chance of using an unforeseen opportunity in a future that cannot be fully anticipated does make preserving optionality attractive", "exact_form": "(=> HasSavings (=> (and (not FullyForeseeable) OpenPathsRaiseChance) OptionalityAttractive))"}],
+    ["add_item", {"kind": "commitment", "source": "the user's commitment on what counts only in part", "words": "That skills and relationships often do not carry over also takes something off the step that rests on the savings", "exact_form": "(=> (not SkillsCarryOver) (not Item13))", "commitment_id": 6}],
+    ["add_item", {"kind": "commitment", "source": "the user's commitment on what counts only in part", "words": "That maintaining several paths consumes resources, time and attention also takes something off the step that rests on the savings", "exact_form": "(=> PathsConsumeResources (not Item13))", "commitment_id": 6}],
+    ["add_item", {"kind": "writer", "source": "the user", "words": "Catching the one big chance matters far more to me than that cost", "exact_form": "(=> OpenPathsRaiseChance (not Item15))"}]],
+   "status": "answered", "faith": [47.0, 100.0]},
+  {"calls": [
+    ["add_item", {"kind": "writer", "source": "the user", "words": "my post is guaranteed for ten years", "exact_form": "PostGuaranteed", "new_words": [{"name": "PostGuaranteed", "kind": "claim", "places": 0, "reading": "the user's post is guaranteed for ten years"}]}],
+    ["add_item", {"kind": "added", "source": "added by the reader", "words": "With the post guaranteed for ten years, the future can be anticipated well enough in the user's case, so that its not being fully foreseeable gives no reason here to keep options open", "exact_form": "(=> PostGuaranteed (and (not Item3) (not Item13)))"}]],
+   "status": "answered", "faith": [4.5, 100.0]},
+  {"calls": [
+    ["add_item", {"kind": "writer", "source": "the user", "words": "I had misread the contract. My post is not guaranteed at all.", "exact_form": "(not Item17)"}]],
+   "status": "answered", "faith": [38.5, 100.0]},
+  {"calls": [
+    ["add_item", {"kind": "writer", "source": "the user", "words": "Keeping my options open is attractive for the next two years only, not for good", "exact_form": "OnlyNextTwoYears", "new_words": [{"name": "OnlyNextTwoYears", "kind": "claim", "places": 0, "reading": "keeping options open is attractive for the next two years only, not for good"}]}],
+    ["add_item", {"kind": "commitment", "source": "the user's commitment on what counts only in part", "words": "That it holds for the next two years only takes something off \"preserving optionality is attractive\"", "exact_form": "(=> OnlyNextTwoYears (not OptionalityAttractive))", "commitment_id": 6}]],
+   "status": "answered", "faith": [24.7, 98.2]},
+  {"calls": [
+    ["add_item", {"kind": "writer", "source": "the user", "words": "With several paths open I do not depend on a single employer", "exact_form": "OpenPathsFreeFromOneEmployer", "new_words": [{"name": "OpenPathsFreeFromOneEmployer", "kind": "claim", "places": 0, "reading": "with several paths open the user does not depend on a single employer"}]}],
+    ["add_item", {"kind": "added", "source": "added by the reader", "words": "If with several paths open the user does not depend on a single employer, then preserving optionality is attractive", "exact_form": "(=> OpenPathsFreeFromOneEmployer OptionalityAttractive)"}],
+    ["add_item", {"kind": "commitment", "source": "the user's commitment on what counts only in part", "words": "That skills and relationships often do not carry over also takes something off the step from not depending on a single employer", "exact_form": "(=> (not SkillsCarryOver) (not Item23))", "commitment_id": 6}],
+    ["add_item", {"kind": "commitment", "source": "the user's commitment on what counts only in part", "words": "That maintaining several paths consumes resources, time and attention also takes something off the step from not depending on a single employer", "exact_form": "(=> PathsConsumeResources (not Item23))", "commitment_id": 6}],
+    ["add_item", {"kind": "writer", "source": "the user", "words": "Catching the one big chance matters far more to me than that cost", "exact_form": "(=> OpenPathsRaiseChance (not Item25))"}]],
+   "status": "answered", "faith": [39.7, 99.5]},
+  {"calls": [
+    ["add_item", {"kind": "writer", "source": "the user", "words": "The people in that study were richer to begin with, and that is why they caught more chances", "exact_form": "RicherToBeginWith", "new_words": [{"name": "RicherToBeginWith", "kind": "claim", "places": 0, "reading": "the people in the study of careers who kept several paths open were richer to begin with, and that is why they caught more chances"}]}],
+    ["add_item", {"kind": "added", "source": "added by the reader", "words": "If the people in the study caught more chances because they were richer to begin with, the study does not show that keeping several paths open raises the chance", "exact_form": "(=> RicherToBeginWith (not Item4))"}]],
+   "status": "not worked out", "faith": null},
+  {"calls": [
+    ["add_item", {"kind": "writer", "source": "the user", "words": "My savings have been used up since", "exact_form": "(not Item12)"}]],
+   "status": "not worked out", "faith": null},
+  {"calls": [
+    ["add_item", {"kind": "writer", "source": "the user", "words": "The good openings in my field go only to people who have specialised in one thing", "exact_form": "OpeningsOnlyForSpecialists", "new_words": [{"name": "OpeningsOnlyForSpecialists", "kind": "claim", "places": 0, "reading": "the good openings in the user's field go only to people who have specialised in one thing"}]}],
+    ["add_item", {"kind": "added", "source": "added by the reader", "words": "If the good openings go only to people who have specialised in one thing, open paths give the user no access to them, so that neither the writer's word nor the study can be relied on here for open paths raising the chance", "exact_form": "(=> OpeningsOnlyForSpecialists (and (not Item2) (not Item4)))"}]],
+   "status": "not worked out", "faith": null},
+  {"calls": [
+    ["add_item", {"kind": "writer", "source": "the user", "words": "Employers in my field take someone with several paths open for undecided and pass them over, so keeping paths open costs me chances", "exact_form": "OpenPathsCostChances", "new_words": [{"name": "OpenPathsCostChances", "kind": "claim", "places": 0, "reading": "employers in the user's field take someone with several paths open for undecided and pass them over, so that keeping paths open costs the user chances"}]}],
+    ["add_item", {"kind": "added", "source": "added by the reader", "words": "If keeping paths open costs the user chances, then neither the writer's word nor the study can be relied on here for open paths raising the chance, and preserving optionality is not attractive", "exact_form": "(=> OpenPathsCostChances (and (not Item2) (not Item4) (not OptionalityAttractive)))"}]],
+   "status": "not worked out", "faith": null}
+]}

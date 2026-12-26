@@ -405,13 +405,19 @@ def test_the_lowest_chance_is_the_lowest(sets, clashes, ranges, where, against):
         assert inside is None or inside >= found - 1e-6
 
 
-@pytest.mark.skipif(not faith.WeightedCounter, reason='Ganak is not installed')
-@settings(max_examples=100, deadline=None)
-@given(some.lists(a_set, min_size=1, max_size=4), some.lists(a_set, max_size=3), some.lists(a_chance, min_size=6, max_size=6), some_doubts)
-def test_ganak_and_the_list_of_situations_agree(sets, clashes, chances, against):
-    given_these = (range(6), sets, clashes, [(c, c) for c in chances], against)
-    for a, b in zip(faith._by_ganak(*given_these), faith._by_listing(*given_these), strict=True):
-        assert a == pytest.approx(b, abs=1e-9)
+def test_a_clash_counts_when_it_is_reached_through_another_clash():
+    clashes = [frozenset({0, 1}), frozenset({1, 2})]
+    assert faith.lowest_chance([frozenset({0})], clashes, dict.fromkeys(range(3), (0.1, 0.1))) == pytest.approx(0.09 / 0.981)
+
+
+def test_a_large_map_gets_the_answer_that_a_formula_gives():
+    """Fifteen reasons for the point and fifteen against it, each a fact and a link, with nothing in common."""
+    ranges = {i: (0.8, 0.95) if i % 2 else (0.1, 0.4) for i in range(60)}
+    pairs = [frozenset({i, i + 1}) for i in range(0, 60, 2)]
+    proving, opposing = pairs[:15], pairs[15:]
+    clashes = [a | b for a in proving for b in opposing]
+    least, most = 1 - (1 - 0.1 * 0.8) ** 15, 1 - (1 - 0.4 * 0.95) ** 15
+    assert faith.lowest_chance(proving, clashes, ranges) == pytest.approx(least * (1 - most) / (1 - least * most), abs=1e-9)
 
 
 @settings(max_examples=15, deadline=None)
