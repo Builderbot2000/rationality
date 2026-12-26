@@ -1,0 +1,51 @@
+{"ladder": "old-piano", "reader": "Claude, a fresh subagent", "engine": "as in commit ee4b937, a row for each type in the rulebook",
+ "steps": [
+  {"calls": [
+    ["record_reading", {"text_id": 1, "title": "The old piano", "words": [{"name": "ShouldBuy", "kind": "claim", "places": 0, "reading": "we should buy the old piano"}, {"name": "Cheap", "kind": "claim", "places": 0, "reading": "the old piano is cheap"}, {"name": "PoorCondition", "kind": "claim", "places": 0, "reading": "the old piano is in poor condition"}, {"name": "WantsToLearn", "kind": "claim", "places": 0, "reading": "our daughter wants to learn to play the piano"}, {"name": "LetsHerLearn", "kind": "claim", "places": 0, "reading": "buying the old piano lets our daughter learn to play"}, {"name": "BetterWay", "kind": "claim", "places": 0, "reading": "there is a better way for our daughter to learn to play than buying the old piano"}, {"name": "BadSideEffects", "kind": "claim", "places": 0, "reading": "buying the old piano has side effects that we cannot accept"}], "statements": [{"key": "point", "words": "We should buy the old piano.", "exact": "ShouldBuy"}, {"key": "cheap", "words": "It is cheap", "exact": "Cheap"}, {"key": "wants", "words": "our daughter wants to learn to play", "exact": "WantsToLearn"}, {"key": "cheaplink", "words": "A cheap piano should be bought unless it is in poor condition, and this one is not", "exact": "(and (=> (and Cheap (not PoorCondition)) ShouldBuy) (not PoorCondition))", "added": true}, {"key": "brings", "words": "Buying the old piano lets our daughter learn to play", "exact": "LetsHerLearn", "added": true}, {"key": "goallink", "words": "If our daughter wants to learn to play and buying the old piano lets her, we should buy it unless there is a better way or the side effects are unacceptable, and neither is so", "exact": "(and (=> (and WantsToLearn LetsHerLearn (not BetterWay) (not BadSideEffects)) ShouldBuy) (not BetterWay) (not BadSideEffects))", "added": true}], "steps": [{"reasons": ["cheap", "cheaplink"], "point": "point"}, {"reasons": ["wants", "brings", "goallink"], "point": "point"}], "point": "point"}]],
+   "status": "answered", "faith": [82.4, 100.0]},
+  {"calls": [
+],
+   "status": "answered", "faith": [82.4, 100.0]},
+  {"calls": [
+    ["add_item", {"kind": "writer", "source": "the user", "words": "There is plenty of room for it in the living room.", "exact_form": "RoomForIt", "new_words": [{"name": "RoomForIt", "kind": "claim", "places": 0, "reading": "there is plenty of room for the old piano in the living room"}]}],
+    ["add_item", {"kind": "added", "source": "added by the reader", "words": "Since there is room for the piano, its being cheap and our daughter's wish to learn on it do count for buying it", "exact_form": "(=> RoomForIt (and (=> Cheap ShouldBuy) (=> (and WantsToLearn LetsHerLearn) ShouldBuy)))"}]],
+   "status": "answered", "faith": [89.0, 100.0]},
+  {"calls": [
+    ["add_item", {"kind": "writer", "source": "the user", "words": "Getting it up the stairs would be a lot of trouble.", "exact_form": "StairsTrouble", "new_words": [{"name": "StairsTrouble", "kind": "claim", "places": 0, "reading": "getting the old piano up the stairs would be a lot of trouble"}]}],
+    ["add_item", {"kind": "commitment", "source": "the user", "commitment_id": 6, "words": "The trouble on the stairs is a drawback, which takes something off every reason for buying the piano", "exact_form": "(=> StairsTrouble (and (not Item3) (not Item5) (not Item7)))"}]],
+   "status": "answered", "faith": [46.7, 100.0]},
+  {"calls": [
+    ["add_item", {"kind": "writer", "source": "the user", "words": "Our daughter learning to play matters far more to me than that trouble.", "exact_form": "(=> (and WantsToLearn LetsHerLearn) (not Item9))"}]],
+   "status": "answered", "faith": [70.4, 100.0]},
+  {"calls": [
+    ["add_item", {"kind": "writer", "source": "the user", "words": "She has been asking for lessons for three years.", "exact_form": "AskedForYears", "new_words": [{"name": "AskedForYears", "kind": "claim", "places": 0, "reading": "our daughter has been asking for piano lessons for three years"}]}],
+    ["add_item", {"kind": "added", "source": "added by the reader", "words": "If she has been asking for lessons for three years, she wants to learn to play", "exact_form": "(=> AskedForYears WantsToLearn)"}]],
+   "status": "answered", "faith": [75.4, 100.0]},
+  {"calls": [
+    ["add_item", {"kind": "writer", "source": "the user", "words": "She would be nearly as happy with a keyboard, though.", "exact_form": "KeyboardNearlyAsGood", "new_words": [{"name": "KeyboardNearlyAsGood", "kind": "claim", "places": 0, "reading": "our daughter would be nearly as happy with a keyboard as with the old piano"}]}],
+    ["add_item", {"kind": "commitment", "source": "the user", "commitment_id": 6, "words": "That she would be nearly as happy with a keyboard takes something off her wish to learn as a reason for buying the piano", "exact_form": "(=> KeyboardNearlyAsGood (and (not Item5) (not Item7)))"}]],
+   "status": "answered", "faith": [64.1, 100.0]},
+  {"calls": [
+],
+   "status": "answered", "faith": [64.1, 100.0]},
+  {"calls": [
+    ["add_item", {"kind": "writer", "source": "the user", "words": "The piano is not cheap: he wants 1,800 for it.", "exact_form": "(and (not Cheap) (not Item1))"}]],
+   "status": "answered", "faith": [34.3, 100.0]},
+  {"calls": [
+    ["add_item", {"kind": "writer", "source": "the user", "words": "I misread that. He wants 180.", "exact_form": "(not Item15)"}]],
+   "status": "answered", "faith": [58.1, 100.0]},
+  {"calls": [
+    ["add_item", {"kind": "writer", "source": "the user", "words": "With this make, a low price is the sign of a ruined instrument, so that it is cheap speaks against buying it.", "exact_form": "(and (not Item3) (not Item7) (=> Cheap (not ShouldBuy)))"}]],
+   "status": "answered", "faith": [7.6, 78.7]},
+  {"calls": [
+    ["add_item", {"kind": "writer", "source": "the user", "words": "The soundboard is cracked", "exact_form": "SoundboardCracked", "new_words": [{"name": "SoundboardCracked", "kind": "claim", "places": 0, "reading": "the soundboard of the old piano is cracked"}]}],
+    ["add_item", {"kind": "writer", "source": "the user", "words": "The soundboard is cracked, so nobody can learn to play on it.", "exact_form": "(=> SoundboardCracked (and (not LetsHerLearn) (not Item4)))"}],
+    ["add_item", {"kind": "added", "source": "added by the reader", "words": "A piano with a cracked soundboard is in poor condition, so its being cheap does not count for buying it", "exact_form": "(=> SoundboardCracked (and (not Item3) (not Item7)))"}]],
+   "status": "answered", "faith": [0.5, 56.0]},
+  {"calls": [
+    ["add_item", {"kind": "writer", "source": "the user", "words": "My mother used to play, and she would love to have a piano in the house again.", "exact_form": "MotherWouldLoveIt", "new_words": [{"name": "MotherWouldLoveIt", "kind": "claim", "places": 0, "reading": "my mother, who used to play, would love to have a piano in the house again"}]}],
+    ["add_item", {"kind": "added", "source": "added by the reader", "words": "If my mother would love to have a piano in the house again, we should buy the old piano", "exact_form": "(=> MotherWouldLoveIt ShouldBuy)"}],
+    ["add_item", {"kind": "commitment", "source": "the user", "commitment_id": 6, "words": "The trouble on the stairs also takes something off my mother's joy as a reason for buying the piano", "exact_form": "(=> StairsTrouble (not Item22))"}],
+    ["add_item", {"kind": "commitment", "source": "the user", "commitment_id": 6, "words": "The cracked soundboard also takes something off my mother's joy as a reason for buying the piano", "exact_form": "(=> SoundboardCracked (not Item22))"}]],
+   "status": "answered", "faith": [3.3, 76.9]}
+]}

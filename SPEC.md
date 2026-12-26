@@ -1,11 +1,11 @@
 # Spec
 
 Claude's detailed record. The owner reads [DECLARATION.md](DECLARATION.md) instead.
-*Generated from `spec/engine.json` (sha256 `900a95407fe9743e869922e4fb6c2165a267be56751166ee1a6bdbbfa82c3ed8`), as of 2026-12-26. Do not edit by hand: edit the JSON and run `python3 tools/spec/build.py`.*
+*Generated from `spec/engine.json` (sha256 `b96cc455b53111d18d12e5596fb889f249a1bf3faf09385099b413a4af399917`), as of 2026-12-26. Do not edit by hand: edit the JSON and run `python3 tools/spec/build.py`.*
 
 ## Briefing
 
-Milestone 4: The built engine passes performance criteria in how it follows nuances that are added to an argument one at a time: the verdict changes shape as it should. (The owner calls this the second milestone, counted from the built engine.) Status: waiting for the owner's argument. On an argument Claude wrote, new to the readers, both followed 11 of 12 remarks (`tests/nuances/README.md`).
+Milestone 4: The built engine passes performance criteria in how it follows nuances that are added to an argument one at a time: the verdict changes shape as it should. (The owner calls this the second milestone, counted from the built engine.) Status: waiting for the owner's argument. On two arguments Claude wrote, which cover 16 types of remark and were new to the readers, two readers each followed 24 of 24 remarks (`tests/nuances/README.md`).
 
 - **READ FIRST, scope (owner, 2026-12-25):** build the whole engine with the current picks and see how it comes out. This replaces the scope of 2026-12-22, which was to choose covers and not build. The 10 jobs stay fixed: do not reword or reorder them to suit a pick.
 - **READ SECOND, what the engine is (owner, 2026-12-20 and 2026-12-22):** a machine that runs by fixed rules, operated by the user and an AI together. AI is a flexible joint for the parts that fixed rules cannot do (machine part 2). It never runs or replaces the engine. That joint must work with an AI subscription too.
@@ -15,7 +15,7 @@ Milestone 4: The built engine passes performance criteria in how it follows nuan
 - **Choose all jobs at once (owner, 2026-12-22):** each choice changes which theories still fit the other jobs, so never fix one job and move on. When two full covers compete, the one with the least for us to invent wins.
 - **Milestone 2 closed (owner, 2026-12-22):** all 10 jobs written, candidate theories matched to them, machine parts listed. The parts were cut from 14 to 5 later the same day, because most were the same part listed again. Milestone 3, the built engine in `engine/`, was merged on the owner's word on 2026-12-25; its README lists the choices made while building.
 - **Single source:** `spec/engine.json` holds everything below; `tools/spec/build.py` generates this file and DECLARATION.md, and `--check` tells whether they are current.
-- **Next:** run the owner's own argument for milestone 4 once they send it, without touching the engine or the rulebook in between (`tests/nuances/README.md`). Known to be missing: long texts, a reading done by the owner's own AI app, statements that are partly true, and time.
+- **Next:** run the owner's own argument for milestone 4 once they send it, without touching the engine or the rulebook in between (`tests/nuances/README.md`). Known to be missing: long texts, a reading done by the owner's own AI app, sizes (only the direction of a change is checked), and time.
 
 ## Index
 
@@ -178,7 +178,7 @@ Open points:
 - X's published automatic method fills in a general "if these reasons, then this point" for working back from effect to cause. With that, a rival (the street cleaner) no longer lowers faith. The version that names rivals is one of I's published patterns and must be the one used.
 - Y: exact *ranges* need up to twice the runs for every item that has one. The engine needs this only for items that can move the answer both ways, and first puts together items that act as one. A published shortcut may fit (credal sentential decision diagrams, arXiv 2008.08524); not checked.
 - Y: what happens when an item is itself spoken against is settled by grounded semantics (Dung), applied to each possible situation, as in published probabilistic argumentation.
-- The working pick has run on the wet-road argument, on one piece of the owner's sample chain (points 2, 3, 6, 7, 8 and 9), on 18 short texts and on three arguments that grew by one remark at a time. No reading by the owner's own AI app has been tried.
+- The working pick has run on the wet-road argument, on one piece of the owner's sample chain (points 2, 3, 6, 7, 8 and 9), on 18 short texts and on five arguments that grew by one remark at a time. No reading by the owner's own AI app has been tried.
 - "No idea" is the whole range 0 to 1 (owner's decision card, 2026-12-21). Y can hold that in two ways: as any number from 0 to 1, or as no number at all. The engine uses the second for an item with no commitment behind it, because with the first a bare claim raised the answer. A commitment declared as 0 to 100% still means any number.
 - Long arguments: every further reason lowers the low end. In the piece of the owner's chain, seven reasons, five at 80 to 100% and two at 70 to 90%, left the point at 16 to 100%.
 
@@ -281,6 +281,8 @@ Open points:
 - Second milestone: an engine that passes performance criteria in assessing nuances added to an argument step by step, starting with factors that make the argument more complex, to see if it still captures the change of shape in its verdict. (owner, 2026-12-25)
 - Found necessary by the first arguments that grew, and open to the owner's override: an item can be spoken against as an item, so an exception sets back one reason and is no evidence for the opposite (part of the faith theory already picked, left out of the first build); how much a drawback weighs is for the user to declare; one source that says the same thing twice counts once. (Claude, inferred, 2026-12-25)
 - Pass mark for milestone 4: 9 in 10 remarks right, on an argument the owner writes, with the owner saying which way each remark should move the answer. (owner, 2026-12-26)
+- The nuances used in the test must be distinct, and "fundamentally representative of different types of nuancing circumstance". (owner, 2026-12-26)
+- 16 types of remark, put together from published lists (Dancy, ASPIC+, and others named in `tests/nuances/README.md`). A remark that the point holds only in part is a ground against it that counts only in part. (Claude, inferred, 2026-12-26)
 
 ## Declared gaps
 
@@ -289,4 +291,4 @@ Open points:
 - Engineering detail, unresolved: what happens to the store when an observation contradicts it (owner, 2026-12-22). The engine leaves the store as it is and weighs both sides.
 - Future ideas in storage, not to be planned now: the endlessly scrollable map from an everyday question to the formal conclusion; the education engine (owner, 2026-12-22).
 - The accuracy bench covers 18 short texts with answers written by Claude. Long texts, the owner's own AI app, and a check of the answers by someone else are missing.
-- Nuances: no statement can be partly true, and the engine has no clock, so "later" has to be said as "this no longer holds". Three arguments that grew have been tried, all written by Claude.
+- Nuances: nothing can be half true, the engine has no clock, and when a ground against the point meets the reasons for it, facts that nobody disputed lose faith too. Five arguments that grew have been tried, all written by Claude, and only the direction of each change was checked.

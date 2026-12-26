@@ -1,0 +1,48 @@
+{"ladder": "neighbours-away", "reader": "Claude, a fresh subagent", "engine": "as in commit ee4b937, a row for each type in the rulebook",
+ "steps": [
+  {"calls": [
+    ["record_reading", {"text_id": 1, "title": "The neighbours are away", "words": [{"name": "Away", "kind": "claim", "places": 0, "reading": "the neighbours are away"}, {"name": "CarGone", "kind": "claim", "places": 0, "reading": "the neighbours' car is gone"}, {"name": "HouseDark", "kind": "claim", "places": 0, "reading": "the neighbours' house has been dark all week"}, {"name": "OtherCarReason", "kind": "claim", "places": 0, "reading": "something other than the neighbours being away explains why their car is gone"}, {"name": "OtherDarkReason", "kind": "claim", "places": 0, "reading": "something other than the neighbours being away explains why their house has been dark"}], "statements": [{"key": "away", "words": "The neighbours are away.", "exact": "Away"}, {"key": "car", "words": "Their car is gone", "exact": "CarGone"}, {"key": "dark", "words": "their house has been dark all week", "exact": "HouseDark"}, {"key": "carlink", "words": "If their car is gone, the neighbours are away or something else explains it, and nothing else explains it.", "exact": "(and (=> CarGone (or Away OtherCarReason)) (not OtherCarReason))", "added": true}, {"key": "darklink", "words": "If their house has been dark all week, the neighbours are away or something else explains it, and nothing else explains it.", "exact": "(and (=> HouseDark (or Away OtherDarkReason)) (not OtherDarkReason))", "added": true}], "steps": [{"reasons": ["car", "carlink"], "point": "away"}, {"reasons": ["dark", "darklink"], "point": "away"}], "point": "away"}]],
+   "status": "answered", "faith": [87.0, 100.0]},
+  {"calls": [
+    ["add_item", {"kind": "seen", "source": "the user's daughter", "words": "My daughter noticed the dark house too.", "exact_form": "HouseDark"}]],
+   "status": "answered", "faith": [91.6, 100.0]},
+  {"calls": [
+],
+   "status": "answered", "faith": [91.6, 100.0]},
+  {"calls": [
+    ["add_item", {"kind": "writer", "source": "the user", "words": "Their car is at the garage for repairs, which is why it is gone.", "exact_form": "CarAtGarage", "new_words": [{"name": "CarAtGarage", "kind": "claim", "places": 0, "reading": "the neighbours' car is at the garage for repairs"}]}],
+    ["add_item", {"kind": "added", "source": "added by the reading", "words": "If the car is at the garage for repairs, that explains why it is gone, so its being gone does not show that the neighbours are away.", "exact_form": "(=> CarAtGarage (not Item3))"}]],
+   "status": "answered", "faith": [78.2, 100.0]},
+  {"calls": [
+    ["add_item", {"kind": "writer", "source": "the neighbours", "words": "Last week they told me that they were about to fly to Portugal.", "exact_form": "AboutToFly", "commitment_id": 5, "new_words": [{"name": "AboutToFly", "kind": "claim", "places": 0, "reading": "the neighbours were about to fly to Portugal last week"}]}],
+    ["add_item", {"kind": "added", "source": "added by the reading", "words": "If the neighbours were about to fly to Portugal last week, they are away now.", "exact_form": "(=> AboutToFly Away)"}]],
+   "status": "answered", "faith": [86.9, 100.0]},
+  {"calls": [
+    ["add_item", {"kind": "seen", "source": "the user", "words": "They even showed me the tickets.", "exact_form": "HadTickets", "new_words": [{"name": "HadTickets", "kind": "claim", "places": 0, "reading": "the neighbours had the tickets for their flight to Portugal last week"}]}],
+    ["add_item", {"kind": "added", "source": "added by the reading", "words": "If the neighbours had the tickets for the flight to Portugal, they were about to fly there.", "exact_form": "(=> HadTickets AboutToFly)"}]],
+   "status": "answered", "faith": [92.5, 100.0]},
+  {"calls": [
+    ["add_item", {"kind": "writer", "source": "the user", "words": "They do tend to change their plans at the last moment, though.", "exact_form": "ChangePlans", "new_words": [{"name": "ChangePlans", "kind": "claim", "places": 0, "reading": "the neighbours tend to change their plans at the last moment"}]}],
+    ["add_item", {"kind": "commitment", "source": "added by the reading", "words": "If the neighbours tend to change their plans at the last moment, their having been about to fly counts for less as a sign that they are away.", "exact_form": "(=> ChangePlans (not Item9))", "commitment_id": 6}]],
+   "status": "answered", "faith": [85.7, 100.0]},
+  {"calls": [
+    ["add_item", {"kind": "writer", "source": "the user", "words": "Their eldest son did not go along with them.", "exact_form": "(not SonWent)", "new_words": [{"name": "SonWent", "kind": "claim", "places": 0, "reading": "the neighbours' eldest son went along with them"}]}],
+    ["add_item", {"kind": "commitment", "source": "added by the reading", "words": "If their eldest son did not go along, it holds only in part that the neighbours are away.", "exact_form": "(=> (not SonWent) (not Away))", "commitment_id": 6}]],
+   "status": "answered", "faith": [75.9, 99.9]},
+  {"calls": [
+    ["add_item", {"kind": "seen", "source": "the user's wife", "words": "The house was not dark all week: my wife saw a light in the kitchen on Wednesday.", "exact_form": "(not HouseDark)"}]],
+   "status": "answered", "faith": [49.7, 99.9]},
+  {"calls": [
+    ["add_item", {"kind": "writer", "source": "the user", "words": "That light was in the house behind theirs.", "exact_form": "(not Item16)"}]],
+   "status": "answered", "faith": [75.2, 99.9]},
+  {"calls": [
+    ["add_item", {"kind": "writer", "source": "the user", "words": "When they are away, their nephew puts the lights on there every evening, so a dark house means that they are at home.", "exact_form": "(and (not Item4) (=> HouseDark (not Away)))"}]],
+   "status": "answered", "faith": [3.8, 64.0]},
+  {"calls": [
+    ["add_item", {"kind": "writer", "source": "the user", "words": "The trip was only for three days, and those are over.", "exact_form": "TripOver", "new_words": [{"name": "TripOver", "kind": "claim", "places": 0, "reading": "the neighbours' trip to Portugal was only for three days, and those are over"}]}],
+    ["add_item", {"kind": "added", "source": "added by the reading", "words": "If the three days of the trip are over, their having been about to fly last week no longer shows that they are away now.", "exact_form": "(=> TripOver (not Item9))"}]],
+   "status": "answered", "faith": [2.4, 35.0]},
+  {"calls": [
+    ["add_item", {"kind": "seen", "source": "the user", "words": "I have just seen one of them in the garden.", "exact_form": "(not Away)"}]],
+   "status": "answered", "faith": [0.1, 9.3]}
+]}
