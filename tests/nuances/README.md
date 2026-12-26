@@ -4,7 +4,7 @@ The owner's milestone (2026-12-25): the engine passes "a performance criteria in
 
 So an argument starts small and grows by one remark at a time, such as "there is a roof over this stretch of road". After each remark the engine answers again, and the change is compared with what was expected.
 
-- `ladders.json` holds five arguments with 11 or 12 remarks each. For each remark it says which way the low end and the high end should go. That was written down before any reader saw the argument. It also names the type of each remark.
+- `ladders.json` holds six arguments with 11 to 16 remarks each. For each remark it says which way the low end and the high end should go. That was written down before any reader saw the argument. It also names the type of each remark.
 - `score.py` compares a run with what was expected.
 - `runs/` holds the runs made so far. Those of rounds 3 and 4 hold every call the reader made, so the engine can carry them out again.
 
@@ -44,7 +44,7 @@ Each type has a row in the rulebook, and `tests/engine/test_recorded_nuances.py`
 
 ## What counts as right
 
-**The pass mark (owner, 2026-12-26): 9 in 10 remarks right, on an argument the owner writes.** The owner sends a short argument and about ten remarks, and says which way each should move the answer. Fresh readers then put it in. The engine and the rulebook are not touched between seeing that argument and running it.
+**The pass mark (owner, 2026-12-26): 9 in 10 remarks right.** The owner first picked "on an argument you write", and then told Claude to write that argument too. So Claude wrote `keeping-options-open`: the text is the owner's own, point 9 of the sample chain, and there is one remark for each of the 16 types. With 16 remarks, at least 15 must be right, for each of two fresh readers. The expected moves were recorded before the run, and the engine and the rulebook stay as merged in pull request 11.
 
 A remark is right only if all of these hold. The pass mark is the owner's; these finer checks are Claude's proposal, which the owner has not commented on.
 
