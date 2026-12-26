@@ -46,6 +46,8 @@ Each type has a row in the rulebook, and `tests/engine/test_recorded_nuances.py`
 
 **The pass mark (owner, 2026-12-26): 9 in 10 remarks right.** The owner first picked "on an argument you write", and then told Claude to write that argument too. So Claude wrote `keeping-options-open`: the text is the owner's own, point 9 of the sample chain, and there is one remark for each of the 16 types. With 16 remarks, at least 15 must be right, for each of two fresh readers. The expected moves were recorded before the run, and the engine and the rulebook stay as merged in pull request 11.
 
+That first try did not pass (round 5 below), and the engine was mended with it, so it is no longer a fair test. The second try is a new argument, `later-school-start`, by the same rules: one remark of each type, at least 15 of 16 right for each of two fresh readers, expected moves recorded before the run, engine and rulebook untouched from then until both readers are done.
+
 A remark is right only if all of these hold. The pass mark is the owner's; these finer checks are Claude's proposal, which the owner has not commented on.
 
 1. Both ends of the range go the way that was written down.

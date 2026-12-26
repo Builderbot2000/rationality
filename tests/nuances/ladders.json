@@ -112,6 +112,24 @@
    {"say": "My savings have been used up since.", "low": "down", "high": "not up", "type": "no longer"},
    {"say": "The good openings in my field go only to people who have specialised in one thing, so open paths give me no access to them.", "low": "down", "high": "not up", "type": "switches off"},
    {"say": "Employers in my field take someone with several paths open for undecided and pass them over, so keeping paths open costs me chances.", "low": "down", "high": "not up", "type": "turns round"}
+  ]},
+  {"id": "later-school-start", "title": "A later start for the school", "written": "on 2026-12-26, after the engine's size limit and one rule of the rulebook had been mended, and before any reader saw it", "commitments": [{"words": "What only takes something off a reason, without cancelling it, counts for a part", "low": 20, "high": 50}], "text": "Our school should start an hour later. The pupils come to class tired, and a later start would let them sleep longer.", "factors": [
+   {"say": "As I said, the pupils come to class tired.", "low": "same", "high": "same", "type": "again"},
+   {"say": "The school nurse sees it too: every morning she has tired pupils in front of her.", "low": "up", "high": "same", "type": "backs"},
+   {"say": "Parents who start work early would have to find someone to look after their children for that hour.", "low": "down", "high": "not up", "type": "against"},
+   {"say": "That the pupils can learn well matters far more to me than that trouble for the parents.", "low": "up", "high": "not down", "type": "ranks"},
+   {"say": "The school was built in 1962.", "low": "same", "high": "same", "type": "no bearing"},
+   {"say": "The hardest subjects are all taught in the first lesson, which is just when being tired does the most harm.", "low": "up", "high": "not down", "type": "more"},
+   {"say": "Some of them would simply go to bed later, so part of the extra sleep would be lost.", "low": "down", "high": "not up", "type": "less"},
+   {"say": "The school is free to set its own hours.", "low": "up", "high": "not down", "type": "switches on"},
+   {"say": "In a survey, nine out of ten pupils said that they were not tired in class at all.", "low": "down", "high": "not up", "type": "denies"},
+   {"say": "I mixed something up. That survey was done at another school.", "low": "up", "high": "not down", "back_to": 8, "type": "takes back"},
+   {"say": "They are tired because the classrooms are so badly aired.", "low": "down", "high": "not up", "type": "rival"},
+   {"say": "An hour later there is hardly any traffic around the school, so the way there would be safer.", "low": "up", "high": "not down", "type": "for"},
+   {"say": "A later start is right for the older classes only, not for the youngest.", "low": "down", "high": "not up", "type": "in part"},
+   {"say": "Since this week the school is no longer free to set its hours. The town now sets them for every school.", "low": "down", "high": "not up", "type": "no longer"},
+   {"say": "Nearly all of our pupils come on the one early bus, which will not change, so they would have to get up at the same time as now.", "low": "down", "high": "not up", "type": "switches off"},
+   {"say": "At their age, sleeping longer in the morning spoils the next night's sleep, so that they could sleep longer speaks against a later start.", "low": "down", "high": "not up", "type": "turns round"}
   ]}
  ]
 }
