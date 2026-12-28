@@ -10,6 +10,16 @@ Reading a text into exact statements is the one part of the engine that an AI do
 python tests/readings/score.py tests/readings/recorded/*.json
 ```
 
+## Run a new reader
+
+Any AI app that speaks MCP can be the reader. The recorded ones were all Claude, so a reader from another company would add something new.
+
+1. For each reader, make a new store and take in the `text` of each case. Keep the rest of `cases.json` away from the reader, because it holds the answers.
+2. Start a fresh session that has only the engine's tools ([how to connect an app](../../engine/README.md#let-your-ai-app-read-for-it)). An agent that can hand work to helpers can start one helper for each reader. Otherwise start the sessions by hand.
+3. Ask it to read the rules with `reading_rules`, and then to record a reading of every unread text.
+4. Score the store: `python tests/readings/score.py STORE.db`.
+5. Add the result below, with the name of the model.
+
 ## Results, 2026-12-25
 
 The readers were fresh Claude subagents (the owner, 2026-12-25: "You can use your subagents as the reader"). Each saw only the engine's own tools and rulebook, over the same connection that an AI app uses.

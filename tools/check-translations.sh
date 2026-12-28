@@ -1,10 +1,14 @@
 #!/usr/bin/env bash
 # Checks that every .agda file has a plain-language companion (.md, same name)
 # whose recorded SHA-256 matches the current .agda file.
-# Exit status 1 if any companion is missing or out of date.
+# Exit status 1 if any companion is missing or out of date, or if no .agda file is found.
+# Can be started from any folder.
 set -u
+cd "$(dirname "$0")/.." || exit 1
 status=0
+found=0
 while IFS= read -r -d '' agda; do
+  found=$((found + 1))
   md="${agda%.agda}.md"
   name="$(basename "$agda")"
   if [ ! -f "$md" ]; then
@@ -18,4 +22,7 @@ while IFS= read -r -d '' agda; do
     echo "OK        $md"
   fi
 done < <(find . -name '*.agda' -not -path './_build/*' -not -path './.git/*' -print0)
+if [ "$found" -eq 0 ]; then
+  echo "NONE      no .agda file found, so nothing was checked"; status=1
+fi
 exit $status

@@ -24,6 +24,12 @@ The machine speaks MCP, an open standard for plugging tools into AI apps, so an 
 claude mcp add rationality -- python -m engine --store "$PWD/my.db" joint
 ```
 
+For Codex, run this in the same folder:
+
+```
+codex mcp add rationality -- python -m engine --store "$PWD/my.db" joint
+```
+
 For another app, add a server with the command `python`, the arguments `-m engine --store <full path to my.db> joint`, and this folder as the working folder. Then ask the app to read a text with rationality. The page and the app can be open together; they share the same store.
 
 ## What it can do

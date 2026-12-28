@@ -131,7 +131,7 @@
     },
     {
       "store": "CI and production",
-      "holds": "**Declared gap:** no CI. Production is out of scope",
+      "holds": "`.github/workflows/checks.yml` checks the reading copies, the generated documents and the engine on every pull request and every push to `main`. It has no Agda, so it skips the tests that need it. Production is out of scope",
       "reach": "—"
     }
   ],
