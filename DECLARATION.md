@@ -1,61 +1,51 @@
 # Declaration
 
 The owner's picture of the project on one screen. Detail lives in [SPEC.md](SPEC.md).
-*Generated from `spec/engine.json` (sha256 `503c4dba4ee1bdda1516498a48ea5e4528f0091d5bd2b5e3637425911e18d44a`), as of 2026-12-26. Do not edit by hand: edit the JSON and run `python3 tools/spec/build.py`.*
+*Generated from `spec/project.json` (sha256 `3515a53137e47a6cdf62c3c23591c01bfd7978a9851a0d9c31baa2212c947a14`), as of 2026-12-28. Do not edit by hand: edit the JSON and run `python3 tools/spec/build.py`.*
 
 ## Thesis
 
-The engine, in the owner's words, "formalizes semantic content into proofs and runs those proofs against an existing universe of proven arguments and observed knowledge to form a rational verdict." The goal now is to **list every job that engine must do**, so that each job can be handed to an established theory someone else already built, and to list the machine parts those theories need in order to run. The owner does not develop a grand theory of their own.
+The goal is to provide a **common language for chains of reasoning**, shared by the owner, AI models and written literature, so that reasoning from any of them can be written down, compared and joined in one form.
 
-## The jobs (found by walking examples by hand)
+A chain in the language can be run forwards, to reach a verdict, and backwards, to find what was to blame when the verdict proves wrong.
 
-1. Take the words in.
-2. Find the point and the reasons given for it.
-3. Tell when two bits of wording mean the same thing.
-4. Rewrite each statement in an exact form, and note which words became what.
-5. Draw the map: each statement is a dot; each line between dots has a kind: *forces*, *lifts*, *rival* or *clash*.
-6. Put the relevant items from the store onto the map, each with its own degree of faith.
-7. Give each dot its starting faith from a declared commitment, and each *lifts* line its strength from an item in the store or a declared commitment; flag any that has none.
-8. Let faith travel along the lines, both ways, until it settles. The answer must not depend on the order the lines are walked.
-   - 8b. If it does not settle, or more than one answer is possible, say so instead of picking one.
-9. If two dots held with indisputable faith clash, stop and report both.
-10. Give the degree of faith in the point, and show the journey that produced it.
+What the language makes possible follows from it. First among these is educating the owner's own reasoning, by aligning it with chains that a machine has worked through and that can be audited, with far more computing power and far more sources behind them than one person has. Keeping weights up to date and mixing opinions are things the design does, not goals.
 
 ## Nouns (agreed readings)
 
 | Term | Reading |
 |---|---|
-| Job | One thing the engine must be able to do. Written only in the owner's words or everyday words. |
-| Slot | A job with a fixed input and output. Any theory that takes in the same and gives out the same can fill it, and can be swapped later. |
-| Theory word | A word that belongs to one particular theory. It is flagged, and its assumptions enter only when that theory is matched to a job. |
-| Verdict | A **degree of faith** in the point, given as a range, such as "between 0.3 and 0.8"; not a yes or no. |
-| Store | What the engine already holds: proven arguments, things seen, general knowledge (common sense), and declared commitments. Items in it can be uncertain. |
-| Commitment | Something someone openly declares they will go by (the Thesis's "normative"). Every starting faith traces back to one. |
-| Dot / line | A statement on the map / a relationship between statements. Several reasons can share one line to the same point. |
-| Forces / lifts | If all the reasons on the line are true, the point must be / the reasons on the line together make the point more believable. |
-| Rival / clash | The two could both be true and share the credit / they cannot both be true. |
-| Declared gap | Something known to be missing or unresolved, left for later on purpose. |
-| Cold reader | A later session or another model with no chat history. It reads `spec/engine.json` first. |
+| Common language | A way of writing reasoning down as a graph, as the Lean language does for proofs. It fixes how the parts join, never what they may say. |
+| Claim | Something said, in any words. |
+| Agent | A person or a model. It puts degrees of faith on claims and rules. |
+| Rule | Joins reasons to what they bear on, or sets a condition that changes how much something counts. |
+| Weight | Nothing separate: it is what a rule projects. |
+| Degree of faith | How far something is believed, given as a range. "No idea" is the whole range from 0 to 1. |
+| Commitment | Something someone openly declares they will go by. |
+| Federation | The graph made by merging the graphs of all agents. It is the lasting thing, and it keeps growing. |
+| Verdict | A zone of outer nodes of the federation that answer the question, with a degree of faith, put back into ordinary language. |
+| Cut-off | A threshold of correlation. Parts of the federation below it are not walked, so a walk stays short. |
+| Cover | A set of existing theories or tools that together fill everything a design needs. |
+| Dialectical Engine | The engine that does the reasoning. The one in `engine/` was built before this design. |
+| Sampling Engine | Each agent's own collection of sources. The owner reading from a bookshelf counts as one. |
+| Visual Engine | A picture of the reasoning that a person can walk through, something like the way Lean proofs are drawn. |
 
 ## Flows
 
-The one diagram is in [SPEC.md](SPEC.md#diagram); GitHub draws it.
+How a question runs. The diagram is in [SPEC.md](SPEC.md#diagram).
 
-1. **Find jobs:** walk a tiny example through the engine by hand; each thing that had to happen is a job. Add an example only for a new behaviour.
-2. **Match:** for each established theory, note which jobs it covers, what it assumes, and what it needs from outside. Where theories don't fit together, declare a gap.
-3. **Choose:** only at the end, with the whole table in view. Any chosen theory can be swapped later, because each job has a fixed input and output.
+1. A question in ordinary language goes to every agent.
+2. Each agent draws its own graph alone and runs its own forward pass. No agent sees or rates another.
+3. The graphs merge into a federation. Closeness in meaning only suggests that two claims match; it does not decide it. Claims that mean the same become one node.
+4. The federation marks the verdict zone and runs its own forward pass, which combines the agents in reasons and in verdict.
+5. Everything is saved, and the verdict is put back into ordinary language.
+6. When the outcome is known, the same pass runs in the other direction on the same federation, puts the blame on agents or rules, and changes the weights.
 
 ## Bounds
 
-- **Scope: build the whole engine with the current picks and see how it comes out.** This replaces the earlier bound of choosing covers without building. The jobs stay fixed, and every pick can still be swapped.
-- No grand theory of our own. Borrow established theories.
-- Jobs use only the owner's words or everyday words; theory words are flagged.
-- Nothing is chosen before the whole table is in view.
-- Nothing enters undeclared: starting faith comes from declared commitments.
-- Discussion and dev only. Regenerates freely.
-- Fill-in method: stay as unopinionated as possible, declare every opinionated structure in public, and keep things atomic, so that no two separate things are only instances of one another.
-
-## Milestone 4
-
-The built engine passes performance criteria in how it follows nuances that are added to an argument one at a time: the verdict changes shape as it should. (The owner calls this the second milestone, counted from the built engine.) Closes when: the engine gets 9 in 10 remarks right on an argument that is new to the engine and to its readers. The owner set the mark, and told Claude to write the argument (2026-12-26).
-Status: passed on 2026-12-26 at the second try, with all 16 types of remark: two fresh readers each got 16 of 16. The first try failed, with 12 and 15 of 16, and led to two mends (`tests/nuances/README.md`).
+- **Theory first.** No code for this design until the owner asks for it.
+- Borrow established theories. No grand theory of our own.
+- Stay as unopinionated as possible, declare every opinion, and keep things atomic: nothing separate that is only a case of something else.
+- No fixed vocabulary of concepts. Symbols are the language between minds, not what a mind is made of.
+- Problems are solved inside the design, not by replacing a part of it.
+- Replaced work is kept and marked as legacy, not deleted.

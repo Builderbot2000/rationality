@@ -2,11 +2,21 @@
 
 Work on the foundations of good reason: how to reason well without a final authority, starting from a minimal point and adding only what is explicitly declared.
 
-| File | What it is |
+## Read in this order
+
+| Document | What it answers |
 |---|---|
-| [DECLARATION.md](DECLARATION.md) | Start here: the current design on one screen. Generated, with [SPEC.md](SPEC.md), from [spec/engine.json](spec/engine.json). |
-| [engine/](engine/README.md) | The engine itself: how to start it, how to read its answers, the choices made while building it, and its limits. |
-| [examples/](examples/) | Worked arguments the engine can load: the wet road, the same argument reversed, and a piece of the sample chain. |
-| [Thesis of Fundamental Reason.md](<Thesis of Fundamental Reason.md>) | Framework that builds good reason from a minimal starting point, with interim foundations chosen (dependent type theory modelled by a topos). |
-| [tests/samples/](tests/samples/) | Reasoning chains kept as fixed samples to run in future tests. |
-| [legacy/](legacy/) | Replaced work, kept for reference only: the pair contract, and the first logchain format with its tools and skill. |
+| [DECLARATION.md](DECLARATION.md) | What are we making? The goal and the current design, on one screen. |
+| [SPEC.md](SPEC.md) | Where does it stand? What is agreed, what is not, what is open, how we got here, and where everything is kept. |
+| [Thesis of Fundamental Reason.md](<Thesis of Fundamental Reason.md>) | What does it all answer to? The framework that builds good reason from a minimal starting point. |
+| [engine/README.md](engine/README.md) | How do I run the engine built in December 2026, and how do I read its answers? Its jobs, theories and decisions are in [engine/DESIGN.md](engine/DESIGN.md). |
+
+The declaration, the spec and the engine design are generated from [spec/project.json](spec/project.json). To change them, edit that file and run `python3 tools/spec/build.py`.
+
+## The other folders
+
+| Folder | What it holds |
+|---|---|
+| [examples/](examples/) | Worked arguments the engine can load. |
+| [tests/](tests/) | The engine's tests, how often its [readings](tests/readings/README.md) are right, whether its answer follows a [nuance](tests/nuances/README.md), and the [sample chain](tests/samples/README.md). |
+| [legacy/](legacy/README.md) | Replaced work, kept for reference only. |
