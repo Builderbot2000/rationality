@@ -58,6 +58,16 @@ A remark is right only if all of these hold. The pass mark is the owner's; these
 
 The directions follow published principles for how the strength of an argument should respond to support and attack (Amgoud and Ben-Naim 2018), and the known difference between a reason for the opposite and a reason not to rely on a link (Pollock's *rebutting* and *undercutting*).
 
+## Run a new reader
+
+Start each reader as for the [readings](../readings/README.md#run-a-new-reader): a fresh session of any AI app, with only the engine's tools.
+
+1. In a new store, declare the `commitments` of `ladders.json` and those of the argument, and take in its `text`. Keep the file away from the reader, because it holds the expected moves.
+2. Ask the reader to read the text, record it and work it out.
+3. Give it the remarks (`say`) one at a time, in order. Let it put each one in and work the argument out again before it sees the next.
+4. Save the run in `runs/`, in the form of the runs of rounds 3 to 6: the calls, the status and the range after each step. Put the name of the model in `reader`.
+5. Score it: `python tests/nuances/score.py tests/nuances/runs/NAME.json`.
+
 ## Results, 2026-12-25 and 26
 
 The readers were fresh Claude subagents that saw only the engine's tools, its rulebook, and one remark at a time.
