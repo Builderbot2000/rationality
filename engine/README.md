@@ -2,7 +2,7 @@
 
 A machine that takes a text, turns it into exact statements, and says how much faith its point deserves, given what you have openly declared. Fixed rules do everything except the reading, which your own AI app does.
 
-The jobs it does and the reasons behind each choice are in [SPEC.md](../SPEC.md).
+The jobs it does and the reasons behind each choice are in [DESIGN.md](DESIGN.md). It was built for the goal as it stood before 2026-12-28; the project's current design is in [DECLARATION.md](../DECLARATION.md).
 
 ## Start it
 

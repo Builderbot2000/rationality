@@ -1,6 +1,6 @@
 # Legacy
 
-Kept for reference at the owner's request (2026-12-22). **Nothing here is part of the current design. Do not build on it.** The current design is in [DECLARATION.md](../DECLARATION.md), generated from `spec/engine.json`.
+Kept for reference at the owner's request (2026-12-22). **Nothing here is part of the current design. Do not build on it.** The current design is in [DECLARATION.md](../DECLARATION.md).
 
 | Folder | What it was | What replaced it |
 |---|---|---|
