@@ -1,15 +1,15 @@
 # Declaration
 
 The owner's picture of the project on one screen. Detail lives in [SPEC.md](SPEC.md).
-*Generated from `spec/project.json` (sha256 `59bed775963c8a6796577116ac891a4ee6d79590ae8b8fdb7ed888c02901acab`), as of 2026-12-28. Do not edit by hand: edit the JSON and run `python3 tools/spec/build.py`.*
+*Generated from `spec/project.json` (sha256 `3515a53137e47a6cdf62c3c23591c01bfd7978a9851a0d9c31baa2212c947a14`), as of 2026-12-28. Do not edit by hand: edit the JSON and run `python3 tools/spec/build.py`.*
 
 ## Thesis
 
-The goal is to educate the owner's own reasoning, by aligning it with chains of reasoning that a machine has worked through and that can be audited, with far more computing power and far more sources behind them than one person has.
+The goal is to provide a **common language for chains of reasoning**, shared by the owner, AI models and written literature, so that reasoning from any of them can be written down, compared and joined in one form.
 
-The means is a **common language** for chains of reasoning, shared by the owner, AI models and written literature. A chain in it can be run forwards, to reach a verdict, and backwards, to find what was to blame when the verdict proves wrong.
+A chain in the language can be run forwards, to reach a verdict, and backwards, to find what was to blame when the verdict proves wrong.
 
-Keeping weights up to date and mixing opinions are things the design does. They are not goals.
+What the language makes possible follows from it. First among these is educating the owner's own reasoning, by aligning it with chains that a machine has worked through and that can be audited, with far more computing power and far more sources behind them than one person has. Keeping weights up to date and mixing opinions are things the design does, not goals.
 
 ## Nouns (agreed readings)
 

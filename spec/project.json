@@ -3,9 +3,9 @@
   "as_of": "2026-12-28",
   "declaration": {
     "thesis": [
-      "The goal is to educate the owner's own reasoning, by aligning it with chains of reasoning that a machine has worked through and that can be audited, with far more computing power and far more sources behind them than one person has.",
-      "The means is a **common language** for chains of reasoning, shared by the owner, AI models and written literature. A chain in it can be run forwards, to reach a verdict, and backwards, to find what was to blame when the verdict proves wrong.",
-      "Keeping weights up to date and mixing opinions are things the design does. They are not goals."
+      "The goal is to provide a **common language for chains of reasoning**, shared by the owner, AI models and written literature, so that reasoning from any of them can be written down, compared and joined in one form.",
+      "A chain in the language can be run forwards, to reach a verdict, and backwards, to find what was to blame when the verdict proves wrong.",
+      "What the language makes possible follows from it. First among these is educating the owner's own reasoning, by aligning it with chains that a machine has worked through and that can be audited, with far more computing power and far more sources behind them than one person has. Keeping weights up to date and mixing opinions are things the design does, not goals."
     ],
     "nouns": [
       [
@@ -279,7 +279,7 @@
     ],
     [
       "2026-12-28",
-      "The goal is the education of the owner. A common language, a graph, agents and a federation",
+      "A common language, a graph, agents and a federation. The goal was first put as educating the owner, and later the same day as mainly providing the common language",
       "**Current**"
     ]
   ],
@@ -1365,7 +1365,7 @@
         "by": "owner",
         "text": "The education engine is a future feature, far off.",
         "status": "replaced",
-        "note": "2026-12-28: educating the owner is now the goal."
+        "note": "2026-12-28: educating the owner is now part of the design, as a main use of the common language."
       },
       {
         "date": "2026-12-22",

@@ -1,7 +1,7 @@
 # Spec
 
 The detailed record. For the one-screen picture, read [DECLARATION.md](DECLARATION.md).
-*Generated from `spec/project.json` (sha256 `59bed775963c8a6796577116ac891a4ee6d79590ae8b8fdb7ed888c02901acab`), as of 2026-12-28. Do not edit by hand: edit the JSON and run `python3 tools/spec/build.py`.*
+*Generated from `spec/project.json` (sha256 `3515a53137e47a6cdf62c3c23591c01bfd7978a9851a0d9c31baa2212c947a14`), as of 2026-12-28. Do not edit by hand: edit the JSON and run `python3 tools/spec/build.py`.*
 
 ## Briefing
 
@@ -99,7 +99,7 @@ The owner has neither agreed nor objected (2026-12-28: "record for now").
 | 2026-12-27 | Engines named Dialectical, Sampling and Visual. Covers and plans written for the last two | Never built; their future is open |
 | 2026-12-27 | Faiths should be trained on outcomes and reused, with the same faiths doing the weighing | Lives on as the backward pass |
 | 2026-12-27 | The neuron as the data primitive, in a network of our own | Set aside 28 Dec |
-| 2026-12-28 | The goal is the education of the owner. A common language, a graph, agents and a federation | **Current** |
+| 2026-12-28 | A common language, a graph, agents and a federation. The goal was first put as educating the owner, and later the same day as mainly providing the common language | **Current** |
 
 ## Earlier designs, and what is worth keeping
 
