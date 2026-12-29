@@ -62,7 +62,7 @@
       ],
       [
         "Visual Engine",
-        "A picture of the reasoning that a person can walk through, something like the way Lean proofs are drawn."
+        "A picture of the reasoning that a person can walk through, something like the way Lean proofs are drawn. The viewer of [reasoning-map](https://github.com/simoncelinder/reasoning-map) is the owner's visual reference, not a limit."
       ]
     ],
     "flows": [
@@ -223,7 +223,7 @@
     "**Flat contradictions:** the theory of evidence gives odd answers when fully trusted sources contradict each other. So no weight reaches 100%, and the size of the clash is shown beside the verdict.",
     "**\"Lossless\" translation** holds only inside the language. Getting into it from a mind or a text loses something, so each step keeps its original words. In [one study](https://arxiv.org/abs/2604.25031) meaning survived a round trip 45 to 61% of the time, and 83 to 85% after repair.",
     "**The machine's chain is written and audited before it sees the owner's.** Otherwise the machine bends towards the owner.",
-    "**Borrowing:** the [Argument Interchange Format](https://en.wikipedia.org/wiki/Argument_Interchange_Format) for the joints, and [Paperproof](https://github.com/Paper-Proof/paperproof) as the nearest existing picture of a Lean proof."
+    "**Borrowing:** the [Argument Interchange Format](https://en.wikipedia.org/wiki/Argument_Interchange_Format) for the joints, and [Paperproof](https://github.com/Paper-Proof/paperproof) as the nearest existing picture of a Lean proof. No existing tool was found that does what the goal asks, so the language is ours to make, out of borrowed theories (Claude, inferred 2026-12-29). In the written form of [reasoning-map](https://github.com/simoncelinder/reasoning-map), the nearest one found, nothing works out a verdict, sources and rules are not nodes, and a map holds one chain."
   ],
   "open": [
     "What becomes of the built engine and its ten jobs.",
@@ -307,6 +307,11 @@
       "2026-12-29",
       "The four theories of 28 Dec (evidence, information, type theory, overlay model) called defunct by the owner after the goal changed. A new set chosen together",
       "**Interim**, accepted by the owner the same day"
+    ],
+    [
+      "2026-12-29",
+      "Visual reference for the interface: the viewer of [reasoning-map](https://github.com/simoncelinder/reasoning-map). Boxes open level by level, down to the evidence for and against, and an arrow shows how much a link matters apart from how sure it is",
+      "**Current**, as a reference and not a limit"
     ]
   ],
   "set_aside": [
