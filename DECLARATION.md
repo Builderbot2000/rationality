@@ -1,7 +1,7 @@
 # Declaration
 
 The owner's picture of the project on one screen. Detail lives in [SPEC.md](SPEC.md).
-*Generated from `spec/project.json` (sha256 `699effbe8752e22e113178759ca78be9449b983f1a5495f94fbc159bafdcd226`), as of 2026-12-29. Do not edit by hand: edit the JSON and run `python3 tools/spec/build.py`.*
+*Generated from `spec/project.json` (sha256 `6582d1cb28b0dd66c3952c00016a6dae92208afdb8a2fad222f391e361a309f6`), as of 2026-12-29. Do not edit by hand: edit the JSON and run `python3 tools/spec/build.py`.*
 
 ## Thesis
 
@@ -36,7 +36,7 @@ How a question runs. The diagram is in [SPEC.md](SPEC.md#diagram).
 
 1. A question in ordinary language goes to every agent.
 2. Each agent draws its own graph alone and runs its own forward pass. No agent sees or rates another.
-3. The graphs merge into a federation. Closeness in meaning only suggests that two claims match; it does not decide it. Claims that mean the same become one node.
+3. The graphs merge into a federation. Closeness in meaning only suggests that two claims match; it does not decide it. Claims become one node if each follows from the other and their places in the graphs agree.
 4. The federation marks the verdict zone and runs its own forward pass, which combines the agents in reasons and in verdict.
 5. Everything is saved, and the verdict is put back into ordinary language.
 6. When the outcome is known, the same pass runs in the other direction on the same federation, puts the blame on agents or rules, and changes the weights.

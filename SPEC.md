@@ -1,14 +1,14 @@
 # Spec
 
 The detailed record. For the one-screen picture, read [DECLARATION.md](DECLARATION.md).
-*Generated from `spec/project.json` (sha256 `699effbe8752e22e113178759ca78be9449b983f1a5495f94fbc159bafdcd226`), as of 2026-12-29. Do not edit by hand: edit the JSON and run `python3 tools/spec/build.py`.*
+*Generated from `spec/project.json` (sha256 `6582d1cb28b0dd66c3952c00016a6dae92208afdb8a2fad222f391e361a309f6`), as of 2026-12-29. Do not edit by hand: edit the JSON and run `python3 tools/spec/build.py`.*
 
 ## Briefing
 
-- **Where things stand:** the common language is designed in theory. On 2026-12-29 the owner called its first set of four theories defunct and asked for a new choice. A new set is proposed below and not agreed yet. Nothing has been built for the language.
+- **Where things stand:** the common language is designed in theory. Its four theories were replaced on 2026-12-29, and the owner accepted the new set as interim, until a fault is found that makes it unworkable. Nothing has been built for the language.
 - **What exists in code:** the Dialectical Engine in `engine/`, built on 2026-12-25 for the earlier goal. It works and passed its last test on 2026-12-26. The owner has since called its rationale erroneous, because it insists on statements a person can read as its basic units. It is not marked legacy, because the owner has not said what should become of it.
-- **Next:** the owner accepts or changes the proposed theories, then decides what the new design means for that engine, its ten jobs, and the plans for the other two engines.
-- **Do not:** build any of the three until then, treat the proposed theories or the section "Worked out by Claude, not agreed" as settled, or ask the owner to supply test material.
+- **Next:** the owner decides what the new design means for that engine, its ten jobs, and the plans for the other two engines.
+- **Do not:** build any of the three until then, treat the section "Worked out by Claude, not agreed" as settled, or ask the owner to supply test material. If you find a fault that makes the interim theories unworkable, tell the owner.
 
 ## Index
 
@@ -51,7 +51,7 @@ Confirmed by the owner on 2026-12-29.
 
 ## Theories that cover the design
 
-**Proposed by Claude on 2026-12-29, not agreed.** Chosen together from 21 theories, with least for us to invent counting first. It replaces the set agreed on 2026-12-28, which the owner called defunct: that set took it for granted that everyone's claims already mean the same thing, so nothing in it could guide a merge. Reasons, and what was turned down: [the common language](https://claude.ai/artifact/DkoLcduPzQ1u329Zo5dkaq).
+**Interim: accepted by the owner on 2026-12-29, until a fault is found that makes it unworkable.** Chosen together by Claude from 21 theories, with least for us to invent counting first. It replaces the set agreed on 2026-12-28, which the owner called defunct: that set took it for granted that everyone's claims already mean the same thing, so nothing in it could guide a merge. With it comes a change to matching: closeness still only suggests a match, and two claims become one only if each follows from the other and their places in the graphs agree. Reasons, and what was turned down: [the common language](https://claude.ai/artifact/DkoLcduPzQ1u329Zo5dkaq).
 
 | Problem | Theory | What it gives |
 |---|---|---|
@@ -74,7 +74,7 @@ What the theories leave over:
 
 ## Worked out by Claude, not agreed
 
-The owner has neither agreed nor objected (2026-12-28: "record for now"). Matching, weights and the cut-off were revised on 2026-12-29 to fit the proposed theories.
+The owner has neither agreed nor objected (2026-12-28: "record for now"). The details of matching, weights and the cut-off were revised on 2026-12-29 to fit the interim theories. Of these, the owner has accepted only that place counts in matching.
 
 - **What decides a match:** closeness in wording only says where to look. Then two tests. *Does each claim follow from the other?* Both ways: they may be one node. One way: apart, joined by a rule. Each rules out the other: apart, joined by a "so not" rule. Neither: no link. *Do their places agree?* This guards against drift, by shortest description. Place alone is not enough, because a claim, its opposite and its near neighbours can sit in the same place. Both tests are evidence on a rule node that stays on the merge, so an early merge weighs little and can be undone. The reader who judges the first test sees neither who drew the claims nor their faith.
 - **Merging:** a step one agent draws in one go is the folded version of another's longer path, not a second reason. If A matches B and B matches C but A does not match C, B stays apart, so the order of merging makes no difference. A source used by several agents is one node. Merging never changes anyone's faith.
@@ -92,7 +92,6 @@ The owner has neither agreed nor objected (2026-12-28: "record for now"). Matchi
 2. What becomes of the plans for the Sampling Engine and the Visual Engine. Both were written for the earlier goal, and nothing of either is built.
 3. Whether the design may rely on an AI subscription. The owner ruled it out on 2026-12-27, when the design needed a network that could be opened. That need is gone, but the ruling has not been withdrawn.
 4. Whether separate readers would draw the same graph from the same text. A trial was offered and not started.
-5. Whether the owner accepts the proposed theories, and with them a change to matching: on 2026-12-28 the owner agreed that closeness only suggests a match, which stands, but place in the graph would now count beside whether each claim follows from the other.
 
 ## How we got here
 
@@ -112,7 +111,7 @@ The owner has neither agreed nor objected (2026-12-28: "record for now"). Matchi
 | 2026-12-27 | Faiths should be trained on outcomes and reused, with the same faiths doing the weighing | Lives on as the backward pass |
 | 2026-12-27 | The neuron as the data primitive, in a network of our own | Set aside 28 Dec |
 | 2026-12-28 | A common language, a graph, agents and a federation. The goal was first put as educating the owner, and later the same day as mainly providing the common language | **Current** |
-| 2026-12-29 | The four theories of 28 Dec (evidence, information, type theory, overlay model) called defunct by the owner after the goal changed. A new set chosen together | **Proposed**, not agreed |
+| 2026-12-29 | The four theories of 28 Dec (evidence, information, type theory, overlay model) called defunct by the owner after the goal changed. A new set chosen together | **Interim**, accepted by the owner the same day |
 
 ## Earlier designs, and what is worth keeping
 
