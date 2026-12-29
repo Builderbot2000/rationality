@@ -1,7 +1,7 @@
 # Spec
 
 The detailed record. For the one-screen picture, read [DECLARATION.md](DECLARATION.md).
-*Generated from `spec/project.json` (sha256 `6582d1cb28b0dd66c3952c00016a6dae92208afdb8a2fad222f391e361a309f6`), as of 2026-12-29. Do not edit by hand: edit the JSON and run `python3 tools/spec/build.py`.*
+*Generated from `spec/project.json` (sha256 `9eead3b0f44126f73b4adbd86455a9d07f344dcae2b5948521355e78df632615`), as of 2026-12-29. Do not edit by hand: edit the JSON and run `python3 tools/spec/build.py`.*
 
 ## Briefing
 
@@ -84,7 +84,7 @@ The owner has neither agreed nor objected (2026-12-28: "record for now"). The de
 - **Flat contradictions:** the theory of evidence gives odd answers when fully trusted sources contradict each other. So no weight reaches 100%, and the size of the clash is shown beside the verdict.
 - **"Lossless" translation** holds only inside the language. Getting into it from a mind or a text loses something, so each step keeps its original words. In [one study](https://arxiv.org/abs/2604.25031) meaning survived a round trip 45 to 61% of the time, and 83 to 85% after repair.
 - **The machine's chain is written and audited before it sees the owner's.** Otherwise the machine bends towards the owner.
-- **Borrowing:** the [Argument Interchange Format](https://en.wikipedia.org/wiki/Argument_Interchange_Format) for the joints, and [Paperproof](https://github.com/Paper-Proof/paperproof) as the nearest existing picture of a Lean proof.
+- **Borrowing:** the [Argument Interchange Format](https://en.wikipedia.org/wiki/Argument_Interchange_Format) for the joints, and [Paperproof](https://github.com/Paper-Proof/paperproof) as the nearest existing picture of a Lean proof. No existing tool was found that does what the goal asks, so the language is ours to make, out of borrowed theories (Claude, inferred 2026-12-29). In the written form of [reasoning-map](https://github.com/simoncelinder/reasoning-map), the nearest one found, nothing works out a verdict, sources and rules are not nodes, and a map holds one chain.
 
 ## Open questions
 
@@ -112,6 +112,7 @@ The owner has neither agreed nor objected (2026-12-28: "record for now"). The de
 | 2026-12-27 | The neuron as the data primitive, in a network of our own | Set aside 28 Dec |
 | 2026-12-28 | A common language, a graph, agents and a federation. The goal was first put as educating the owner, and later the same day as mainly providing the common language | **Current** |
 | 2026-12-29 | The four theories of 28 Dec (evidence, information, type theory, overlay model) called defunct by the owner after the goal changed. A new set chosen together | **Interim**, accepted by the owner the same day |
+| 2026-12-29 | Visual reference for the interface: the viewer of [reasoning-map](https://github.com/simoncelinder/reasoning-map). Boxes open level by level, down to the evidence for and against, and an arrow shows how much a link matters apart from how sure it is | **Current**, as a reference and not a limit |
 
 ## Earlier designs, and what is worth keeping
 

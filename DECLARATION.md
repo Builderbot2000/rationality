@@ -1,7 +1,7 @@
 # Declaration
 
 The owner's picture of the project on one screen. Detail lives in [SPEC.md](SPEC.md).
-*Generated from `spec/project.json` (sha256 `6582d1cb28b0dd66c3952c00016a6dae92208afdb8a2fad222f391e361a309f6`), as of 2026-12-29. Do not edit by hand: edit the JSON and run `python3 tools/spec/build.py`.*
+*Generated from `spec/project.json` (sha256 `9eead3b0f44126f73b4adbd86455a9d07f344dcae2b5948521355e78df632615`), as of 2026-12-29. Do not edit by hand: edit the JSON and run `python3 tools/spec/build.py`.*
 
 ## Thesis
 
@@ -28,7 +28,7 @@ What the language makes possible follows from it. First among these is educating
 | Cover | A set of existing theories or tools that together fill everything a design needs. |
 | Dialectical Engine | The engine that does the reasoning. The one in `engine/` was built before this design. |
 | Sampling Engine | Each agent's own collection of sources. The owner reading from a bookshelf counts as one. |
-| Visual Engine | A picture of the reasoning that a person can walk through, something like the way Lean proofs are drawn. |
+| Visual Engine | A picture of the reasoning that a person can walk through, something like the way Lean proofs are drawn. The viewer of [reasoning-map](https://github.com/simoncelinder/reasoning-map) is the owner's visual reference, not a limit. |
 
 ## Flows
 
