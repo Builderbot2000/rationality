@@ -19,7 +19,8 @@ dependencies = [
 test = ["pytest>=8", "hypothesis>=6"]
 
 [tool.setuptools]
-packages = ["engine"]
+packages = ["engine", "language"]
 
 [tool.setuptools.package-data]
 engine = ["page.html", "reading.md", "rules/*"]
+language = ["*.md", "examples/*/*"]

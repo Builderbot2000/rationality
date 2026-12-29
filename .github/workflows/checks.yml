@@ -18,6 +18,17 @@ jobs:
       - name: Generated documents match their source
         run: python3 tools/spec/build.py --check
 
+  language:
+    runs-on: ubuntu-latest
+    timeout-minutes: 10
+    steps:
+      - uses: actions/checkout@v7
+      - uses: actions/setup-python@v7
+        with:
+          python-version: "3.12"
+      - run: pip install pytest
+      - run: python -m pytest tests/language
+
   engine:
     runs-on: ubuntu-latest
     timeout-minutes: 30

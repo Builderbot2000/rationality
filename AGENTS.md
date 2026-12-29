@@ -25,4 +25,5 @@ Run these from the top folder of the repository. The same checks run on GitHub f
 
 - `tools/check-translations.sh` (on Windows, in Git Bash)
 - `python3 tools/spec/build.py --check`
+- `python -m pytest tests/language`, when you changed the language or its tests. It takes seconds and needs only pytest.
 - `python -m pytest tests/engine`, when you changed the engine or its tests. It takes a few minutes. The README of the engine says how to install what it needs.

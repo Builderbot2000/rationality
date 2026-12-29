@@ -74,7 +74,7 @@
       "When the outcome is known, the same pass runs in the other direction on the same federation, puts the blame on agents or rules, and changes the weights."
     ],
     "bounds": [
-      "**Theory first.** No code for this design until the owner asks for it.",
+      "**Theory first** for whatever comes next. The common language itself is being built since the owner asked for it on 2026-12-29.",
       "Borrow established theories. No grand theory of our own.",
       "Stay as unopinionated as possible, declare every opinion, and keep things atomic: nothing separate that is only a case of something else.",
       "No fixed vocabulary of concepts. Symbols are the language between minds, not what a mind is made of.",
@@ -83,10 +83,11 @@
     ]
   },
   "briefing": [
-    "**Where things stand:** the common language is designed in theory. Its four theories were replaced on 2026-12-29, and the owner accepted the new set as interim, until a fault is found that makes it unworkable. Nothing has been built for the language.",
-    "**What exists in code:** the Dialectical Engine in `engine/`, built on 2026-12-25 for the earlier goal. It works and passed its last test on 2026-12-26. The owner has since called its rationale erroneous, because it insists on statements a person can read as its basic units. It is not marked legacy, because the owner has not said what should become of it.",
-    "**Next:** the owner decides what the new design means for that engine, its ten jobs, and the plans for the other two engines.",
-    "**Do not:** build any of the three until then, treat the section \"Worked out by Claude, not agreed\" as settled, or ask the owner to supply test material. If you find a fault that makes the interim theories unworkable, tell the owner."
+    "**Where things stand:** the common language is built, in `language/`. The owner asked for it on 2026-12-29 and left the open problems to Claude to settle. How each was settled is under \"Settled while building the language\", and the owner has not reviewed those choices yet. The four interim theories hold: building showed no fault that makes them unworkable.",
+    "**What it does:** reads and checks a graph, merges the graphs of several agents, gives a verdict, shows where two agents part, and learns from an outcome. It uses no AI. A person or an AI still has to write the graphs and judge which claims say the same.",
+    "**What else exists in code:** the Dialectical Engine in `engine/`, built on 2026-12-25 for the earlier goal. It works and passed its last test on 2026-12-26. The owner has since called its rationale erroneous, because it insists on statements a person can read as its basic units. It is not marked legacy, because the owner has not said what should become of it. The language does not use it.",
+    "**Next:** find out whether separate readers draw similar graphs from the same text. Every example so far was written by Claude, so nothing yet shows how the language does on graphs drawn by different minds.",
+    "**Do not:** build on `engine/` or carry out the plans for the Sampling and Visual Engines until the owner decides about them, treat Claude's choices as the owner's, or ask the owner to supply test material. If you find a fault that makes the interim theories unworkable, tell the owner."
   ],
   "index": [
     {
@@ -100,14 +101,19 @@
       "reach": "repo"
     },
     {
+      "store": "`language/`",
+      "holds": "The common language. `language/README.md`: how it is written, how to run it, its limits. `language/reading.md`: how to turn a text into it. `language/examples/`: three worked examples",
+      "reach": "`python -m language --help`"
+    },
+    {
       "store": "`engine/`",
       "holds": "The built engine. `engine/README.md`: how to run it, its choices and limits. `engine/DESIGN.md`: its ten jobs, theories, software and decisions",
       "reach": "`python -m engine --help`"
     },
     {
       "store": "`tests/`",
-      "holds": "The engine's tests; how often a reading is right (`readings/`); whether the answer follows a nuance (`nuances/`); the sample chain (`samples/`)",
-      "reach": "`python -m pytest tests/engine`"
+      "holds": "The language's tests (`language/`). The engine's tests; how often a reading is right (`readings/`); whether the answer follows a nuance (`nuances/`); the sample chain (`samples/`)",
+      "reach": "`python -m pytest tests/language`, `python -m pytest tests/engine`"
     },
     {
       "store": "`examples/`",
@@ -131,7 +137,7 @@
     },
     {
       "store": "CI and production",
-      "holds": "`.github/workflows/checks.yml` checks the reading copies, the generated documents and the engine on every pull request and every push to `main`. It has no Agda, so it skips the tests that need it. Production is out of scope",
+      "holds": "`.github/workflows/checks.yml` checks the reading copies, the generated documents, the language and the engine on every pull request and every push to `main`. It has no Agda, so it skips the tests that need it. Production is out of scope",
       "reach": "—"
     }
   ],
@@ -209,11 +215,24 @@
     ]
   ],
   "cover_left": [
-    "Still ours to work out: how to write a node's connections down so that their length can be compared, how to learn what amount of sharing is usual, and how a half-certain case adds to a rule's record.",
-    "Left for the owner to declare: how much wider a verdict may get in exchange for a shorter walk, and how much AI models overlap, since they largely learn from the same texts.",
+    "How a node's connections are written down and compared, what amount of sharing is usual, and how a half-certain case adds to a record: worked out while building. See the next section.",
+    "For the owner to declare, each with a start value so that nothing waits for it: how much wider a verdict may get in exchange for a shorter walk (0, so nothing is skipped), and how much AI models overlap (nothing beyond the first point of the next section, until someone writes that they stand on one source).",
     "Not covered by anything: a drift in meaning that every agent shares stays hidden, because their graphs then agree."
   ],
-  "not_agreed_note": "The owner has neither agreed nor objected (2026-12-28: \"record for now\"). The details of matching, weights and the cut-off were revised on 2026-12-29 to fit the interim theories. Of these, the owner has accepted only that place counts in matching.",
+  "settled_note": "By Claude on 2026-12-29, after the owner asked for the language to be built and for Claude to work out the open problems. The owner has not reviewed these. Where they differ from \"Worked out by Claude, not agreed\" below, these are what the code does.",
+  "settled": [
+    "**Agents who agree do not add up.** Added up as separate evidence, five agents who trust one report would make it nearly certain. So agents who look at the same node share one draw, which is the cautious way of combining in the theory of evidence. Faith adds up only across separate sources and rules. Agents who stand on a common source, such as AI models trained on the same texts, can be written as such and then fail together.",
+    "**How connections are written and compared:** what a node bears on, what it rests on, and what it is taken together with. A shared connection saves description in proportion to its rarity, and an unshared one costs some, as in [NALA](https://arxiv.org/pdf/2404.11968) and record linkage. What is usual is counted around the nodes that are certainly the same for all: the answers to the question, and sources given in the same words. Both are estimated the usual way for shortest descriptions (Krichevsky and Trofimov).",
+    "**What does not count against a match:** a different source for the same claim, an agent who drew nothing further there, and one step where the other has several. With a different source counted as a difference, the wet road example did not merge. If agents share no more than chance would give, place says nothing and there is no match.",
+    "**A match is a weight, not a cut.** The graphs lie side by side, joined by match nodes. A match works as far as the reader's range and the bits saved allow. So a merge can grow stronger or be undone, its order makes no difference, and each agent's graph can be read back out exactly.",
+    "**A step drawn in one go beside a longer way:** the agent's faith in the short step is spread evenly over the steps of the longer way, so it counts once and the longer way stays open to objections.",
+    "**An objection to a rule or a source sets it aside** and does not call it false. It stops counting if it is itself set aside.",
+    "**One outcome is one case, shared out.** Each rule and source gets the part of the case in which the outcome itself shows that it held or failed. \"Can't tell\" adds nothing. This changes the earlier idea of leaving out a rule's own weight: with that, one outcome blamed every step in full, more than twice over in a first version of the wet road example. A record is still not fed by what the graph only makes likely.",
+    "**An agent's record uses Brier's score.** With plain counting of hits, agents would do best by exaggerating.",
+    "**How far an agent counts at the start:** 90 to 99%, written into the federation, where it can be changed. No rule, source or agent is ever quite certain: the narrowest range is worth a hundred cases.",
+    "**The cut-off** is stated as the points by which a verdict may widen. The weakest branches are skipped first, and the shown range always contains the full answer."
+  ],
+  "not_agreed_note": "The owner has neither agreed nor objected (2026-12-28: \"record for now\"). The details of matching, weights and the cut-off were revised on 2026-12-29 to fit the interim theories. Of these, the owner has accepted only that place counts in matching. On 2026-12-29 the owner left the open problems to Claude, and the section above says what was changed in building.",
   "not_agreed": [
     "**What decides a match:** closeness in wording only says where to look. Then two tests. *Does each claim follow from the other?* Both ways: they may be one node. One way: apart, joined by a rule. Each rules out the other: apart, joined by a \"so not\" rule. Neither: no link. *Do their places agree?* This guards against drift, by shortest description. Place alone is not enough, because a claim, its opposite and its near neighbours can sit in the same place. Both tests are evidence on a rule node that stays on the merge, so an early merge weighs little and can be undone. The reader who judges the first test sees neither who drew the claims nor their faith.",
     "**Merging:** a step one agent draws in one go is the folded version of another's longer path, not a second reason. If A matches B and B matches C but A does not match C, B stays apart, so the order of merging makes no difference. A source used by several agents is one node. Merging never changes anyone's faith.",
@@ -223,13 +242,13 @@
     "**Flat contradictions:** the theory of evidence gives odd answers when fully trusted sources contradict each other. So no weight reaches 100%, and the size of the clash is shown beside the verdict.",
     "**\"Lossless\" translation** holds only inside the language. Getting into it from a mind or a text loses something, so each step keeps its original words. In [one study](https://arxiv.org/abs/2604.25031) meaning survived a round trip 45 to 61% of the time, and 83 to 85% after repair.",
     "**The machine's chain is written and audited before it sees the owner's.** Otherwise the machine bends towards the owner.",
-    "**Borrowing:** the [Argument Interchange Format](https://en.wikipedia.org/wiki/Argument_Interchange_Format) for the joints, and [Paperproof](https://github.com/Paper-Proof/paperproof) as the nearest existing picture of a Lean proof. No existing tool was found that does what the goal asks, so the language is ours to make, out of borrowed theories (Claude, inferred 2026-12-29). In the written form of [reasoning-map](https://github.com/simoncelinder/reasoning-map), the nearest one found, nothing works out a verdict, sources and rules are not nodes, and a map holds one chain."
+    "**Borrowing:** the [Argument Interchange Format](https://en.wikipedia.org/wiki/Argument_Interchange_Format) for the joints, and [Paperproof](https://github.com/Paper-Proof/paperproof) as the nearest existing picture of a Lean proof. No existing tool was found that does what the goal asks, so the language is ours to make, out of borrowed theories (owner, 2026-12-29). In the written form of [reasoning-map](https://github.com/simoncelinder/reasoning-map), the nearest one found, nothing works out a verdict, sources and rules are not nodes, and a map holds one chain."
   ],
   "open": [
     "What becomes of the built engine and its ten jobs.",
     "What becomes of the plans for the Sampling Engine and the Visual Engine. Both were written for the earlier goal, and nothing of either is built.",
     "Whether the design may rely on an AI subscription. The owner ruled it out on 2026-12-27, when the design needed a network that could be opened. That need is gone, but the ruling has not been withdrawn.",
-    "Whether separate readers would draw the same graph from the same text. A trial was offered and not started."
+    "Whether separate readers would draw the same graph from the same text. A trial was offered and not started. Now that the language runs, this is what its use depends on most."
   ],
   "withdrawn": "Parts of earlier drafts of the common language, dropped on 2026-12-28 after the owner's objections and not to be brought back as the design: numbered lines, \"holds\" as nodes, claims passing on routes instead of faith flowing from node to node, ProbLog, belief propagation, and a threshold on influence instead of correlation.",
   "timeline": [
@@ -312,6 +331,11 @@
       "2026-12-29",
       "Visual reference for the interface: the viewer of [reasoning-map](https://github.com/simoncelinder/reasoning-map). Boxes open level by level, down to the evidence for and against, and an arrow shows how much a link matters apart from how sure it is",
       "**Current**, as a reference and not a limit"
+    ],
+    [
+      "2026-12-29",
+      "The owner asked for the language to be built, with the open problems left to Claude",
+      "**Current**: built in `language/`, choices not yet reviewed by the owner"
     ]
   ],
   "set_aside": [

@@ -57,6 +57,7 @@ def spec(d, digest):
     L += ['', '## Theories that cover the design', '', d['cover_note'], '']
     L += table(['Problem', 'Theory', 'What it gives'], d['cover'])
     L += ['', 'What the theories leave over:', ''] + bullets(d['cover_left'])
+    L += ['', '## Settled while building the language', '', d['settled_note'], ''] + bullets(d['settled'])
     L += ['', '## Worked out by Claude, not agreed', '', d['not_agreed_note'], ''] + bullets(d['not_agreed'])
     L += ['', '## Open questions', ''] + numbered(d['open'])
     L += ['', '## How we got here', ''] + table(['Date', 'Step', 'What became of it'], d['timeline'])

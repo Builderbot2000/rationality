@@ -1,0 +1,16 @@
+# Made up. The word "law" as a physicist uses it.
+question bend "Can a law be broken?" asks broken
+claim broken "A law can be broken."
+agent physicist
+claim law "This is a law."
+claim regular "Every measurement so far shows the same regularity."
+claim exact "It is stated as an equation."
+claim always "It holds at every place and time."
+rule found: regular + exact so law
+rule holds: law so always
+rule never: always so not broken
+physicist: regular 90-100
+physicist: exact 95-100
+physicist: found 80-100
+physicist: holds 85-100
+physicist: never 95-100

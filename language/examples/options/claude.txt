@@ -1,0 +1,27 @@
+# Claude's own graph for the same question. The ranges are Claude's.
+question paths "How should someone with limited means choose among opportunities?" asks open, commit, depends
+claim open "Keep several paths open."
+claim commit "Commit to one path."
+claim depends "Whether to keep paths open or commit depends on where you stand."
+agent claude "An AI model"
+claim scarce "A person's time, money and attention are limited."
+claim thin "Spreading effort over many paths leaves too little for any one of them."
+claim depth "Most of the reward in a field goes to those with deep skill in it."
+claim surprise "What will turn out valuable cannot be known in advance."
+claim stage "Early on a person knows little about which path fits, and later much more."
+claim cheap "Some paths can be tried cheaply before committing."
+rule spread: scarce so thin
+rule deepen: thin + depth so commit
+rule hedge: surprise so open
+rule learn: stage + cheap so depends "Try widely while it is cheap, then commit."
+rule unripe: stage so not deepen "Depth in the wrong field is wasted."
+claude: scarce 95-100
+claude: spread 60-90
+claude: depth 50-80
+claude: deepen 60-90
+claude: surprise 85-98
+claude: hedge 40-80
+claude: stage 85-98
+claude: cheap 70-95
+claude: learn 75-95
+claude: unripe 50-80
