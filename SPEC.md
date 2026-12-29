@@ -1,7 +1,7 @@
 # Spec
 
 The detailed record. For the one-screen picture, read [DECLARATION.md](DECLARATION.md).
-*Generated from `spec/project.json` (sha256 `8cfcea7a99b1226b1c05efdb4f2a701d4a5aca97d0cd4c5bedd3775f226bbd59`), as of 2026-12-28. Do not edit by hand: edit the JSON and run `python3 tools/spec/build.py`.*
+*Generated from `spec/project.json` (sha256 `92418c6607a73a4df0cd49d9cf236b30ea09173f81bb064bd65b5bcbf56ae897`), as of 2026-12-29. Do not edit by hand: edit the JSON and run `python3 tools/spec/build.py`.*
 
 ## Briefing
 
@@ -42,6 +42,13 @@ flowchart LR
   O[Outcome] -. backward pass changes weights .-> F
 ```
 
+## Why the design is this way
+
+Confirmed by the owner on 2026-12-29.
+
+- **Why graphs are merged:** to control drift in meaning. In ordinary language a word can slide from one sense to another unnoticed, and logic needs meanings that stay put. When several agents draw their graphs separately and the graphs are merged, a claim is held in place by its connections in all of them. Two senses of one word then do not become one node: "law" among legislators and decrees stays apart from "law" among regularities and measurements.
+- **Why agents, sources, rules and claims are all nodes:** so that nothing that shapes a verdict stands outside the graph. All of them can be merged, given faith and blamed by the same operations. They are one kind of thing in different roles.
+
 ## Theories that cover the design
 
 Agreed by the owner on 2026-12-28 as the working cover.
@@ -81,6 +88,7 @@ The owner has neither agreed nor objected (2026-12-28: "record for now").
 2. What becomes of the plans for the Sampling Engine and the Visual Engine. Both were written for the earlier goal, and nothing of either is built.
 3. Whether the design may rely on an AI subscription. The owner ruled it out on 2026-12-27, when the design needed a network that could be opened. That need is gone, but the ruling has not been withdrawn.
 4. Whether separate readers would draw the same graph from the same text. A trial was offered and not started.
+5. Whether the rule for matching claims should rest on their connections. The rule worked out so far, that each claim follows from the other, looks at the claims themselves, while merging is meant to hold a claim in place by its connections. Nothing is settled.
 
 ## How we got here
 

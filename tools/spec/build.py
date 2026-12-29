@@ -53,6 +53,7 @@ def spec(d, digest):
     L += ['', '## Index', ''] + table(['Store', 'Holds', 'How to reach'],
                                       [[i['store'], i['holds'], i['reach']] for i in d['index']])
     L += ['', '## Diagram', '', '```mermaid'] + d['diagram'] + ['```']
+    L += ['', '## Why the design is this way', '', d['reasons_note'], ''] + bullets(d['reasons'])
     L += ['', '## Theories that cover the design', '', d['cover_note'], '']
     L += table(['Problem', 'Theory', 'What it gives'], d['cover'])
     L += ['', 'What the theories leave over:', ''] + bullets(d['cover_left'])
