@@ -1,14 +1,14 @@
 # Spec
 
 The detailed record. For the one-screen picture, read [DECLARATION.md](DECLARATION.md).
-*Generated from `spec/project.json` (sha256 `92418c6607a73a4df0cd49d9cf236b30ea09173f81bb064bd65b5bcbf56ae897`), as of 2026-12-29. Do not edit by hand: edit the JSON and run `python3 tools/spec/build.py`.*
+*Generated from `spec/project.json` (sha256 `699effbe8752e22e113178759ca78be9449b983f1a5495f94fbc159bafdcd226`), as of 2026-12-29. Do not edit by hand: edit the JSON and run `python3 tools/spec/build.py`.*
 
 ## Briefing
 
-- **Where things stand:** the common language is designed in theory, and its four theories are agreed as a working cover. Nothing has been built for it.
+- **Where things stand:** the common language is designed in theory. On 2026-12-29 the owner called its first set of four theories defunct and asked for a new choice. A new set is proposed below and not agreed yet. Nothing has been built for the language.
 - **What exists in code:** the Dialectical Engine in `engine/`, built on 2026-12-25 for the earlier goal. It works and passed its last test on 2026-12-26. The owner has since called its rationale erroneous, because it insists on statements a person can read as its basic units. It is not marked legacy, because the owner has not said what should become of it.
-- **Next:** the owner decides what the new design means for that engine, its ten jobs, and the plans for the other two engines.
-- **Do not:** build any of the three until then, treat the section "Worked out by Claude, not agreed" as settled, or ask the owner to supply test material.
+- **Next:** the owner accepts or changes the proposed theories, then decides what the new design means for that engine, its ten jobs, and the plans for the other two engines.
+- **Do not:** build any of the three until then, treat the proposed theories or the section "Worked out by Claude, not agreed" as settled, or ask the owner to supply test material.
 
 ## Index
 
@@ -51,32 +51,36 @@ Confirmed by the owner on 2026-12-29.
 
 ## Theories that cover the design
 
-Agreed by the owner on 2026-12-28 as the working cover.
+**Proposed by Claude on 2026-12-29, not agreed.** Chosen together from 21 theories, with least for us to invent counting first. It replaces the set agreed on 2026-12-28, which the owner called defunct: that set took it for granted that everyone's claims already mean the same thing, so nothing in it could guide a merge. Reasons, and what was turned down: [the common language](https://claude.ai/artifact/DkoLcduPzQ1u329Zo5dkaq).
 
 | Problem | Theory | What it gives |
 |---|---|---|
-| Adding up faith | [Theory of evidence](https://en.wikipedia.org/wiki/Dempster%E2%80%93Shafer_theory) | Faith may include "I don't know", so it is a range. The order of adding makes no difference |
-| Circles | [Passes on a folded graph](https://arxiv.org/abs/1304.2374), same theory | A circle folds into one node. The same operation then runs both ways and nothing counts twice |
-| Sharing out blame | [Learning from cases](https://arxiv.org/abs/1303.5421), same theory | A rule with many cases behind it moves little, a new one moves a lot |
-| The verdict zone | Theory of evidence | A question is the set of its possible answers. Faith can sit on several together |
-| The cut-off | [Information theory](https://en.wikipedia.org/wiki/Data_processing_inequality) | Passing things on can only lose information, so a whole branch can be skipped safely |
-| The written language | Type theory, as in Lean | Badly formed graphs are rejected. What a claim says stays free |
-| Teaching the owner | [Overlay model](https://dspace.mit.edu/entities/publication/24e30a29-24ff-41f6-a2d1-f5c8175fd4ed), from tutoring software | The owner's graph is laid over the federation, and the gaps are the lessons |
+| Getting reasoning out of words | [Inference anchoring theory](https://aclanthology.org/2024.lrec-main.652.pdf), built on the [Argument Interchange Format](https://arg-tech.org/wp-content/uploads/2011/09/aif-spec.pdf) | What to look for in a text: claims, the rules between them, clashes, and who said what. Rules and clashes are nodes too |
+| Writing it down, folding a part, putting a verdict back into words | Type theory, as in Lean, with the topos from the Thesis | Badly formed graphs are rejected. A named part folds and opens without changing anything. [Grammars built on type theory](https://aclanthology.org/P10-4012.pdf) turn one form into several languages |
+| Gluing graphs | Type theory, as in Lean, with the topos from the Thesis | Once it is known what matches, there is [one definite way to join](https://people.cs.ksu.edu/~hitzler/resources/publications/cat_merge.pdf), and each agent's graph can be read back out |
+| Telling one claim from two | [Shortest description](https://arxiv.org/abs/math/0406077) | Two claims are one if a single node plus a note of the differences is shorter than two nodes. A short note is a disagreement; a note longer than a second node is a second meaning |
+| Showing where two chains part, which is what teaches the owner | [Shortest description](https://arxiv.org/abs/math/0406077) | The note of differences is that place |
+| Adding up faith | [Theory of hints](https://arxiv.org/abs/1303.1512): the theory of evidence with every source as its own node | Faith may include "I don't know", so it is a range. A source counts once, however many agents use it |
+| Both passes, and circles | The same | A circle folds into one node, and [one operation runs both ways](https://arxiv.org/abs/1304.2374) |
+| The verdict zone | The same | A question is the set of its possible answers. Faith can sit on several together |
+| Sharing out blame | The same | A rule's range [stands for a record of cases](https://www.utc.fr/~tdenoeux/dokuwiki/_media/en/revues/ijar2006.pdf), and an outcome adds a case to it |
+| The cut-off | The same | Correlation is how much faith can still get through the rules between a node and the verdict |
 
 What the theories leave over:
 
-- The methods for blame and for the cut-off were made for single numbers and need adapting to ranges.
-- Left for the owner to declare: how firm a new rule starts, where the cut-off sits, and how much AI models overlap, since they largely learn from the same texts.
+- Still ours to work out: how to write a node's connections down so that their length can be compared, how to learn what amount of sharing is usual, and how a half-certain case adds to a rule's record.
+- Left for the owner to declare: how much wider a verdict may get in exchange for a shorter walk, and how much AI models overlap, since they largely learn from the same texts.
+- Not covered by anything: a drift in meaning that every agent shares stays hidden, because their graphs then agree.
 
 ## Worked out by Claude, not agreed
 
-The owner has neither agreed nor objected (2026-12-28: "record for now").
+The owner has neither agreed nor objected (2026-12-28: "record for now"). Matching, weights and the cut-off were revised on 2026-12-29 to fit the proposed theories.
 
-- **What decides a match:** whether each claim follows from the other. Both ways: one node. One way: apart, joined by a rule. Each rules out the other: apart, joined by a "so not" rule. Neither: no link. The reader who judges sees neither who drew the claims nor their faith.
+- **What decides a match:** closeness in wording only says where to look. Then two tests. *Does each claim follow from the other?* Both ways: they may be one node. One way: apart, joined by a rule. Each rules out the other: apart, joined by a "so not" rule. Neither: no link. *Do their places agree?* This guards against drift, by shortest description. Place alone is not enough, because a claim, its opposite and its near neighbours can sit in the same place. Both tests are evidence on a rule node that stays on the merge, so an early merge weighs little and can be undone. The reader who judges the first test sees neither who drew the claims nor their faith.
 - **Merging:** a step one agent draws in one go is the folded version of another's longer path, not a second reason. If A matches B and B matches C but A does not match C, B stays apart, so the order of merging makes no difference. A source used by several agents is one node. Merging never changes anyone's faith.
 - **What the language rejects:** an agent pointing at an agent, a claim pointing straight at a claim, a rule that points at nothing, and faith that comes from neither an agent nor something the owner declared.
-- **Weights as ranges:** each case tells a rule "it held", "it failed" or "can't tell". The first two narrow its range by a [known formula](https://arxiv.org/abs/cs/0606029). The third changes nothing.
-- **The cut-off with ranges:** a branch is skipped only if it is below the line at every number in its range. What is skipped counts as "I don't know", so a shorter walk gives a wider verdict.
+- **Weights as ranges:** each case tells a rule "it held", "it failed" or "can't tell", counting only what the rest of the graph says about the rule and never its own weight. The first two are added to its record and the third changes nothing. A range and a record are the same thing: 80 to 95% is worth about six cases, 0 to 100% is worth none. So the range someone gives a new rule already says how firm it starts.
+- **The cut-off with ranges:** a branch below the cut-off is skipped, and the verdict is widened by what could have come through it. Counting a skipped branch as "I don't know", as written here on 2026-12-28, was wrong: a skipped objection could have moved the verdict outside its range.
 - **Flat contradictions:** the theory of evidence gives odd answers when fully trusted sources contradict each other. So no weight reaches 100%, and the size of the clash is shown beside the verdict.
 - **"Lossless" translation** holds only inside the language. Getting into it from a mind or a text loses something, so each step keeps its original words. In [one study](https://arxiv.org/abs/2604.25031) meaning survived a round trip 45 to 61% of the time, and 83 to 85% after repair.
 - **The machine's chain is written and audited before it sees the owner's.** Otherwise the machine bends towards the owner.
@@ -88,7 +92,7 @@ The owner has neither agreed nor objected (2026-12-28: "record for now").
 2. What becomes of the plans for the Sampling Engine and the Visual Engine. Both were written for the earlier goal, and nothing of either is built.
 3. Whether the design may rely on an AI subscription. The owner ruled it out on 2026-12-27, when the design needed a network that could be opened. That need is gone, but the ruling has not been withdrawn.
 4. Whether separate readers would draw the same graph from the same text. A trial was offered and not started.
-5. Whether the rule for matching claims should rest on their connections. The rule worked out so far, that each claim follows from the other, looks at the claims themselves, while merging is meant to hold a claim in place by its connections. Nothing is settled.
+5. Whether the owner accepts the proposed theories, and with them a change to matching: on 2026-12-28 the owner agreed that closeness only suggests a match, which stands, but place in the graph would now count beside whether each claim follows from the other.
 
 ## How we got here
 
@@ -108,6 +112,7 @@ The owner has neither agreed nor objected (2026-12-28: "record for now").
 | 2026-12-27 | Faiths should be trained on outcomes and reused, with the same faiths doing the weighing | Lives on as the backward pass |
 | 2026-12-27 | The neuron as the data primitive, in a network of our own | Set aside 28 Dec |
 | 2026-12-28 | A common language, a graph, agents and a federation. The goal was first put as educating the owner, and later the same day as mainly providing the common language | **Current** |
+| 2026-12-29 | The four theories of 28 Dec (evidence, information, type theory, overlay model) called defunct by the owner after the goal changed. A new set chosen together | **Proposed**, not agreed |
 
 ## Earlier designs, and what is worth keeping
 
