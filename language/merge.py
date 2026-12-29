@@ -1,0 +1,313 @@
+"""Merging: which nodes of separately drawn graphs are one.
+
+Graphs are laid side by side and joined by match nodes, so each agent's own graph can always be read back out.
+Two claims are one if a reader finds that each follows from the other, AND their places in the graphs agree.
+The place is judged by shortest description, computed afresh each time, so later connections can strengthen or undo a match.
+"""
+import hashlib
+import re
+from itertools import combinations
+from math import log2
+
+from .form import Graph, Node, Rule, Rejected, check, owner
+
+START = (90., 99., 'where every agent starts')     # a declared opinion: merge() writes it into the text, where it can be changed
+READER = 'reader'
+LOOK = 0.25                                       # how much wording two claims share before a reader is asked
+
+
+# ---------- laying graphs side by side
+
+def merge(*graphs):
+    """One graph out of many. Questions and their answers are shared; every other name is prefixed with its agent."""
+    out = Graph()
+    shared = {a for g in graphs for a in g.answers}
+    faults = []
+    for g in graphs:
+        agents = list(g.of('agent'))
+        single = len(agents) == 1 and not any(owner(n) for n in g.nodes)
+        if not single and any(not owner(n) and n not in shared and x.role != 'agent' and not is_behind(g, n)
+                              for n, x in g.nodes.items()):
+            faults.append('a graph to merge must have exactly one agent, or be a federation already')
+            continue
+        new = {n: f'{agents[0]}.{n}' if single and n not in shared and x.role != 'agent' and not is_behind(g, n) else n
+               for n, x in g.nodes.items()}
+        go = lambda x: (x[0], new.get(x[1], x[1])) if isinstance(x, tuple) else new.get(x, x)
+        for n, x in g.nodes.items():
+            if x.role == 'rule':
+                x = Rule('rule', x.text, x.words, '', tuple(map(go, x.reasons)), x.sort, go(x.aim), go(x.by) if x.by else '')
+            if out.nodes.setdefault(new[n], x) != x:
+                faults.append(f'"{new[n]}" is not the same in every graph')
+        parts = [(out.questions, g.questions), (out.faith, {go(k): v for k, v in g.faith.items()})]
+        parts += [(getattr(out, p), {go(k): v for k, v in getattr(g, p).items()}) for p in ('declared', 'outcomes', 'records')]
+        for into, more in parts:
+            for k, v in more.items():
+                if into.setdefault(k, v) != v:
+                    faults.append(f'"{k}" is not the same in every graph')
+    for a in out.of('agent'):
+        out.declared.setdefault(a, START)
+    faults += check(out)
+    if faults:
+        raise Rejected(faults)
+    return out
+
+
+def is_behind(g, name):
+    return any(a.behind == name for a in g.of('agent').values())
+
+
+# ---------- asking a reader
+
+def stems(text):
+    return {w[:4] for w in re.findall(r'\w+', text.lower()) if len(w) > 2 and w not in ('the', 'and', 'that', 'was', 'are', 'has')}
+
+
+def pairs_to_ask(g):
+    """Pairs worth a look: close in wording, or bearing on the same thing. Neither decides anything."""
+    asked = {frozenset(r.reasons + (r.aim,)) for r in g.of('rule').values()
+             if r.sort == 'same' or owner_is_reader(r, g)}
+    near = {}
+    for r in g.rules.values():
+        for x in r.reasons:
+            near.setdefault((r.sort, r.aim if r.aim in g.answers else None), set()).add(x)
+    out = []
+    for role in ('claim', 'source'):
+        for a, b in combinations([n for n in g.of(role) if n not in g.answers], 2):
+            if frozenset((a, b)) in asked or same_text(g, a, b) and role == 'source':
+                continue
+            s, t = stems(g.nodes[a].text), stems(g.nodes[b].text)
+            close = len(s & t) / max(1, len(s | t))
+            beside = owner(a) != owner(b) and any(k[1] and a in v and b in v for k, v in near.items())
+            if close >= LOOK or beside:
+                a, b = sorted((a, b), key=lambda n: hashlib.sha256(n.encode()).digest())   # the order gives nothing away
+                out.append((a, b))
+    return sorted(out, key=lambda p: hashlib.sha256('|'.join(p).encode()).digest())
+
+
+def owner_is_reader(r, g):
+    return any(x is r and owner(n) == READER for n, x in g.nodes.items())
+
+
+def ask(g):
+    """What the reader sees: two texts and nothing about who wrote them or how far they are believed."""
+    return [f'{code(p)}  "{g.nodes[p[0]].text}"  |  "{g.nodes[p[1]].text}"' for p in pairs_to_ask(g)]
+
+
+def code(pair):
+    return hashlib.sha256('|'.join(pair).encode()).hexdigest()[:6]
+
+
+def answer(g, text):
+    """Take in the reader's answers, one per line: CODE same|first|second|clash|neither [LOW-HIGH]."""
+    pairs = {code(p): p for p in pairs_to_ask(g)}
+    g.nodes.setdefault(READER, Node('agent', 'Judges whether two texts say the same, without knowing who wrote them'))
+    g.declared.setdefault(READER, START)
+    faults = []
+    for row in filter(None, map(str.strip, text.splitlines())):
+        m = re.match(r'(\w{6}) (same|first|second|clash|neither)(?: (\d+(?:\.\d+)?)-(\d+(?:\.\d+)?))?(?:\s.*)?$', row)
+        if not m or m[1] not in pairs:
+            faults.append(f'cannot be read as an answer: {row}')
+            continue
+        a, b = pairs[m[1]]
+        sort, a, b = {'first': ('so', a, b), 'second': ('so', b, a), 'clash': ('so not', a, b)}.get(m[2], ('same', a, b))
+        low, high = (0., 0.) if m[2] == 'neither' else (float(m[3]), float(m[4])) if m[3] else (90., 100.)
+        if not low <= high <= 100:
+            faults.append(f'not a range: {row}')
+        name = f'{READER}.{m[1]}' if m[1][0].isalpha() else f'{READER}.m{m[1]}'
+        g.nodes[name] = Rule('rule', '', '', '', (a,), sort, b)
+        g.faith[READER, name] = (low, high, '')
+    if faults:
+        raise Rejected(faults)
+    return g
+
+
+# ---------- judging the place
+
+def same_text(g, a, b):
+    return ' '.join(g.nodes[a].text.lower().split()) == ' '.join(g.nodes[b].text.lower().split())
+
+
+class Groups:
+    """Which names stand for one node."""
+    def __init__(self, g, pairs):
+        self.up = {}
+        src = list(g.of('source'))
+        for a, b in list(pairs) + [(a, b) for a, b in combinations(src, 2) if same_text(g, a, b)]:
+            a, b = sorted((self[a], self[b]))
+            if a != b:
+                self.up[b] = a
+
+    def __getitem__(self, n):
+        while n in self.up:
+            n = self.up[n]
+        return n
+
+
+def key(g, at, n):
+    """A node as its neighbours see it. A rule is what it joins, so rules never need a reader."""
+    if isinstance(n, tuple):
+        return ('faith', n[0], key(g, at, n[1]))
+    x = g.nodes[n]
+    if x.role != 'rule':
+        return at[n]
+    return ('rule', x.sort, tuple(sorted(map(str, (at[r] for r in x.reasons)))), str(key(g, at, x.aim)))
+
+
+def places(g, at, only=None):
+    """For every claim and source: its connections, and those it reaches the long way, through further steps.
+    {name: {connection: the first steps that lead there}}. `only`: as drawn by one agent."""
+    near = {n: {} for n in g.nodes}
+    rules = [r for n, r in g.rules.items() if owner(n) != READER and only in (None, owner(n))]
+    for r in rules:
+        for x in r.reasons:
+            c = ('bears on', r.sort, key(g, at, r.aim))
+            near[x].setdefault(c, set()).add((c, r.aim if r.sort == 'so' and r.aim in near else None))
+            for y in r.reasons:
+                if y != x:
+                    near[x].setdefault(('together with', at[y]), set()).add((('together with', at[y]), None))
+            if r.aim in near:
+                c = ('rests on', r.sort, at[x])
+                near[r.aim].setdefault(c, set()).add((c, x))
+    out = {n: {c: {c} for c in cs} for n, cs in near.items()}
+    for n, cs in near.items():
+        for c, first in cs.items():
+            left, seen = [t for _, t in first if t], set()
+            while left:
+                m = left.pop()
+                if m in seen or m == n:
+                    continue
+                seen.add(m)
+                for far, more in near[m].items():
+                    if far[0] == c[0]:
+                        out[n].setdefault(far, set()).add(c)
+                        left += [t for _, t in more if t]
+    return out
+
+
+def compared(a, b, sources):
+    """The connections two nodes share, and those only one of them has.
+    Shared also counts a step that one draws in one go and the other the long way round. And an agent who draws nothing
+    behind a node, or nothing beyond it, stopped there: that is "I don't say", not a difference. Nor is hearing the same
+    thing from different sources: a shared source speaks for one node, but another source does not speak for two."""
+    shared, used = set(), set()
+    for x, y in ((a, b), (b, a)):
+        for c in direct(x) & set(y):
+            shared.add(c)
+            used |= {c} | y[c]
+    ways = {c[0] for c in direct(a)} & {c[0] for c in direct(b)}
+    return shared, {c for c in direct(a) ^ direct(b) if c[0] in ways and c[-1] not in sources} - used
+
+
+def direct(connections):
+    return {c for c, first in connections.items() if c in first}
+
+
+def guess(hits, n):
+    """The Krichevsky-Trofimov estimate, the usual one when lengths of descriptions are compared."""
+    return (hits + .5) / (n + 1)
+
+
+def usual_sharing(g, pairs):
+    """How much of a node's surroundings two agents share when it is certainly the same node for both:
+    the answers to the question, and sources given in the same words."""
+    at = Groups(g, pairs)
+    who = sorted({owner(n) for n in g.nodes if owner(n) not in ('', READER)})
+    by = {w: places(g, at, w) for w in who}
+    sure = {}
+    for n, x in g.nodes.items():
+        if n in g.answers or x.role == 'source':
+            sure.setdefault(n if n in g.answers else ' '.join(x.text.lower().split()), []).append(n)
+    sources = {at[n] for n in g.of('source')}
+    hits = n = 0
+    for names in sure.values():
+        for v, w in combinations(who, 2):
+            a, b = ({c: first for x in names for c, first in by[o][x].items()} for o in (v, w))
+            shared, apart = compared(a, b, sources)
+            hits, n = hits + len(shared), n + len(shared) + len(apart)
+    return guess(hits, n)
+
+
+def saving(g, a, b, at, usual, place):
+    """Bits saved by writing a and b as one node plus a note of the differences, instead of as two nodes.
+    A shared connection saves more the rarer it is; an unshared one costs more the more is usually shared."""
+    others = [n for n in g.of(g.nodes[a].role) if at[n] not in (at[a], at[b]) and n not in g.answers]
+    shared, apart = compared(place[a], place[b], {at[n] for n in g.of('source')})
+
+    def chance(c):                                                  # how often some other node has it too
+        look = direct if c in direct(place[a]) and c in direct(place[b]) or c in apart else set
+        return guess(sum(c in look(place[n]) for n in others), len(others))
+    return (sum(max(0., log2(usual / chance(c))) for c in shared)
+            + sum(min(0., log2((1 - usual) / (1 - chance(c)))) for c in apart))
+
+
+def matches(g):
+    """The claims (and differently worded sources) that count as one: {(a, b): (match node, bits saved)}.
+    Starts from what is certainly shared and works outwards, all pairs at once, so the order of merging has no effect."""
+    asked = {}
+    for n, r in g.of('rule').items():
+        if r.sort == 'same':
+            says = [(v[0] + v[1]) / 2 for (_, x), v in g.faith.items() if x == n]
+            if says and sum(says) / len(says) >= 50:
+                asked[tuple(sorted((r.reasons[0], r.aim)))] = n
+    if not asked:
+        return {}
+    usual, got = usual_sharing(g, asked), set()
+
+    def score(got):
+        at = Groups(g, got)
+        place = places(g, at)
+        return {p: saving(g, *p, at, usual, place) for p in asked}
+
+    while True:                                                     # outwards from what is certain
+        more = got | {p for p, bits in score(got).items() if bits > 0}
+        if more == got:
+            break
+        got = more
+    while True:                                                     # then drop what no longer pays, or does not hang together
+        bits = score(got)
+        keep = all_agree({p for p in got if bits[p] > 0})
+        if keep == got:
+            return {p: (asked[p], bits[p]) for p in sorted(got)}
+        got = keep
+
+
+def all_agree(pairs):
+    """If A matches B and B matches C but A does not match C, B stays apart."""
+    near = {}
+    for a, b in pairs:
+        near.setdefault(a, set()).add(b)
+        near.setdefault(b, set()).add(a)
+    torn = {n for n, others in near.items() for a, b in combinations(sorted(others), 2) if b not in near[a]}
+    return {(a, b) for a, b in pairs if a not in torn and b not in torn}
+
+
+def longer_paths(g, at):
+    """A step one agent draws in one go, where another agent draws the way in several: {step: rules of the longer path}."""
+    rules = {n: r for n, r in g.rules.items() if owner(n) != READER}
+    into = {}
+    for n, r in rules.items():
+        into.setdefault((r.sort, str(key(g, at, r.aim))), []).append(n)
+
+    def ways(name, ends, mine, seen):
+        """Ways to open rule `name` so that it starts from `ends` only."""
+        found = [(name,)]
+        for x in rules[name].reasons:
+            if at[x] in ends:
+                continue
+            more = [w for s in into.get(('so', at[x]), []) if owner(s) != mine and s not in seen and len(seen) < 6
+                    for w in ways(s, ends, mine, seen | {s})]
+            found = [f + w for f in found for w in more]
+        return found
+
+    def starts(way):
+        ends = {at[rules[w].aim] for w in way[1:]}
+        return {at[x] for w in way for x in rules[w].reasons} - ends
+
+    out = {}
+    for n, r in rules.items():
+        ends = {at[x] for x in r.reasons}
+        options = [w for last in into[r.sort, str(key(g, at, r.aim))] if owner(last) != owner(n)
+                   for w in ways(last, ends, owner(n), {last}) if len(w) > 1 and starts(w) == ends]
+        if options:
+            out[n] = min(options, key=lambda w: (len(w), w))
+    return out

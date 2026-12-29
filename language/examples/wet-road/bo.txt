@@ -1,0 +1,21 @@
+# Made up. Bo's own graph, drawn without seeing Ana's. Bo draws the way from rain to road in two steps.
+question road "Is the road wet?" asks wet
+claim wet "The road is wet."
+agent bo "Has the weather records and a street map"
+source station "The town's weather station"
+source map "The street map"
+claim rain "Rain fell during the night."
+claim film "Water settled on the surface of the road."
+claim roof "A roof covers this stretch of road."
+rule measured: station so rain
+rule settles: rain so film
+rule soaks: film so wet
+rule shown: map so roof
+rule shelter: roof so not settles "Rain cannot settle where a roof keeps it off."
+bo: station 95-100
+bo: measured 95-100
+bo: settles 90-100
+bo: soaks 95-100
+bo: map 85-95
+bo: shown 95-100
+bo: shelter 90-100

@@ -1,0 +1,16 @@
+# Made up. The word "law" as a lawmaker uses it.
+question bend "Can a law be broken?" asks broken
+claim broken "A law can be broken."
+agent clerk
+claim law "This is a law."
+claim passed "A parliament passed it."
+claim decree "It was written down as a decree."
+claim duty "People have a duty to obey it."
+rule made: passed + decree so law
+rule binds: law so duty
+rule breach: duty so broken "A duty can be neglected."
+clerk: passed 90-100
+clerk: decree 90-100
+clerk: made 95-100
+clerk: binds 90-100
+clerk: breach 90-100

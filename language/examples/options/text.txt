@@ -1,0 +1,39 @@
+# Part I of tests/samples/holonic-practical-reasoning-chain.md, points 1 to 13, written in the language by Claude.
+# The ranges are Claude's reading of how firmly the text puts each point. They are not the owner's own faiths.
+question paths "How should someone with limited means choose among opportunities?" asks open, commit, depends
+claim open "Keep several paths open."
+claim commit "Commit to one path."
+claim depends "Whether to keep paths open or commit depends on where you stand."
+agent text "The sample chain"
+source chain "Holonic Practical Reasoning, Part I"
+claim limited "Time, money, attention and capability are limited." "The decision is not made with unlimited time, attention, money, or capability."
+claim position "The value of an opportunity depends on the position of whoever takes it." "An opportunity is not valuable in the abstract alone."
+claim temporary "Opportunities open and close." "A window of opportunity can open, change in value, attract competitors, and close."
+claim partial "Nobody sees the whole landscape of opportunities." "Each actor sees a partial representation shaped by their position."
+claim unforeseen "The future cannot be fully anticipated." "A forecast is based on a representation of the system at a particular time."
+claim cost "Keeping paths open costs resources." "Maintaining several paths consumes resources, time, attention, and organizational capacity."
+claim local "Skills and networks often do not carry over to another field." "Skills, networks, reputations, and relationships are often context-dependent."
+claim rules "No general rule of thumb settles it in every environment." "Rules can help in some circumstances and harm in others."
+rule c1: chain so limited
+rule c2: chain so position
+rule c6: chain so temporary
+rule c7: temporary + position so partial
+rule c8: partial so unforeseen
+rule c9: unforeseen so open "It raises the chance of being placed for what could not be predicted."
+rule c10: limited so cost
+rule c11: cost so not c9 "Optionality is valuable, but it is not free."
+rule c12: chain so local
+rule c13: local + cost so rules
+rule c14: rules + position so depends
+text: chain 85-100
+text: c1 95-100
+text: c2 90-100
+text: c6 90-100
+text: c7 85-100
+text: c8 85-100
+text: c9 60-90
+text: c10 90-100
+text: c11 40-80
+text: c12 75-95
+text: c13 75-95
+text: c14 85-100

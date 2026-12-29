@@ -1,0 +1,11 @@
+# Made up. Ana's own graph.
+question road "Is the road wet?" asks wet
+claim wet "The road is wet."
+agent ana "Lives nearby"
+source neighbour "The neighbour across the street"
+claim rain "It rained last night."
+rule told: neighbour so rain
+rule wets: rain so wet "Rain wets an open road."
+ana: neighbour 80-95
+ana: told 95-100
+ana: wets 90-100
