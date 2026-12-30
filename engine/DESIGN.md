@@ -1,7 +1,7 @@
 # Design of the built engine
 
 What the engine in this folder was made to do, and what fills it. How to run it: [README.md](README.md).
-*Generated from `spec/project.json` (sha256 `17e65cfd501ef45411edb788c79df18b923d355e0b21faa2b98cedb62d3b4021`), as of 2026-12-26. Do not edit by hand: edit the JSON and run `python3 tools/spec/build.py`.*
+*Generated from `spec/project.json` (sha256 `baffae1a5dea1342ea16954ba2956c401ff8722d608aeab410a9f0d542d90704`), as of 2026-12-26. Do not edit by hand: edit the JSON and run `python3 tools/spec/build.py`.*
 
 > Built for the goal as it stood before 2026-12-28. What becomes of it under the [current design](../DECLARATION.md) is an open question.
 

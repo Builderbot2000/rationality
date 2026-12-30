@@ -1,7 +1,7 @@
 # Spec
 
 The detailed record. For the one-screen picture, read [DECLARATION.md](DECLARATION.md).
-*Generated from `spec/project.json` (sha256 `17e65cfd501ef45411edb788c79df18b923d355e0b21faa2b98cedb62d3b4021`), as of 2026-12-30. Do not edit by hand: edit the JSON and run `python3 tools/spec/build.py`.*
+*Generated from `spec/project.json` (sha256 `baffae1a5dea1342ea16954ba2956c401ff8722d608aeab410a9f0d542d90704`), as of 2026-12-30. Do not edit by hand: edit the JSON and run `python3 tools/spec/build.py`.*
 
 ## Briefing
 
@@ -80,7 +80,7 @@ By Claude on 2026-12-29, after the owner asked for the language to be built and 
 
 - **Agents who agree do not add up.** Added up as separate evidence, five agents who trust one report would make it nearly certain. So agents who look at the same node share one draw, which is the cautious way of combining in the theory of evidence. Faith adds up only across separate sources and rules. Agents who stand on a common source, such as AI models trained on the same texts, can be written as such and then fail together.
 - **How connections are written and compared:** what a node bears on and what it rests on. A shared connection saves description in proportion to its rarity, and an unshared one costs some, as in [NALA](https://arxiv.org/pdf/2404.11968) and record linkage. What is usual is counted around the nodes that are certainly the same for all: the answers to the question, and sources given in the same words. Both are estimated the usual way for shortest descriptions (Krichevsky and Trofimov).
-- **What does not count against a match:** a different source for the same claim, an agent who drew nothing further there, one step where the other has several, an objection aimed at a step instead of its claim, and a neighbour that says nearly the same or is still waiting for its own match. The last two came out of the test with separate readers: without them, 1 of 14 pairs that a fresh judge called the same became one, and with them all 14. If agents share no more than chance would give, place says nothing and there is no match.
+- **What does not count against a match:** a different source for the same claim, an agent who drew nothing further there, one step where the other has several, an objection aimed at a step instead of its claim, and a neighbour that says nearly the same or is still waiting for its own match. The last three came out of the test with separate readers: without them, 1 of 14 pairs that a fresh judge called the same became one, and with them all 14. If agents share no more than chance would give, place says nothing and there is no match.
 - **A match is a weight, not a cut.** The graphs lie side by side, joined by match nodes. A match works as far as the reader's range and the bits saved allow. So a merge can grow stronger or be undone, its order makes no difference, and each agent's graph can be read back out exactly.
 - **A step drawn in one go beside a longer way:** the agent's faith in the short step is spread evenly over the steps of the longer way, so it counts once and the longer way stays open to objections.
 - **An objection to a rule or a source sets it aside** and does not call it false. It stops counting if it is itself set aside.
