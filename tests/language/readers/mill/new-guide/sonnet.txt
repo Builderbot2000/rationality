@@ -1,0 +1,62 @@
+question heard "Should an opinion that is partly wrong be welcomed?" asks welcome
+claim welcome "An opinion that is partly wrong should be welcomed."
+
+agent sonnet "A reader of the text"
+source text "John Stuart Mill, On Liberty, Chapter II"
+
+claim share "There is a case, commoner than either of those two, in which the conflicting doctrines, instead of being one true and the other false, share the truth between them." "there is a commoner case than either of these; when the conflicting doctrines, instead of being one true and the other false, share the truth between them"
+claim needed "Where conflicting doctrines share the truth, the nonconforming opinion is needed to supply the remainder of the truth, of which the received doctrine embodies only a part." "the nonconforming opinion is needed to supply the remainder of the truth, of which the received doctrine embodies only a part"
+claim true "Popular opinions, on subjects not palpable to sense, are true." "Popular opinions, on subjects not palpable to sense, are often true"
+claim part "Popular opinions, on subjects not palpable to sense, are only a part of the truth, not the whole truth." "but seldom or never the whole truth. They are a part of the truth"
+claim distorted "Popular opinions are exaggerated, distorted, and disjoined from the truths by which they ought to be accompanied and limited." "exaggerated, distorted, and disjoined from the truths by which they ought to be accompanied and limited"
+claim heretic "Heretical opinions are some of these suppressed and neglected truths, bursting the bonds which kept them down, and either seeking reconciliation with the truth in the common opinion, or fronting it as enemies and setting themselves up as the whole truth." "Heretical opinions, on the other hand, are generally some of these suppressed and neglected truths, bursting the bonds which kept them down, and either seeking reconciliation with the truth contained in the common opinion, or fronting it as enemies, and setting themselves up, with similar exclusiveness, as the whole truth."
+claim latter "Heretical opinions that front the common opinion as enemies and set themselves up as the whole truth have hitherto been the most frequent case." "The latter case is hitherto the most frequent"
+claim onesided "In the human mind, one-sidedness has always been the rule, and many-sidedness the exception." "in the human mind, one-sidedness has always been the rule, and many-sidedness the exception"
+claim revolution "Even in revolutions of opinion, one part of the truth sets while another rises." "even in revolutions of opinion, one part of the truth usually sets while another rises"
+must superadd "Progress ought to superadd truth." "progress, which ought to superadd"
+claim progress "Even progress only substitutes one partial and incomplete truth for another." "for the most part only substitutes one partial and incomplete truth for another"
+claim improvement "Improvement consists in this, that the new fragment of truth is more wanted, more adapted to the needs of the time, than that which it displaces." "improvement consisting chiefly in this, that the new fragment of truth is more wanted, more adapted to the needs of the time, than that which it displaces"
+must precious "Every opinion which embodies somewhat of the portion of truth which the common opinion omits ought to be considered precious, with whatever amount of error and confusion that truth may be blended." "every opinion which embodies somewhat of the portion of truth which the common opinion omits, ought to be considered precious, with whatever amount of error and confusion that truth may be blended"
+claim indignant "No sober judge of human affairs will feel bound to be indignant because those who force on our notice truths which we should otherwise have overlooked, overlook some of those which we see." "No sober judge of human affairs will feel bound to be indignant because those who force on our notice truths which we should otherwise have overlooked, overlook some of those which we see."
+must asserters "Unpopular truth should have one-sided asserters too." "it is more desirable than otherwise that unpopular truth should have one-sided asserters too"
+claim energetic "One-sided asserters are the most energetic, and the most likely to compel reluctant attention to the fragment of wisdom which they proclaim as if it were the whole." "such being usually the most energetic, and the most likely to compel reluctant attention to the fragment of wisdom which they proclaim as if it were the whole"
+
+rule says-share: text so share
+rule says-needed: text so needed
+rule says-true: text so true
+rule says-part: text so part
+rule says-distorted: text so distorted
+rule says-heretic: text so heretic
+rule says-onesided: text so onesided
+rule says-superadd: text so superadd
+rule says-progress: text so progress
+rule says-improvement: text so improvement
+rule says-indignant: text so indignant
+rule says-energetic: text so energetic
+
+rule frequent: onesided so latter "" "The latter case is hitherto the most frequent, as, in the human mind"
+rule hence: onesided so revolution "" "Hence, even in revolutions of opinion"
+rule such: part so precious "" "Such being the partial character of prevailing opinions"
+rule solong: part so asserters "" "so long as popular truth is one-sided"
+rule vigour: energetic so asserters "" "such being usually the most energetic"
+rule last: precious so welcome "Unsaid: an opinion that is partly wrong and holds omitted truth, being precious, should be welcomed."
+
+sonnet: text 90-98
+sonnet: says-share 90-98
+sonnet: says-needed 90-98
+sonnet: says-true 70-90
+sonnet: says-part 90-98
+sonnet: says-distorted 90-98
+sonnet: says-heretic 70-90
+sonnet: says-onesided 90-98
+sonnet: says-superadd 90-98
+sonnet: says-progress 70-90
+sonnet: says-improvement 70-90
+sonnet: says-indignant 90-98
+sonnet: says-energetic 70-90
+sonnet: frequent 90-98
+sonnet: hence 70-90
+sonnet: such 90-98
+sonnet: solong 90-98
+sonnet: vigour 90-98
+sonnet: last 90-98
