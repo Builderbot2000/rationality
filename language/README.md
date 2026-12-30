@@ -95,7 +95,7 @@ All faiths in them are made up or are Claude's.
 2. **What does not speak against a match:** different sources for the same claim, an agent who stopped drawing earlier, one step where the other has several, an objection aimed at a step instead of its claim, and neighbours that say nearly the same or have not been matched yet.
 3. **Faith adds up across separate sources and rules, never across agents looking at the same one.** Five agents who trust one report count as one report.
 4. **A match has a weight.** With few connections it is low, and it can grow or vanish as the graphs grow.
-5. **One outcome is one case, shared out** between the rules and sources that led there. The part that shows nothing is not counted. A rule set aside by an exception gets no blame for it.
+5. **One outcome is one case, shared out** between the rules and sources that led there. The part that shows nothing is not counted, and however often a source, a rule or an agent had a hand in it, it gets no more than one case. A rule set aside by an exception gets no blame for it.
 6. **An agent's record** uses Brier's score, the usual one for forecasts, so agents do best by saying what they really believe.
 
 ## Which file does what

@@ -464,6 +464,12 @@ class Pass:
         return (self.share(self.seenT[n]) or 0., self.share(self.seenF[n]) or 0.) if n in self.here else (0., 0.)
 
 
+def one_case(held, failed):
+    """However often something was used on the way to an outcome, one outcome is one case of it at most."""
+    size = max(1., held + failed)
+    return held / size, failed / size
+
+
 def learn(g, claim, low, high, why=''):
     """The backward pass: take in an outcome, share out one case of praise or blame, and add it to the records.
     A half-certain case adds only the parts that are certain: "can't tell" adds nothing.
@@ -477,27 +483,29 @@ def learn(g, claim, low, high, why=''):
     for names in rule_groups:
         got = max((now.case(n) for n in names), key=sum)
         seen.update(dict.fromkeys(names, got))
-        name = now.root(names[0])                                                      # one more use of a rule is one more case of it
+        name = now.root(names[0])                                                      # every use of a rule goes to the same record
         told[name] = tuple(map(sum, zip(told.get(name, (0., 0.)), got)))
+    told = {n: one_case(*v) for n, v in told.items()}
     for first, names in now.members.items():
         if g.nodes[first].role == 'source':
             each = [max((now.case_of_source(s, n) for n in ns for s in g.nodes[n].reasons if s in names), key=sum, default=(0., 0.))
                     for ns in rule_groups]
-            got = tuple(map(sum, zip(*each))) if each else (0., 0.)
+            got = one_case(*map(sum, zip(*each))) if each else (0., 0.)
             seen.update(dict.fromkeys(names, got))
             told[first] = got
     for a in sorted(g.of('agent')):
-        held = failed = 0.
+        held = failed = shown = 0.
         for (who, x), (l, h, _) in g.faith.items():
             if who != a or x not in now.here:
                 continue
             true, false = now.shown(x) if g.nodes[x].role == 'claim' else seen.get(x, (0., 0.))
-            size = max(1., true + false)
-            true, false = true / size, false / size
+            true, false = one_case(true, false)
             pro, con = l / 100, 1 - h / 100
             miss = true * con ** 2 + false * pro ** 2                                  # Brier's score: an honest range does best
+            shown += true + false
             held, failed = held + (true + false) * (pro + con) - miss, failed + miss
-        told[a] = held, failed
+        size = max(1., shown)                                                          # one case, by what was shown and not by what they said
+        told[a] = held / size, failed / size
     told = {n: v for n, v in told.items() if sum(v) > 1e-9}
     for n, (held, failed) in told.items():
         old = g.records.get(n, (0., 0.))
