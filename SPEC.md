@@ -1,7 +1,7 @@
 # Spec
 
 The detailed record. For the one-screen picture, read [DECLARATION.md](DECLARATION.md).
-*Generated from `spec/project.json` (sha256 `16c3e03911111e209ade71ac6c3bf2485193ce23bdb275cca49c14c9fea1caab`), as of 2026-12-30. Do not edit by hand: edit the JSON and run `python3 tools/spec/build.py`.*
+*Generated from `spec/project.json` (sha256 `dd4648bcbaf9591b1bdf57e6ee73c7fc8b09e7b2a416bd9680fa3c042d51663c`), as of 2026-12-30. Do not edit by hand: edit the JSON and run `python3 tools/spec/build.py`.*
 
 ## Briefing
 
@@ -84,7 +84,7 @@ By Claude on 2026-12-29, after the owner asked for the language to be built and 
 - **A match is a weight, not a cut.** The graphs lie side by side, joined by match nodes. A match works as far as the reader's range and the bits saved allow. So a merge can grow stronger or be undone, its order makes no difference, and each agent's graph can be read back out exactly.
 - **A step drawn in one go beside a longer way:** the agent's faith in the short step is spread evenly over the steps of the longer way, so it counts once and the longer way stays open to objections.
 - **An objection to a rule or a source sets it aside** and does not call it false. It stops counting if it is itself set aside.
-- **One outcome is one case, shared out.** Each rule and source gets the part of the case in which the outcome itself shows that it held or failed. "Can't tell" adds nothing. This changes the earlier idea of leaving out a rule's own weight: with that, one outcome blamed every step in full, more than twice over in a first version of the wet road example. A record is still not fed by what the graph only makes likely.
+- **One outcome is one case, shared out.** Each rule and source gets the part of the case in which the outcome itself shows that it held or failed, and never more than one case, however many steps used it. "Can't tell" adds nothing. This changes the earlier idea of leaving out a rule's own weight: with that, one outcome blamed every step in full, more than twice over in a first version of the wet road example. A record is still not fed by what the graph only makes likely.
 - **An agent's record uses Brier's score.** With plain counting of hits, agents would do best by exaggerating.
 - **How far an agent counts at the start:** 90 to 99%, written into the federation, where it can be changed. No rule, source or agent is ever quite certain: the narrowest range is worth a hundred cases.
 - **The cut-off** is stated as the points by which a verdict may widen. The weakest branches are skipped first, and the shown range always contains the full answer.
