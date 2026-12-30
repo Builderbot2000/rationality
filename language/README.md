@@ -113,7 +113,7 @@ All faiths in them are made up or are Claude's.
 ## Known limits
 
 - **The language does not read for you.** Someone, a person or an AI, writes the graph and compares the pairs.
-- **Separate readers still differ in some steps.** Two AI models drew 9 of 12 steps of one text the same, and 4 of 6 or 7 of a harder one. The smallest model did much worse. See [the test](../tests/language/readers/README.md). A person beside a machine is untested.
+- **Separate readers still differ in some steps.** Two AI models drew 9 of 12 steps of one text the same, and 4 of 6 or 7 of a harder one. The smallest model did much worse. See [the test](../tests/language/readers/README.md). A person's reasoning beside a machine's was compared once, and the two shared no claim. What helped was to put each of the person's steps to the machine as a question of its own.
 - **Matching is sometimes too careful.** In the options example, two claims that both say time and money are limited stay apart, because each agent draws something else from them.
 - **Degrees and trade-offs take several lines:** a claim for each level, or a pair of rules for "the more, the less". [reading.md](reading.md) shows how. No exact amounts can be written, only levels.
 - **Answers that exclude each other need care.** If one answer is "it depends", every reason for another answer counts against it.
