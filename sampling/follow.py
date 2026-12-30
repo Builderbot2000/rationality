@@ -87,7 +87,10 @@ class Trail:
                     continue
                 self.shown.add(first)
                 below = self.write(y, depth + 1)
-                out += below or ([f'{"  " * (depth + 1)}- No source: the word of {who} alone.'] if self.g.nodes[y].role == 'claim' else [])
+                if not below and self.g.nodes[y].role == 'claim':
+                    below = [f'{"  " * (depth + 1)}- ' + ('The reasons for this hardly ever hold beside all the rest.' if any(True for _ in self.steps(y))
+                                                          else f'No source: the word of {who} alone.')]
+                out += below
         return out
 
 
@@ -206,13 +209,13 @@ def report(run, g):
         L += [f'| [{r["title"]}]({r["place"]}) | ' + ' | '.join(rng(then[a]) for a in best) + ' |' for r, then in lean[:10]]
     else:
         L.append('No single source moves an answer by a point or more.')
-    L += ['', '## What was found but bears on nothing', '']
+    L += ['', '## What was found but not used in the reasoning', '']
     idle = []
     for w in run.agents:
         own = run.graph(w, 'graph.txt')
         used = {x for r in own.rules.values() for x in r.reasons}
         idle += [f'- {own.nodes[r.aim].text} *{w}*' for n, r in own.rules.items() if n in run.finds(own) and r.aim not in used | own.answers]
-    L += list(dict.fromkeys(idle)) or ['Nothing: every find has a place in the reasoning.']
+    L += list(dict.fromkeys(idle)) or ['Nothing: every find has a place in it.']
     kept = K.all_kept(run.path)
     cited = {x.text for x in g.of('source').values()} & set(kept)
     quotes, judged = run.quotes(), run.judged()
@@ -225,7 +228,7 @@ def report(run, g):
           'that could not be copied.',
           f'- **Meaning:** a fresh AI reader, who did not know who wrote what, found that the words say the claim in '
           f'{sum(1 for c in quotes if judged.get(c) == "")} of {len(quotes)}.'
-          + (f' In {len(run.unseen & set(quotes))} of these, the claim also names the study by its place or school, which the words alone do not show.'
+          + (f' In at least {len(run.unseen & set(quotes))} of these, the claim also names the study by its place or school, which the words alone do not show.'
              if run.unseen & set(quotes) else ''),
           f'- **Searches:** {len(searches)}. What a search puts first is not a fair sample of what exists.']
     warn = [f'- **Warning:** {kept[t]["title"]}: {kept[t]["notes"]}.' for t in sorted(cited) if kept[t]['notes']]

@@ -28,7 +28,7 @@ def partings(g, me, other):
     base = Pass(g, arrows=mine)
     answers = lambda p: {a: p.of(a) for a in sorted(g.answers)}
     now = answers(base)
-    group = {n: ns for ns in Pass(g, arrows={**mine, **theirs}).members.values() for n in ns}
+    group = {n: ns for ns in Pass(g, arrows={**mine, **theirs}, like=base).members.values() for n in ns}
 
     def drawn(who, faiths):
         """What an agent has in their graph: what they put faith in, and what their rules join."""
@@ -75,7 +75,7 @@ def partings(g, me, other):
         swapped = {k: (v if k[1] in group.get(x, [x]) else w) for k, w in mine.items()}
         out.append((Parting('faith', x, m, v), swapped))
     for p, arrows in out:
-        p.after = answers(Pass(g, arrows=arrows))
+        p.after = answers(Pass(g, arrows=arrows, like=base))
         p.moves = sum(abs(p.after[a].low - now[a].low) + abs(p.after[a].high - now[a].high) if p.after[a] and now[a] else 2.
                       for a in now)
     return now, sorted((p for p, _ in out), key=lambda p: (-round(p.moves, 9), p.node))

@@ -1,0 +1,1523 @@
+question q "What happens to pupils' sleep when school starts later?" asks more, fades, unchanged, less
+source model "What Claude Opus 5.6 learned in training"
+source papers.by_sleep "Sleep"
+source papers.by_jama-pediatr "JAMA Pediatr"
+source papers.by_cochrane-database-syst-rev "Cochrane Database Syst Rev"
+source papers.by_sci-rep "Sci Rep"
+source papers.by_pediatrics "Pediatrics"
+source papers.by_sci-adv "Sci Adv"
+source papers.by_sleep-med "Sleep Med"
+source papers.s_ff0ffec0 "Association of Delaying School Start Time With Sleep Duration, Timing, and Quality Among Adolescents, 2020. https://pmc.ncbi.nlm.nih.gov/articles/PMC7186915"
+source papers.s_6fed46b3 "Changing school start times: impact on sleep in primary and secondary school students, 2021. https://pmc.ncbi.nlm.nih.gov/articles/PMC8271142"
+source papers.s_5933321d "Later school start times for supporting the education, health, and well-being of high school students, 2017. https://pmc.ncbi.nlm.nih.gov/articles/PMC6483483"
+source papers.s_4d454444 "Sustained benefits of delaying school start time on adolescent sleep and well-being, 2018. https://pmc.ncbi.nlm.nih.gov/articles/PMC5995199"
+source papers.s_c339675a "Sleep improvements on days with later school starts persist after 1 year in a flexible start system, 2022. https://pmc.ncbi.nlm.nih.gov/articles/PMC8857191"
+source papers.s_f3a265c0 "School Start Times, Sleep, and Youth Outcomes: A Meta-analysis, 2022. https://pmc.ncbi.nlm.nih.gov/articles/PMC9665092"
+source papers.s_88d4d6f6 "Sleepmore in Seattle: Later school start times are associated with more sleep and better performance in high school students, 2018. https://pmc.ncbi.nlm.nih.gov/articles/PMC6291308"
+source papers.s_17aa9b37 "Longitudinal Outcomes of Start Time Delay on Sleep, Behavior, and Achievement in High School, 2016. https://pmc.ncbi.nlm.nih.gov/articles/PMC4712391"
+source papers.s_6e7bf7e2 "Effects of a 20 minutes delay in school start time on bed and wake up times, daytime tiredness, behavioral persistence, and positive attitude towards life in adolescents, 2019. https://core.ac.uk/download/225315344.pdf"
+source papers.by_plos-one "PLoS One"
+source papers.by_am-j-public-health "Am J Public Health"
+source papers.by_annenberg-institute-at-brown-university-edworkingpapers "Annenberg Institute at Brown University, EdWorkingPapers"
+source papers.s_ec5ae67a "Effects of school time on sleep duration and sleepiness in adolescents, 2018. https://pmc.ncbi.nlm.nih.gov/articles/PMC6157849"
+source papers.s_1d768d51 "Sleep, School Performance, and a School-Based Intervention among School-Aged Children: A Sleep Series Study in China, 2013. https://pmc.ncbi.nlm.nih.gov/articles/PMC3707878"
+source papers.s_706e622c "School start time and adolescent sleep patterns: results from the U.S. National Comorbidity Survey-Adolescent Supplement, 2015. https://pmc.ncbi.nlm.nih.gov/articles/PMC4463387"
+source papers.s_1252ec3d "Jung and Fenelon, Do later school start times improve adolescents' sleep and substance use? A quasi-experimental study, 2024. https://edworkingpapers.com/sites/default/files/ai24-974.pdf"
+source records.by_plos-one "PLoS One"
+source records.s_ec5ae67a "Effects of school time on sleep duration and sleepiness in adolescents, 2018. https://pmc.ncbi.nlm.nih.gov/articles/PMC6157849"
+source records.by_iza-institute-of-labor-economics "IZA Institute of Labor Economics"
+source records.s_3ca05fd6 "Dou, Gihleb, Giuntella and Lonsky, Breaking the Early Bell: Lessons from the First Statewide Mandate on School Start Times, 2025. https://docs.iza.org/dp17930.pdf"
+source records.by_uib-no "uib.no"
+source records.s_a2536229 "Saxvig and Pallesen, Søvn og skolestart – en undersøkelse blant elever i videregående skole, 2022. https://www.uib.no/sites/w3.uib.no/files/attachments/rapport_skolestart_og_sovn_2022.pdf"
+source records.by_marylandpublicschools-org "marylandpublicschools.org"
+source records.s_ab321435 "Maryland Department of Health and Mental Hygiene, Study of Safe and Healthy School Hours for Maryland Public Schools, 2014. https://marylandpublicschools.org/stateboard/Documents/09272016/TabN.pdf"
+source records.by_nj-gov "nj.gov"
+source records.s_94118374 "New Jersey Department of Education, Final Report of the Study Group on Later School Start Times, 2017. https://nj.gov/education/safety/sandp/attendance/docs/StartTimes.pdf"
+source records.by_montgomeryschoolsmd-org "montgomeryschoolsmd.org"
+source records.s_15e14153 "Montgomery County Public Schools, The Report of the 2013 Bell Times Work Group: Sleep Needs of Students, Scheduling Practices, and Options for Consideration, 2013. https://www.montgomeryschoolsmd.org/siteassets/district/info/belltimesworkgroup/Rpt2013BellTimesWorkGrpReport.pdf"
+source records.by_uk-parliament-hansard "UK Parliament, Hansard"
+source records.s_f4c84829 "UK House of Commons, Westminster Hall debate on Secondary School Opening Hours, 2019. https://parallelparliament.co.uk/mp/vicky-foxcroft/debate/2019-02-11/commons/westminster-hall/secondary-school-opening-hours"
+source records.by_educationendowmentfoundation-org-uk "educationendowmentfoundation.org.uk"
+source records.s_b41d59a4 "Education Endowment Foundation, Teensleep – pilot, 2019. https://educationendowmentfoundation.org.uk/projects-and-evaluation/projects/teensleep"
+source records.by_mmwr-morb-mortal-wkly-rep "MMWR Morb Mortal Wkly Rep"
+source records.s_e111c9fa "School Start Times for Middle School and High School Students — United States, 2011–12 School Year, 2015. https://pmc.ncbi.nlm.nih.gov/articles/PMC5779581"
+source records.study_danner "Danner F and Phillips B, Adolescent sleep, school start times, and teen motor vehicle crashes, Journal of Clinical Sleep Medicine 4(6), 2008, 533-535"
+source records.study_owens "Owens JA, Belon K and Moss P, Impact of delaying school start time on adolescent sleep, mood, and behavior, Archives of Pediatrics & Adolescent Medicine 164(7), 2010, 608-614"
+source records.study_wahlstrom2014 "Wahlstrom K and others, Examining the impact of later high school start times on the health and academic performance of high school students: A multi-site study, University of Minnesota, 2014"
+source records.study_wahlstrom2002 "Wahlstrom K, Changing times: Findings from the first longitudinal study of later high school start times, NASSP Bulletin 86(633), 2002, 3-21"
+source records.study_carskadon "Carskadon MA, Wolfson AR, Acebo C, Tzischinsky O and Seifer R, Adolescent sleep patterns, circadian timing, and sleepiness at a transition to early school days, Sleep 21, 1998, 871-881"
+source records.study_vedaa "Vedaa O, Saxvig IW and Wilhelmsen-Langeland A, School start time, sleepiness and functioning in Norwegian adolescents, Scandinavian Journal of Educational Research 56, 2012, 55-67"
+source records.study_model "University of Surrey and Harvard Medical School, a mathematical model of school start times and sleep in the UK, 2017, as named in the debate"
+source records.by_sleep "Sleep"
+source records.s_6fed46b3 "Changing school start times: impact on sleep in primary and secondary school students, 2021. https://pmc.ncbi.nlm.nih.gov/articles/PMC8271142"
+source records.s_17aa9b37 "Longitudinal Outcomes of Start Time Delay on Sleep, Behavior, and Achievement in High School, 2016. https://pmc.ncbi.nlm.nih.gov/articles/PMC4712391"
+source records.by_jama-pediatr "JAMA Pediatr"
+source records.s_ff0ffec0 "Association of Delaying School Start Time With Sleep Duration, Timing, and Quality Among Adolescents, 2020. https://pmc.ncbi.nlm.nih.gov/articles/PMC7186915"
+source records.by_sci-rep "Sci Rep"
+source records.s_c339675a "Sleep improvements on days with later school starts persist after 1 year in a flexible start system, 2022. https://pmc.ncbi.nlm.nih.gov/articles/PMC8857191"
+source records.by_sungkyunkwan-university "Sungkyunkwan University"
+source records.s_d0bb7e3a "Yang and Choi, The effect of delaying school start time on adolescents' time use and health: Evidence from a policy change in Korea, 2019. https://sier.skku.edu/_res/sier/etc/WP2019-01.pdf"
+source records.by_sleep-med-res "Sleep Med Res"
+source records.s_f52aa2b6 "Kim and others, Effect of Delaying School Start Time on Sleep Quality, Emotions, and Performance in Korean Adolescents, 2019. https://www.sleepmedres.org/journal/view.php?number=127"
+source records.by_university-of-surrey "University of Surrey"
+source records.s_7e9769f4 "University of Surrey, news release on a mathematical model of delayed school start times in the UK, 2017. https://www.eurekalert.org/news-releases/916924"
+source records.study_kyrbs "Korea Youth Risk Behavior Web-based Survey, Korea Centers for Disease Control and Prevention"
+source records.study_bowers "Bowers JM and Moyer A, Effects of school start time on students' sleep duration, daytime sleepiness, and attendance: A meta-analysis, Sleep Health 3, 2017, 423-431"
+source records.study_dasfriebel "Das-Friebel A, Gkiouleka A, Grob A and Lemola S, Effects of a 20 minutes delay in school start time on bed and wake up times, daytime tiredness, behavioral persistence, and positive attitude towards life in adolescents, Sleep Medicine 66, 2020, 103-109"
+source voices.by_sleep "Sleep"
+source voices.s_6fed46b3 "Changing school start times: impact on sleep in primary and secondary school students, 2021. https://pmc.ncbi.nlm.nih.gov/articles/PMC8271142"
+source voices.s_4d454444 "Sustained benefits of delaying school start time on adolescent sleep and well-being, 2018. https://pmc.ncbi.nlm.nih.gov/articles/PMC5995199"
+source voices.s_17aa9b37 "Longitudinal Outcomes of Start Time Delay on Sleep, Behavior, and Achievement in High School, 2016. https://pmc.ncbi.nlm.nih.gov/articles/PMC4712391"
+source voices.by_education-week "Education Week"
+source voices.s_0c5c5ab8 "Education Week, Should Teens Start School Later? Educators Have Strong Feelings, 2023. https://edweek.org/leadership/should-teens-start-school-later-educators-have-strong-feelings/2023/08"
+source voices.by_iza-institute-of-labor-economics "IZA Institute of Labor Economics"
+source voices.s_3ca05fd6 "Dou, Gihleb, Giuntella and Lonsky, Breaking the Early Bell: Lessons from the First Statewide Mandate on School Start Times, 2025. https://docs.iza.org/dp17930.pdf"
+source voices.by_sungkyunkwan-university "Sungkyunkwan University"
+source voices.s_d0bb7e3a "Yang and Choi, The effect of delaying school start time on adolescents' time use and health: Evidence from a policy change in Korea, 2019. https://sier.skku.edu/_res/sier/etc/WP2019-01.pdf"
+source voices.by_behavioral-sleep-medicine "Behavioral Sleep Medicine"
+source voices.s_1752c659 "Smith et al., No Earlier Than 9:45 A.M. A Qualitative Study of Adolescents' Experiences of Later School Start Times in Aotearoa New Zealand, 2025. https://ourarchive.otago.ac.nz/esploro/outputs/journalArticle/No-Earlier-Than-945-AM-A/9926717098201891"
+source voices.by_aol "AOL"
+source voices.s_779bef7a "Sabrina Toor, Later school start times are not helping sleepy Modesto High students much (opinion). https://www.aol.com/later-school-start-times-not-190544649.html"
+source voices.by_palo-alto-online "Palo Alto Online"
+source voices.s_ab1f075b "Palo Alto Online, The controversial zero period, 2022. https://www.paloaltoonline.com/cover-story/2022/08/12/the-controversial-zero-period"
+source voices.by_jama-pediatr "JAMA Pediatr"
+source voices.s_ff0ffec0 "Association of Delaying School Start Time With Sleep Duration, Timing, and Quality Among Adolescents, 2020. https://pmc.ncbi.nlm.nih.gov/articles/PMC7186915"
+source voices.by_plos-one "PLoS One"
+source voices.s_ec5ae67a "Effects of school time on sleep duration and sleepiness in adolescents, 2018. https://pmc.ncbi.nlm.nih.gov/articles/PMC6157849"
+source voices.s_d0b046be "A Longitudinal Assessment of Sleep Timing, Circadian Phase, and Phase Angle of Entrainment across Human Adolescence, 2014. https://pmc.ncbi.nlm.nih.gov/articles/PMC4224451"
+source voices.s_1d768d51 "Sleep, School Performance, and a School-Based Intervention among School-Aged Children: A Sleep Series Study in China, 2013. https://pmc.ncbi.nlm.nih.gov/articles/PMC3707878"
+agent papers "Claude Opus 5.6, reading research papers, and reviews of them" from model
+agent records "Claude Opus 5.6, reading official statistics, laws, data and reports of public bodies" from model
+agent voices "Claude Opus 5.6, reading news, practitioners, critics and the people concerned" from model
+agent reader "Judges whether two texts say the same, without knowing who wrote them"
+claim more "Two years after school starts later, pupils on average sleep at least five minutes longer on school nights than they would with the earlier start, so the gain lasts, whether it is small or large."
+claim fades "Pupils on average sleep at least five minutes longer on school nights in the first months after school starts later, but two years after the change the difference from the earlier start is less than five minutes either way."
+claim unchanged "Two years after school starts later, pupils' average sleep on school nights differs by less than five minutes either way from what it would be with the earlier start, and in the first months it was not at least five minutes longer either."
+claim less "Two years after school starts later, pupils on average sleep at least five minutes less on school nights than they would with the earlier start, whatever happened in the first months."
+claim papers.f1 "In a study of 5 public high schools around Minneapolis and St Paul, students at the schools that delayed their start had 41 more minutes (95% CI 25 to 57) of objectively measured night sleep at the first follow-up, relative to the change in the comparison schools."
+claim papers.f2 "In a study of 5 public high schools around Minneapolis and St Paul, the gain in objectively measured night sleep at the schools that delayed their start was 43 minutes (95% CI 25 to 61) at the second follow-up."
+claim papers.f3 "In a study of 5 public high schools around Minneapolis and St Paul, a delayed start was not associated with falling asleep later on school nights at the follow-ups."
+claim papers.f4 "In a study of 5 public high schools around Minneapolis and St Paul, weekend night sleep at the schools that delayed their start changed by 34 minutes less (95% CI -65 to -3) from baseline to the second follow-up."
+claim papers.f5 "In the study of 5 public high schools around Minneapolis and St Paul, schools were not randomly assigned to a delayed start."
+claim papers.f6 "In the Cherry Creek School District near Denver, high school students reported about 45 minutes longer average weekday sleep after their school started 70 minutes later."
+claim papers.f7 "In the Cherry Creek School District near Denver, middle school students reported about 29 minutes longer average weekday sleep after their school started 40 to 60 minutes later."
+claim papers.f8 "In the Cherry Creek School District near Denver, average weekend sleep duration of high school students stayed about the same after their school started later."
+claim papers.f9 "In the Cherry Creek School District near Denver, the extra sleep that high school students took on weekends compared with weekdays fell by 77 minutes on average after their school started later."
+claim papers.f10 "In the Cherry Creek School District near Denver, the share of high school students who reported sufficient weekday sleep rose by about 32 percentage points after their school started later."
+claim papers.f11 "In the Cherry Creek School District near Denver, about 12 percentage points fewer high school students reported poor sleep quality after their school started later."
+claim papers.f12 "In the Cherry Creek School District near Denver, the changes in students' sleep after start times changed were still there at the 2-year follow-up."
+claim papers.f13 "In the Cherry Creek School District near Denver, elementary school pupils had 11 minutes less weekday sleep one year after their school was moved 60 minutes earlier."
+claim papers.f14 "To achieve later start times in secondary schools, primary school pupils in the United States often have to start earlier."
+claim papers.f15 "In the Cherry Creek School District near Denver, no significant interactions were found between sleep and socio-demographic variables, which suggests that the change in start times did not affect racial and economic groups differently."
+claim papers.f16 "The study of start times in the Cherry Creek School District rests on surveys only and measured no sleep objectively."
+claim papers.f17 "The study of start times in the Cherry Creek School District had no control group."
+claim papers.f18 "In a Cochrane review of later start times for high school students, all six studies that examined total sleep reported a significant positive relationship between later starts and amount of sleep."
+claim papers.f19 "In a Cochrane review of later start times for high school students, the effects on sleep ranged from 0.49 to 1.95 hours."
+claim papers.f20 "A Cochrane review of 11 studies judged the overall quality of the evidence on later school start times to be very low."
+claim papers.f21 "The authors of a Cochrane review of 11 studies could not determine the effects of later school start times with any confidence."
+claim papers.f22 "In an all-girls' secondary school in Singapore that moved its start from 07:30 to 08:15, time in bed on school nights was 23.2 minutes longer after 1 month."
+claim papers.f23 "In an all-girls' secondary school in Singapore that started 45 minutes later, total sleep measured with a wrist device had not changed significantly after 1 month."
+claim papers.f24 "In an all-girls' secondary school in Singapore that started 45 minutes later, total sleep on weekdays measured with a wrist device was 10 minutes longer than before after 9 months."
+claim papers.f25 "In an all-girls' secondary school in Singapore that started 45 minutes later, weekend total sleep was about 29 minutes shorter than before after 9 months."
+claim papers.f26 "In the Singapore study of a 45-minute later start, the gain in measured sleep was smaller than the gain in self-reported time in bed, which suggests that students may overestimate how much their sleep changes."
+claim papers.f27 "In the Singapore study of a 45-minute later start, the school and research staff also encouraged students to use the later start to get more sleep."
+claim papers.f28 "The Singapore study of a 45-minute later start had no control group."
+claim papers.f29 "At a German secondary school where students could choose when to start, students slept about 1 hour longer on days when they started at 9 or later than on days when they started at 8, also after 1 year."
+claim papers.f30 "At a German secondary school where students could choose when to start, sleep on schooldays and across the week was not significantly longer than under the old fixed start, even after 1 year."
+claim papers.f31 "At a German secondary school where students could choose when to start, students skipped the first period on a median of only 24% of their schooldays."
+claim papers.f32 "At a German secondary school with flexible starts, boys' sleep gain on days with a later start fell from 1.3 to 0.5 hours after 1 year."
+claim papers.f33 "At a German secondary school with flexible starts, girls' sleep benefit on days with a later start was fully sustained over the 1-year follow-up."
+claim papers.f34 "At a German secondary school with flexible starts, 45 to 59% of students slept at least 8 hours on days with a later start, against 3 to 15% on days with a start at 8."
+claim papers.f35 "In a meta-analysis of studies of school start times, later starts were associated with longer sleep, with a small effect size of 0.109 (95% CI 0.019 to 0.199)."
+claim papers.f36 "In a meta-analysis of studies of school start times, there was no significant effect of later starts on sleep as a whole or on any single sleep measure other than duration."
+claim papers.f37 "In a meta-analysis of studies of school start times, later starts were linked to longer sleep among youth whose new start was between 8:30 and 8:59 am, but not for other new start times."
+claim papers.f38 "The authors of a meta-analysis of school start times say that their analyses may overestimate the associations with outcomes in young people."
+claim papers.f39 "In two Seattle high schools, after the start moved from 07:50 to 08:45, median sleep on school days, measured with wrist devices, was 34 minutes longer than among the previous year's students."
+claim papers.f40 "In two Seattle high schools, sleep on days without school did not differ significantly after the start moved to 08:45."
+claim papers.f41 "In two Seattle high schools, the mismatch between sleep times on school days and on free days was smaller after the start moved to 08:45."
+claim papers.f42 "In two Seattle high schools, a start 55 minutes later did not bring 55 minutes more sleep, which suggests that students may delay their bedtimes after a year."
+claim papers.f43 "The Seattle study of a later school start had no control group."
+claim papers.f44 "At a public high school in upstate New York that started 45 minutes later, students reported 20 minutes longer sleep at the first follow-up."
+claim papers.f45 "At a public high school in upstate New York that started 45 minutes later, students' total sleep was back at its earlier level at the second follow-up, because they went to bed later."
+claim papers.f46 "The study of a public high school in upstate New York that started 45 minutes later relied on students' own reports of their sleep, which can be unreliable."
+claim papers.f47 "In three lower-track secondary schools in Basel, a start moved from 7.40 to 8.00 am had no significant effect on the estimated time students spent in bed on weekdays."
+claim papers.f48 "Among 249 students in Basel whose school start moved from 7.40 to 8.00 am, both bed times and wake up times became significantly later."
+claim papers.f49 "The study of a start 20 minutes later estimated time in bed only crudely, so it may not show properly how long students slept."
+claim papers.f50 "In the Basel study of a start 20 minutes later, the comparison group was made up of earlier year groups of the same schools."
+claim papers.f51 "The study of flexible starts at a German secondary school took its sleep figures from students' own diaries only."
+claim papers.f52 "At a German secondary school with flexible starts, students still slept only 7.6 hours a day on average across the week after 1 year, below the recommended 8 to 10 hours."
+claim papers.f53 "Of 28 studies that a meta-analysis of school start times left out for missing information, 11 had nonsignificant or mixed findings."
+claim papers.f54 "The Singapore study of a 45-minute later start included girls only, so its results might not hold for boys."
+claim papers.f55 "In South Korea, students' sleep in the region that moved school to 9 am rose for a time in 2015 and was back at its earlier level in 2016, because they also fell asleep later."
+claim papers.f56 "In the Korean regions that kept their earlier start, students' sleep tended to get shorter over the same years."
+claim papers.f57 "In the Korean region that moved school to 9 am, students slept significantly longer after the change than students in the regions that kept their earlier start."
+claim papers.f58 "Students' weekday sleep in the Korean region that moved school to 9 am averaged 6 h 39 min in 2013 and 6 h 39 min in 2016, and in the regions that kept their earlier start 6 h 36 min in 2013 and 6 h 25 min in 2016."
+claim papers.f59 "In a South Korean study that compared regions with and without a later school start, the later start at first went with 19 minutes more sleep (95% CI 5.52 to 32.04)."
+claim papers.f60 "In a South Korean study that compared regions with and without a later school start, the extra sleep shrank to 7 minutes about a year after the change, which could no longer be told from none (95% CI -12.60 to 25.86)."
+claim papers.f61 "The authors of a South Korean study of later school starts say that the fading of the extra sleep could be specific to students in 12th grade and might not show among younger students."
+claim papers.f62 "In a trial in Shanghai primary schools, two schools each were assigned at random to start 30 minutes later, to start 60 minutes later, or to keep their usual schedule."
+claim papers.f63 "In a trial in Shanghai primary schools, children's sleep was 15.6 minutes longer after school was moved 30 minutes later, and 22.8 minutes longer after it was moved 60 minutes later."
+claim papers.f64 "The trial of later starts in Shanghai primary schools ran for two years, from September 2007 to September 2009, with a follow-up after two years."
+claim papers.f65 "In the Shanghai primary schools that kept their usual start, children's sleep got shorter over the two years of the trial."
+claim papers.f66 "The Shanghai trial of later starts rests on parents' reports of their children's sleep, which can be biased and inaccurate."
+claim papers.f67 "The authors of the Shanghai trial say that one should be careful to put the improved sleep down to the school schedule alone, since children were not assigned one by one at random."
+claim papers.f68 "The Shanghai study counted sleep as an average over weekdays and weekends."
+claim papers.f69 "In a nationally representative survey of students aged 13 to 18 in the United States, each half hour that school started later, up to 8 am, went with 11.36 more minutes of sleep on weeknights."
+claim papers.f70 "In a nationally representative survey of students aged 13 to 18 in the United States, there was no significant link between start time and sleep duration for schools that started after 8 am."
+claim papers.f71 "The nationally representative survey of school start times and sleep in the United States is limited by looking at one point in time only."
+claim papers.f72 "In the study around Minneapolis and St Paul, the gain of 43 minutes on school nights at the second follow-up was measured after 2 years of delayed start times."
+claim papers.f73 "In the study around Minneapolis and St Paul, sleep got shorter in the comparison schools."
+claim papers.f74 "In the study around Minneapolis and St Paul, only 93 of the 455 participants had their sleep measured in all 3 years."
+claim papers.f75 "In the Cherry Creek School District near Denver, the last survey took place about 18 months after start times changed."
+claim papers.f76 "In the Cherry Creek School District near Denver, high school students' weekday sleep averaged 7.39 hours before school started later, 8.14 hours at the first survey after it, and 7.99 hours at the follow-up."
+claim papers.f77 "The authors of the Cherry Creek study say that sleep duration did not change across the United States in the same time frame, which suggests that the later start was the main cause of the longer sleep."
+claim papers.f78 "In the Cherry Creek School District near Denver, parents reported about the same gain in weekday sleep as students did, 30 minutes in middle school and 43 minutes in high school."
+claim papers.f79 "The authors of the study of flexible starts at a German secondary school say that students' sparing use of the later start probably explains why they did not sleep longer overall."
+claim papers.f80 "The authors of the study of flexible starts at a German secondary school say that unchanged sleep may even be a success that prevented a worsening with age, which a study without a control group cannot settle."
+claim papers.f81 "In cohort 1 of the study of flexible starts at a German secondary school, students' sleep diaries agreed very well with objective activity data."
+claim papers.f82 "An author of the Seattle study had given talks on teenage sleep to school boards, which may have influenced the city's decision to start school later."
+claim papers.f83 "A meta-analysis of school start times found signs that studies without a gain in sleep duration may have gone unpublished, though its result held after a correction for this."
+claim papers.f84 "Students in Basel whose school started 20 minutes later went to bed an estimated 25 minutes later and woke up an estimated 18 minutes later."
+claim papers.w_self "What pupils and parents say about sleep overstates the gain so much that a reported gain of 15 to 45 minutes may in truth be under five minutes."
+claim papers.c_cmp "In the comparison schools of three studies, which kept their earlier start, pupils' sleep got shorter over the same years."
+claim papers.w_ctrl "Where nobody looked at comparison schools, a longer sleep after the change may well have come from something other than the later start."
+claim papers.pub "Studies that found no longer sleep after a later start were less likely to be published or counted in reviews."
+claim papers.cond "How much longer pupils sleep depends on how far the start is moved and to what hour, so that a small move, or one from an hour that is already late, may bring almost nothing."
+claim papers.drift "After school has started later for a while, pupils go to bed later, which takes back part of the gain."
+claim papers.g_short "In the places that researchers studied, pupils on average slept at least five minutes longer on school nights in the first months after school started later than they would have with the earlier start."
+claim papers.g_rev "Studies of later school starts, taken together in reviews, mostly find that pupils sleep longer."
+claim papers.ger "At a German secondary school, a later start left students' sleep on schooldays no longer than before, neither at first nor after a year."
+claim papers.g_last "In the places where researchers followed pupils for nine months to two years after school started later, pupils on average still slept at least five minutes longer on school nights than they would have with the earlier start."
+claim papers.g_gone "In the places where researchers followed pupils for nine months to two years after school started later, pupils on average slept within five minutes of what they would have slept with the earlier start on school nights."
+claim papers.kor "In 2016, more than a year after the change, students in the Korean region with the 9 am start slept at least five minutes longer on weekdays than they would have with the earlier start."
+claim papers.kor_gone "In 2016, more than a year after the change, students in the Korean region with the 9 am start slept within five minutes of what they would have slept with the earlier start on weekdays."
+claim papers.catch "After school started later, pupils slept less at weekends than before, and still did nine months to two years later."
+claim papers.choice "Students who may choose when to start take the later start on days when they would have slept longer anyway."
+claim papers.short "In the first months after school starts later, pupils on average sleep at least five minutes longer on school nights than they would with the earlier start."
+claim papers.gone "Two years after school starts later, pupils' average sleep on school nights differs by less than five minutes either way from what it would be with the earlier start."
+claim papers.settled "Among teenagers in the United States whose schools had long kept the same hours, a later start went with longer sleep on school nights, about eleven minutes for each half hour."
+claim records.k1 "In the Korean government's youth survey, pupils in Gyeonggi, where schools moved to a 9 a.m. start in 2014, slept 6 h 39 min on weekdays in 2013, 6 h 49 min in 2015 and 6 h 39 min in 2016."
+claim records.k2 "In Gyeonggi, South Korea, the gain in sleep after the later start was temporary, because pupils also fell asleep later, and by 2016 sleep was back at its earlier level."
+claim records.k3 "After the later start in Gyeonggi, South Korea, pupils woke about 30 minutes later in 2015 and 2016 than in 2013, while wake-up times in the comparison districts did not change."
+claim records.k4 "After the later start in Gyeonggi, South Korea, pupils fell asleep 15 to 26 minutes later in 2015 and 2016 than in 2013."
+claim records.k5 "After the campaign for a later start, pupils in Gyeonggi, South Korea, slept significantly longer than pupils in the districts that kept their early start."
+claim records.k6 "While schools in Gyeonggi, South Korea, started later, sleep in the comparison districts without a later start tended to get shorter."
+claim records.k7 "After the later start in Gyeonggi, South Korea, the extra sleep that pupils caught up on at weekends fell by about 19 minutes compared with 2013, with no change in the comparison districts."
+claim records.k8 "A short-term follow-up of the same campaign in Gyeonggi, South Korea, found that sleep rose by 7 minutes in elementary schools, 17 minutes in middle schools and 31 minutes in high schools."
+claim records.k9 "The study of the later start in Gyeonggi, South Korea, used the sleep times that pupils recalled, not measured sleep."
+claim records.k10 "The study of the later start in Gyeonggi, South Korea, names extracurricular activities, homework, tutoring after school and electronic devices at bed time as possible reasons why the longer sleep did not last."
+claim records.c1 "In the American Time Use Survey (ATUS), the estimated increase in weekday sleep among 15 to 18-year-olds after California's law on later school starts is about 38 minutes."
+claim records.c2 "After California's law on later school starts, 15 to 18-year-olds in the American Time Use Survey went to bed later, especially after 10 pm."
+claim records.c3 "By an estimate from the national Youth Risk Behavior Survey (YRBS), California's law on later school starts raised the share of students who sleep more than 8 hours by 3.7 percentage points, or 14%."
+claim records.c4 "The study of California's law on later school starts says that its data may not capture long-term effects or unintended consequences."
+claim records.c5 "The two national surveys behind the study of California's law on later school starts are representative of the nation, but not of single states."
+claim records.c6 "By estimates from the national Youth Risk Behavior Survey (YRBS), sleep increased among both girls and boys after California's law on later school starts, and the effects are larger among boys."
+claim records.n1 "In a survey of upper secondary pupils in two counties of western Norway, those who reported starting school later slept more than those who reported starting earlier."
+claim records.n2 "Among upper secondary pupils in western Norway, the start of school made little difference to when they fell asleep on school days, but those who started later woke and got up later."
+claim records.n3 "Among upper secondary pupils in western Norway, 61% of those who started before 08:00 slept less than 7 hours, against 36% of those who started after 08:30."
+claim records.n4 "Upper secondary pupils in western Norway who started school later had less social jetlag."
+claim records.n5 "The Norwegian report on school start and sleep compares pupils at one point in time, so it cannot say anything certain about cause."
+claim records.n6 "The Norwegian survey on school start and sleep had 4,863 answers, a response rate of 42%."
+claim records.m1 "In Kentucky, a change from a start between 7:30 and 8 a.m. to one between 8:30 and 9 a.m. was associated with 12 to 30 more minutes of sleep."
+claim records.m2 "In one study of a later school start, the share of pupils who slept at least eight hours rose from 35.7% to 50.0%."
+claim records.m3 "In one study of a later school start, the share of pupils who reported at least eight hours of sleep rose from 16.4% to 54.7%."
+claim records.m4 "In Colorado, Minnesota and Wyoming, start times of 8:30 a.m. or later were associated with more than 60% of students getting at least 8 hours of sleep."
+claim records.m5 "Maryland's health department found that the literature consistently shows students going to bed at a similar time although they can sleep later in the morning."
+claim records.m6 "Maryland's health department says that studies of later school starts are limited by self-reported data and, in some, by data aggregation."
+claim records.j1 "New Jersey's education department says that students still tend to go to bed at about the same time, but sleep longer because they wake up later."
+claim records.j2 "Of 57 New Jersey districts with later school start times, 75% reported that they were unable to discern any changes due to the later start."
+claim records.j3 "New Jersey's education department says that it would be difficult to determine the effect of later school starts in isolation from other factors."
+claim records.p1 "Students in Minneapolis slept 46 minutes longer than students in a comparable district with an earlier school start."
+claim records.p4 "When students in Minneapolis and a comparable district were surveyed again three years later, those with the later school start slept 58 minutes longer."
+claim records.p2 "In the 2013 student survey that a report of Montgomery County Public Schools in Maryland presents, 85 percent of respondents said they would get more sleep if school started later."
+claim records.p3 "In an expert presentation summed up in a report of Montgomery County Public Schools, Dr. Owens said that studies of schools with a later start showed students going to bed at the same time or earlier, against the expectation that they would just stay up later."
+claim records.u1 "A mathematical model cited in the UK Parliament showed that later school starts in the UK would not help reduce sleep deprivation."
+claim records.u2 "Professor Foster from the Teensleep Project, quoted in the UK Parliament, said that unless later starts are combined with sleep education, they may actually worsen the issue."
+claim records.u3 "The UK schools minister said in 2019 that the effects of later school starts were as yet unproven in the UK."
+claim records.e1 "A planned English evaluation of a later school start for teenagers did not take place, because schools were reluctant to change their timetable."
+claim records.d1 "The US Centers for Disease Control and Prevention say that a late school start does not remove the need for other measures to improve adolescents' sleep."
+claim records.k11 "In the South Korean comparison districts where school did not start later, pupils slept 6 h 36 min on weekdays in 2013, 6 h 31 min in 2015 and 6 h 25 min in 2016."
+claim records.y0 "A study of the 9 a.m. school start policy in South Korea found that it led students to sleep 16 minutes more on weekdays and 8 minutes less a day over the weekends."
+claim records.y1 "In the year when schools in Gyeonggi, South Korea, adopted the 9 a.m. start, students' sleep time increased by 17.5 minutes."
+claim records.y2 "The effect of the 9 a.m. school start on sleep time in Gyeonggi, South Korea, persisted for the two years after the year of adoption, at 13.5 to 19.4 minutes."
+claim records.y3 "The longer sleep after the 9 a.m. school start in South Korea came mainly from waking 24.9 minutes later, while bedtime was 8.8 minutes later."
+claim records.y4 "In the study of the 9 a.m. school start in South Korea, the estimate for the year before the change was already significant, but small, at 3.2 minutes."
+claim records.h1 "At a middle school in Gyeonggi, South Korea, more than half of 238 students slept less 12 months after the later school start than two months after it."
+claim records.h2 "The study of a middle school in Gyeonggi, South Korea, has no data on how long the students slept before the later start."
+claim records.x1 "After a school district moved middle schools 40 to 60 and high schools 70 minutes later, middle school students reported sleeping 29 and high school students 45 minutes longer on weekdays one year after the change, and these results were maintained at the two-year follow-up."
+claim records.x2 "The Colorado study of changed school start times had no control group, though its authors note that sleep duration across the United States did not change in the same time frame."
+claim records.x3 "In the Colorado district, high school students slept 7.39 hours on weekdays before the later start, 8.14 hours at the first survey after it and 7.99 hours at the follow-up."
+claim records.w1 "Among 455 students followed from spring 2016 to spring 2018, those at schools with a delayed start had 41 more minutes of objectively measured night sleep at the first follow-up and 43 at the second, relative to the change at comparison schools."
+claim records.w2 "In the study with measured sleep at schools with a delayed start and comparison schools, chance did not decide which schools started later."
+claim records.o1 "At a public high school in upstate New York that started 45 minutes later, students reported 20 minutes longer sleep at the first follow-up, in November 2012."
+claim records.o2 "At a public high school in upstate New York that started 45 minutes later, students went to bed later by the second follow-up, in May 2013, and total sleep was back at baseline levels."
+claim records.b1 "At a school with a flexible start, students slept about an hour longer on days when they started later, and still did after one year."
+claim records.b2 "At the school with a flexible start, students chose the later start on a median of only 2 days a week, too few for longer sleep overall to be detected."
+claim records.b3 "In a study of a 20-minute delay of the school start, students had merely shifted their sleep to later after one year and did not benefit."
+claim records.b4 "A meta-analysis found longer sleep after a later school start in all five longitudinal studies it examined, lasting until their follow-ups 0.25 to 6 months after the delay."
+claim records.v1 "A mathematical model of later school starts in the UK predicts that most teenagers' body clocks would drift even later in response, and that within weeks they would find it just as hard to get up."
+claim records.v2 "According to the makers of the model, where schools start very early, as in some US regions, any benefit of a later start could be lost unless evening artificial light is strictly limited."
+claim records.c7 "For the national Youth Risk Behavior survey, the 2023 wave was the first one after California's law on later school starts took effect."
+claim records.j4 "In many of the 57 New Jersey districts with later school start times, the start time has been established for many years."
+claim records.kr1 "In the first school year after schools in Gyeonggi, South Korea, moved their start to 9 a.m., pupils there slept at least five minutes longer on school nights than they would have with the earlier start."
+claim records.kr2 "In the second and third school years after schools in Gyeonggi, South Korea, moved their start to 9 a.m., pupils there slept at least five minutes longer on school nights than they would have with the earlier start."
+claim records.kr_fade "In Gyeonggi, South Korea, the gain in sleep from the later school start was gone in the second school year after the change."
+claim records.calsur "By the estimates from two separate national surveys, the law on later school starts made pupils in California sleep longer in the first school year after it."
+claim records.cal "In the first school year after California's law on later school starts, pupils slept at least five minutes longer on school nights than they would have with the earlier start."
+claim records.pand "Between the surveys before and after California's law on later school starts, the pandemic closed schools for long, which by itself changed when and how long pupils sleep."
+claim records.early "In the places studied, pupils on average slept at least five minutes longer on school nights in the first months after school started later than they would have with the earlier start."
+claim records.lasted "In the places where sleep was looked at one and a half to three years after school started later, pupils on average slept at least five minutes longer on school nights than they would have with the earlier start."
+claim records.small "Many schools that start later move by only 15 to 30 minutes, much less than the schools where the gain in sleep is known to have lasted."
+claim records.selfrep "Most studies of later school starts rely on what pupils say about their own sleep, which may be off in the same direction in all of them."
+claim records.cross "At any one time, pupils whose school starts later sleep longer on school nights than pupils whose school starts earlier."
+claim records.lit "School authorities in the United States that went through the research found that pupils go to bed at about the same time after a later school start and wake up later."
+claim records.samebed "After school starts later, pupils go on going to bed at about the same time on school nights as before."
+claim records.drift "After school starts later, pupils go to bed somewhat later on school nights than before."
+claim records.faded_there "In some of the schools studied, the extra sleep was gone, or had never come, within two years after school started later."
+claim records.wears "Within two years after school starts later, pupils on average go to bed so much later that the difference in their sleep on school nights is less than five minutes."
+claim records.model_says "If pupils keep the evening light that they choose themselves, their body clocks move later after a later school start, until little or nothing is left of the extra sleep."
+claim voices.f1 "One year after a school district moved high school 70 minutes later, high school students reported 45 minutes more sleep on weekdays."
+claim voices.f2 "One year after a school district moved middle school 40 to 60 minutes later, middle school students reported 29 minutes more sleep on weekdays."
+claim voices.f3 "In a district that moved middle and high school later, students' weekday bedtimes were not significantly or proportionately delayed, while they woke significantly later."
+claim voices.f4 "In a district that moved middle and high school later, the longer sleep and the smaller share of very sleepy students were still there two years after the change."
+claim voices.f5 "In a district that moved high school later, the share of high school students who got sufficient sleep rose from 30.4 to 62.7 percent."
+claim voices.f6 "In a district that moved elementary school 60 minutes earlier while older pupils started later, elementary pupils slept 11 minutes less on weekdays one year after."
+claim voices.f7 "After a later start, the extra sleep that high school students took on weekends dropped from just over 2 hours to 1.2 hours."
+claim voices.f8 "In one district, the benefits of later start times for sleep were similar across racial groups and between pupils with and without free or reduced lunch."
+claim voices.f9 "The large before-and-after study of sleep in primary and secondary school students rests on surveys alone, with no objective measures of sleep."
+claim voices.f10 "The large before-and-after study of sleep in primary and secondary school students had no control group."
+claim voices.f11 "Parents of middle and high school students reported longer sleep for their children than the students did themselves, because they gave earlier bedtimes."
+claim voices.f12 "One month after a girls' school in Singapore moved its start from 07:30 to 08:15, students spent 23.2 minutes longer in bed on school nights."
+claim voices.f13 "One month after a 45-minute later start in Singapore, students went to bed 9.0 minutes later on school nights and got up 31.6 minutes later."
+claim voices.f14 "One month after a 45-minute later start in a Singapore school, the sleep that a wrist device measured had not changed significantly."
+claim voices.f15 "Nine months after a 45-minute later start in a Singapore school, the sleep that a wrist device measured was about 10 minutes longer than before."
+claim voices.f16 "Students in a Singapore school may have over-estimated how much their sleep changed after a later start: they reported 22 minutes more in bed, but measured sleep rose by 10."
+claim voices.f17 "After a later start in a Singapore school, students stretched their sleep on weekends less, by as much as 45 minutes."
+claim voices.f18 "One month after a later start in a Singapore school, the share of students who spent at least 8 hours in bed on weekdays had risen from 6.9 to only 16.1 percent."
+claim voices.f19 "In the Singapore school that began later, the school and the researchers also actively urged students to use the later start to sleep more."
+claim voices.f20 "The Singapore study of a later school start had no control group, so changes in sleep may come from something other than the start time."
+claim voices.f21 "At the first follow-up after a high school delayed its start, students reported 20 minutes longer sleep."
+claim voices.f22 "At the second follow-up after a high school delayed its start, students went to bed later and their total sleep was back at the level from before the change."
+claim voices.f23 "The study in which the sleep gained from a later high school start was lost again relied on what students reported about their own sleep."
+claim voices.f24 "California's SB 328 was the first statewide mandate that delayed school start times."
+claim voices.f25 "The first statewide mandate on school start times raised the share of students sleeping more than 8 hours by 3.7 percentage points, or 14 percent."
+claim voices.f26 "After the first statewide mandate on school start times, people aged 15 to 18 slept approximately 38 minutes more."
+claim voices.f27 "After the first statewide mandate on school start times, people aged 15 to 18 went to bed later, especially after 10 pm."
+claim voices.f28 "After the first statewide mandate on school start times, sleep increased among both girls and boys, and more among boys."
+claim voices.f29 "A policy in Korea that delayed school start times led students to sleep 16 minutes more on weekdays."
+claim voices.f30 "A policy in Korea that delayed school start times led students to sleep 8 minutes less a day over the weekends."
+claim voices.f31 "After school start times were delayed in Korea, students woke 24.9 minutes later and went to bed 8.8 minutes later."
+claim voices.f32 "The effect of the later school start in the Korean region of Gyeonggi on students' sleep time persisted for the next two years, at 13.5 to 19.4 minutes."
+claim voices.f33 "There are no public records of exactly what share of schools in Korea adopted the later start."
+claim voices.f34 "In interviews with 14 students in New Zealand whose school day began at 9:45, or at 10:00 on one weekday, most felt that later starts were good for the quality of their sleep."
+claim voices.f35 "In a Google form survey of 600 students at Modesto High School, a majority said that they get less sleep since school starts later."
+claim voices.f36 "A student at a school that now starts later said that the new schedule makes them finish their homework much later than before."
+claim voices.f37 "A veteran teacher in California whose district has started later for two years says that students just stay up later each night and are as tired as before."
+claim voices.f38 "An educator at a middle school that starts at 9:15 says that students are still tired, but a lot less tired than they would be if school started at 8."
+claim voices.f39 "Some high school classes can still begin before 8:30, since high schools can still offer a so-called zero period."
+claim voices.f40 "A high school senior called the sleep deprivation in the early zero period classes 'ridiculous'."
+claim voices.f41 "After 2 years of starting 50 and 65 minutes later, students of two schools slept 43 minutes more on school nights, objectively measured, relative to the change in three schools that kept starting at 7:30."
+claim voices.f42 "At the first follow-up after two schools began 50 and 65 minutes later, their students slept 41 minutes more at night, objectively measured, relative to the change in three schools that kept starting at 7:30."
+claim voices.f43 "In the study that compared two schools with a later start to three without, chance did not decide which schools changed, so something tied to a district's decision may play a part."
+claim voices.f44 "Of the 455 students in the study that compared two schools with a later start to three without, only 93 had their sleep measured in all three years."
+claim voices.f45 "In the Korean region that took part in a campaign to delay the school start to 9 a.m. in 2014, students' sleep was longer in 2015, but back at its level from before the campaign in 2016."
+claim voices.f46 "In the Korean regions that did not take part in the campaign for a later school start, students' sleep tended to get shorter over the same years."
+claim voices.f47 "In 2016 students of the Korean region with the later school start slept 6 hours 39 minutes, as in 2013, while students of the regions without it slept 6 hours 25 minutes, down from 6 hours 36 minutes in 2013."
+claim voices.f48 "Studies of adolescents, among them some that followed the same people, consistently show that total sleep gets shorter with age."
+claim voices.f49 "In the high school in upstate New York that began 45 minutes later, students reported on their sleep in May 2012, before the change, and in November 2012 and May 2013, after it."
+claim voices.f50 "In a district that moved high school later, high school students' sleep on weekdays was 7.39 hours before the change, 8.14 hours after it, and 7.99 hours at the follow-up a year later, 9 minutes less than the year before."
+claim voices.f51 "Sleep duration did not change across the United States in the years in which one large district moved secondary school later, which suggests that the later start was the main cause of the change there."
+claim voices.f52 "After a district moved secondary school later, parents too reported longer sleep on weekdays, by 30 minutes in middle school and 43 minutes in high school."
+claim voices.f53 "The data on the first statewide mandate on school start times may not fully show its long-term effects."
+claim voices.f54 "After a secondary school in Hong Kong began only 15 minutes later, students' time in bed on weekdays grew by 4 minutes."
+claim voices.f55 "In a trial in primary schools in Shanghai, children's sleep was 15.6 minutes longer after the school start was delayed by 30 minutes, and 22.8 minutes longer after it was delayed by 60 minutes."
+claim voices.f56 "In a trial with a later school start, the average sleep of children in the control schools went from 9.17 to 9.01 hours between the two surveys, and in the two groups with a later start from 9.20 to 9.46 and from 9.18 to 9.56 hours."
+claim voices.f57 "The trial of a later school start in Chinese primary schools ran for two years, from September 2007 to September 2009, and chance decided which two schools went into each group."
+claim voices.f58 "The authors of the trial in Chinese primary schools warn against putting the longer sleep down to the school schedule alone, since single children were not assigned by chance."
+claim voices.f59 "In the study that compared two schools with a later start to three without, a later start did not go with falling asleep later on school nights."
+claim voices.held "In the places where it was measured about two years after school began later, pupils slept at least five minutes longer on school nights than they would have with the earlier start."
+claim voices.early "In the places where it was measured within about a year after school began later, pupils slept at least five minutes longer on school nights than they would have with the earlier start."
+claim voices.typical "What was found about sleep in the places where school began later goes for pupils in general."
+claim voices.back "In some places pupils' sleep was back at its old length within two years after school began later."
+claim voices.older "Where the start time stays the same, pupils' sleep gets shorter over a year or two, so sleep that is back at its old length is still longer than it would have been."
+claim voices.stayup "Pupils use a later school start to stay up later, so that little of the time gained in the morning is slept."
+claim voices.partly "After a later school start, bedtimes move later by much less than waking times, so that most of the time gained in the morning is slept."
+claim voices.overstate "What pupils say about their own sleep can overstate how much longer they sleep after a later school start."
+claim voices.chosen "Schools and districts that move their start are often ones where people already care about sleep."
+claim voices.mood "In a poll about a change that pupils dislike, what they say about their sleep follows the dislike as much as the minutes."
+rule papers.t1: papers.by_jama-pediatr + papers.s_ff0ffec0 so papers.f1 "" "5 public high schools in the metropolitan area of Minneapolis and St Paul, Minnesota ... Relative to the change observed in the comparison schools, students who attended delayed-start schools had an additional mean 41 (95% CI, 25-57) objectively measured minutes of night sleep at follow-up 1"
+rule papers.t2: papers.by_jama-pediatr + papers.s_ff0ffec0 so papers.f2 "" "had an additional mean 41 (95% CI, 25-57) objectively measured minutes of night sleep at follow-up 1 ... 43 (95% CI, 25-61) at follow-up 2"
+rule papers.t3: papers.by_jama-pediatr + papers.s_ff0ffec0 so papers.f3 "" "Delayed start times were not associated with falling asleep later on school nights at follow-ups"
+rule papers.t4: papers.by_jama-pediatr + papers.s_ff0ffec0 so papers.f4 "" "a mean difference-in-differences change in weekend night sleep of ... −34 (95% CI, −65 to −3) minutes from baseline to follow-up 2"
+rule papers.t5: papers.by_jama-pediatr + papers.s_ff0ffec0 so papers.f5 "" "there was no randomization to condition"
+rule papers.t6: papers.by_sleep + papers.s_6fed46b3 so papers.f6 "" "post-change (HS starting 70 min later) HS students reported a slightly later average weekday bedtime (14 min), but a later average weekday wake time (60 min), resulting in a clinically meaningful increase in average weekday sleep duration of 45 min."
+rule papers.t7: papers.by_sleep + papers.s_6fed46b3 so papers.f7 "" "Post-change (MS starting 40–60 min later), MS students reported a slightly later average weekday bedtime (9 min), but a much later average weekday wake time (37 min), resulting in a clinically meaningful increase in average weekday sleep duration of 29 min."
+rule papers.t8: papers.by_sleep + papers.s_6fed46b3 so papers.f8 "" "Average weekend bedtimes and wake times were also later (15 and 11 min, respectively), resulting in a relatively consistent average weekend sleep duration."
+rule papers.t9: papers.by_sleep + papers.s_6fed46b3 so papers.f9 "" "Average weekend oversleep was significantly reduced (77 min)"
+rule papers.t10: papers.by_sleep + papers.s_6fed46b3 so papers.f10 "" "The percent of HS students obtaining sufficient weekday sleep increased ~32% at post-change"
+rule papers.t11: papers.by_sleep + papers.s_6fed46b3 so papers.f11 "" "The percent of HS students obtaining sufficient weekday sleep increased ~32% at post-change, with fewer students reporting poor sleep quality (~12%)"
+rule papers.t12: papers.by_sleep + papers.s_6fed46b3 so papers.f12 "" "All results were maintained at the 2-year follow-up."
+rule papers.t13: papers.by_sleep + papers.s_6fed46b3 so papers.f13 "" "One-year post-change, weekday bedtimes and wake times were slightly earlier for ES students, with an 11-min decrease in sleep duration."
+rule papers.t14: papers.by_sleep + papers.s_6fed46b3 so papers.f14 "" "In order to achieve later secondary school start times, it is often necessary for primary school students to start earlier"
+rule papers.t15: papers.by_sleep + papers.s_6fed46b3 so papers.f15 "" "no significant interactions were found between sleep and socio-demographic variables over the 3 years of the study, suggesting that the change in start times did not impact racial and economic groups differently."
+rule papers.t16: papers.by_sleep + papers.s_6fed46b3 so papers.f16 "" "First, all results are survey based, with no objective measures of sleep."
+rule papers.t17: papers.by_sleep + papers.s_6fed46b3 so papers.f17 "" "Fourth, this study did not include a control group."
+rule papers.t18: papers.by_cochrane-database-syst-rev + papers.s_5933321d so papers.f18 "" "Six studies examined effects on total amount of sleep and reported significant, positive relationships between later school start times and amount of sleep."
+rule papers.t19: papers.by_cochrane-database-syst-rev + papers.s_5933321d so papers.f19 "" "Six studies examined effects on total amount of sleep and reported significant, positive relationships between later school start times and amount of sleep. ... effect sizes ranged from MD 0.49 to 1.95 hours"
+rule papers.t20: papers.by_cochrane-database-syst-rev + papers.s_5933321d so papers.f20 "" "Overall, the quality of the body of evidence was very low"
+rule papers.t21: papers.by_cochrane-database-syst-rev + papers.s_5933321d so papers.f21 "" "we could not determine the effects of later school start times with any confidence."
+rule papers.t22: papers.by_sleep + papers.s_4d454444 so papers.f22 "" "After 1 month, bedtimes on school nights were delayed by 9.0 min, while rise times were delayed by 31.6 min, resulting in an increase in time in bed (TIB) of 23.2 min."
+rule papers.t23: papers.by_sleep + papers.s_4d454444 so papers.f23 "" "No significant change in TST was observed (t = 0.94, p = 0.35; Figure 1D)."
+rule papers.t24: papers.by_sleep + papers.s_4d454444 so papers.f24 "" "After 9 months, the increase in TIB was sustained, and TST increased by 10.0 min relative to baseline."
+rule papers.t25: papers.by_sleep + papers.s_4d454444 so papers.f25 "" "Weekend TST was also moderately shorter than baseline by 28.81 ± 7.46 min"
+rule papers.t26: papers.by_sleep + papers.s_4d454444 so papers.f26 "" "this 10-min increase in TST seemed numerically smaller than the 22-min increase in self-reported TIB over the corresponding period, suggesting that participants might over-estimate their sleep change"
+rule papers.t27: papers.by_sleep + papers.s_4d454444 so papers.f27 "" "The school and research staff were also active in encouraging students to use the opportunity from the later start time to get more sleep."
+rule papers.t28: papers.by_sleep + papers.s_4d454444 so papers.f28 "" "one limitation of this study is the lack of a control group with no change in the school schedule"
+rule papers.t29: papers.by_sci-rep + papers.s_c339675a so papers.f29 "" "students hence slept 62 min (± 47) longer on ≥ 9AM-days compared to 8AM-days across both time points"
+rule papers.t30: papers.by_sci-rep + papers.s_c339675a so papers.f30 "" "sleep duration on schooldays and across the week were not significantly increased at t1 or t2 compared to t0"
+rule papers.t31: papers.by_sci-rep + papers.s_c339675a so papers.f31 "" "participants (n = 105) chose to skip the first period only on a median of 24% of their schooldays"
+rule papers.t32: papers.by_sci-rep + papers.s_c339675a so papers.f32 "" "boys clearly reduced their sleep gain during t2 from 1.3 h (± 0.53) to 0.5 h (± 0.53"
+rule papers.t33: papers.by_sci-rep + papers.s_c339675a so papers.f33 "" "while girls’ sleep benefit on ≥ 9AM-days was completely sustained over the follow-up period"
+rule papers.t34: papers.by_sci-rep + papers.s_c339675a so papers.f34 "" "while only 3% to 15% of students across all cohorts reached the minimal amount of 8 h required for healthy sleep in teenagers53 on 8AM-days, 45–59% of students enjoyed at least 8 h of sleep on ≥ 9AM-days"
+rule papers.t35: papers.by_pediatrics + papers.s_f3a265c0 so papers.f35 "" "later SSTs were associated with longer sleep duration, with a small effect size (mean effect size = 0.109; SE = 0.043; 95% CI = 0.019–0.199; P = .02)"
+rule papers.t36: papers.by_pediatrics + papers.s_f3a265c0 so papers.f36 "" "there was no significant effect for aggregated sleep or for individual sleep indicators with 1 exception: later SSTs were associated with longer sleep duration"
+rule papers.t37: papers.by_pediatrics + papers.s_f3a265c0 so papers.f37 "" "later SSTs were significantly associated with better overall outcomes, better overall sleep, and longer sleep duration among youth whose new SST was 8:30 to 8:59 am but not for other new SSTs"
+rule papers.t38: papers.by_pediatrics + papers.s_f3a265c0 so papers.f38 "" "it is possible that the current analyses overestimate associations between SSTs and pediatric outcomes."
+rule papers.t39: papers.by_sci-adv + papers.s_88d4d6f6 so papers.f39 "" "This asymmetric effect led to an overall 34-min increase in the sleep duration median during school days in 2017"
+rule papers.t40: papers.by_sci-adv + papers.s_88d4d6f6 so papers.f40 "" "In contrast to school days, nonschool days did not show any significant differences between years in any of these sleep parameters."
+rule papers.t41: papers.by_sci-adv + papers.s_88d4d6f6 so papers.f41 "" "we observed a significant decrease in social jet lag in students from 2017 (median = 1.25, n = 76) as compared to 2016 (median = 1.60, n = 81"
+rule papers.t42: papers.by_sci-adv + papers.s_88d4d6f6 so papers.f42 "" "The Seattle school start time delay of 55 min did not result in a gain of 55 min of sleep, suggesting that after a year—as opposed to an acute change lasting for 1 week—students may delay their bedtimes"
+rule papers.t43: papers.by_sci-adv + papers.s_88d4d6f6 so papers.f43 "" "The nature of our pre-/post-study prevents us from having a control group."
+rule papers.t44: papers.by_sleep + papers.s_17aa9b37 so papers.f44 "" "At the first follow-up, students reported 20 minutes longer sleep, driven by later rise times and stable bed times."
+rule papers.t45: papers.by_sleep + papers.s_17aa9b37 so papers.f45 "" "At the second follow-up, students maintained later rise times but delayed bedtimes, returning total sleep to baseline levels"
+rule papers.t46: papers.by_sleep + papers.s_17aa9b37 so papers.f46 "" "Our study relied on self-report of sleep, fatigue, mood, and health; these reports can be unreliable"
+rule papers.t47: papers.by_sleep-med + papers.s_6e7bf7e2 so papers.f47 "" "no significant effect of delayed school start time on the estimated time spent in bed on weekdays"
+rule papers.t48: papers.by_sleep-med + papers.s_6e7bf7e2 so papers.f48 "" "there was a significant delay in both the bed and wake up times of the students in the SSTc group."
+rule papers.t49: papers.by_sleep-med + papers.s_6e7bf7e2 so papers.f49 "" "which is only a crude measure that may not reflect student’s actual sleep duration properly."
+rule papers.t50: papers.by_sleep-med + papers.s_6e7bf7e2 so papers.f50 "" "the comparison group was drawn from previous year groups of the same schools who left school before SSTc was implemented"
+rule papers.t51: papers.by_sci-rep + papers.s_c339675a so papers.f51 "" "Sleep analyses were solely based on subjective diaries entries."
+rule papers.t52: papers.by_sci-rep + papers.s_c339675a so papers.f52 "" "Students still only slept 7.6 h (± 0.65) on a daily average across the week (including weekend catch-up sleep) at t2, a sleep duration below the recommended 8–10 h for this age group"
+rule papers.t53: papers.by_pediatrics + papers.s_f3a265c0 so papers.f53 "" "Among the 28 studies that were excluded because of missing information, 11 studies observed nonsignificant or mixed findings"
+rule papers.t54: papers.by_sleep + papers.s_4d454444 so papers.f54 "" "all participants were female, and therefore, the results might not be generalized to male adolescents"
+rule papers.t55: papers.by_plos-one + papers.s_ec5ae67a so papers.f55 "" "The sleep duration of students in the intervention group temporarily increased in 2015. However, because there was a simultaneous delay in time of sleep onset, sleep duration returned to pre-campaign levels in 2016."
+rule papers.t56: papers.by_plos-one + papers.s_ec5ae67a so papers.f56 "" "Meanwhile, in the control group sleep duration tended to decrease over the same period."
+rule papers.t57: papers.by_plos-one + papers.s_ec5ae67a so papers.f57 "" "However, sleep duration in the intervention group was significantly longer than the control after campaign."
+rule papers.t58: papers.by_plos-one + papers.s_ec5ae67a so papers.f58 "" "Sleep onset, wake-up time, and sleep duration. 2012 2013 2015 2016 p-value ... Sleep duration, hours, mean (95% CI) intervention 06:34 (06:29–06:40) 06:39 (06:33–06:45) 06:49 (06:43–06:55)* 06:39 (06:34–06:45)* .273 .034 .978 control 06:35 (06:27–06:43) 06:36 (06:28–06:44) 06:31 (06:22–06:39)* 06:25 (06:17–06:34)*"
+rule papers.t59: papers.by_annenberg-institute-at-brown-university-edworkingpapers + papers.s_1252ec3d so papers.f59 "" "The adoption of a later school start time policy was initially associated with a 19-minute increase in sleep duration ... (95% CI, 5.52 to 32.04) ... The comparison group consisted of students in five regions that did not delay school start times."
+rule papers.t60: papers.by_annenberg-institute-at-brown-university-edworkingpapers + papers.s_1252ec3d so papers.f60 "" "However, approximately a year after implementation, the observed increase in sleep duration shrank to 7 minutes ... (95% CI, -12.60 to 25.86) and became statistically nonsignificant."
+rule papers.t61: papers.by_annenberg-institute-at-brown-university-edworkingpapers + papers.s_1252ec3d so papers.f61 "" "First, we found a 19-minute increase in sleep duration ... follow-up a year after the policy showed that the initial 19-minute increase shrank to 7 minutes due to delayed bedtime. ... this fade-out effect could be specific to the experience of students in 12th grade and might not manifest among younger students."
+rule papers.t62: papers.by_plos-one + papers.s_1d768d51 so papers.f62 "" "Each study group was randomly assigned 2 schools. After baseline screening and randomization, the school starting time delayed 30 minutes (from 7∶30am to 8∶00am) for intervention 1 and 60 minutes (from 7∶30am to 8∶30am) for intervention 2, meanwhile, control school kept the usual school schedule."
+rule papers.t63: papers.by_plos-one + papers.s_1d768d51 so papers.f63 "" "After delaying school start time 30 minutes and 60 minutes, respectively, sleep duration correspondingly increased by 15.6 minutes and 22.8 minutes, respectively."
+rule papers.t64: papers.by_plos-one + papers.s_1d768d51 so papers.f64 "" "The intervention trial started from September, 2007 and continued to September, 2009. The intervention scheme employed a 3 groups (control, intervention1, and intervention 2) * 2 times (baseline, 2-year follow-up) model design."
+rule papers.t65: papers.by_plos-one + papers.s_1d768d51 so papers.f65 "" "For the control group, an opposite change was observed: a decrease in sleep duration"
+rule papers.t66: papers.by_plos-one + papers.s_1d768d51 so papers.f66 "" "parental reported data on children’s sleep parameters could increase the possibility of rater biases and inaccuracy."
+rule papers.t67: papers.by_plos-one + papers.s_1d768d51 so papers.f67 "" "our intervention trial is not a rigorous randomized control trial at the individual level, and as such, attribution of improved sleep to the regulation of school schedule alone should be prudent."
+rule papers.t68: papers.by_plos-one + papers.s_1d768d51 so papers.f68 "" "the mean sleep duration was calculated by averaging weekday and weekend sleep duration"
+rule papers.t69: papers.by_am-j-public-health + papers.s_706e622c so papers.f69 "" "We used a subsample of a nationally representative, cross-sectional survey of 7308 students aged 13 to 18 years ... each half-hour increase in start time before 8:01 am was associated with 11.36 more minutes of weeknight sleep."
+rule papers.t70: papers.by_am-j-public-health + papers.s_706e622c so papers.f70 "" "We used a subsample of a nationally representative, cross-sectional survey of 7308 students aged 13 to 18 years ... From 8:01 am onward, start time and sleep duration were not significantly associated."
+rule papers.t71: papers.by_am-j-public-health + papers.s_706e622c so papers.f71 "" "this study is limited by the use of a cross-sectional survey"
+rule papers.t72: papers.by_jama-pediatr + papers.s_ff0ffec0 so papers.f72 "" "and 43 (95% CI, 25-61) more minutes on school nights at follow-up 2 ... after 2 years of delayed start times."
+rule papers.t73: papers.by_jama-pediatr + papers.s_ff0ffec0 so papers.f73 "" "shifting left (shorter) in comparison schools"
+rule papers.t74: papers.by_jama-pediatr + papers.s_ff0ffec0 so papers.f74 "" "Of 455 participants, 230 completed a single year, 132 completed 2 years, and 93 completed 3 years of actigraphy."
+rule papers.t75: papers.by_sleep + papers.s_6fed46b3 so papers.f75 "" "once again in spring 2019 (follow-up, ~18 months post-change)."
+rule papers.t76: papers.by_sleep + papers.s_6fed46b3 so papers.f76 "" "High school (Grades 9–12) ... 7.39 h (7.36–7.41) 8.14 h (8.12–8.17) 7.99 h (7.97–8.01) +45 min –9 min"
+rule papers.t77: papers.by_sleep + papers.s_6fed46b3 so papers.f77 "" "the lack of change in sleep duration across the United States in the same time frame would suggest that later start times for secondary school students was the primary factor driving changes in sleep outcomes."
+rule papers.t78: papers.by_sleep + papers.s_6fed46b3 so papers.f78 "" "parent-reported sleep was similar to student-reported sleep, with a decrease in average weekday sleep duration for older ES (17 min) and a clinically significant increase in average weekday sleep duration for both MS (30 min) and HS (43 min)"
+rule papers.t79: papers.by_sci-rep + papers.s_c339675a so papers.f79 "" "It is therefore likely that the temperate use of the flexible starts during our recording period underlies the persistent absence of sleep benefits in the flexible system in our sample."
+rule papers.t80: papers.by_sci-rep + papers.s_c339675a so papers.f80 "" "the absence of a net change in sleep between all time points is actually a success as it prevented a worsening. Longitudinal observational data without a control group, however, are unfortunately not suited to answer this question."
+rule papers.t81: papers.by_sci-rep + papers.s_c339675a so papers.f81 "" "diary data corresponded very well to objective activity data in cohort 1 (r = 0.8–0.9)"
+rule papers.t82: papers.by_sci-adv + papers.s_88d4d6f6 so papers.f82 "" "gave talks to school boards, superintendents, and other interest groups on the physiology of adolescent sleep. These talks may have influenced the Seattle School Board decision to delay the school start time."
+rule papers.t83: papers.by_pediatrics + papers.s_f3a265c0 so papers.f83 "" "Significant asymmetries were observed for the aggregated developmental outcomes, overall sleep, and sleep duration, suggesting potential publication bias in these domains. Yet, trim-and-fill analyses (right portion of Supplemental Table 19) suggest that the significant patterns between SST and youth outcomes remained robust"
+rule papers.t84: papers.by_sleep-med + papers.s_6e7bf7e2 so papers.f84 "" "had later estimated bedtimes by 25 minutes and later estimated wake up times by 18 minutes"
+rule papers.s1: papers.f26 so papers.w_self "In Singapore the reported gain was about twice the measured one. To shrink 15 to 45 minutes below five it would have to be far more than twice."
+rule papers.s2: papers.f81 so not papers.w_self "Where both were taken, in one cohort of one study, diaries and measured activity agreed very well."
+rule papers.s3: papers.f78 so not papers.w_self "Parents and students were asked separately and reported nearly the same gain."
+rule papers.s4: papers.f73 + papers.f56 + papers.f65 so papers.c_cmp "This only puts the three finds together."
+rule papers.s5: papers.c_cmp so not papers.w_ctrl "Where comparison schools were looked at, time alone made sleep shorter, not longer."
+rule papers.s6: papers.f77 so not papers.w_ctrl "Sleep in the country as a whole stood still while it grew where school started later."
+rule papers.s7: papers.f83 so papers.pub "Lopsided results are a usual sign of this, though they can have other causes."
+rule papers.s8: papers.f53 so papers.pub "Of the studies left out for missing information, a good part had found nothing clear."
+rule papers.s9: papers.f37 so papers.cond "A gain at some new start times and none at others."
+rule papers.s10: papers.f70 so papers.cond "Among schools that started after 8, a still later start no longer went with more sleep."
+rule papers.s11: papers.f63 so papers.cond "Twice the delay brought about half as much sleep again."
+rule papers.s12: papers.f45 so papers.drift "This is what the students in upstate New York did."
+rule papers.s13: papers.f76 so papers.drift "Nine of the 45 minutes gained in high school were gone a year later."
+rule papers.s14: papers.f42 so papers.drift "A gain smaller than the delay suggests later bedtimes."
+rule papers.s15: papers.f32 so papers.drift "The boys at the German school lost much of their gain within a year."
+rule papers.s16: papers.f3 so not papers.drift "Students with the later start did not fall asleep later than those in the comparison schools, even after two years."
+rule papers.s17: papers.f33 so not papers.drift "The girls at the German school kept all of their gain."
+rule papers.a1: papers.f1 so papers.g_short "Comparison schools show what would have happened otherwise, and 41 minutes is far more than five."
+rule papers.a2: papers.f6 + papers.f7 so papers.g_short "A whole district, asked before and after, with 45 and 29 minutes more."
+rule papers.a3: papers.f59 so papers.g_short "Regions with and without the change, with 19 minutes more at first."
+rule papers.a4: papers.f44 so papers.g_rev "Twenty minutes more in one school. The meta-analysis took in studies up to 2019, so this one may already be in it and does not count beside it."
+rule papers.a5: papers.f22 so papers.g_rev "More time in bed usually means at least some more sleep. This study too may already be in the meta-analysis."
+rule papers.a6: papers.f18 + papers.f19 so papers.g_rev "All six studies in this review point the same way, with about half an hour or more."
+rule papers.a7: papers.f35 so papers.g_rev "The pooled result is small but clearly above none."
+rule papers.a8: papers.f39 so papers.g_rev "The meta-analysis names this study, so it counts here and not once more by itself."
+rule papers.a9: papers.g_rev so papers.g_short "Unsaid: studies of later starts mostly measure sleep within the first year after the change, and even a small effect of this kind usually comes to more than five minutes."
+rule papers.a10: papers.f23 so not papers.g_short "A wrist device found no clear gain in one school after a month."
+rule papers.a11: papers.f30 so papers.ger "What happened when students were free to start later stands for what a later start does."
+rule papers.a12: papers.ger so not papers.g_short "One school without a gain at first speaks against a gain on average."
+rule papers.o1: papers.f5 so not papers.a1 "Districts that choose a later start may differ from others in ways that also change sleep."
+rule papers.o2: papers.w_ctrl + papers.f17 so not papers.a2 "The district was not compared with another."
+rule papers.o3: papers.w_self + papers.f16 so not papers.a2 "The sleep was asked about, not measured."
+rule papers.o4: papers.w_ctrl so not papers.a4 "It was one school, seen before and after."
+rule papers.o5: papers.w_self + papers.f46 so not papers.a4 "The sleep was reported by the students."
+rule papers.o6: papers.f23 so not papers.a5 "The same students' measured sleep had not clearly grown, so the extra time in bed may have been spent awake."
+rule papers.o7: papers.w_ctrl + papers.f28 so not papers.a5 "The school was not compared with another."
+rule papers.o8: papers.w_ctrl + papers.f43 so not papers.a8 "This year's students were only compared with last year's."
+rule papers.o9: papers.f82 so not papers.a8 "An author had spoken for the change before measuring what it did."
+rule papers.o10: papers.f20 so not papers.a9 "The reviewers themselves rate the studies as very weak evidence."
+rule papers.o11: papers.f38 so not papers.a9 "The authors of the other review say that it may show too large an effect."
+rule papers.o12: papers.pub so not papers.a9 "Reviews can only count what they get to see."
+rule papers.o13: papers.f31 so not papers.a11 "Most days still began at 8, so this shows what a choice does, not what a later start does."
+rule papers.o14: papers.f79 so not papers.a11 "The authors give the same reason themselves."
+rule papers.o15: papers.f80 so not papers.a11 "Sleep usually gets shorter with age, so unchanged sleep may hide a gain."
+rule papers.q0: papers.g_gone so not papers.g_last "By what the words mean."
+rule papers.c1: papers.f2 + papers.f72 so papers.g_last "Measured with a device, against comparison schools, after two years, and far above five minutes."
+rule papers.c2: papers.f6 + papers.f12 + papers.f75 so papers.g_last "A whole district still reported most of its gain after 18 months."
+rule papers.c3: papers.f62 + papers.f63 + papers.f64 so papers.g_last "Schools were assigned at random and the gain was there after two years."
+rule papers.q5: papers.kor_gone so not papers.kor "By what the words mean."
+rule papers.k1: papers.f57 + papers.f58 so papers.kor "Sleep fell by 11 minutes where school kept its hours and not at all where it started later, so the later start made about 11 minutes of difference."
+rule papers.k2: papers.f55 so papers.kor_gone "Sleep was back where it had been before the change."
+rule papers.k3: papers.c_cmp so not papers.k2 "What counts is how long they would have slept otherwise, and without the change sleep got shorter."
+rule papers.k4: papers.f60 so not papers.k1 "Another study of the same change found only about 7 minutes after a year, and could not tell it from none."
+rule papers.k5: papers.f61 so not papers.k4 "Part of that fading may belong to the last school year before the entrance exams."
+rule papers.c4: papers.kor so papers.g_last "One country's change is a part of the average."
+rule papers.d4: papers.kor_gone so papers.g_gone "One country's change is a part of the average."
+rule papers.c5: papers.f24 so papers.g_last "Ten minutes more on a wrist device after nine months."
+rule papers.c6: papers.f29 so papers.g_last "On the days when they did start later they slept an hour longer, and still did after a year."
+rule papers.s18: papers.f4 so papers.catch "It was so in Minnesota at the second follow-up."
+rule papers.s19: papers.f25 so papers.catch "It was so in Singapore after nine months."
+rule papers.s20: papers.f8 so not papers.catch "In Cherry Creek, weekend sleep stayed about the same."
+rule papers.s21: papers.f40 so not papers.catch "In Seattle, sleep on days without school stayed about the same."
+rule papers.c7: papers.catch so papers.g_last "Who sleeps less at weekends has less to make up for, so school nights must have become longer."
+rule papers.d1: papers.f45 so papers.g_gone "In one school the gain was gone after a year."
+rule papers.d2: papers.ger so papers.g_gone "In one school there was no gain after a year either."
+rule papers.d3: papers.f47 so papers.g_gone "In three schools there was no clear gain in time in bed."
+rule papers.o16: papers.f5 so not papers.c1 "Districts that choose a later start may differ from others in ways that also change sleep."
+rule papers.o17: papers.f74 so not papers.c1 "Few were measured in all three years, and those who stayed may be the ones who sleep well."
+rule papers.o18: papers.w_ctrl + papers.f17 so not papers.c2 "The district was not compared with another."
+rule papers.o19: papers.w_self + papers.f16 so not papers.c2 "The sleep was asked about, not measured."
+rule papers.o20: papers.w_self + papers.f66 so not papers.c3 "The sleep was reported by parents, who knew of the change."
+rule papers.o21: papers.f67 so not papers.c3 "With two schools to a group, chance differences between schools can look like an effect."
+rule papers.o22: papers.f68 so not papers.c3 "The gain is an average that includes weekends, so on school nights it may be another."
+rule papers.o23: papers.w_ctrl + papers.f28 so not papers.c5 "The school was not compared with another."
+rule papers.o24: papers.f27 so not papers.c5 "Students were also urged to sleep more, which may be what did it."
+rule papers.o25: papers.f54 so not papers.c5 "Only girls took part."
+rule papers.o26: papers.choice so not papers.c6 "Then the later start is not what made the difference between the days."
+rule papers.o27: papers.w_self + papers.f51 so not papers.c6 "The sleep was written down by the students."
+rule papers.o28: papers.c_cmp so not papers.d1 "Students were a year older by then, and elsewhere sleep got shorter without a change, so sleep at its earlier level may still be longer than it would have been."
+rule papers.o29: papers.f46 so not papers.d1 "The students' own reports can be unreliable."
+rule papers.o30: papers.cond so not papers.d3 "Twenty minutes is a small move, which says little about larger ones."
+rule papers.o31: papers.f49 so not papers.d3 "Time in bed was estimated too crudely to show a small gain in sleep."
+rule papers.o32: papers.f50 so not papers.d3 "The comparison was with earlier year groups, not with other schools at the same time."
+rule papers.r_short: papers.g_short so papers.short "What was found in the places studied holds for pupils in general."
+rule papers.r_more: papers.g_last so more "What was found in the places followed, some of them for two years, holds for pupils in general after two years."
+rule papers.r_gone by papers.r_more: papers.g_gone so papers.gone "What was found in the places followed, some of them for two years, holds for pupils in general after two years."
+rule papers.r_notless: papers.g_last so not less "That sleep does not get shorter carries over more surely than how much longer it gets."
+rule papers.o33: papers.f15 so papers.r_more "No clear difference between rich and poor or between racial groups was found, which makes the gain more likely to hold elsewhere."
+rule papers.o34: papers.cond so not papers.r_more "Many schools move their start by less than those that were studied."
+rule papers.o35: papers.pub so not papers.r_more "Places without a gain may be missing from what can be read."
+rule papers.o36: papers.drift so not papers.r_more "Some places were followed for less than two years, and the gain may shrink further until then."
+rule papers.p1: papers.f69 so papers.settled "Unsaid: in a survey of a whole country, few schools have just changed their hours."
+rule papers.p2: papers.settled so more "If pupils got used to a later start and lost the gain, schools that have long started later would not show it."
+rule papers.p3: papers.f71 so not papers.p2 "Areas where school starts later may differ in other ways that also let pupils sleep longer."
+rule papers.e1: papers.f84 so less "Bedtimes moved by more than getting up did, which leaves a little less time in bed."
+rule papers.e2: papers.f47 so not papers.e1 "The same study says that the difference in time in bed is not a clear one."
+rule papers.q1: papers.short so not unchanged "By what the words mean."
+rule papers.q2: papers.gone so not more "By what the words mean."
+rule papers.q3: papers.gone so not less "By what the words mean."
+rule papers.q4: fades so papers.short "By what the words mean."
+rule records.from1: records.study_danner so records.s_ab321435
+rule records.from2: records.study_owens so records.s_ab321435
+rule records.from3: records.study_wahlstrom2014 so records.s_ab321435
+rule records.from4: records.study_wahlstrom2002 so records.s_15e14153
+rule records.from5: records.study_carskadon so records.s_94118374
+rule records.from6: records.study_vedaa so records.s_94118374
+rule records.from7: records.study_model so records.s_f4c84829
+rule records.tk1: records.by_plos-one + records.s_ec5ae67a so records.k1 "" "The sleep duration on weekdays in intervention group was 6 h 34 min (95% CI, 6 h 29 min–6 h 40 min) in 2012, 6 h 39 min (6 h 33 min–6 h 45 min) in 2013, 6 h 49 min (6 h 43 min–6 h 55 min) in 2015, and 6 h 39 min (6 h 34 min–6 h 45 min) in 2016"
+rule records.tk2: records.by_plos-one + records.s_ec5ae67a so records.k2 "" "The sleep duration of students in the intervention group temporarily increased in 2015. However, because there was a simultaneous delay in time of sleep onset, sleep duration returned to pre-campaign levels in 2016."
+rule records.tk3: records.by_plos-one + records.s_ec5ae67a so records.k3 "" "The wake-up time in the intervention group was delayed by about 30 minutes in 2015 and 2016 compared to that in 2013, whereas in the control group, it did not differ over time."
+rule records.tk4: records.by_plos-one + records.s_ec5ae67a so records.k4 "" "There was no significant difference in the sleep onset time between 2012 and 2013 in the intervention group, but in 2015 and 2016 it was significantly delayed compared to that in 2013, with a difference of 15–26 min."
+rule records.tk5: records.by_plos-one + records.s_ec5ae67a so records.k5 "" "sleep duration in the intervention group was significantly longer than the control after campaign"
+rule records.tk6: records.by_plos-one + records.s_ec5ae67a so records.k6 "" "Meanwhile, in the control group sleep duration tended to decrease over the same period."
+rule records.tk7: records.by_plos-one + records.s_ec5ae67a so records.k7 "" "After the campaign, students' weekend catch-up sleep in the intervention group significantly decreased by approximately 19 min compared to that in 2013 (95% CI 15.0–23.2 in 2015, 14.4–22.8 in 2016), where the control group showed no change."
+rule records.tk8: records.by_plos-one + records.s_ec5ae67a so records.k8 "" "in a short-term follow-up study [12] that examined the effects of the same campaign in Gyeonggi (the intervention group) with 3628 elementary school students, 4626 middle school students, and 4668 high school students, sleep duration was found to be significantly increased by 7 min in elementary schools, 17 min in middle schools and 31 min in high schools."
+rule records.tk9: records.by_plos-one + records.s_ec5ae67a so records.k9 "" "In this study, recall data for sleep time was used instead of measuring it objectively."
+rule records.tk10: records.by_plos-one + records.s_ec5ae67a so records.k10 "" "The reasons for the increased sleep duration not being sustained could be a result of too many extracurricular activities, homework, tutoring after school, and the use of electronic devices at bed time"
+rule records.tc1: records.by_iza-institute-of-labor-economics + records.s_3ca05fd6 so records.c1 "" "Table 2 Panel A restricts the analysis to high-school age ATUS respondents, focusing on individuals aged 15-18. We restrict the analysis to weekdays. ... The overall increase in sleep hours is approximately 38 minutes"
+rule records.tc2: records.by_iza-institute-of-labor-economics + records.s_3ca05fd6 so records.c2 "" "We also find significant later bedtime, especially after 10 pm(+36%, p < 0.01, columns 5). ... The share of 15-18 years old sleeping at least 7 hours increased"
+rule records.tc3: records.by_iza-institute-of-labor-economics + records.s_3ca05fd6 so records.c3 "" "Table 1 reports the effects of the adoption of SB 328 on sleep behavior. The policy increased by 6.7 percentage points (8% with respect to the mean, p < 0.01) the share sleeping more than 6 hours, by 7 percentage points (13%, p < 0.01) the share sleeping more than 7 hours, and by 3.7 percentage points (14%, p < 0.05) the share of students sleeping more than 8 hours ... Table 1: Policy and Sleep Outcomes, YRBS (2007–2023)"
+rule records.tc4: records.by_iza-institute-of-labor-economics + records.s_3ca05fd6 so records.c4 "" "the post-implementation data may not fully capture long-term effects or potential unintended consequences."
+rule records.tc5: records.by_iza-institute-of-labor-economics + records.s_3ca05fd6 so records.c5 "" "both YRBS and ATUS are nationally representative but not state representative"
+rule records.tc6: records.by_iza-institute-of-labor-economics + records.s_3ca05fd6 so records.c6 "" "Table A.5 reports the heterogeneity of the effects on sleep and mental wellbeing by gender using YRBS data. ... While both among girls and boys we find evidence that sleep increased, the effects are larger among boys."
+rule records.tn1: records.by_uib-no + records.s_a2536229 so records.n1 "" "Søvnlengden i utvalget varierte med tidspunktet for skolestart, ved at elevene som rapporterte å begynne seinere på skolen sov mer enn elever som rapporterte å begynne tidligere"
+rule records.tn2: records.by_uib-no + records.s_a2536229 so records.n2 "" "Vi fant da at skolestart hadde lite å si for når ungdommene sovnet på skoledager, men at elever som startet seinere på skolen våknet/sto opp seinere"
+rule records.tn3: records.by_uib-no + records.s_a2536229 so records.n3 "" "Andelen elever som sov mindre enn 7 timer varierte fra 61% hos elevene som startet skolen tidligere enn 08:00 til 36% hos elevene som startet skolen senere enn 08:30"
+rule records.tn4: records.by_uib-no + records.s_a2536229 so records.n4 "" "Elevene som begynte seinere på skolen hadde mindre sosialt jetlag"
+rule records.tn5: records.by_uib-no + records.s_a2536229 so records.n5 "" "denne rapporten er basert på tverrsnittsdata, slik at det ikke er mulig å si noe sikkert om årsakssammenhenger"
+rule records.tn6: records.by_uib-no + records.s_a2536229 so records.n6 "" "Vi mottok til sammen 4.863 svar, hvilket gir en svarprosent på 42%."
+rule records.tm1: records.by_marylandpublicschools-org + records.s_ab321435 so records.m1 "" "in Kentucky, a changing from a start time between 7:30 and 8 a.m. to a start time between 8:30 and 9 a.m. start time was associated with 12 – 30 more minutes of sleep"
+rule records.tm2: records.by_marylandpublicschools-org + records.s_ab321435 so records.m2 "" "the later start time resulted in 50.0% of children getting at least eight hours of sleep, up from 35.7%"
+rule records.tm3: records.by_marylandpublicschools-org + records.s_ab321435 so records.m3 "" "54.7% of children reported getting at least eight hours of sleep, up from 16.4% before the change"
+rule records.tm4: records.by_marylandpublicschools-org + records.s_ab321435 so records.m4 "" "in Colorado, Minnesota, and Wyoming, start times of 8:30 a.m. or later were associated with more than 60% of students obtaining at least 8 hours of sleep"
+rule records.tm5: records.by_marylandpublicschools-org + records.s_ab321435 so records.m5 "" "the literature consistently demonstrates that students go to bed at a similar time despite being able to sleep later in the morning"
+rule records.tm6: records.by_marylandpublicschools-org + records.s_ab321435 so records.m6 "" "Limitations of studies on the effects of delayed school start time include self-reported data, and data aggregation in some of the studies."
+rule records.tj1: records.by_nj-gov + records.s_94118374 so records.j1 "" "students still tend to go to bed about the same time, but, due to waking up later, they increase their sleep time"
+rule records.tj2: records.by_nj-gov + records.s_94118374 so records.j2 "" "Among the 57 districts with later start times for middle schools and/or high schools ... most (75%) reported that they were unable to discern any changes due to the later school start time, because in many cases the start time has been established for many years."
+rule records.tj3: records.by_nj-gov + records.s_94118374 so records.j3 "" "it would be difficult to determine the impact of such delays in isolation of other factors."
+rule records.tp1: records.by_montgomeryschoolsmd-org + records.s_15e14153 so records.p1 "" "MPS students slept 46 minutes longer than students in a comparable district with an earlier start time."
+rule records.tp4: records.by_montgomeryschoolsmd-org + records.s_15e14153 so records.p4 "" "When students in the same districts were surveyed three years later, students in the later start time group slept 58 minutes longer."
+rule records.tp2: records.by_montgomeryschoolsmd-org + records.s_15e14153 so records.p2 "" "2013 Student Survey Findings ... Additionally, regardless of the preference for starting school later, 85 percent of respondents indicated they would get more sleep if school started later"
+rule records.tp3: records.by_montgomeryschoolsmd-org + records.s_15e14153 so records.p3 "" "Presentations by Local Experts ... Dr. Owens’ presentation addressed a variety of topics related to adolescent development, sleep deprivation research on children and adolescents, and trends in high school bell times. ... Studies of schools that delayed start times showed that students went to bed at the same time or earlier, contrary to expectations that students would just stay up later."
+rule records.tu1: records.by_uk-parliament-hansard + records.s_f4c84829 so records.u1 "" "The mathematical model showed that delaying school start times in the UK would not help reduce sleep deprivation."
+rule records.tu2: records.by_uk-parliament-hansard + records.s_f4c84829 so records.u2 "" "A further study, the Teensleep Project, looks at adolescent sleeping patterns and the impact of sleep education on teenage students. ... Professor Foster from the project says: ... Our pilot study showed that about 25% of teenagers had clinically poor sleep ... Unless later starts are combined with sleep education, it may actually worsen the issue"
+rule records.tu3: records.by_uk-parliament-hansard + records.s_f4c84829 so records.u3 "" "The Minister for School Standards (Nick Gibb) ... There is broad, though not universal, agreement that teenagers generally need more sleep than they currently get ... the effects of delaying school start times are as yet unproven here."
+rule records.te1: records.by_educationendowmentfoundation-org-uk + records.s_b41d59a4 so records.e1 "" "Initially, we aimed to evaluate the impact of a later school start time for teenage students ... this did not prove feasible as schools were reluctant to make the necessary adjustments to their timetable"
+rule records.td1: records.by_mmwr-morb-mortal-wkly-rep + records.s_e111c9fa so records.d1 "" "a late school start time does not preclude the need for other interventions that have the potential to improve the sleep of adolescents"
+rule records.from8: records.study_model so records.s_7e9769f4
+rule records.from9: records.study_kyrbs so records.s_ec5ae67a
+rule records.from10: records.study_kyrbs so records.s_d0bb7e3a
+rule records.from11: records.study_bowers so records.s_c339675a
+rule records.from12: records.study_dasfriebel so records.s_c339675a
+rule records.from13: records.study_owens so records.study_bowers
+rule records.from14: records.study_carskadon so records.study_bowers
+rule records.tk11: records.by_plos-one + records.s_ec5ae67a so records.k11 "" "The sleep duration on weekdays in intervention group was 6 h 34 min (95% CI, 6 h 29 min–6 h 40 min) in 2012, 6 h 39 min (6 h 33 min–6 h 45 min) in 2013, 6 h 49 min (6 h 43 min–6 h 55 min) in 2015, and 6 h 39 min (6 h 34 min–6 h 45 min) in 2016 (Table 2). ... The sleep onset time of adolescents in the control group was similar ... As a result, the total sleep duration temporarily increased in 2015 ... Table 2 Sleep onset, wake-up time, and sleep duration. 2012 2013 2015 2016 p-value ... Wake up hours, time ... Sleep duration, hours, mean (95% CI) intervention 06:34 (06:29–06:40) 06:39 (06:33–06:45) 06:49 (06:43–06:55)* 06:39 (06:34–06:45)* ... control 06:35 (06:27–06:43) 06:36 (06:28–06:44) 06:31 (06:22–06:39)* 06:25 (06:17–06:34)*"
+rule records.ty0: records.by_sungkyunkwan-university + records.s_d0bb7e3a so records.y0 "" "We find that the policy led students to sleep 16 minutes more on weekdays and 8 minutes less a day over the weekends,"
+rule records.ty1: records.by_sungkyunkwan-university + records.s_d0bb7e3a so records.y1 "" "The coefficient at the year of adoption shows that sleep time for students in Gyeonggi increased by 17.5 minutes."
+rule records.ty2: records.by_sungkyunkwan-university + records.s_d0bb7e3a so records.y2 "" "The coefficient at the year of adoption shows that sleep time for students in Gyeonggi increased by 17.5 minutes. ... Next, coefficients for lag indicators show that the effects of the policy persisted for the next two years, ranging from 13.5 to 19.4 minutes."
+rule records.ty3: records.by_sungkyunkwan-university + records.s_d0bb7e3a so records.y3 "" "This is mainly driven by a delay in wake-up time of 24.9 minutes whereas bedtime was delayed by 8.8 minutes."
+rule records.ty4: records.by_sungkyunkwan-university + records.s_d0bb7e3a so records.y4 "" "Although the estimate on the lead indicator for 1 year is significant, its magnitude is quite small (3.2 minutes)"
+rule records.th1: records.by_sleep-med-res + records.s_f52aa2b6 so records.h1 "" "238 students at a middle school in Gyeonggi province ... more than half of the students sleep less in 12 months, compared to two months after delaying school start time"
+rule records.th2: records.by_sleep-med-res + records.s_f52aa2b6 so records.h2 "" "We lack data on previous sleep duration before changing the school start time."
+rule records.tx1: records.by_sleep + records.s_6fed46b3 so records.x1 "" "MS: 40–60 min later; HS: 70 min later). ... One-year post-change, ... MS and HS students reported slightly later weekday bedtimes, significantly later wake times, and significantly longer sleep duration (MS: 29 min; HS: 45 min). ... All results were maintained at the 2-year follow-up."
+rule records.tx2: records.by_sleep + records.s_6fed46b3 so records.x2 "" "this study did not include a control group. Although it is possible that sleep outcomes changed for reasons other than or in addition to different start times, the lack of change in sleep duration across the United States in the same time frame"
+rule records.tx3: records.by_sleep + records.s_6fed46b3 so records.x3 "" "High school (Grades 9–12) ... Duration* ... Weekday 7.39 h (7.36–7.41) 8.14 h (8.12–8.17) 7.99 h (7.97–8.01) +45 min –9 min"
+rule records.tw1: records.by_jama-pediatr + records.s_ff0ffec0 so records.w1 "" "A total of 455 students were followed up from grade 9 (May 3 to June 3, 2016) through grade 11 (March 15 to May 21, 2018). ... Relative to the change observed in the comparison schools, students who attended delayed-start schools had an additional mean 41 (95% CI, 25-57) objectively measured minutes of night sleep at follow-up 1 and 43 (95% CI, 25-61) at follow-up 2"
+rule records.tw2: records.by_jama-pediatr + records.s_ff0ffec0 so records.w2 "" "there was no randomization to condition"
+rule records.to1: records.by_sleep + records.s_17aa9b37 so records.o1 "" "after a 45-minute delay in high school start time ... at a public high school in upstate New York ... at two follow-up time points (November 2012 and May 2013) ... At the first follow-up, students reported 20 minutes longer sleep"
+rule records.to2: records.by_sleep + records.s_17aa9b37 so records.o2 "" "after a 45-minute delay in high school start time ... at a public high school in upstate New York ... at two follow-up time points (November 2012 and May 2013) ... students maintained later rise times but delayed bedtimes, returning total sleep to baseline levels."
+rule records.tb1: records.by_sci-rep + records.s_c339675a so records.b1 "" "Based on 2 waves (6–9 weeks of sleep diary each), we found that students maintained their ~ 1-h-sleep gain on later days, longitudinally (n = 28) and cross-sectionally (n = 79)."
+rule records.tb2: records.by_sci-rep + records.s_c339675a so records.b2 "" "students chose later starts only infrequently (median 2 days/week), precluding detectable sleep extensions in the flexible system overall."
+rule records.tb3: records.by_sci-rep + records.s_c339675a so records.b3 "" "Das-Friebel et al. also provided evidence that students merely shifted their sleep timing to later and thus did not benefit from their 20-min school delay after 1 year"
+rule records.tb4: records.by_sci-rep + records.s_c339675a so records.b4 "" "Bowers and Moyer determined in a meta-analysis30 that all five longitudinal studies examined showed sleep extensions after a school start delay, and this benefit persisted until the follow-up period at 0.25 to 6 months after the delay"
+rule records.tv1: records.by_university-of-surrey + records.s_7e9769f4 so records.v1 "" "most teenagers' body clocks would drift even later in response to the later start time ... in a matter of weeks they would find it just as hard to get out of bed"
+rule records.tv2: records.by_university-of-surrey + records.s_7e9769f4 so records.v2 "" "For very early start times, as in some US regions, any benefit gained from delaying school start times could be lost unless it is coupled with strict limits on the amount of evening artificial light consumption."
+rule records.tc7: records.by_iza-institute-of-labor-economics + records.s_3ca05fd6 so records.c7 "" "the 2023 wave, the first survey conducted after the policy's implementation"
+rule records.tj4: records.by_nj-gov + records.s_94118374 so records.j4 "" "Among the 57 districts with later start times for middle schools and/or high schools ... most (75%) reported that they were unable to discern any changes due to the later school start time, because in many cases the start time has been established for many years."
+rule records.r_kr1a: records.y0 + records.y1 so records.kr1 "Compared with Seoul, where some schools also moved to 9 a.m., so the difference is if anything too small."
+rule records.r_kr1b: records.k8 so records.kr1 "Before and after, without comparison districts, in a survey by an institute of the education office's own province."
+rule records.r_kr1c: records.k1 + records.k11 so records.kr1 "Ten minutes more there, five minutes less where school did not start later."
+rule records.r_y4a: records.y4 so not records.r_kr1a "The gap had begun to open a little before the change."
+rule records.r_kr2a: records.y2 so records.kr2 "Measured against another region over the same years."
+rule records.r_kr2b: records.k1 + records.k3 + records.k11 so records.kr2 "In 2016 sleep stood where it was in 2013, while it fell by 11 minutes where school did not start later. The ranges of error of the survey are about as wide as that."
+rule records.r_kr2c: records.k7 so records.kr2 "Less sleep to catch up on at weekends, in both years and only where school started later, hints at more sleep during the week."
+rule records.r_y4b: records.y4 so not records.r_kr2a "The gap had begun to open a little before the change."
+rule records.r_krf: records.k2 so records.kr_fade
+rule records.r_krf_not: records.k5 + records.k6 so not records.r_krf "Sleep got shorter where school did not start later. So a return to the old level is still more sleep than there would have been."
+rule records.r_cs1: records.c1 so records.calsur
+rule records.r_cs2: records.c3 + records.c6 + records.c7 so records.calsur
+rule records.r_cal: records.calsur so records.cal "The paper compares them with pupils in other states. The time diaries also cover nights before days off."
+rule records.r_c5: records.c5 so not records.r_cal "The people asked may not stand for California."
+rule records.r_pand: records.pand so not records.r_cal "Schools in California stayed closed longer than in many of the states they are compared with."
+rule records.r_e1: records.kr1 so records.early
+rule records.r_e2: records.m1 + records.m2 so records.early "Both from one study in Kentucky, before and after the change."
+rule records.r_e3: records.b4 so records.early "Five studies, most of them small and without a comparison group."
+rule records.r_e3b: records.m3 so records.b4 "This is the study by Owens and others of 2010, one of the five. It counts there, not as a reason of its own."
+rule records.r_e4: records.cal so records.early
+rule records.r_e5: records.o1 so records.early
+rule records.r_e6: records.x1 so records.early
+rule records.r_e7: records.w1 so records.early
+rule records.r_j3: records.j3 so not records.r_e2 "Without a comparison group, something else may have changed at the same time."
+rule records.r_first: records.early so not unchanged "From the places studied to pupils on average."
+rule records.r_p2: records.p2 so not unchanged "What pupils expect of themselves is a weak sign of what they will do."
+rule records.r_l1: records.kr2 so records.lasted
+rule records.r_l2: records.x1 + records.x3 so records.lasted "The gain in high schools shrank from 45 to 36 minutes, and stayed far above five."
+rule records.r_x2: records.x2 so not records.r_l2 "Without a control group, something else may have made pupils sleep longer."
+rule records.r_l3: records.w1 so records.lasted "Measured at the wrist, and compared with schools that kept their start. About a year and a half after the change."
+rule records.r_w2: records.w2 so not records.r_l3 "The schools that moved may differ from the others in ways that also change sleep."
+rule records.r_l4: records.p1 + records.p4 so records.lasted "Two districts side by side, three years apart. They may have differed before the change."
+rule records.r_last: records.lasted so more "From the places studied to pupils on average."
+rule records.r_small: records.small so not records.r_last "A smaller change leaves a smaller gain, which may fall under five minutes."
+rule records.r_s1: records.m6 so records.selfrep
+rule records.r_s2: records.k9 so records.selfrep
+rule records.r_sf: records.selfrep so not records.r_first "Pupils who know that school starts later may say that they sleep longer."
+rule records.r_sl: records.selfrep so not records.r_last "Pupils who know that school starts later may say that they sleep longer."
+rule records.r_wsf: records.w1 so not records.r_sf "Where sleep was measured at the wrist, the gain was as large as in what pupils say."
+rule records.r_wsl: records.w1 so not records.r_sl "Where sleep was measured at the wrist, the gain was as large as in what pupils say."
+rule records.r_x1a: records.n1 + records.n3 so records.cross
+rule records.r_n6: records.n6 so not records.r_x1a "More than half of those asked did not answer."
+rule records.r_x1b: records.m4 so records.cross
+rule records.r_xm: records.cross so more "Where schools have long started at different times, a difference between their pupils is one that lasts."
+rule records.r_n5: records.n5 so not records.r_xm "Pupils and places with a later start may differ in other ways."
+rule records.r_b1: records.m5 so records.lit
+rule records.r_b2: records.j1 so records.lit
+rule records.r_b3: records.p3 so records.lit
+rule records.r_b4: records.lit so records.samebed "Three readings of one body of research, most of it from the first months."
+rule records.r_b5: records.n2 so records.samebed "Pupils of different schools side by side, not the same pupils before and after."
+rule records.r_d1: records.k4 so records.drift
+rule records.r_d2: records.c2 so records.drift
+rule records.r_d3: records.x1 + records.x3 so records.drift "Bedtimes were slightly later at first, and the gain in high schools shrank by 9 minutes in the next year."
+rule records.r_d4: records.y3 so records.drift
+rule records.r_ds: records.drift so not records.samebed "Up to a quarter of an hour can still pass for about the same time."
+rule records.r_sm: records.samebed so more "Waking later without going to bed later means more sleep, as long as this habit stays."
+rule records.r_f1: records.o2 so records.faded_there
+rule records.r_f2: records.b3 so records.faded_there
+rule records.r_f3: records.kr_fade so records.faded_there
+rule records.r_f4: records.h1 so records.faded_there "Less sleep than in the first months may still be more than before the change."
+rule records.r_h2: records.h2 so not records.r_f4 "Without a number from before the change, nobody can tell whether the gain was gone. Pupils also sleep less as they get older."
+rule records.r_w1: records.faded_there so records.wears "From a few schools, most of them small or with a small change, to pupils on average."
+rule records.r_w2b: records.drift so records.wears "Bedtimes that keep moving can use up the whole gain."
+rule records.r_y3: records.y3 so not records.r_w2b "Bedtimes moved by about a third of what rising times moved."
+rule records.r_k10: records.k10 so records.wears "Homework, tutoring and screens can push bedtimes later elsewhere too."
+rule records.r_b1w: records.b1 so not records.wears "After a year, pupils still did not use later mornings to stay up longer."
+rule records.r_b2w: records.b2 so not records.r_b1w "A later start on two days a week does not move the whole rhythm, as a later start every day may."
+rule records.r_fades: records.early + records.wears so fades
+rule records.r_m1: records.u1 so records.model_says
+rule records.r_m2: records.v1 + records.v2 so records.model_says
+rule records.r_mm: records.model_says so not more "It is a calculation, made for British school hours, which are later than those in most places studied."
+rule records.r_u2: records.u2 so less "A warning of what may happen, without a measurement."
+rule records.r_j2: records.j2 so unchanged "Districts spoke of changes of any kind, not of measured sleep."
+rule records.r_j4: records.j4 so not records.r_j2 "Nobody can see a change that happened many years ago."
+rule voices.t1: voices.by_sleep + voices.s_6fed46b3 so voices.f1 "" "(ES: 60 min earlier, MS: 40-60 min later; HS: 70 min later) ... Approximately 28,000 students annually completed surveys ... One-year post-change ... MS and HS students reported slightly later weekday bedtimes, significantly later wake times, and significantly longer sleep duration (MS: 29 min; HS: 45 min)."
+rule voices.t2: voices.by_sleep + voices.s_6fed46b3 so voices.f2 "" "(ES: 60 min earlier, MS: 40-60 min later; HS: 70 min later) ... Approximately 28,000 students annually completed surveys ... One-year post-change ... MS and HS students reported slightly later weekday bedtimes, significantly later wake times, and significantly longer sleep duration (MS: 29 min; HS: 45 min)."
+rule voices.t3: voices.by_sleep + voices.s_6fed46b3 so voices.f3 "" "weekday bedtimes for MS and HS students were not significantly or proportionately delayed with later start times, yet weekday wake times were significantly later."
+rule voices.t4: voices.by_sleep + voices.s_6fed46b3 so voices.f4 "" "the percent of MS and HS students reporting sufficient sleep duration significantly increased and clinically significant daytime sleepiness decreased. All results were maintained at the 2-year follow-up."
+rule voices.t5: voices.by_sleep + voices.s_6fed46b3 so voices.f5 "" "significant increase in the percent of students who obtained sufficient sleep after implementation of later start times (MS: pre 40.5%, post 61.0%, HS: pre 30.4%, post 62.7%)."
+rule voices.t6: voices.by_sleep + voices.s_6fed46b3 so voices.f6 "" "(ES: 60 min earlier, MS: 40-60 min later; HS: 70 min later) ... One-year post-change, weekday bedtimes and wake times were slightly earlier for ES students, with an 11-min decrease in sleep duration."
+rule voices.t7: voices.by_sleep + voices.s_6fed46b3 so voices.f7 "" "For HS students, the average weekend oversleep dropped from just over 2 h pre-change to 1.2 h post-change"
+rule voices.t8: voices.by_sleep + voices.s_6fed46b3 so voices.f8 "" "Benefits of later start times were similar across racial and free/reduced lunch groups."
+rule voices.t9: voices.by_sleep + voices.s_6fed46b3 so voices.f9 "" "all results are survey based, with no objective measures of sleep."
+rule voices.t10: voices.by_sleep + voices.s_6fed46b3 so voices.f10 "" "Fourth, this study did not include a control group."
+rule voices.t11: voices.by_sleep + voices.s_6fed46b3 so voices.f11 "" "parent-reported sleep duration was longer than student self-reported sleep duration. As parents and students reported similar student wake times, this discrepancy resulted from earlier parent-reported bedtimes for students"
+rule voices.t12: voices.by_sleep + voices.s_4d454444 so voices.f12 "" "an all-girls' secondary school in Singapore that delayed its start time from 07:30 to 08:15. ... After 1 month, bedtimes on school nights were delayed by 9.0 min, while rise times were delayed by 31.6 min, resulting in an increase in time in bed (TIB) of 23.2 min."
+rule voices.t13: voices.by_sleep + voices.s_4d454444 so voices.f13 "" "secondary school in Singapore that delayed its start time from 07:30 to 08:15. ... After 1 month, bedtimes on school nights were delayed by 9.0 min, while rise times were delayed by 31.6 min"
+rule voices.t14: voices.by_sleep + voices.s_4d454444 so voices.f14 "" "Although actigraphically assessed TST did not significantly change at the 1-month follow-up"
+rule voices.t15: voices.by_sleep + voices.s_4d454444 so voices.f15 "" "Although actigraphically assessed TST did not significantly change at the 1-month follow-up, it increased by about 10 min at the 9-month follow-up"
+rule voices.t16: voices.by_sleep + voices.s_4d454444 so voices.f16 "" "this 10-min increase in TST seemed numerically smaller than the 22-min increase in self-reported TIB over the corresponding period, suggesting that participants might over-estimate their sleep change"
+rule voices.t17: voices.by_sleep + voices.s_4d454444 so voices.f17 "" "Extension of TIB and TST on weekends was reduced by as much as 45 min after school start time was delayed"
+rule voices.t18: voices.by_sleep + voices.s_4d454444 so voices.f18 "" "at the first follow-up ... the percentage of participants whose TIB on weekdays was at least 8 hours (the minimum sleep duration recommended for this age group [3, 4]) increased from 6.9 to 16.1 per cent."
+rule voices.t19: voices.by_sleep + voices.s_4d454444 so voices.f19 "" "The school and research staff were also active in encouraging students to use the opportunity from the later start time to get more sleep."
+rule voices.t20: voices.by_sleep + voices.s_4d454444 so voices.f20 "" "one limitation of this study is the lack of a control group with no change in the school schedule, without which the changes in sleep or well-being may be attributed to factors other than the change in start time."
+rule voices.t21: voices.by_sleep + voices.s_17aa9b37 so voices.f21 "" "At the first follow-up, students reported 20 minutes longer sleep, driven by later rise times and stable bed times."
+rule voices.t22: voices.by_sleep + voices.s_17aa9b37 so voices.f22 "" "At the second follow-up, students maintained later rise times but delayed bedtimes, returning total sleep to baseline levels."
+rule voices.t23: voices.by_sleep + voices.s_17aa9b37 so voices.f23 "" "At the first follow-up, students reported 20 minutes longer sleep, driven by later rise times and stable bed times. ... At the second follow-up, students maintained later rise times but delayed bedtimes, returning total sleep to baseline levels. ... Our study relied on self-report of sleep, fatigue, mood, and health"
+rule voices.t24: voices.by_iza-institute-of-labor-economics + voices.s_3ca05fd6 so voices.f24 "" "This study evaluates the impact of California's SB 328, the first statewide mandate delaying school start times"
+rule voices.t25: voices.by_iza-institute-of-labor-economics + voices.s_3ca05fd6 so voices.f25 "" "The policy increased by ... and by 3.7 percentage points (14%, p < 0.05) the share of students sleeping more than 8 hours"
+rule voices.t26: voices.by_iza-institute-of-labor-economics + voices.s_3ca05fd6 so voices.f26 "" "focusing on individuals aged 15-18. ... The overall increase in sleep hours is approximately 38 minutes (p < 0.01, column 7)."
+rule voices.t27: voices.by_iza-institute-of-labor-economics + voices.s_3ca05fd6 so voices.f27 "" "focusing on individuals aged 15-18. ... We also find significant later bedtime, especially after 10 pm"
+rule voices.t28: voices.by_iza-institute-of-labor-economics + voices.s_3ca05fd6 so voices.f28 "" "While both among girls and boys we find evidence that sleep increased, the effects are larger among boys."
+rule voices.t29: voices.by_sungkyunkwan-university + voices.s_d0bb7e3a so voices.f29 "" "the policy led students to sleep 16 minutes more on weekdays and 8 minutes less a day over the weekends"
+rule voices.t30: voices.by_sungkyunkwan-university + voices.s_d0bb7e3a so voices.f30 "" "the policy led students to sleep 16 minutes more on weekdays and 8 minutes less a day over the weekends"
+rule voices.t31: voices.by_sungkyunkwan-university + voices.s_d0bb7e3a so voices.f31 "" "This is mainly driven by a delay in wake-up time of 24.9 minutes whereas bedtime was delayed by 8.8 minutes"
+rule voices.t32: voices.by_sungkyunkwan-university + voices.s_d0bb7e3a so voices.f32 "" "The coefficient at the year of adoption shows that sleep time for students in Gyeonggi increased by 17.5 minutes. ... the effects of the policy persisted for the next two years, ranging from 13.5 to 19.4 minutes."
+rule voices.t33: voices.by_sungkyunkwan-university + voices.s_d0bb7e3a so voices.f33 "" "there are no public records on the exact proportion of the schools that adopted the policy of delaying school start time"
+rule voices.t34: voices.by_behavioral-sleep-medicine + voices.s_1752c659 so voices.f34 "" "conducted with 14 students, purposively sampled for equivalent numbers starting later every day (9:45 A.M.), or on just one weekday (10:00 A.M.). ... Most perceived later starts as positively influencing their sleep quality"
+rule voices.t35: voices.by_aol + voices.s_779bef7a so voices.f35 "" "In a Google form survey of 600 Modesto High School students, 94% said starting school later has impacted them negatively, and a majority said they get less sleep now than before the change"
+rule voices.t36: voices.by_aol + voices.s_779bef7a so voices.f36 "" "I actually end up finishing my homework much later than I used to because of this new schedule."
+rule voices.t37: voices.by_education-week + voices.s_0c5c5ab8 so voices.f37 "" "As a veteran teacher, our school district in California has started later the last two years. ... The students just stay up later each night now than before. They are just as tired as before."
+rule voices.t38: voices.by_education-week + voices.s_0c5c5ab8 so voices.f38 "" "My middle school starts at 9:15 a.m. ... Yes, students are still tired, but they are a lot less tired than they would be starting at 8 a.m.!"
+rule voices.t39: voices.by_palo-alto-online + voices.s_ab1f075b so voices.f39 "" "high schools can still offer a period that starts before 8:30 a.m., known as 'zero' period."
+rule voices.t40: voices.by_palo-alto-online + voices.s_ab1f075b so voices.f40 "" "High School senior Helena Landels agrees that zero period runs counter to teens' natural sleep needs. ... The sleep deprivation in the zero period classes was just, like, ridiculous"
+rule voices.t41: voices.by_jama-pediatr + voices.s_ff0ffec0 so voices.f41 "" "2 schools delayed their start times by 50 and 65 minutes, whereas 3 comparison schools started at 7:30 am throughout the observation period. ... Relative to the change observed in the comparison schools, students who attended delayed-start schools had an additional mean 41 (95% CI, 25-57) objectively measured minutes of night sleep at follow-up 1 and 43 (95% CI, 25-61) at follow-up 2. ... more minutes on school nights at follow-up 2 after 2 years of delayed start times"
+rule voices.t42: voices.by_jama-pediatr + voices.s_ff0ffec0 so voices.f42 "" "2 schools delayed their start times by 50 and 65 minutes, whereas 3 comparison schools started at 7:30 am throughout the observation period. ... Relative to the change observed in the comparison schools, students who attended delayed-start schools had an additional mean 41 (95% CI, 25-57) objectively measured minutes of night sleep at follow-up 1"
+rule voices.t43: voices.by_jama-pediatr + voices.s_ff0ffec0 so voices.f43 "" "there was no randomization to condition, so it remains possible that a factor correlated with both a school district's decision to change start times"
+rule voices.t44: voices.by_jama-pediatr + voices.s_ff0ffec0 so voices.f44 "" "Of 455 participants, 230 completed a single year, 132 completed 2 years, and 93 completed 3 years of actigraphy."
+rule voices.t45: voices.by_plos-one + voices.s_ec5ae67a so voices.f45 "" "In South Korea, a campaign was launched in 2014 to delay the school start time to 9 a.m. ... Gyeonggi (fully participated in the delayed school start time campaign; intervention group) ... The sleep duration of students in the intervention group temporarily increased in 2015. However, because there was a simultaneous delay in time of sleep onset, sleep duration returned to pre-campaign levels in 2016."
+rule voices.t46: voices.by_plos-one + voices.s_ec5ae67a so voices.f46 "" "Daegu/Gyeongbuk/Ulsan (DGU, never participated; control group). ... Meanwhile, in the control group sleep duration tended to decrease over the same period."
+rule voices.t47: voices.by_plos-one + voices.s_ec5ae67a so voices.f47 "" "Sleep onset, wake-up time, and sleep duration. 2012 2013 2015 2016 ... Wake up hours, time ... Sleep duration, hours, mean (95% CI) intervention 06:34 (06:29–06:40) 06:39 (06:33–06:45) 06:49 (06:43–06:55)* 06:39 (06:34–06:45)* ... control 06:35 (06:27–06:43) 06:36 (06:28–06:44) 06:31 (06:22–06:39)* 06:25 (06:17–06:34)*"
+rule voices.t48: voices.by_plos-one + voices.s_d0b046be so voices.f48 "" "Cross-sectional and longitudinal studies of adolescent sleep length reflect this circumstance, showing a consistent age-related reduction of total sleep time"
+rule voices.t49: voices.by_sleep + voices.s_17aa9b37 so voices.f49 "" "after a 45-minute delay in high school start time ... We collected data from school records and student self-report across a number of domains at baseline (May 2012) and at two follow-up time points (November 2012 and May 2013), at a public high school in upstate New York. ... We utilized the Pittsburgh Sleep Quality Index (PSQI) at all 3 waves to estimate sleep parameters."
+rule voices.t50: voices.by_sleep + voices.s_6fed46b3 so voices.f50 "" "High school (Grades 9–12) ... Weekday 22:23 (22:21–22:25) ... Wake time* ... Duration* Weekday 7.39 h (7.36–7.41) 8.14 h (8.12–8.17) 7.99 h (7.97–8.01) +45 min –9 min"
+rule voices.t51: voices.by_sleep + voices.s_6fed46b3 so voices.f51 "" "the lack of change in sleep duration across the United States in the same time frame would suggest that later start times for secondary school students was the primary factor driving changes in sleep outcomes."
+rule voices.t52: voices.by_sleep + voices.s_6fed46b3 so voices.f52 "" "Overall at post-change, parent-reported sleep was similar to student-reported sleep, with a decrease in average weekday sleep duration for older ES (17 min) and a clinically significant increase in average weekday sleep duration for both MS (30 min) and HS (43 min)"
+rule voices.t53: voices.by_iza-institute-of-labor-economics + voices.s_3ca05fd6 so voices.f53 "" "the post-implementation data may not fully capture long-term effects or potential unintended consequences."
+rule voices.t54: voices.by_sleep + voices.s_4d454444 so voices.f54 "" "a secondary school in Hong Kong agreed to delay its start time, but only by 15 min. Nevertheless, a 4-min increase in time-in-bed on weekdays was found"
+rule voices.t55: voices.by_plos-one + voices.s_1d768d51 so voices.f55 "" "was undertaken in 6 primary schools in Shanghai. ... After delaying school start time 30 minutes and 60 minutes, respectively, sleep duration correspondingly increased by 15.6 minutes and 22.8 minutes, respectively."
+rule voices.t56: voices.by_plos-one + voices.s_1d768d51 so voices.f56 "" "Control group Intervention 1 group Intervention 2 group Survey 1(n = 158) Survey 2(n = 192) ... Sleep duration 9.17±0.73 9.01±0.67 −31.48*** a 9.20±0.63 9.46±0.67 17.52*** a 9.18±0.58 9.56±0.67 26.70*** a"
+rule voices.t57: voices.by_plos-one + voices.s_1d768d51 so voices.f57 "" "The intervention trial started from September, 2007 and continued to September, 2009. The intervention scheme employed a 3 groups (control, intervention1, and intervention 2) * 2 times (baseline, 2-year follow-up) model design. Each study group was randomly assigned 2 schools."
+rule voices.t58: voices.by_plos-one + voices.s_1d768d51 so voices.f58 "" "our intervention trial is not a rigorous randomized control trial at the individual level, and as such, attribution of improved sleep to the regulation of school schedule alone should be prudent."
+rule voices.t59: voices.by_jama-pediatr + voices.s_ff0ffec0 so voices.f59 "" "Delayed start times were not associated with falling asleep later on school nights at follow-ups"
+rule voices.h1: voices.f41 so voices.held "Sleep was measured with a device and set against schools that kept the early start, two years on."
+rule voices.h2: voices.f4 + voices.f50 so voices.held "At the follow-up a year later, high school students still slept 36 minutes more than before the change, and middle school students kept their gain too."
+rule voices.h3: voices.f32 + voices.f47 so voices.held "Two papers on the same Korean survey: against regions that kept the earlier start, the gain was still there in 2016. They count as one reason."
+rule voices.h4: voices.f56 + voices.f57 so voices.held "Set against the schools that kept their start, sleep had gained about 25 and 32 minutes after two years."
+rule voices.h5: voices.f26 so voices.held "The California law began in 2022 and the paper is from 2025, so some pupils may have been asked up to two years later."
+rule voices.h6: voices.f38 so voices.held "Less tired pupils have probably slept more."
+rule voices.o1: voices.f43 so not voices.h1 "Something else in those two districts could explain the difference."
+rule voices.o2: voices.f44 so not voices.h1 "Few pupils were followed all the way, and those who stayed may differ."
+rule voices.o3: voices.f10 so not voices.h2 "Without schools that kept their start, something else that changed could be behind it."
+rule voices.o4: voices.f51 so not voices.o3 "Sleep in the rest of the country did not change in those years."
+rule voices.o5: voices.f9 + voices.overstate so not voices.h2 "The number of minutes comes from what pupils said."
+rule voices.o6: voices.f52 so not voices.o5 "Parents, asked separately, reported nearly the same gain."
+rule voices.o7: voices.f7 so not voices.o5 "Pupils who only said that they slept more would not need less catching up on weekends."
+rule voices.o8: voices.overstate so not voices.h3 "Both Korean papers rest on what pupils wrote in a survey."
+rule voices.o9: voices.f58 so not voices.h4 "With two schools in each group, something else about a school can make the difference."
+rule voices.o10: voices.f53 so not voices.h5 "The data do not reach far enough to show what lasts."
+rule voices.v1: voices.f16 so voices.overstate
+rule voices.v2: voices.f11 so voices.overstate "Pupils and their parents give different numbers for the same nights, so such reports are not exact."
+rule voices.e1: voices.f1 + voices.f2 so voices.early
+rule voices.e2: voices.f12 so voices.early "Longer in bed mostly means longer asleep."
+rule voices.e3: voices.f21 so voices.early
+rule voices.e4: voices.f26 so voices.early
+rule voices.e5: voices.f29 so voices.early
+rule voices.e6: voices.f42 so voices.early
+rule voices.e7: voices.f55 so voices.early "Unsaid: a gain seen after two years was there in the first year too."
+rule voices.p1: voices.f14 so not voices.e2 "The wrist device showed no gain in sleep after one month."
+rule voices.p3: voices.f15 so not voices.p1 "After nine months the same devices did show 10 minutes more."
+rule voices.p2: voices.f19 + voices.f20 so not voices.e2 "The school also urged pupils to sleep more, and no other school was compared."
+rule voices.y1: voices.f26 + voices.f29 + voices.f12 + voices.f56 so voices.typical "The same direction showed in the United States, Korea, Singapore and China, in teenagers and in younger children."
+rule voices.y2: voices.f8 + voices.f28 so voices.typical "It showed in all racial groups, in poorer and richer homes, in girls and boys."
+rule voices.y3: voices.f24 + voices.f26 so voices.typical "A law for a whole state moved all its high schools, not only those that wanted it."
+rule voices.y4: voices.f6 so voices.typical "Unsaid: when the start moves the other way, sleep moves the other way, so the start time itself does it."
+rule voices.z1: voices.chosen so not voices.typical "Where nobody cares about sleep, less may be gained."
+rule voices.z2: voices.f39 so not voices.typical "Some pupils still begin early, whatever the official start."
+rule voices.tomore: voices.held + voices.typical so more "What lasted two years in unlike places, and goes for pupils in general, answers the question."
+rule voices.notflat: voices.early + voices.typical so not unchanged "With a gain in the first months, 'never any gain' is out."
+rule voices.b1: voices.f22 + voices.f49 so voices.back
+rule voices.b2: voices.f45 so voices.back
+rule voices.b3: voices.f23 so not voices.b1 "A loss of the gain that pupils only reported may be an error of memory too."
+rule voices.tofades: voices.back so fades "If sleep is back at its old length, nothing seems to be left of the gain."
+rule voices.od1: voices.f48 + voices.f49 so voices.older "The same pupils were a year older at the second follow-up."
+rule voices.od2: voices.f46 so voices.older
+rule voices.od3: voices.f56 so voices.older "In the control schools sleep fell by about 10 minutes in two years."
+rule voices.notlost: voices.older so not voices.tofades "The right comparison is with sleep under the earlier start in the same year, not with sleep before the change."
+rule voices.shrink: voices.f50 so fades "A gain that shrinks by a fifth in a year may be gone later."
+rule voices.s1: voices.f37 so voices.stayup
+rule voices.s2: voices.f27 so voices.stayup
+rule voices.s3: voices.f36 so voices.stayup
+rule voices.nogain: voices.stayup so fades "When pupils have got used to it, the evenings eat up the gain."
+rule voices.q1: voices.f3 so voices.partly
+rule voices.q2: voices.f13 so voices.partly
+rule voices.q3: voices.f31 so voices.partly
+rule voices.q4: voices.f59 so voices.partly
+rule voices.notall: voices.partly so not voices.nogain "In these studies bedtimes moved by roughly a third as much as waking times, or less."
+rule voices.flat1: voices.f14 so unchanged "The one measurement by device in the first month found no gain."
+rule voices.flat2: voices.f15 so not voices.flat1 "The same devices found 10 minutes more after nine months."
+rule voices.flat3: voices.f54 so unchanged "Unsaid: many changes are as small as this one, and then the gain is under five minutes."
+rule voices.toless: voices.f35 so less "Pupils of one school say so themselves."
+rule voices.l1: voices.mood so not voices.toless "In the same poll, 94 percent said that the later start was bad for them."
+rule voices.l2: voices.f26 so not voices.toless "In the same state, under the same law, a national survey found more sleep."
+rule reader.m05bd16: papers.f72 same voices.f41
+rule reader.m0cd6f0: papers.f7 same voices.f2
+rule reader.m115d76: voices.f53 same records.c4
+rule reader.m17e3b2: papers.f76 same voices.f50
+rule reader.m19a2ab: papers.f10 same voices.f5
+rule reader.m1a90b7: voices.f4 same papers.f12
+rule reader.m1fb9e3: records.w1 same voices.f42
+rule reader.m224b6c: voices.f15 same papers.f24
+rule reader.m257086: voices.f16 same papers.f26
+rule reader.m25851d: records.o1 same voices.f21
+rule reader.m260825: records.x1 same voices.f1
+rule reader.m27c584: papers.f48 same papers.f84
+rule reader.m2bff87: records.x1 same voices.f2
+rule reader.m2c70a2: records.study_model same records.s_7e9769f4
+rule reader.m2ec74c: voices.f46 same papers.f56
+rule reader.m3075b4: voices.f7 same papers.f9
+rule reader.m309819: records.k2 same papers.f55
+rule reader.m33f987: papers.f64 same voices.f57
+rule reader.m376e6b: papers.s_6e7bf7e2 same records.study_dasfriebel
+rule reader.m39783d: voices.f31 same records.y3
+rule reader.m3b1319: records.k11 same records.k6
+rule reader.m3bb3be: papers.f27 same voices.f19
+rule reader.m3c609d: papers.g_short same records.early
+rule reader.m3cfda4: records.calsur same records.cal
+rule reader.m3d861a: papers.settled same papers.f69
+rule reader.m47b7c5: voices.f59 same papers.f3
+rule reader.m4b3ab6: papers.f16 same voices.f9
+rule reader.m4c61a6: papers.f77 same voices.f51
+rule reader.m4c6e7b: papers.f44 same voices.f21
+rule reader.m4ddfb5: voices.f45 same papers.f55
+rule reader.m52ae53: records.n1 same records.n3
+rule reader.m5d38ff: papers.f45 same voices.f22
+rule reader.m5eb371: records.x1 same papers.f6
+rule reader.m62f9c2: records.c6 same voices.f28
+rule reader.m67ae4b: records.kr_fade same records.k2
+rule reader.m67b60e: papers.f6 same voices.f1
+rule reader.m6b2419: voices.f23 same papers.f46
+rule reader.m6e82aa: voices.f30 same records.y0
+rule reader.m7703a4: voices.f10 same papers.f17
+rule reader.m7d4cf9: records.wears same papers.gone
+rule reader.m7e61d3: papers.kor so not papers.kor_gone
+rule reader.m8666d2: papers.f79 same records.b2
+rule reader.m8985c6: papers.f2 same papers.f72
+rule reader.m922cd2: papers.f45 same records.o2
+rule reader.m941317: papers.g_last same records.lasted
+rule reader.m9c953c: records.x1 same papers.f12
+rule reader.m9d5b81: papers.f58 same voices.f47
+rule reader.m9da8c0: papers.f28 same voices.f20
+rule reader.a9c775: records.k5 same papers.f57
+rule reader.b13765: voices.f14 same papers.f23
+rule reader.b2c7e2: papers.f2 same voices.f41
+rule reader.b4252d: papers.g_last so not papers.g_gone
+rule reader.b53453: voices.f27 same records.c2
+rule reader.b58a71: voices.f22 same records.o2
+rule reader.bd48bc: papers.f1 same voices.f42
+rule reader.be0b0f: records.w1 same papers.f1
+rule reader.bfebdc: records.w1 same papers.f2
+rule reader.c1b995: records.samebed so not voices.stayup
+rule reader.c231cb: voices.f29 same records.y0
+rule reader.c4518a: records.y2 same voices.f32
+rule reader.c527b0: papers.f17 same records.x2
+rule reader.c6f5e1: voices.f46 same records.k6
+rule reader.c9715b: records.x1 same papers.f7
+rule reader.cdf77e: voices.f6 same papers.f13
+rule reader.cf6ca0: papers.f63 same voices.f55
+rule reader.cf8143: records.drift same papers.drift
+rule reader.cfcb06: records.x3 same voices.f50
+rule reader.d00e03: voices.early same records.early
+rule reader.d1844c: papers.g_last same voices.held
+rule reader.d2e732: papers.f44 same records.o1
+rule reader.deed29: papers.g_short same voices.early
+rule reader.df9624: voices.f43 same records.w2
+rule reader.e34d92: papers.f29 same records.b1
+rule reader.e4a6d4: papers.gone same papers.g_gone
+rule reader.e78b15: papers.f56 same records.k6
+rule reader.e93759: voices.back same records.faded_there
+rule reader.e97ee1: voices.f12 same papers.f22
+rule reader.ed8d4a: papers.f67 same voices.f58
+rule reader.ef5d08: papers.ger same papers.f30
+rule reader.f07e99: papers.f76 same records.x3
+rule reader.f81be0: papers.f74 same voices.f44
+rule reader.faff28: voices.partly so not voices.stayup
+rule reader.fb6400: voices.f52 same papers.f78
+rule reader.fb6c9b: records.lasted same voices.held
+rule reader.fd0841: records.c3 same voices.f25
+rule reader.fe2ef5: records.w1 same voices.f41
+papers: papers.by_sleep 86-97
+papers: papers.by_jama-pediatr 88-98
+papers: papers.by_cochrane-database-syst-rev 91-99
+papers: papers.by_sci-rep 78-95
+papers: papers.by_pediatrics 87-98
+papers: papers.by_sci-adv 85-97
+papers: papers.by_sleep-med 82-96
+papers: papers.by_plos-one 78-95
+papers: papers.by_am-j-public-health 86-98
+papers: papers.by_annenberg-institute-at-brown-university-edworkingpapers 70-94 "Working papers, not yet checked by outside reviewers"
+papers: papers.s_ff0ffec0 88-98
+papers: papers.s_6fed46b3 85-97 "One author works for the district"
+papers: papers.s_5933321d 90-99
+papers: papers.s_4d454444 86-97
+papers: papers.s_c339675a 84-97
+papers: papers.s_f3a265c0 82-96
+papers: papers.s_88d4d6f6 82-96
+papers: papers.s_17aa9b37 84-97
+papers: papers.s_6e7bf7e2 80-95
+papers: papers.s_ec5ae67a 78-94
+papers: papers.s_1d768d51 78-94
+papers: papers.s_706e622c 87-98
+papers: papers.s_1252ec3d 82-95
+papers: papers.w_ctrl 10-60 "my own word"
+papers: papers.choice 15-65 "my own word"
+papers: papers.s1 8-45
+papers: papers.s2 25-70
+papers: papers.s3 15-60
+papers: papers.s4 95-100
+papers: papers.s5 45-85
+papers: papers.s6 35-80
+papers: papers.s7 40-85
+papers: papers.s8 25-75
+papers: papers.s9 45-85
+papers: papers.s10 45-85
+papers: papers.s11 40-85
+papers: papers.s12 55-90
+papers: papers.s13 50-88
+papers: papers.s14 25-75
+papers: papers.s15 25-75
+papers: papers.s16 35-78
+papers: papers.s17 15-60
+papers: papers.s18 60-92
+papers: papers.s19 60-92
+papers: papers.s20 25-70
+papers: papers.s21 25-70
+papers: papers.a1 65-94
+papers: papers.a2 58-93
+papers: papers.a3 58-93
+papers: papers.a4 45-88
+papers: papers.a5 40-85
+papers: papers.a6 85-98
+papers: papers.a7 80-97
+papers: papers.a8 45-85
+papers: papers.a9 50-90
+papers: papers.a10 15-60
+papers: papers.a11 30-80
+papers: papers.a12 15-60
+papers: papers.c1 65-94
+papers: papers.c2 58-93
+papers: papers.c3 55-91
+papers: papers.c4 35-82
+papers: papers.c5 30-78
+papers: papers.c6 30-78
+papers: papers.c7 15-60
+papers: papers.d1 25-75
+papers: papers.d2 20-72
+papers: papers.d3 20-70
+papers: papers.d4 30-80
+papers: papers.k1 50-88
+papers: papers.k2 45-85
+papers: papers.k3 55-90
+papers: papers.k4 25-65
+papers: papers.k5 10-45
+papers: papers.o1 6-25
+papers: papers.o2 90-99
+papers: papers.o3 90-99
+papers: papers.o4 85-98
+papers: papers.o5 90-99
+papers: papers.o6 45-85
+papers: papers.o7 90-99
+papers: papers.o8 88-99
+papers: papers.o9 2-12
+papers: papers.o10 25-65
+papers: papers.o11 8-35
+papers: papers.o12 12-45
+papers: papers.o13 50-88
+papers: papers.o14 40-82
+papers: papers.o15 15-55
+papers: papers.o16 6-25
+papers: papers.o17 8-30
+papers: papers.o18 90-99
+papers: papers.o19 90-99
+papers: papers.o20 88-99
+papers: papers.o21 15-50
+papers: papers.o22 5-20
+papers: papers.o23 90-99
+papers: papers.o24 12-45
+papers: papers.o25 4-18
+papers: papers.o26 70-95
+papers: papers.o27 88-99
+papers: papers.o28 30-72
+papers: papers.o29 6-28
+papers: papers.o30 30-70
+papers: papers.o31 15-50
+papers: papers.o32 5-25
+papers: papers.o33 8-42
+papers: papers.o34 6-30
+papers: papers.o35 6-28
+papers: papers.o36 5-22
+papers: papers.r_short 70-95
+papers: papers.r_more 62-92
+papers: papers.r_notless 80-97
+papers: papers.p1 55-90
+papers: papers.p2 35-82
+papers: papers.p3 20-55
+papers: papers.e1 3-25
+papers: papers.e2 55-90
+papers: papers.q0 97-100
+papers: papers.q1 97-100
+papers: papers.q2 97-100
+papers: papers.q3 97-100
+papers: papers.q4 97-100
+papers: papers.q5 97-100
+papers: papers.t1 95-100
+papers: papers.t2 95-100
+papers: papers.t3 95-100
+papers: papers.t4 95-100
+papers: papers.t5 95-100
+papers: papers.t6 95-100
+papers: papers.t7 95-100
+papers: papers.t8 95-100
+papers: papers.t9 95-100
+papers: papers.t10 95-100
+papers: papers.t11 95-100
+papers: papers.t12 95-100
+papers: papers.t13 95-100
+papers: papers.t14 95-100
+papers: papers.t15 95-100
+papers: papers.t16 95-100
+papers: papers.t17 95-100
+papers: papers.t18 95-100
+papers: papers.t19 95-100
+papers: papers.t20 95-100
+papers: papers.t21 95-100
+papers: papers.t22 95-100
+papers: papers.t23 95-100
+papers: papers.t24 95-100
+papers: papers.t25 95-100
+papers: papers.t26 95-100
+papers: papers.t27 95-100
+papers: papers.t28 95-100
+papers: papers.t29 95-100
+papers: papers.t30 95-100
+papers: papers.t31 95-100
+papers: papers.t32 95-100
+papers: papers.t33 95-100
+papers: papers.t34 95-100
+papers: papers.t35 95-100
+papers: papers.t36 95-100
+papers: papers.t37 95-100
+papers: papers.t38 95-100
+papers: papers.t39 95-100
+papers: papers.t40 95-100
+papers: papers.t41 95-100
+papers: papers.t42 95-100
+papers: papers.t43 95-100
+papers: papers.t44 95-100
+papers: papers.t45 95-100
+papers: papers.t46 95-100
+papers: papers.t47 95-100
+papers: papers.t48 95-100
+papers: papers.t49 95-100
+papers: papers.t50 95-100
+papers: papers.t51 95-100
+papers: papers.t52 95-100
+papers: papers.t53 95-100
+papers: papers.t54 95-100
+papers: papers.t55 95-100
+papers: papers.t56 95-100
+papers: papers.t57 95-100
+papers: papers.t58 92-100
+papers: papers.t59 95-100
+papers: papers.t60 95-100
+papers: papers.t61 95-100
+papers: papers.t62 95-100
+papers: papers.t63 95-100
+papers: papers.t64 95-100
+papers: papers.t65 95-100
+papers: papers.t66 95-100
+papers: papers.t67 95-100
+papers: papers.t68 95-100
+papers: papers.t69 95-100
+papers: papers.t70 95-100
+papers: papers.t71 95-100
+papers: papers.t72 95-100
+papers: papers.t73 85-99
+papers: papers.t74 95-100
+papers: papers.t75 95-100
+papers: papers.t76 92-100
+papers: papers.t77 95-100
+papers: papers.t78 95-100
+papers: papers.t79 95-100
+papers: papers.t80 95-100
+papers: papers.t81 95-100
+papers: papers.t82 95-100
+papers: papers.t83 95-100
+papers: papers.t84 95-100
+records: records.by_plos-one 82-96
+records: records.by_iza-institute-of-labor-economics 70-92 "Working papers that no journal has reviewed yet."
+records: records.by_uib-no 85-97
+records: records.by_marylandpublicschools-org 85-97
+records: records.by_nj-gov 85-97
+records: records.by_montgomeryschoolsmd-org 80-95
+records: records.by_uk-parliament-hansard 88-98 "Reliable on what was said, not on whether it is so."
+records: records.by_educationendowmentfoundation-org-uk 90-98
+records: records.by_mmwr-morb-mortal-wkly-rep 92-99
+records: records.by_sleep 87-97
+records: records.by_jama-pediatr 88-98
+records: records.by_sci-rep 82-95
+records: records.by_sungkyunkwan-university 68-92 "Working papers that no journal has reviewed yet."
+records: records.by_sleep-med-res 68-92
+records: records.by_university-of-surrey 75-94 "The university speaks about its own work."
+records: records.study_danner 70-92
+records: records.study_owens 65-90 "One small private school, a few months, no comparison group."
+records: records.study_wahlstrom2014 70-92
+records: records.study_wahlstrom2002 68-92
+records: records.study_carskadon 80-95
+records: records.study_vedaa 68-92
+records: records.study_model 45-82 "A calculation that rests on its assumptions about light and habits."
+records: records.study_kyrbs 85-97 "A yearly government survey of more than 60,000 pupils, though in their own words."
+records: records.study_bowers 60-94
+records: records.study_dasfriebel 70-93
+records: records.from1 30-90
+records: records.from2 30-90
+records: records.from3 30-90
+records: records.from4 55-93
+records: records.from5 25-90
+records: records.from6 25-90
+records: records.from7 45-92
+records: records.from8 60-94
+records: records.from9 82-96
+records: records.from10 80-95
+records: records.from11 20-90
+records: records.from12 20-90
+records: records.from13 15-90
+records: records.from14 15-90
+records: records.s_ec5ae67a 10-96 "Apart from the survey on which it rests, only its account of another short study."
+records: records.s_3ca05fd6 65-90
+records: records.s_a2536229 80-95
+records: records.s_ab321435 45-95 "What the report adds to the studies it goes through."
+records: records.s_94118374 50-95 "What the report adds to the studies it goes through."
+records: records.s_15e14153 35-94 "What the report adds to the study it goes through. The district was weighing a change of its own."
+records: records.s_f4c84829 70-96
+records: records.s_b41d59a4 88-98
+records: records.s_e111c9fa 90-98
+records: records.s_6fed46b3 78-94
+records: records.s_17aa9b37 75-93
+records: records.s_ff0ffec0 82-96
+records: records.s_c339675a 75-94
+records: records.s_d0bb7e3a 10-94 "Apart from the survey on which it rests."
+records: records.s_f52aa2b6 60-90
+records: records.s_7e9769f4 50-92 "A news release, shorter and bolder than the paper behind it."
+records: records.tk1 95-100
+records: records.tk2 95-100
+records: records.tk3 95-100
+records: records.tk4 95-100
+records: records.tk5 95-100
+records: records.tk6 95-100
+records: records.tk7 95-100
+records: records.tk8 90-99
+records: records.tk9 95-100
+records: records.tk10 95-100
+records: records.tc1 92-99
+records: records.tc2 95-100
+records: records.tc3 95-100
+records: records.tc4 95-100
+records: records.tc5 95-100
+records: records.tc6 95-100
+records: records.tn1 95-100
+records: records.tn2 95-100
+records: records.tn3 95-100
+records: records.tn4 95-100
+records: records.tn5 95-100
+records: records.tn6 95-100
+records: records.tm1 95-100
+records: records.tm2 95-100
+records: records.tm3 95-100
+records: records.tm4 95-100
+records: records.tm5 95-100
+records: records.tm6 95-100
+records: records.tj1 95-100
+records: records.tj2 93-100
+records: records.tj3 95-100
+records: records.tp1 95-100
+records: records.tp4 95-100
+records: records.tp2 95-100
+records: records.tp3 90-99
+records: records.tu1 95-100
+records: records.tu2 95-100
+records: records.tu3 95-100
+records: records.te1 95-100
+records: records.td1 95-100
+records: records.tk11 95-100
+records: records.ty0 94-100
+records: records.ty1 95-100
+records: records.ty2 93-100
+records: records.ty3 95-100
+records: records.ty4 95-100
+records: records.th1 93-100
+records: records.th2 95-100
+records: records.tx1 94-100
+records: records.tx2 95-100
+records: records.tx3 94-100
+records: records.tw1 94-100
+records: records.tw2 94-100
+records: records.to1 93-100
+records: records.to2 93-100
+records: records.tb1 95-100
+records: records.tb2 95-100
+records: records.tb3 92-99
+records: records.tb4 92-99
+records: records.tv1 93-100
+records: records.tv2 93-100
+records: records.tc7 92-99
+records: records.tj4 93-100
+records: records.r_kr1a 78-95
+records: records.r_kr1b 50-88
+records: records.r_kr1c 65-92
+records: records.r_y4a 3-15
+records: records.r_kr2a 75-94
+records: records.r_kr2b 55-88
+records: records.r_kr2c 12-60
+records: records.r_y4b 3-15
+records: records.r_krf 45-85
+records: records.r_krf_not 60-90
+records: records.r_cs1 80-96
+records: records.r_cs2 82-96
+records: records.r_cal 60-90
+records: records.r_c5 8-35
+records: records.r_pand 8-40
+records: records.r_e1 65-92
+records: records.r_e2 50-88
+records: records.r_e3 65-92
+records: records.r_e3b 10-80
+records: records.r_e4 60-92
+records: records.r_e5 50-88
+records: records.r_e6 65-92
+records: records.r_e7 70-94
+records: records.r_j3 8-35
+records: records.r_first 80-95
+records: records.r_p2 4-50
+records: records.r_l1 62-90
+records: records.r_l2 62-90
+records: records.r_x2 8-30
+records: records.r_l3 72-93
+records: records.r_w2 5-25
+records: records.r_l4 35-78
+records: records.r_last 62-88
+records: records.r_small 8-35
+records: records.r_s1 75-95
+records: records.r_s2 20-75
+records: records.r_sf 4-20
+records: records.r_sl 4-20
+records: records.r_wsf 55-88
+records: records.r_wsl 55-88
+records: records.r_x1a 75-94
+records: records.r_n6 4-20
+records: records.r_x1b 45-82
+records: records.r_xm 35-75
+records: records.r_n5 30-65
+records: records.r_b1 92-99
+records: records.r_b2 90-99
+records: records.r_b3 75-95
+records: records.r_b4 40-78
+records: records.r_b5 35-75
+records: records.r_d1 75-94
+records: records.r_d2 60-90
+records: records.r_d3 80-96
+records: records.r_d4 75-94
+records: records.r_ds 35-75
+records: records.r_sm 35-75
+records: records.r_f1 80-96
+records: records.r_f2 75-94
+records: records.r_f3 85-97
+records: records.r_f4 10-50
+records: records.r_h2 40-75
+records: records.r_w1 18-52
+records: records.r_w2b 8-40
+records: records.r_y3 45-80
+records: records.r_k10 4-35
+records: records.r_b1w 15-55
+records: records.r_b2w 30-65
+records: records.r_fades 82-97
+records: records.r_m1 55-90
+records: records.r_m2 75-95
+records: records.r_mm 18-58
+records: records.r_u2 2-30
+records: records.r_j2 3-40
+records: records.r_j4 45-82
+records: records.pand 80-97 "my own word"
+records: records.small 40-85 "my own word"
+voices: voices.by_sleep 88-98
+voices: voices.s_6fed46b3 85-97
+voices: voices.s_4d454444 86-97
+voices: voices.s_17aa9b37 80-96
+voices: voices.by_education-week 82-96
+voices: voices.s_0c5c5ab8 72-93
+voices: voices.by_iza-institute-of-labor-economics 80-95
+voices: voices.s_3ca05fd6 76-94
+voices: voices.by_sungkyunkwan-university 75-94
+voices: voices.s_d0bb7e3a 74-93
+voices: voices.by_behavioral-sleep-medicine 86-97
+voices: voices.s_1752c659 80-95
+voices: voices.by_aol 55-85
+voices: voices.s_779bef7a 45-78
+voices: voices.by_palo-alto-online 82-96
+voices: voices.s_ab1f075b 82-96
+voices: voices.by_jama-pediatr 91-98
+voices: voices.s_ff0ffec0 88-98
+voices: voices.by_plos-one 82-95
+voices: voices.s_ec5ae67a 82-95
+voices: voices.s_d0b046be 88-98
+voices: voices.s_1d768d51 70-90 "The gain it names in one place does not match the gain it names in another."
+voices: voices.t1 95-100
+voices: voices.t2 95-100
+voices: voices.t3 92-99
+voices: voices.t4 95-100
+voices: voices.t5 95-100
+voices: voices.t6 95-100
+voices: voices.t7 95-100
+voices: voices.t8 95-100
+voices: voices.t9 95-100
+voices: voices.t10 95-100
+voices: voices.t11 93-99
+voices: voices.t12 95-100
+voices: voices.t13 95-100
+voices: voices.t14 95-100
+voices: voices.t15 95-100
+voices: voices.t16 95-100
+voices: voices.t17 95-100
+voices: voices.t18 95-100
+voices: voices.t19 95-100
+voices: voices.t20 95-100
+voices: voices.t21 95-100
+voices: voices.t22 95-100
+voices: voices.t23 95-100
+voices: voices.t24 95-100
+voices: voices.t25 95-100
+voices: voices.t26 95-100
+voices: voices.t27 95-100
+voices: voices.t28 94-100
+voices: voices.t29 95-100
+voices: voices.t30 95-100
+voices: voices.t31 95-100
+voices: voices.t32 95-100
+voices: voices.t33 95-100
+voices: voices.t34 95-100
+voices: voices.t35 95-100
+voices: voices.t36 95-100
+voices: voices.t37 95-100
+voices: voices.t38 95-100
+voices: voices.t39 96-100
+voices: voices.t40 95-100
+voices: voices.t41 95-100
+voices: voices.t42 95-100
+voices: voices.t43 93-100
+voices: voices.t44 95-100
+voices: voices.t45 93-100
+voices: voices.t46 95-100
+voices: voices.t47 93-100
+voices: voices.t48 95-100
+voices: voices.t49 95-100
+voices: voices.t50 93-100
+voices: voices.t51 95-100
+voices: voices.t52 95-100
+voices: voices.t53 94-100
+voices: voices.t54 95-100
+voices: voices.t55 95-100
+voices: voices.t56 92-100
+voices: voices.t57 95-100
+voices: voices.t58 94-100
+voices: voices.t59 95-100
+voices: voices.chosen 40-85 "my own word"
+voices: voices.mood 40-85 "my own word"
+voices: voices.h1 86-97
+voices: voices.h2 72-91
+voices: voices.h3 72-91
+voices: voices.h4 65-88
+voices: voices.h5 25-55
+voices: voices.h6 5-25
+voices: voices.o1 4-15
+voices: voices.o2 3-14
+voices: voices.o3 8-28
+voices: voices.o4 35-65
+voices: voices.o5 5-20
+voices: voices.o6 15-40
+voices: voices.o7 15-40
+voices: voices.o8 3-15
+voices: voices.o9 8-25
+voices: voices.o10 40-75
+voices: voices.v1 60-85
+voices: voices.v2 20-50
+voices: voices.e1 80-95
+voices: voices.e2 65-88
+voices: voices.e3 65-88
+voices: voices.e4 70-90
+voices: voices.e5 72-91
+voices: voices.e6 88-98
+voices: voices.e7 60-85
+voices: voices.p1 20-50
+voices: voices.p2 5-20
+voices: voices.p3 45-75
+voices: voices.y1 65-90
+voices: voices.y2 35-65
+voices: voices.y3 45-75
+voices: voices.y4 15-45
+voices: voices.z1 5-20
+voices: voices.z2 2-10
+voices: voices.tomore 85-97
+voices: voices.notflat 88-98
+voices: voices.b1 90-98
+voices: voices.b2 90-98
+voices: voices.b3 5-20
+voices: voices.tofades 30-65
+voices: voices.od1 75-93
+voices: voices.od2 72-92
+voices: voices.od3 72-92
+voices: voices.notlost 55-85
+voices: voices.shrink 5-20
+voices: voices.s1 25-55
+voices: voices.s2 25-55
+voices: voices.s3 10-35
+voices: voices.nogain 20-50
+voices: voices.q1 78-94
+voices: voices.q2 78-94
+voices: voices.q3 80-95
+voices: voices.q4 70-92
+voices: voices.notall 60-88
+voices: voices.flat1 5-20
+voices: voices.flat2 55-85
+voices: voices.flat3 5-20
+voices: voices.toless 5-20
+voices: voices.l1 30-60
+voices: voices.l2 35-65
+reader: reader.m05bd16 75-90
+reader: reader.m0cd6f0 90-100
+reader: reader.m115d76 90-100
+reader: reader.m17e3b2 90-100
+reader: reader.m19a2ab 90-100
+reader: reader.m1a90b7 75-90
+reader: reader.m1fb9e3 50-70
+reader: reader.m224b6c 90-100
+reader: reader.m257086 82-93
+reader: reader.m25851d 90-100
+reader: reader.m260825 45-65
+reader: reader.m27c584 72-88
+reader: reader.m2bff87 45-65
+reader: reader.m2c70a2 72-88
+reader: reader.m2ec74c 90-100
+reader: reader.m3075b4 35-55
+reader: reader.m309819 90-100
+reader: reader.m33f987 60-80
+reader: reader.m376e6b 90-100
+reader: reader.m39783d 90-100
+reader: reader.m3b1319 70-86
+reader: reader.m3bb3be 90-100
+reader: reader.m3c609d 90-100
+reader: reader.m3cfda4 35-55
+reader: reader.m3d861a 78-91
+reader: reader.m47b7c5 90-100
+reader: reader.m4b3ab6 90-100
+reader: reader.m4c61a6 90-100
+reader: reader.m4c6e7b 90-100
+reader: reader.m4ddfb5 90-100
+reader: reader.m52ae53 40-60
+reader: reader.m5d38ff 90-100
+reader: reader.m5eb371 45-65
+reader: reader.m62f9c2 90-100
+reader: reader.m67ae4b 60-80
+reader: reader.m67b60e 90-100
+reader: reader.m6b2419 78-91
+reader: reader.m6e82aa 55-75
+reader: reader.m7703a4 90-100
+reader: reader.m7d4cf9 55-75
+reader: reader.m7e61d3 90-100
+reader: reader.m8666d2 70-86
+reader: reader.m8985c6 75-90
+reader: reader.m922cd2 90-100
+reader: reader.m941317 45-65
+reader: reader.m9c953c 55-75
+reader: reader.m9d5b81 90-100
+reader: reader.m9da8c0 90-100
+reader: reader.a9c775 90-100
+reader: reader.b13765 90-100
+reader: reader.b2c7e2 90-100
+reader: reader.b4252d 90-100
+reader: reader.b53453 90-100
+reader: reader.b58a71 90-100
+reader: reader.bd48bc 90-100
+reader: reader.be0b0f 50-70
+reader: reader.bfebdc 50-70
+reader: reader.c1b995 90-100
+reader: reader.c231cb 60-80
+reader: reader.c4518a 90-100
+reader: reader.c527b0 80-93
+reader: reader.c6f5e1 90-100
+reader: reader.c9715b 45-65
+reader: reader.cdf77e 90-100
+reader: reader.cf6ca0 90-100
+reader: reader.cf8143 50-70
+reader: reader.cfcb06 90-100
+reader: reader.d00e03 50-70
+reader: reader.d1844c 50-70
+reader: reader.d2e732 90-100
+reader: reader.deed29 50-70
+reader: reader.df9624 85-95
+reader: reader.e34d92 90-100
+reader: reader.e4a6d4 35-55
+reader: reader.e78b15 90-100
+reader: reader.e93759 60-78
+reader: reader.e97ee1 90-100
+reader: reader.ed8d4a 90-100
+reader: reader.ef5d08 90-100
+reader: reader.f07e99 90-100
+reader: reader.f81be0 90-100
+reader: reader.faff28 90-100
+reader: reader.fb6400 90-100
+reader: reader.fb6c9b 72-88
+reader: reader.fd0841 90-100
+reader: reader.fe2ef5 50-70
+declared: model 90-99
+declared: papers 90-99 "where every agent starts"
+declared: records 90-99 "where every agent starts"
+declared: voices 90-99 "where every agent starts"
+declared: reader 90-99 "where every agent starts"

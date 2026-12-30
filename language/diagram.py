@@ -80,8 +80,9 @@ class Draws:
 class Sampled:
     """The same events as whole numbers of a million bits, one bit per random draw. The seed is fixed, so the same graph
     always gives the same answer."""
-    def __init__(self, size=SAMPLES):
-        self.size, self.random, self.outcomes, self.full = size, random.Random(0), [], (1 << size) - 1
+    def __init__(self, size=None):
+        self.size, self.random, self.outcomes = size or SAMPLES, random.Random(0), []
+        self.full = (1 << self.size) - 1
 
     def draw(self, chances):
         chances = list(chances)

@@ -1,3 +1,5 @@
+# Runs of sampling/ hold full copies of other people's texts
+/runs/
 *.agdai
 _build/
 __pycache__/

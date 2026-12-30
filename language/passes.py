@@ -40,16 +40,19 @@ class Pass:
     who     only this agent's graph, taken at their word
     arrows  use exactly these faiths {(agent, name): (low, high)}, taken at their word, with matches taken as certain
     wider   how much wider (in points) the answer may get in exchange for skipping weak branches
+    like    a pass over the same graph and for the same `who`: what counts as one there counts as one here, and if it took random
+            draws, so does this one. That saves most of the time
     """
-    def __init__(self, g, who=None, arrows=None, wider=0, focus=None):
+    def __init__(self, g, who=None, arrows=None, wider=0, focus=None, like=None):
         self.g, self.d = g, Draws()
         self.trusting = who is not None or arrows is not None
         given = arrows if arrows is not None else {k: v[:2] for k, v in g.faith.items() if who in (None, k[0])}
         self.arrows = {k: (v[0] / 100, v[1] / 100) for k, v in given.items()}
-        self.match = {} if who is not None else matches(g)
-        self.at = Groups(g, self.match)
-        self.long = {} if who is not None else longer_paths(g, self.at)
+        self.match = like.match if like else {} if who is not None else matches(g)
+        self.at = like.at if like else Groups(g, self.match)
+        self.long = like.long if like else {} if who is not None else longer_paths(g, self.at)
         self.focus = set(focus or g.answers)
+        self.big = like is not None and isinstance(like.d, Sampled)
         self.rules = {n: r for n, r in g.rules.items() if who is None or self.is_used(n)}
         self.skipped, self.slack = [], 0.
         self.trim()
@@ -59,6 +62,8 @@ class Pass:
 
     def work_out(self):
         try:
+            if self.big:
+                raise TooBig
             self.build()
             self.solve()
             self.d.limit = float('inf')                             # reading off the result adds little

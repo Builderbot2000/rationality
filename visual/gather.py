@@ -165,16 +165,17 @@ class Chain:
 
     def without(self, who, n):
         with rougher(self.big):
-            return self.answers(Less(self.g, self.names([n]), who=who, focus=self.asks))
+            return self.answers(Less(self.g, self.names([n]), who=who, focus=self.asks, like=self.passes[who]))
 
     def upto(self, who, steps, k):
         """The state after the first k steps: how far each node reached so far is believed."""
         with rougher(self.big):
-            p = Less(self.g, self.names(steps[k:]), who=who, focus=self.passes[who].here)      # also what is not joined to an answer yet
+            p = Less(self.g, self.names(steps[k:]), who=who, focus=self.passes[who].here, like=self.passes[who])      # also what is not joined to an answer yet
             return self.ranges(p, {*self.asks} | {self.id[n] for n in p.here if n in self.id}), pair_one(p.clash)
 
     def parting(self, me, other):
-        now, all_ = partings(self.g, me, other)
+        with rougher(self.big):
+            now, all_ = partings(self.g, me, other)
         row = lambda v: [pair(v[a]) for a in self.asks]
         return {'now': row(now), 'partings': [
             {'kind': p.kind, 'node': self.id[p.node], 'mine': p.mine, 'theirs': p.theirs, 'after': row(p.after), 'moves': round(100 * p.moves, 1)}
