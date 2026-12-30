@@ -1,7 +1,7 @@
 # Spec
 
 The detailed record. For the one-screen picture, read [DECLARATION.md](DECLARATION.md).
-*Generated from `spec/project.json` (sha256 `6809e71f0b9cfdb4c77d31f297d62e839ee25a7ad116024c4db8984a50ed94a7`), as of 2026-12-30. Do not edit by hand: edit the JSON and run `python3 tools/spec/build.py`.*
+*Generated from `spec/project.json` (sha256 `51278ea48f11ab0c59ddc75b80569f9025ea685bc98319cf848204dd1acb50e4`), as of 2026-12-30. Do not edit by hand: edit the JSON and run `python3 tools/spec/build.py`.*
 
 ## Briefing
 
@@ -10,7 +10,7 @@ The detailed record. For the one-screen picture, read [DECLARATION.md](DECLARATI
 - **A page to walk through a chain** is in `visual/`, since 2026-12-30. Parts open and close, a player builds the answer up step by step, two chains are laid over each other to show where they part, and an outcome can be run backwards. It only draws what the language works out. How it looks is Claude's choice, not reviewed by the owner.
 - **From a question to a verdict with sources** is in `sampling/`, since 2026-12-30. Several AI agents each search, read and draw alone, fresh readers check that every quote says what it is quoted for, and the merged verdict can be followed back to the exact words of its sources. In the first full run ([report](sampling/examples/later-start/report.md)) three agents quoted 29 sources 206 times. It used about 2.3 million tokens. All agents are copies of one model, and their ranges have not been tested against outcomes.
 - **What else exists in code:** the Dialectical Engine in `engine/`, built on 2026-12-25 for the earlier goal. It works and passed its last test on 2026-12-26. The owner has since called its rationale erroneous, because it insists on statements a person can read as its basic units. It is not marked legacy, because the owner has not said what should become of it. The language does not use it.
-- **Next:** open. On 2026-12-30 separate AI readers drew the same text: with the first guide they found the same claims but joined them differently. With the guide of today, two AI models drew 9 of 12 steps of one text the same, and 4 of 6 or 7 of a harder one ([results](tests/language/readers/README.md)). The smallest model did much worse. How the language does between a person and a machine, which is its first use, is untested.
+- **Next:** open. On 2026-12-30 separate AI readers drew the same text: with the first guide they found the same claims but joined them differently. With the guide of today, two AI models drew 9 of 12 steps of one text the same, and 4 of 6 or 7 of a harder one ([results](tests/language/readers/README.md)). The smallest model did much worse. Between a person and a machine, which is its first use, it was tried once, on 2026-12-30, on a private question of the owner's. The two chains shared a question and no claim, so laying them side by side named no step on which they part. Putting each of the owner's steps to agents with sources, as a question of its own, did. Whether it made anything clearer is for the owner to say.
 - **Do not:** build on `engine/` or go back to the plans of 27 December for the Sampling and Visual Engines (`sampling/` and `visual/` were made afresh, for the language), treat Claude's choices as the owner's, or ask the owner to supply test material. If you find a fault that makes the interim theories unworkable, tell the owner.
 
 ## Index
@@ -118,7 +118,7 @@ The owner has neither agreed nor objected (2026-12-28: "record for now"). The de
 1. What becomes of the built engine and its ten jobs.
 2. Whether the ranges that AI agents put on sources and steps are any good. Only outcomes can show that, and none have been taken in yet for chains with sources.
 3. Whether the design may rely on an AI subscription. The owner ruled it out on 2026-12-27, when the design needed a network that could be opened. That need is gone, but the ruling has not been withdrawn. The chains with sources run on the Claude app the owner already has, at no new cost, which is Claude's reading of the go-ahead of 2026-12-30.
-4. Whether a person and a machine would draw graphs of one text that can be compared. Two AI models of one company do: on two fresh texts they shared 57 to 75% of their steps.
+4. Whether a person and a machine would draw graphs of one text that can be compared. Two AI models of one company do: on two fresh texts they shared 57 to 75% of their steps. When a person's own reasoning and a machine's sourced chain on one question were compared for the first time, on 2026-12-30, no claim of one said the same as a claim of the other: they reached the question by different steps.
 
 ## How we got here
 
