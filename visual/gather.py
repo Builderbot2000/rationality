@@ -6,7 +6,7 @@ import os
 import time
 from contextlib import contextmanager
 from copy import deepcopy
-from multiprocessing import Pool
+from multiprocessing import get_context
 
 from language import diagram, passes
 from language.form import owner
@@ -212,7 +212,7 @@ def many(g, question, jobs, slow, say):
         start(g, question)
         return [work(j) for j in jobs]
     out = []
-    with Pool(min(len(jobs), os.cpu_count() or 1), start, (g, question)) as pool:
+    with get_context('spawn').Pool(min(len(jobs), os.cpu_count() or 1), start, (g, question)) as pool:      # the same on every system
         for i, r in enumerate(pool.imap(work, jobs), 1):
             out.append(r)
             say(f'  {i} of {len(jobs)}')

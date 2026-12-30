@@ -13,7 +13,7 @@ from language.form import owner, read
 from language.lesson import partings
 from language.passes import Pass, learn
 from visual.__main__ import main, page
-from visual.gather import gather, pair
+from visual.gather import gather, many, pair
 
 EXAMPLES = pathlib.Path(__file__).parents[2] / 'language' / 'examples'
 BRIDGE = '''
@@ -213,6 +213,12 @@ def test_the_order_of_the_files_makes_no_difference():
     verdicts = lambda d: {who: [v['range'][x] for x in d['asks']] for who, v in d['views'].items()}
     assert verdicts(a) == verdicts(b)
     assert {k: [x['after'] for x in p['partings']] for k, p in a['pairs'].items()} == {k: [x['after'] for x in p['partings']] for k, p in b['pairs'].items()}
+
+
+def test_working_side_by_side_gives_the_same():
+    g, q, d = both('bridge')
+    jobs = [('without', None, n) for n in d['views']['']['less']]
+    assert many(g, q, jobs, True, lambda text: None) == many(g, q, jobs, False, None) == [d['views']['']['less'][n]['after'] for _, _, n in jobs]
 
 
 def test_the_command_writes_a_page(tmp_path, capsys):
