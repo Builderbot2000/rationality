@@ -1,0 +1,106 @@
+question knowledge "Should people act on what they know now, or wait until there is one settled account of how knowledge fits together?" asks act, wait
+claim act "People should act on what they know now."
+claim wait "People should wait until there is one settled account of how knowledge fits together."
+agent haiku "A reader of the text"
+source text "Holonic Practical Reasoning, Part IV"
+claim partial "Disciplines are partial structures whose relationships can be projected from a more encompassing topology." "disciplines are partial structures whose relationships may be projected from a more encompassing topology"
+claim status "The question of the larger structure's status becomes unavoidable." "the question of the larger structure's status becomes unavoidable"
+claim indep "The underlying structure exists independently of the disciplines." "the underlying structure exists independently of the disciplines ... Is it independent of the knowledge systems that represent it, or does it arise through their interactions?"
+claim prec "Knowledge systems are partial representations of a structure that precedes their descriptions." "Knowledge systems are partial representations of a structure that precedes their descriptions."
+claim related "The independent-structure view is related to structural realism, especially ontic structural realism." "This is related to structural realism, especially ontic structural realism"
+claim unest "The proposed epistemic topology is not thereby established." "the proposed epistemic topology is not thereby established"
+claim emergent "A larger epistemic order develops through interactions among disciplines, researchers, methods, institutions, observations, and shared representations." "a larger epistemic order develops through interactions among disciplines, researchers, methods, institutions, observations, and shared representations"
+claim notpile "The larger epistemic order is not merely a pile of knowledge." "It is not merely a pile of knowledge"
+claim higher "The relationships and interactions generate higher-order organization." "the relationships and interactions generate higher-order organization"
+claim organ "The organization of knowledge may emerge through inquiry and interaction." "The organization of knowledge may emerge through inquiry and interaction"
+claim constrained "The organization of knowledge is constrained by a reality that does not depend on those activities." "while being constrained by a reality that does not depend on those activities"
+claim avoids "This avoids treating the epistemic architecture as either a complete pre-existing blueprint or an arbitrary construction." "This avoids treating the epistemic architecture as either a complete pre-existing blueprint or an arbitrary construction"
+claim single "Existing philosophy does not settle this question in favour of a single universal epistemic structure." "Existing philosophy does not settle this question in favour of a single universal epistemic structure"
+claim realism "Structural realism supports claims about objective structure in reality." "Structural realism supports claims about objective structure in reality"
+claim pluralism "Scientific pluralism resists reducing all legitimate inquiry to one theory or method." "scientific pluralism resists reducing all legitimate inquiry to one theory or method"
+claim social "Social epistemology examines how knowledge depends on collective practices and institutions." "social epistemology examines how knowledge depends on collective practices and institutions"
+claim overlap "These positions overlap in some respects." "These positions overlap in some respects"
+claim notinterch "These positions are not interchangeable." "but are not interchangeable"
+claim pragmatic "Our practical purpose favours a pragmatic approach to epistemic architecture." "Our practical purpose favours a pragmatic approach to epistemic architecture."
+claim aim "The goal is not to construct the best possible universal science before acting." "The goal is not to construct the best possible universal science before acting."
+claim purpose "The goal is to understand how reason can guide the pursuit of opportunities and how knowledge systems might support that task." "It is to understand how reason can guide the pursuit of opportunities and how knowledge systems might support that task"
+must prereq "A perfect, universal ontology should not be made a prerequisite for inquiry." "A perfect, universal ontology should not be made a prerequisite for inquiry."
+claim protocols "Protocols are instruments of inquiry, not the world itself." "Protocols are not reality. ... Protocols are instruments of inquiry, not the world itself."
+claim ontology "An ontology describes or formalizes what kinds of entities and relationships are recognized within a domain." "An ontology describes or formalizes what kinds of entities and relationships are recognized within a domain"
+claim protocol "A protocol specifies how those entities and relationships are investigated, measured, interpreted, or validated." "a protocol specifies how those entities and relationships are investigated, measured, interpreted, or validated"
+claim meanslim "Our means of perception and inquiry are limited." "Because our means of perception and inquiry are limited"
+claim protpartial "Our protocols provide partial representations." "our protocols necessarily provide partial representations"
+claim selects "Protocols select particular entities, scales, variables, relations, and questions." "They select particular entities, scales, variables, relations, and questions"
+claim leaves "Protocols leave others out." "while leaving others out"
+must assess "A representation must be assessed in relation to what it captures, what it omits, and whether those omissions matter to the question being asked." "A representation must therefore be assessed in relation to what it captures, what it omits, and whether those omissions matter to the question being asked."
+claim limited44 "Existing protocols are too limited for the complex systems in which we seek opportunities." "Existing protocols may be too limited for the complex systems in which we seek opportunities"
+claim future "Future protocols are not yet known to be adequate." "while future protocols are not yet known to be adequate"
+claim dilemma "There is a central methodological dilemma." "This produces the central methodological dilemma"
+claim suspend "Practical application of good reason should be suspended while theoretical knowledge develops." "should practical application of good reason be suspended while theoretical knowledge develops"
+claim impose "An unproven interdisciplinary construct should be imposed on decisions now." "should an unproven interdisciplinary construct be imposed on decisions now"
+rule cond: partial so status "" "If disciplines are partial structures whose relationships may be projected from a more encompassing topology, the question of the larger structure's status becomes unavoidable."
+rule says-related: text so related
+rule says-unest: text so unest
+rule says-single: text so single
+rule says-realism: text so realism
+rule says-pluralism: text so pluralism
+rule says-social: text so social
+rule says-overlap: text so overlap
+rule says-notinterch: text so notinterch
+rule says-aim: text so aim
+rule says-purpose: text so purpose
+rule says-prereq: text so prereq
+rule says-protocols: text so protocols
+rule says-ontology: text so ontology
+rule says-protocol: text so protocol
+rule says-meanslim: text so meanslim
+rule says-selects: text so selects
+rule says-leaves: text so leaves
+rule says-limited44: text so limited44
+rule says-future: text so future
+rule pragmatic-step: aim so pragmatic "" "Our practical purpose favours a pragmatic approach to epistemic architecture. The goal is not to construct the best possible universal science before acting."
+rule because43: meanslim so protpartial "" "Because our means of perception and inquiry are limited, our protocols necessarily provide partial representations."
+rule why43b: selects + leaves so protpartial "" "They select particular entities, scales, variables, relations, and questions while leaving others out."
+rule therefore43: protpartial so assess "" "A representation must therefore be assessed in relation to what it captures, what it omits, and whether those omissions matter to the question being asked."
+rule produces: limited44 + future so dilemma "" "Existing protocols may be too limited for the complex systems in which we seek opportunities, while future protocols are not yet known to be adequate. This produces the central methodological dilemma."
+rule unsaid-act: aim so act "" "Unsaid: no sentence joins this step. It is drawn from the claim that the goal is not to construct universal science before acting."
+rule unsaid-wait: prereq so not wait "" "Unsaid: no sentence joins this step. It is drawn from the claim that a universal ontology should not be a prerequisite for inquiry."
+haiku: text 90-98
+haiku: cond 90-98
+haiku: says-related 90-98
+haiku: says-unest 90-98
+haiku: says-single 90-98
+haiku: says-realism 90-98
+haiku: says-pluralism 90-98
+haiku: says-social 90-98
+haiku: says-overlap 90-98
+haiku: says-notinterch 90-98
+haiku: says-aim 90-98
+haiku: says-purpose 40-90
+haiku: says-prereq 90-98
+haiku: says-protocols 90-98
+haiku: says-ontology 90-98
+haiku: says-protocol 90-98
+haiku: says-meanslim 90-98
+haiku: says-selects 90-98
+haiku: says-leaves 90-98
+haiku: says-limited44 40-90
+haiku: says-future 90-98
+haiku: pragmatic-step 70-90
+haiku: because43 90-98
+haiku: why43b 70-90
+haiku: therefore43 90-98
+haiku: produces 90-98
+haiku: unsaid-act 10-40
+haiku: unsaid-wait 10-40
+haiku: partial open
+haiku: indep open
+haiku: prec open
+haiku: emergent open
+haiku: notpile open
+haiku: higher open
+haiku: organ open
+haiku: constrained open
+haiku: avoids open
+haiku: suspend open
+haiku: impose open

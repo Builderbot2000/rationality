@@ -1,0 +1,107 @@
+question knowledge "Should people act on what they know now, or wait until there is one settled account of how knowledge fits together?" asks act, wait
+claim act "People should act on what they know now."
+claim wait "People should wait until there is one settled account of how knowledge fits together."
+
+agent opus "A reader of the text"
+source text "Holonic Practical Reasoning, Part IV"
+
+# 36 to 39: what the larger structure might be
+claim partial "Disciplines are partial structures whose relationships may be projected from a more encompassing topology." "If disciplines are partial structures whose relationships may be projected from a more encompassing topology"
+claim status "The question of what status the larger structure of knowledge has cannot be avoided." "the question of the larger structure's status becomes unavoidable"
+claim independent "The larger structure of knowledge exists independently of the disciplines that represent it." "the underlying structure exists independently of the disciplines"
+claim emergent "The larger structure of knowledge arises through interactions among disciplines, researchers, methods, institutions, observations and shared representations." "a larger epistemic order develops through interactions among disciplines, researchers, methods, institutions, observations, and shared representations"
+claim constrained "The organization of knowledge emerges through inquiry and interaction while being constrained by a reality that does not depend on them." "The organization of knowledge may emerge through inquiry and interaction while being constrained by a reality that does not depend on those activities."
+claim middle "Relationally constrained emergence avoids treating the structure of knowledge as either a complete pre-existing blueprint or an arbitrary construction." "This avoids treating the epistemic architecture as either a complete pre-existing blueprint or an arbitrary construction."
+claim realism "Structural realism supports claims about objective structure in reality." "Structural realism supports claims about objective structure in reality"
+claim pluralism "Scientific pluralism resists reducing all legitimate inquiry to one theory or method." "scientific pluralism resists reducing all legitimate inquiry to one theory or method"
+claim social "Social epistemology examines how knowledge depends on collective practices and institutions." "social epistemology examines how knowledge depends on collective practices and institutions"
+claim distinct "Structural realism, scientific pluralism and social epistemology are not interchangeable." "These positions overlap in some respects but are not interchangeable."
+claim unsettled "Existing philosophy does not settle the question in favour of a single universal structure of knowledge." "Existing philosophy does not settle this question in favour of a single universal epistemic structure."
+
+rule told_partial: text so partial
+rule told_independent: text so independent
+rule told_emergent: text so emergent
+rule told_constrained: text so constrained
+rule told_realism: text so realism
+rule told_pluralism: text so pluralism
+rule told_social: text so social
+rule told_distinct: text so distinct
+rule raises: partial so status "If disciplines are partial structures of something larger, one must ask what that larger thing is."
+rule avoids: constrained so middle "Emergence rules out a complete blueprint, and the constraint by reality rules out an arbitrary construction."
+rule realism_backs: realism so independent "The independent structure is related to structural realism."
+rule not_shown: text so not realism_backs "The proposed epistemic topology is not thereby established."
+rule disagree: realism + pluralism + social + distinct so unsettled "The existing positions point different ways and cannot stand in for one another."
+
+# 41: the practical purpose
+claim goal "The goal is to understand how reason can guide the pursuit of opportunities and how knowledge systems might support that task." "It is to understand how reason can guide the pursuit of opportunities and how knowledge systems might support that task."
+claim notfirst "The goal is not to construct the best possible universal science before acting." "The goal is not to construct the best possible universal science before acting."
+claim pragmatic "A pragmatic approach to the structure of knowledge should be taken." "Our practical purpose favours a pragmatic approach to epistemic architecture."
+claim noprereq "A perfect, universal ontology should not be made a prerequisite for inquiry." "A perfect, universal ontology should not be made a prerequisite for inquiry."
+
+rule told_goal: text so goal
+rule told_notfirst: text so notfirst
+rule favours: goal + notfirst so pragmatic "Our practical purpose favours a pragmatic approach."
+rule frees: pragmatic so noprereq "A pragmatic approach does not wait for a perfect ontology."
+rule open_frees: unsettled so noprereq "Unsaid: what philosophy has not settled cannot sensibly be demanded first."
+rule go: noprereq so act "Unsaid: if a perfect ontology is not needed first, people may act on what they know now."
+rule nowait: noprereq so not wait "Unsaid: waiting for one settled account would make it a prerequisite."
+
+# 42 and 43: protocols
+claim ontology "An ontology describes or formalizes what kinds of entities and relationships are recognized within a domain." "An ontology describes or formalizes what kinds of entities and relationships are recognized within a domain"
+claim protocol "A protocol specifies how entities and relationships are investigated, measured, interpreted or validated." "a protocol specifies how those entities and relationships are investigated, measured, interpreted, or validated"
+claim notreality "Protocols are instruments of inquiry, not reality itself." "Protocols are instruments of inquiry, not the world itself."
+claim limited "Our means of perception and inquiry are limited." "our means of perception and inquiry are limited"
+claim leaveout "Protocols provide only partial representations, selecting some entities, scales, variables, relations and questions and leaving others out." "our protocols necessarily provide partial representations"
+claim assess "A representation must be assessed by what it captures, what it omits, and whether the omissions matter to the question being asked." "A representation must therefore be assessed in relation to what it captures, what it omits, and whether those omissions matter to the question being asked."
+
+rule told_ontology: text so ontology
+rule told_protocol: text so protocol
+rule told_limited: text so limited
+rule instrument: protocol so notreality "What specifies how things are investigated is an instrument, not the things."
+rule narrows: limited so leaveout "Limited means of perception and inquiry can only give partial representations."
+rule judge: leaveout so assess "Since something is always left out, it matters what, and whether it matters to the question."
+
+# 44: the dilemma
+claim toolimited "Existing protocols are too limited for the complex systems in which we seek opportunities." "Existing protocols may be too limited for the complex systems in which we seek opportunities"
+claim future "Future protocols are not yet known to be adequate." "future protocols are not yet known to be adequate"
+claim dilemma "There is a dilemma between suspending the practical application of good reason while theory develops and imposing an unproven interdisciplinary construct on decisions now." "This produces the central methodological dilemma"
+claim overconfidence "Imposing an unproven interdisciplinary construct on decisions now risks unjustified confidence in a model that has not been validated." "risking unjustified confidence in a model that has not been validated"
+
+rule told_toolimited: text so toolimited
+rule told_future: text so future
+rule told_overconfidence: text so overconfidence
+rule produces: toolimited + future so dilemma "Neither what exists nor what is to come can simply be relied on."
+rule caution: overconfidence so not go "Acting now can mean trusting a model that has not been validated."
+
+opus: text 90-100
+opus: told_partial 50-90 "Put as an if"
+opus: told_independent 20-70 "One of three possibilities"
+opus: told_emergent 20-70 "One of three possibilities"
+opus: told_constrained 40-85 "One of three possibilities, put with may, but spoken well of"
+opus: told_realism 90-100
+opus: told_pluralism 90-100
+opus: told_social 90-100
+opus: told_distinct 90-100
+opus: raises 90-100
+opus: avoids 85-100
+opus: realism_backs 20-60
+opus: not_shown 80-100
+opus: disagree 80-100
+opus: told_goal 95-100
+opus: told_notfirst 95-100
+opus: favours 85-100
+opus: frees 85-100
+opus: open_frees 40-80
+opus: go 70-95
+opus: nowait 80-100
+opus: told_ontology 95-100
+opus: told_protocol 95-100
+opus: told_limited 95-100
+opus: instrument 90-100
+opus: narrows 95-100
+opus: judge 90-100
+opus: told_toolimited 50-90 "The text says may"
+opus: told_future 90-100
+opus: told_overconfidence 80-100
+opus: produces 85-100
+opus: caution 10-40

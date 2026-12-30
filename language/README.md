@@ -28,11 +28,15 @@ ana: wets 90-100
 | `source NAME "text"` | Where something was heard or read. Name it fully: two sources with the same text count as one |
 | `agent NAME "text" from SOURCE` | Who is reasoning. `from` is optional: several agents who stand on one source, such as AI models that learned from the same texts, fail together |
 | `rule NAME: A + B so C "why"` | A and B together are a reason for C |
+| `must NAME "text"` | A claim about what should be. It never becomes one with a claim about what is, and no outcome settles it |
+| `rule NAME: A + not B so C` | A, together with B not holding, is a reason for C |
+| `rule NAME: A tells C` | How often C goes with A. Where the rule holds, C holds, and where it fails, C does not. With `so`, a failure says nothing for the opposite |
 | `rule NAME: A so not C` | A is a reason against C. If C is a rule or a source, it is set aside, not called false |
 | `rule NAME: A so not ANA on B` | A sets aside only Ana's faith in B |
 | `rule NAME by OTHER: A so C` | One more use of the rule OTHER, with the same weight and the same record |
 | `rule NAME: A same B` | A and B say the same. Merging writes these |
 | `ANA: NAME 80-95 "why"` | Ana's faith in a claim, rule or source |
+| `ANA: NAME open` | Ana only considers it. The same as 0-100 |
 | `declared: ANA 90-99` | How far an agent counts in a federation. Merging writes 90 to 99 for each. Change it as you like. An agent alone in a file needs none |
 | `outcome: NAME no` | What turned out |
 | `record: NAME 5.3 held 0.3 failed` | The cases a rule, source or agent has behind it |
@@ -45,6 +49,8 @@ Whatever does not fit together is rejected, with the reason: an agent's faith in
 
 ```
 python -m language check   language/examples/wet-road/ana.txt
+python -m language words   language/examples/wet-road/ana.txt
+python -m language trace   GRAPH TEXT
 python -m language merge   road.txt language/examples/wet-road/ana.txt language/examples/wet-road/bo.txt
 python -m language ask     road.txt
 python -m language answer  road.txt language/examples/wet-road/reader-answers
@@ -54,6 +60,8 @@ python -m language outcome road.txt wet no
 python -m language draw    road.txt
 ```
 
+- **words** tells a graph in ordinary words, as numbered points. Every claim, step, objection and range is in it, so the graph can be drawn again from it.
+- **trace** holds a graph against the text it was drawn from: quotes that are not in the text, steps without original words, and sentences that nothing quotes.
 - **merge** lays the graphs side by side in one file, the federation. Nobody's faith changes, and each graph can still be read back out of it. A federation can be merged with further graphs.
 - **ask** lists pairs of claims that may be one. A person or an AI answers for each pair. They see the two texts, but not who wrote them or how far they are believed.
 - **verdict** gives the answer of the federation and of each agent alone. Add `--wider 5` to let it skip weak branches, as long as the answer widens by no more than about 5 points.
@@ -83,7 +91,7 @@ All faiths in them are made up or are Claude's.
 
 ## How it decides
 
-1. **Two claims are one** if a reader finds that each follows from the other, and their places in the graphs agree. Place is measured by how much shorter the description gets when the two are written as one. A shared connection saves more the rarer it is. An unshared one costs more the more agents usually share, which is learned from the answers and sources that are certainly the same for all.
+1. **Two claims are one** if a reader finds that each follows from the other, and their places in the graphs agree. Place is measured by how much shorter the description gets when the two are written as one. A shared connection saves more the rarer it is. Having been read in the same passage of the same source counts as a shared connection. An unshared one costs more the more agents usually share, which is learned from the answers and sources that are certainly the same for all.
 2. **What does not speak against a match:** different sources for the same claim, an agent who stopped drawing earlier, one step where the other has several, an objection aimed at a step instead of its claim, and neighbours that say nearly the same or have not been matched yet.
 3. **Faith adds up across separate sources and rules, never across agents looking at the same one.** Five agents who trust one report count as one report.
 4. **A match has a weight.** With few connections it is low, and it can grow or vanish as the graphs grow.
@@ -96,6 +104,7 @@ All faiths in them are made up or are Claude's.
 |---|---|
 | `form.py` | Reads, writes and rejects |
 | `merge.py` | Lays graphs side by side, asks the reader, judges places, finds longer ways |
+| `words.py` | A graph in ordinary words, and a graph beside its text |
 | `passes.py` | The pass, forwards and backwards, and the cut-off |
 | `diagram.py` | Exact chances without listing every case, or random cases when that gets too big |
 | `lesson.py`, `say.py` | Where two chains part, and everything in words or as a diagram |
@@ -103,9 +112,9 @@ All faiths in them are made up or are Claude's.
 ## Known limits
 
 - **The language does not read for you.** Someone, a person or an AI, writes the graph and compares the pairs.
-- **Separate readers find mostly the same claims but join them differently.** See [the test](../tests/language/readers/README.md). Those readers were all copies of one AI model, so different minds may agree less.
+- **Separate readers still differ in some steps.** Two AI models drew 9 of 12 steps of one text the same, and 4 of 6 or 7 of a harder one. The smallest model did much worse. See [the test](../tests/language/readers/README.md). A person beside a machine is untested.
 - **Matching is sometimes too careful.** In the options example, two claims that both say time and money are limited stay apart, because each agent draws something else from them.
-- **Some things are hard to write:** a matter of degree, a trade-off, "must" as opposed to "is", and a text that is only considering something.
+- **Degrees and trade-offs take several lines:** a claim for each level, or a pair of rules for "the more, the less". [reading.md](reading.md) shows how. No exact amounts can be written, only levels.
 - **Answers that exclude each other need care.** If one answer is "it depends", every reason for another answer counts against it.
 - **A drift in meaning that every agent shares stays hidden.**
 - **An objection to a claim also casts some doubt on the reasons for it**, as in the theory it follows, even if nobody disputed them. An objection to a rule does not.

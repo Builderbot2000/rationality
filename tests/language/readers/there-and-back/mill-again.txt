@@ -1,0 +1,64 @@
+question heard "Should an opinion that is partly wrong be welcomed?" asks welcome
+claim welcome "An opinion that is partly wrong should be welcomed."
+agent back "Read from the account"
+
+source s1 "A passage on conflicting doctrines that share the truth between them."
+
+claim part "Popular opinions, on subjects not palpable to sense, are only a part of the truth, not the whole truth." "but seldom or never the whole truth. They are a part of the truth; sometimes a greater, sometimes a smaller part"
+must precious "Every opinion which embodies somewhat of the portion of truth which the common opinion omits ought to be considered precious, with whatever amount of error and confusion that truth may be blended." "every opinion which embodies somewhat of the portion of truth which the common opinion omits, ought to be considered precious, with whatever amount of error and confusion that truth may be blended"
+claim commoner "It is commoner for conflicting doctrines to share the truth between them than for one to be true and the other false." "there is a commoner case than either of these; when the conflicting doctrines, instead of being one true and the other false, share the truth between them"
+claim remainder "The nonconforming opinion is needed to supply the remainder of the truth, of which the received doctrine embodies only a part."
+claim true "Popular opinions, on subjects not palpable to sense, are true." "Popular opinions, on subjects not palpable to sense, are often true"
+claim distorted "Popular opinions are exaggerated, distorted, and disjoined from the truths by which they ought to be accompanied and limited." "but exaggerated, distorted, and disjoined from the truths by which they ought to be accompanied and limited"
+claim bursting "Heretical opinions are some of the suppressed and neglected truths, bursting the bonds which kept them down." "Heretical opinions, on the other hand, are generally some of these suppressed and neglected truths, bursting the bonds which kept them down"
+claim either "Heretical opinions either seek reconciliation with the truth contained in the common opinion, or front it as enemies and set themselves up as the whole truth." "either seeking reconciliation with the truth contained in the common opinion, or fronting it as enemies, and setting themselves up, with similar exclusiveness, as the whole truth"
+claim onesided "In the human mind, one-sidedness has always been the rule, and many-sidedness the exception."
+claim frequent "It is hitherto the most frequent case that heretical opinions front the common opinion as enemies and set themselves up as the whole truth." "The latter case is hitherto the most frequent"
+claim revolutions "Even in revolutions of opinion, one part of the truth sets while another rises." "even in revolutions of opinion, one part of the truth usually sets while another rises"
+must superadd "Progress ought to superadd." "progress, which ought to superadd"
+claim substitutes "Even progress only substitutes one partial and incomplete truth for another." "Even progress, which ought to superadd, for the most part only substitutes one partial and incomplete truth for another"
+claim improvement "Improvement consists chiefly in this, that the new fragment of truth is more wanted, more adapted to the needs of the time, than that which it displaces." "improvement consisting chiefly in this, that the new fragment of truth is more wanted, more adapted to the needs of the time, than that which it displaces"
+claim sober "No sober judge of human affairs will feel bound to be indignant because those who force on our notice truths which we should otherwise have overlooked, overlook some of those which we see."
+claim energetic "One-sided asserters are the most energetic, and the most likely to compel reluctant attention to the fragment of wisdom which they proclaim as if it were the whole." "such being usually the most energetic, and the most likely to compel reluctant attention to the fragment of wisdom which they proclaim as if it were the whole"
+claim desirable "It is more desirable than otherwise that unpopular truth should have one-sided asserters too."
+
+rule says-part: s1 so part
+rule precious-from: part so precious "" "Such being the partial character of prevailing opinions, even when resting on a true foundation; every opinion which embodies somewhat of the portion of truth which the common opinion omits, ought to be considered precious"
+rule welcomed: precious so welcome "Unsaid: an opinion that ought to be considered precious in spite of its error should be welcomed."
+rule says-commoner: s1 so commoner
+rule remainder-from: part so remainder "" "the nonconforming opinion is needed to supply the remainder of the truth, of which the received doctrine embodies only a part. Popular opinions, on subjects not palpable to sense, are often true, but seldom or never the whole truth."
+rule says-true: s1 so true
+rule says-distorted: s1 so distorted
+rule says-bursting: s1 so bursting
+rule says-either: s1 so either
+rule says-onesided: s1 so onesided
+rule frequent-from: onesided so frequent "" "The latter case is hitherto the most frequent, as, in the human mind, one-sidedness has always been the rule"
+rule revolutions-from: onesided so revolutions "" "Hence, even in revolutions of opinion, one part of the truth usually sets while another rises."
+rule says-superadd: s1 so superadd
+rule says-substitutes: s1 so substitutes
+rule says-improvement: s1 so improvement
+rule says-sober: s1 so sober
+rule says-energetic: s1 so energetic
+rule desirable-part: part so desirable "" "so long as popular truth is one-sided, it is more desirable than otherwise that unpopular truth should have one-sided asserters too"
+rule desirable-energetic: energetic so desirable "" "it is more desirable than otherwise that unpopular truth should have one-sided asserters too; such being usually the most energetic"
+
+back: s1 90-98
+back: says-part 90-98
+back: precious-from 90-98
+back: welcomed 90-98
+back: says-commoner 90-98
+back: remainder-from 90-98
+back: says-true 70-90
+back: says-distorted 90-98
+back: says-bursting 70-90
+back: says-either 90-98
+back: says-onesided 90-98
+back: frequent-from 90-98
+back: revolutions-from 70-90
+back: says-superadd 90-98
+back: says-substitutes 70-90
+back: says-improvement 90-98
+back: says-sober 90-98
+back: says-energetic 70-90
+back: desirable-part 90-98
+back: desirable-energetic 90-98

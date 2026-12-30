@@ -121,14 +121,14 @@ class Pass:
             for n in up:
                 group = [m for m in up if self.at[m] == self.at[n]]
                 got = sum(held.get(m, 0) for m in group) + sum(
-                    min([up[r]] + [up[x] for x in rule.reasons]) for r, rule in self.rules.items()
+                    min([up[r]] + [up[x] for x in rule.reasons if x not in rule.without]) for r, rule in self.rules.items()
                     if rule.sort == 'so' and rule.aim in group)
                 new[n] = 1. if n in g.answers or n in g.outcomes or g.nodes[n].role == 'rule' and (
                     n in self.long or any(n in w for w in self.long.values())) else min(1., got)
             if new == up:
                 break
             up = new
-        return {r: min([up[r]] + [up[x] for x in rule.reasons]) for r, rule in self.rules.items()}
+        return {r: min([up[r]] + [up[x] for x in rule.reasons if x not in rule.without]) for r, rule in self.rules.items()}
 
     def skip(self, budget):
         """The cut-off: leave out the branches through which least faith can come, and remember how much that was."""
@@ -191,14 +191,15 @@ class Pass:
         x, y = self.g.nodes[a], self.g.nodes[b]
         if x.role != y.role or x.role != 'rule':
             return self.at[a] == self.at[b]
-        if x.sort != y.sort or x.sort == 'same' or READER in (owner(a), owner(b)):
+        if (x.sort, x.tells) != (y.sort, y.tells) or x.sort == 'same' or READER in (owner(a), owner(b)):
             return False
         aims = (x.aim, y.aim)
         if any(isinstance(z, tuple) for z in aims):
             alike = x.aim == y.aim
         else:
             alike = self.same(*aims) if all(self.g.nodes[z].role == 'rule' for z in aims) else self.at[x.aim] == self.at[y.aim]
-        return alike and sorted(self.at[r] for r in x.reasons) == sorted(self.at[r] for r in y.reasons)
+        seen = lambda z: sorted((self.at[r], r in z.without) for r in z.reasons)
+        return alike and seen(x) == seen(y)
 
     def weights(self, n):
         """What each agent's faith in a node comes to, once the record of cases is added. None is the record alone."""
@@ -377,13 +378,21 @@ class Pass:
                 if isinstance(r.aim, tuple) or r.sort == 'so not' and self.is_set_aside(r.aim):
                     continue
                 works = one(T[n], live[n])
-                has = {x: one(T[x], off(x)) for x in r.reasons}
+                has = {x: one((F if x in r.without else T)[x], off(x)) for x in r.reasons}
                 moving |= add(T if r.sort == 'so' else F, r.aim, [works, *has.values()])
                 if g.nodes[r.aim].role == 'claim':                                     # the same rule, backwards
                     denied, shown = (F[r.aim], seenF[r.aim]) if r.sort == 'so' else (T[r.aim], seenT[r.aim])
                     for x in r.reasons:
-                        moving |= add(F, x, [works, denied] + [v for y, v in has.items() if y != x], seenF, shown)
+                        no, seen = (T, seenT) if x in r.without else (F, seenF)
+                        moving |= add(no, x, [works, denied] + [v for y, v in has.items() if y != x], seen, shown)
                     moving |= add(F, n, [live[n], denied, *has.values()], seenF, shown)
+                if r.tells:                                                            # where it fails, the opposite holds
+                    fails = one(F[n], live[n])
+                    moving |= add(F, r.aim, [fails, *has.values()])
+                    for x in r.reasons:
+                        no, seen = (T, seenT) if x in r.without else (F, seenF)
+                        moving |= add(no, x, [fails, T[r.aim]] + [v for y, v in has.items() if y != x], seen, seenT[r.aim])
+                    moving |= add(T, n, [live[n], T[r.aim], *has.values()], seenT, seenT[r.aim])
             for _, asks in g.questions.values():
                 if len(asks) > 1 and asks[0] in self.here:                             # exactly one of the answers holds
                     for a in asks:
@@ -399,7 +408,7 @@ class Pass:
         hit = {}
         for n, r in self.rules.items():
             if r.sort == 'so not' and self.is_set_aside(r.aim):
-                fires = one(T[n], live[n], *(one(T[x], off(x)) for x in r.reasons))
+                fires = one(T[n], live[n], *(one((F if x in r.without else T)[x], off(x)) for x in r.reasons))
                 hit[r.aim] = some(hit.get(r.aim, 0), fires)
         for a, b, when in self.alike:
             if a in hit or b in hit:
@@ -436,7 +445,7 @@ class Pass:
         if n not in self.here or self.is_set_aside(r.aim):
             return 0., 0.
         d, off = self.d, lambda x: self.d.no(self.aside.get(x, 0))
-        ready = d.all(off(n), *(d.both(self.T[x], off(x)) for x in r.reasons))
+        ready = d.all(off(n), *(d.both((self.F if x in r.without else self.T)[x], off(x)) for x in r.reasons))
         good, bad = (self.seenT, self.seenF) if r.sort == 'so' else (self.seenF, self.seenT)
         return self.share(d.both(ready, good[r.aim])) or 0., self.share(d.both(ready, bad[r.aim])) or 0.
 
@@ -446,7 +455,7 @@ class Pass:
         if n not in self.here or self.is_set_aside(r.aim):
             return 0., 0.
         d, off = self.d, lambda x: self.d.no(self.aside.get(x, 0))
-        ready = d.all(self.T[n], off(n), off(s), *(d.both(self.T[x], off(x)) for x in r.reasons if x != s))
+        ready = d.all(self.T[n], off(n), off(s), *(d.both((self.F if x in r.without else self.T)[x], off(x)) for x in r.reasons if x != s))
         good, bad = (self.seenT, self.seenF) if r.sort == 'so' else (self.seenF, self.seenT)
         return self.share(d.both(ready, good[r.aim])) or 0., self.share(d.both(ready, bad[r.aim])) or 0.
 

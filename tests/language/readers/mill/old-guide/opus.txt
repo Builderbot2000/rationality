@@ -1,0 +1,73 @@
+question heard "Should an opinion that is partly wrong be welcomed?" asks welcome
+claim welcome "An opinion that is partly wrong should be welcomed."
+
+
+agent opus "A reader of the text"
+source mill "John Stuart Mill, On Liberty, Chapter II"
+
+claim shared "Conflicting doctrines commonly share the truth between them, instead of one being true and the other false." "there is a commoner case than either of these; when the conflicting doctrines, instead of being one true and the other false, share the truth between them"
+claim popular "Popular opinions on subjects not palpable to sense are seldom or never the whole truth." "Popular opinions, on subjects not palpable to sense, are often true, but seldom or never the whole truth."
+claim poptrue "Popular opinions on subjects not palpable to sense are true in part." "They are a part of the truth; sometimes a greater, sometimes a smaller part, but exaggerated, distorted"
+claim heretical "Heretical opinions are generally truths that the common opinion suppresses or neglects." "Heretical opinions, on the other hand, are generally some of these suppressed and neglected truths"
+claim onesided "One-sidedness is the rule in the human mind, and many-sidedness the exception." "in the human mind, one-sidedness has always been the rule, and many-sidedness the exception"
+claim exclusive "Heretical opinions most often set themselves up as the whole truth." "setting themselves up, with similar exclusiveness, as the whole truth. The latter case is hitherto the most frequent"
+claim revolution "In revolutions of opinion, one part of the truth usually sets while another rises." "even in revolutions of opinion, one part of the truth usually sets while another rises"
+claim progress "Progress in opinion for the most part only substitutes one partial truth for another." "Even progress, which ought to superadd, for the most part only substitutes one partial and incomplete truth for another"
+claim wanted "The improvement in such progress is chiefly that the new fragment of truth is more needed at the time than the one it displaces." "improvement consisting chiefly in this, that the new fragment of truth is more wanted, more adapted to the needs of the time, than that which it displaces"
+claim needed "The nonconforming opinion is needed to supply the part of the truth that the received doctrine lacks." "the nonconforming opinion is needed to supply the remainder of the truth, of which the received doctrine embodies only a part"
+claim precious "Every opinion that contains some of the truth the common opinion omits is precious, however much error is blended with it." "every opinion which embodies somewhat of the portion of truth which the common opinion omits, ought to be considered precious, with whatever amount of error and confusion that truth may be blended"
+claim overlook "People who force neglected truths on our notice overlook some of the truths that we see." "those who force on our notice truths which we should otherwise have overlooked, overlook some of those which we see"
+claim indignant "We need not be indignant at people who bring us neglected truths but overlook some that we see." "No sober judge of human affairs will feel bound to be indignant"
+claim energetic "One-sided asserters are usually the most energetic." "such being usually the most energetic"
+claim attention "One-sided asserters are the most likely to compel reluctant attention to the truth they proclaim." "the most likely to compel reluctant attention to the fragment of wisdom which they proclaim as if it were the whole"
+claim asserters "So long as popular truth is one-sided, it is desirable that unpopular truth has one-sided asserters too." "so long as popular truth is one-sided, it is more desirable than otherwise that unpopular truth should have one-sided asserters too"
+
+rule s_shared: mill so shared
+rule s_popular: mill so popular
+rule s_poptrue: mill so poptrue
+rule s_heretical: mill so heretical
+rule s_onesided: mill so onesided
+rule s_wanted: mill so wanted
+rule s_overlook: mill so overlook
+rule s_energetic: mill so energetic
+rule s_attention: mill so attention
+
+rule r_exclusive: onesided so exclusive "as, in the human mind, one-sidedness has always been the rule"
+rule r_revolution: onesided so revolution "Hence, even in revolutions of opinion"
+rule r_progress: onesided so progress "Even progress"
+rule r_needed: popular + heretical so needed "Unsaid: what the common opinion lacks is what the heretical opinion holds."
+rule r_shared: shared so needed "The nonconforming opinion holds the remainder."
+rule r_popular: popular so precious "Such being the partial character of prevailing opinions"
+rule r_progpart: progress so popular "Unsaid: if even progress swaps one partial truth for another, the prevailing opinion stays partial."
+rule r_needprec: needed so precious "Unsaid: what is needed to complete the truth is precious."
+rule r_indignant: precious so indignant "Unsaid: one is not indignant at people who bring something precious."
+rule r_asserters: popular + attention so asserters "so long as popular truth is one-sided; such being the most likely to compel reluctant attention"
+rule r_energy: energetic so attention "Unsaid: energy compels attention."
+rule r_precwel: precious so welcome "Unsaid: what is precious should be welcomed, errors and all."
+rule r_asswel: asserters so welcome "Unsaid: a one-sided opinion is a partly wrong one, and what is desirable should be welcomed."
+rule o_overlook: overlook so not r_asswel "A drawback the text admits but does not find decisive."
+
+opus: mill 90-98
+opus: s_shared 80-95
+opus: s_popular 85-97
+opus: s_poptrue 65-90
+opus: s_heretical 70-90
+opus: s_onesided 80-95
+opus: s_wanted 70-90
+opus: s_overlook 65-90
+opus: s_energetic 70-90
+opus: s_attention 70-90
+opus: r_exclusive 70-90
+opus: r_revolution 70-90
+opus: r_progress 70-90
+opus: r_needed 80-95
+opus: r_shared 85-97
+opus: r_popular 85-97
+opus: r_progpart 60-90
+opus: r_needprec 80-95
+opus: r_indignant 80-95
+opus: r_asserters 80-95
+opus: r_energy 60-90
+opus: r_precwel 85-97
+opus: r_asswel 75-95
+opus: o_overlook 10-30

@@ -1,0 +1,94 @@
+question knowledge "Should people act on what they know now, or wait until there is one settled account of how knowledge fits together?" asks act, wait
+claim act "People should act on what they know now."
+claim wait "People should wait until there is one settled account of how knowledge fits together."
+agent sonnet "A reader of the text"
+source notes "Holonic Practical Reasoning, Part IV"
+
+claim status_question "If disciplines are partial structures whose relationships may be projected from a more encompassing topology, the question of whether that larger structure is independent of the knowledge systems or arises from their interactions cannot be avoided." "the question of the larger structure's status becomes unavoidable"
+claim independent_structure "There may be an underlying structure of knowledge that exists independently of the disciplines and precedes their descriptions." "the underlying structure exists independently of the disciplines"
+claim emergent_structure "A larger epistemic order may develop through interactions among disciplines, researchers, methods, institutions, observations and shared representations." "a larger epistemic order develops through interactions"
+claim constrained_emergence "The organization of knowledge may emerge through inquiry and interaction while being constrained by a reality that does not depend on those activities." "The organization of knowledge may emerge through inquiry and interaction while being constrained by a reality"
+claim constrained_avoids "Relationally constrained emergence avoids treating the epistemic architecture as either a complete pre-existing blueprint or an arbitrary construction." "This avoids treating the epistemic architecture as either a complete pre-existing blueprint or an arbitrary construction"
+claim topology_not_established "Structural realism, although related, does not establish the proposed epistemic topology." "the proposed epistemic topology is not thereby established"
+claim structural_realism "Structural realism supports claims about objective structure in reality." "Structural realism supports claims about objective structure in reality"
+claim pluralism "Scientific pluralism resists reducing all legitimate inquiry to one theory or method." "scientific pluralism resists reducing all legitimate inquiry to one theory or method"
+claim social_epistemology "Social epistemology examines how knowledge depends on collective practices and institutions." "social epistemology examines how knowledge depends on collective practices and institutions"
+claim not_interchangeable "Structural realism, scientific pluralism and social epistemology are not interchangeable, although they overlap in some respects." "are not interchangeable"
+claim not_settled "Existing philosophy does not settle the question in favour of a single universal epistemic structure." "Existing philosophy does not settle this question in favour of a single universal epistemic structure"
+claim goal_understand "Our goal is to understand how reason can guide the pursuit of opportunities and how knowledge systems might support that task." "It is to understand how reason can guide the pursuit of opportunities"
+claim goal_not_science "Our goal is not to construct the best possible universal science before acting." "The goal is not to construct the best possible universal science before acting"
+claim pragmatic "Our practical purpose favours a pragmatic approach to epistemic architecture." "Our practical purpose favours a pragmatic approach to epistemic architecture"
+claim no_prerequisite "A perfect, universal ontology should not be made a prerequisite for inquiry." "A perfect, universal ontology should not be made a prerequisite for inquiry"
+claim ontology_describes "An ontology describes or formalizes what kinds of entities and relationships are recognized within a domain." "An ontology describes or formalizes what kinds of entities and relationships are recognized within a domain"
+claim protocol_specifies "A protocol specifies how the entities and relationships of a domain are investigated, measured, interpreted or validated." "a protocol specifies how those entities and relationships are investigated, measured, interpreted, or validated"
+claim instruments "Protocols are instruments of inquiry." "Protocols are instruments of inquiry"
+claim not_reality "Protocols are not reality." "Protocols are not reality"
+claim limited_means "Our means of perception and inquiry are limited." "our means of perception and inquiry are limited"
+claim partial "Our protocols necessarily provide partial representations." "our protocols necessarily provide partial representations"
+claim selects "Protocols select particular entities, scales, variables, relations and questions while leaving others out." "They select particular entities, scales, variables, relations, and questions while leaving others out"
+claim assess "A representation must be assessed by what it captures, what it omits and whether the omissions matter to the question asked." "A representation must therefore be assessed in relation to what it captures"
+claim existing_limited "Existing protocols may be too limited for the complex systems in which we seek opportunities." "Existing protocols may be too limited for the complex systems in which we seek opportunities"
+claim future_unknown "Future protocols are not yet known to be adequate." "future protocols are not yet known to be adequate"
+claim dilemma "The central question of method is whether to suspend practical application while theory develops or to impose an unproven interdisciplinary construct on decisions now." "This produces the central methodological dilemma"
+claim unjustified_confidence "Imposing an unproven interdisciplinary construct on decisions now risks unjustified confidence in a model that has not been validated." "risking unjustified confidence in a model that has not been validated"
+
+rule says_status_question: notes so status_question "The text states it."
+rule says_independent_structure: notes so independent_structure "The text states it."
+rule says_emergent_structure: notes so emergent_structure "The text states it."
+rule says_constrained_emergence: notes so constrained_emergence "The text states it."
+rule says_constrained_avoids: notes so constrained_avoids "The text states it."
+rule says_topology_not_established: notes so topology_not_established "The text states it."
+rule says_structural_realism: notes so structural_realism "The text states it."
+rule says_pluralism: notes so pluralism "The text states it."
+rule says_social_epistemology: notes so social_epistemology "The text states it."
+rule says_not_interchangeable: notes so not_interchangeable "The text states it."
+rule philosophy_open: structural_realism + pluralism + social_epistemology + not_interchangeable so not_settled "Unsaid: none of these positions, nor all together, gives a single universal structure."
+rule says_goal_understand: notes so goal_understand "The text states it."
+rule says_goal_not_science: notes so goal_not_science "The text states it."
+rule purpose_pragmatic: goal_understand + goal_not_science so pragmatic "The goal is given as what the practical purpose consists in."
+rule pragmatic_no_prerequisite: pragmatic so no_prerequisite "A pragmatic approach does not wait for perfection."
+rule no_prerequisite_act: no_prerequisite so act "Unsaid: if inquiry need not wait for one complete account, neither need acting on what is known."
+rule says_ontology_describes: notes so ontology_describes "The text states it."
+rule says_protocol_specifies: notes so protocol_specifies "The text states it."
+rule says_instruments: notes so instruments "The text states it."
+rule instrument_not_world: instruments so not_reality "An instrument for studying the world is not the world itself."
+rule says_limited_means: notes so limited_means "The text states it."
+rule limits_partial: limited_means so partial "The text says because."
+rule says_selects: notes so selects "The text states it."
+rule partial_assess: partial so assess "The text says therefore."
+rule says_existing_limited: notes so existing_limited "The text states it."
+rule says_future_unknown: notes so future_unknown "The text states it."
+rule gives_dilemma: existing_limited + future_unknown so dilemma "The text says this produces the dilemma."
+rule says_unjustified_confidence: notes so unjustified_confidence "The text states it."
+rule risk_weakens: unjustified_confidence so not no_prerequisite_act "Unsaid: acting before there is a settled account may mean leaning on an unvalidated model, which weakens the step to acting."
+
+sonnet: notes 90-100
+sonnet: says_status_question 90-100
+sonnet: says_independent_structure 25-80
+sonnet: says_emergent_structure 25-80
+sonnet: says_constrained_emergence 30-90
+sonnet: says_constrained_avoids 90-100
+sonnet: says_topology_not_established 90-100
+sonnet: says_structural_realism 90-100
+sonnet: says_pluralism 90-100
+sonnet: says_social_epistemology 90-100
+sonnet: says_not_interchangeable 90-100
+sonnet: philosophy_open 70-100
+sonnet: says_goal_understand 90-100
+sonnet: says_goal_not_science 90-100
+sonnet: purpose_pragmatic 85-100
+sonnet: pragmatic_no_prerequisite 85-100
+sonnet: no_prerequisite_act 70-100
+sonnet: says_ontology_describes 90-100
+sonnet: says_protocol_specifies 90-100
+sonnet: says_instruments 90-100
+sonnet: instrument_not_world 90-100
+sonnet: says_limited_means 90-100
+sonnet: limits_partial 90-100
+sonnet: says_selects 90-100
+sonnet: partial_assess 90-100
+sonnet: says_existing_limited 50-100
+sonnet: says_future_unknown 90-100
+sonnet: gives_dilemma 85-100
+sonnet: says_unjustified_confidence 90-100
+sonnet: risk_weakens 10-40
