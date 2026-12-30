@@ -20,14 +20,14 @@ This is the plan, written before any outcome was looked at. Claude wrote it, and
 | c | 6 Dec | 19 Dec | 32 |
 | d | 20 Dec | 28 Dec | 28 |
 
+Round e is the second part: 12 questions that were still open on 29 December and close by 1 January. Nobody can know their answers yet, so readers may use sources from the web. They were chosen on 30 December, after the plan for rounds a to d.
+
 ## Keeping the answers out
 
 - The outcomes fall after October 2026, where the AI's knowledge is said to end. Such dates are [not a guarantee](https://arxiv.org/html/2506.00723v1), so each reader must also say if it remembers an outcome.
 - Readers are told to use no web and no files beyond their packet. The record of what each one did is checked afterwards.
 - Readers do not see what betting markets said.
 - `score.py open` refuses to run until every chain is in.
-
-A second part will use questions that are still open today, where nobody can know the answer.
 
 ## How it runs
 
@@ -51,7 +51,7 @@ A rule's failures never count for the opposite. If a sign was followed by the th
 | 40 held, 60 failed | 40 to 100% |
 | 5 held, 95 failed | 5 to 100% |
 
-The range is not wrong, but it leans the wrong way, and more outcomes do not mend it. On made-up chains, learning from the true outcomes scored worse than learning from shuffled ones for this reason. This is a solved problem: [evidential calibration](https://www.lgi2a.univ-artois.fr/~pichon/pdf/sc_afterreviews_v1.pdf) turns a record into belief for both sides. It fits rules that say how often something follows. It does not fit causes: no rain does not make a road dry. The thread that builds the language has been told.
+The range is not wrong, but it leans the wrong way, and more outcomes do not mend it. On made-up chains, learning from the true outcomes scored worse than learning from shuffled ones for this reason. This is a solved problem: [evidential calibration](https://www.lgi2a.univ-artois.fr/~pichon/pdf/sc_afterreviews_v1.pdf) turns a record into belief for both sides. It fits rules that say how often something follows. It does not fit causes: no rain does not make a road dry. It is being mended in the language. Outcomes stay closed until that is done, and the version tested will be named here.
 
 ## Files
 

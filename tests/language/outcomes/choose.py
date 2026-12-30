@@ -17,7 +17,8 @@ MARKETS = 'kalshi', 'polymarket', 'metaculus'
 # An outcome counts only if it was known before the next round began. "p" is for practice and never scored.
 ROUNDS = {'p': ('2026-10-11', '2026-10-24', 5, 2), 'a': ('2026-11-08', '2026-11-21', 16, 5),
           'b': ('2026-11-22', '2026-12-05', 16, 5), 'c': ('2026-12-06', '2026-12-19', 16, 5),
-          'd': ('2026-12-20', '2026-12-28', 16, 5)}
+          'd': ('2026-12-20', '2026-12-28', 16, 5), 'e': ('2026-12-20', '2027-01-10', 12, 0)}
+OPEN_FROM = {'e': '2026-12-31'}     # round e: still open on 2026-12-30, when it was chosen
 SAME = r'Spanish general election|Johannesburg|ceasefire|crude|Ethereum|Solana|XRP|Israeli government'
 
 
@@ -48,7 +49,7 @@ def choose(folder, code):
         k = kind(q)
         if k == 'market':
             end = q['market_info_close_datetime'][:10]
-            if not day < end <= last or q['freeze_datetime_value'] in (None, 'N/A') or not .05 <= float(q['freeze_datetime_value']) <= .95:
+            if not max(day, OPEN_FROM.get(code, day)) <= end <= last or end == day or q['freeze_datetime_value'] in (None, 'N/A') or not .05 <= float(q['freeze_datetime_value']) <= .95:
                 continue
             if events.get(event(q), 0) == 2:
                 continue
