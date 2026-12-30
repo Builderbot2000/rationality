@@ -1,15 +1,16 @@
 # Spec
 
 The detailed record. For the one-screen picture, read [DECLARATION.md](DECLARATION.md).
-*Generated from `spec/project.json` (sha256 `dd4648bcbaf9591b1bdf57e6ee73c7fc8b09e7b2a416bd9680fa3c042d51663c`), as of 2026-12-30. Do not edit by hand: edit the JSON and run `python3 tools/spec/build.py`.*
+*Generated from `spec/project.json` (sha256 `31d595f2f64fe8628af96a80dadd01b8736057faec9ca4d770534dd0a5e3aec5`), as of 2026-12-30. Do not edit by hand: edit the JSON and run `python3 tools/spec/build.py`.*
 
 ## Briefing
 
 - **Where things stand:** the common language is built, in `language/`. The owner asked for it on 2026-12-29 and left the open problems to Claude to settle. How each was settled is under "Settled while building the language", and the owner has not reviewed those choices yet. The four interim theories hold: neither building nor the test with separate readers showed a fault that makes them unworkable.
 - **What it does:** reads and checks a graph, merges the graphs of several agents, gives a verdict, shows where two agents part, and learns from an outcome. It uses no AI. A person or an AI still has to write the graphs and judge which claims say the same.
+- **A page to walk through a chain** is in `visual/`, since 2026-12-30. Parts open and close, a player builds the answer up step by step, two chains are laid over each other to show where they part, and an outcome can be run backwards. It only draws what the language works out. How it looks is Claude's choice, not reviewed by the owner.
 - **What else exists in code:** the Dialectical Engine in `engine/`, built on 2026-12-25 for the earlier goal. It works and passed its last test on 2026-12-26. The owner has since called its rationale erroneous, because it insists on statements a person can read as its basic units. It is not marked legacy, because the owner has not said what should become of it. The language does not use it.
 - **Next:** open. On 2026-12-30 separate AI readers drew the same text: with the first guide they found the same claims but joined them differently. With the guide of today, two AI models drew 9 of 12 steps of one text the same, and 4 of 6 or 7 of a harder one ([results](tests/language/readers/README.md)). The smallest model did much worse. How the language does between a person and a machine, which is its first use, is untested.
-- **Do not:** build on `engine/` or carry out the plans for the Sampling and Visual Engines until the owner decides about them, treat Claude's choices as the owner's, or ask the owner to supply test material. If you find a fault that makes the interim theories unworkable, tell the owner.
+- **Do not:** build on `engine/` or carry out the plans of 27 December for the Sampling and Visual Engines until the owner decides about them (the page in `visual/` was made afresh, for the language), treat Claude's choices as the owner's, or ask the owner to supply test material. If you find a fault that makes the interim theories unworkable, tell the owner.
 
 ## Index
 
@@ -18,13 +19,14 @@ The detailed record. For the one-screen picture, read [DECLARATION.md](DECLARATI
 | `spec/project.json` | The single structured source of the declaration, this spec and the engine design | `python3 tools/spec/build.py` rebuilds the three files, `--check` tells whether they are current |
 | `Thesis of Fundamental Reason.md` | The owner's framework for good reason, which everything else answers to | repo |
 | `language/` | The common language. `language/README.md`: how it is written, how to run it, its limits. `language/reading.md`: how to turn a text into it. `language/examples/`: three worked examples | `python -m language --help` |
+| `visual/` | The page on which a chain in the common language can be walked through. `visual/README.md`: how to make one, what each mark means, why it looks as it does, its limits. `visual/vendor/`: the layout program, which is not ours | `python -m visual --help` |
 | `engine/` | The built engine. `engine/README.md`: how to run it, its choices and limits. `engine/DESIGN.md`: its ten jobs, theories, software and decisions | `python -m engine --help` |
-| `tests/` | The language's tests (`language/`), with the graphs drawn by separate readers (`language/readers/`). The engine's tests; how often a reading is right (`readings/`); whether the answer follows a nuance (`nuances/`); the sample chain (`samples/`) | `python -m pytest tests/language`, `python -m pytest tests/engine` |
+| `tests/` | The language's tests (`language/`), with the graphs drawn by separate readers (`language/readers/`). The page's tests (`visual/`). The engine's tests; how often a reading is right (`readings/`); whether the answer follows a nuance (`nuances/`); the sample chain (`samples/`) | `python -m pytest tests/language`, `python -m pytest tests/visual`, `python -m pytest tests/engine` |
 | `examples/` | Worked arguments the engine can load | `python -m engine load examples/wet-road.json` |
 | `legacy/` | The pair contract and the first logchain format, both replaced. Do not build on them. Trial Agda code removed on 2026-12-22 is in commit `f6e1fb0`, folder `core/` | `legacy/README.md` |
 | Project files, `archive/` | Earlier notes, research scripts and trial code, with a README that says what each was for | claude.ai project "Rationality" |
-| Write-ups (Claude Docs, private to the owner) | [Common language](https://claude.ai/artifact/DkoLcduPzQ1u329Zo5dkaq) · [Search for the neuron-based design](https://claude.ai/artifact/ProuL6pURzr4yCGvYcBq7z) · Visual Engine: [cover](https://claude.ai/artifact/2LKrvMXMpyHSUbjPzCNZBF), [plan](https://claude.ai/artifact/Bva6kNoUFrCQoxSFraFgvr) · Sampling Engine: [cover](https://claude.ai/artifact/5iXoCeVBQZU8HQkWkeuETw), [plan](https://claude.ai/artifact/SJYNnYUhWJ13yu7TWtsd2F) · [Cognitive science of learning](https://claude.ai/artifact/7TkToQ2EDpnjfnAy4RBCJF) · [Engine results](https://claude.ai/artifact/1ob23ZyCuwAknH1S5NAAyj) · [Wet road by hand](https://claude.ai/artifact/GHGnvu1sQNv8KGQ9D5JSMK) · [Theories for the ten jobs](https://claude.ai/artifact/SwWnLJ3VQamBsw8fvY5bGi) | claude.ai |
-| CI and production | `.github/workflows/checks.yml` checks the reading copies, the generated documents, the language and the engine on every pull request and every push to `main`. It has no Agda, so it skips the tests that need it. Production is out of scope | — |
+| Write-ups (Claude Docs, private to the owner) | [Common language](https://claude.ai/artifact/DkoLcduPzQ1u329Zo5dkaq) · [Four chains to walk through](https://claude.ai/artifact/NRiw3E3NcHHmbmKUzsfKYR) · [Search for the neuron-based design](https://claude.ai/artifact/ProuL6pURzr4yCGvYcBq7z) · Visual Engine: [cover](https://claude.ai/artifact/2LKrvMXMpyHSUbjPzCNZBF), [plan](https://claude.ai/artifact/Bva6kNoUFrCQoxSFraFgvr) · Sampling Engine: [cover](https://claude.ai/artifact/5iXoCeVBQZU8HQkWkeuETw), [plan](https://claude.ai/artifact/SJYNnYUhWJ13yu7TWtsd2F) · [Cognitive science of learning](https://claude.ai/artifact/7TkToQ2EDpnjfnAy4RBCJF) · [Engine results](https://claude.ai/artifact/1ob23ZyCuwAknH1S5NAAyj) · [Wet road by hand](https://claude.ai/artifact/GHGnvu1sQNv8KGQ9D5JSMK) · [Theories for the ten jobs](https://claude.ai/artifact/SwWnLJ3VQamBsw8fvY5bGi) | claude.ai |
+| CI and production | `.github/workflows/checks.yml` checks the reading copies, the generated documents, the language, the page and the engine on every pull request and every push to `main`. It has no Agda, so it skips the tests that need it. Production is out of scope | — |
 
 ## Diagram
 
@@ -111,7 +113,7 @@ The owner has neither agreed nor objected (2026-12-28: "record for now"). The de
 ## Open questions
 
 1. What becomes of the built engine and its ten jobs.
-2. What becomes of the plans for the Sampling Engine and the Visual Engine. Both were written for the earlier goal, and nothing of either is built.
+2. What becomes of the plan for the Sampling Engine. It was written for the earlier goal, and nothing of it is built.
 3. Whether the design may rely on an AI subscription. The owner ruled it out on 2026-12-27, when the design needed a network that could be opened. That need is gone, but the ruling has not been withdrawn.
 4. Whether a person and a machine would draw graphs of one text that can be compared. Two AI models of one company do: on two fresh texts they shared 57 to 75% of their steps.
 
@@ -138,6 +140,7 @@ The owner has neither agreed nor objected (2026-12-28: "record for now"). The de
 | 2026-12-29 | The owner asked for the language to be built, with the open problems left to Claude | **Current**: built in `language/`, choices not yet reviewed by the owner |
 | 2026-12-30 | Separate AI readers drew Parts I and II of the sample chain | **Done.** Matching by place was far too strict and was mended; [results](tests/language/readers/README.md) |
 | 2026-12-30 | The owner asked for the founding goal to be finished all the way, with care not to solve again what is solved. First part: translation into and out of the language | **Done** for AI readers: a stricter guide, new forms, and graphs told in ordinary words; [results](tests/language/readers/README.md) |
+| 2026-12-30 | Second part: a page to walk through a chain, after a look at what is known about showing reasoning | **Current**: built in `visual/`, not yet reviewed by the owner |
 
 ## Earlier designs, and what is worth keeping
 
@@ -149,7 +152,7 @@ Worth keeping: Units of meaning fixed by people in advance are the trap that fel
 
 Worth keeping: A question goes in, never a claim to back: "we don't know the statement until we see the sources". It finds and hands over, and never reasons. The best matches of a search are not a sample. Five repeats of one report at 60 to 80% push the built engine to 98.9 to 100% if they are entered as separate reports.
 
-**Visual Engine as a page over the built engine (27 Dec).** On hold. Written for the earlier goal; on 28 Dec the owner described it as something like a Lean render.
+**Visual Engine as a page over the built engine (27 Dec).** Written for the earlier goal and never built. On 28 Dec the owner described it as something like a Lean render, and on 30 Dec the page in `visual/` was made for the common language instead.
 
 Worth keeping: The reasoning chain is the primary thing, and every sentence or number about it is a tooltip over it. Parts of an argument fold into holons that open and close at every depth. "Against" is a chain for the negation. The loop of asking, fetching and reasoning is shown in motion.
 
