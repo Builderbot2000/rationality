@@ -310,7 +310,8 @@ function fit(ns=layout.V,most=1){ns=ns.filter(n=>at[n]);if(!ns.length)return;con
  const x0=Math.min(...ns.map(n=>at[n][0]))-20,y0=Math.min(...ns.map(n=>at[n][1])),x1=Math.max(...ns.map(n=>at[n][0]+S.size[n][0])),y1=Math.max(...ns.map(n=>at[n][1]+S.size[n][1]));
  const wide=r.width-2*P,high=Math.max(80,r.height-70-low),s=Math.max(.3,Math.min(most,wide/(x1-x0),high/(y1-y0)));
  // when it does not all fit, keep the answers in sight
- glide({s,x:(x1-x0)*s<=wide+1?P+(wide-(x1-x0)*s)/2-x0*s:r.width-P-x1*s,y:(y1-y0)*s<=high+1?70+(high-(y1-y0)*s)/2-y0*s:way=='DOWN'?70+high-y1*s:70-y0*s})}
+ const b=[best(),...roots()].find(n=>ns.includes(n)),beside=way=='DOWN'&&b?Math.min(P-x0*s,Math.max(r.width-P-x1*s,r.width/2-(at[b][0]+S.size[b][0]/2)*s)):r.width-P-x1*s;
+ glide({s,x:(x1-x0)*s<=wide+1?P+(wide-(x1-x0)*s)/2-x0*s:beside,y:(y1-y0)*s<=high+1?70+(high-(y1-y0)*s)/2-y0*s:way=='DOWN'?70+high-y1*s:70-y0*s})}
 /* After opening a part: leave the picture alone if the new boxes are in sight, else show the whole if that can still be read. */
 function show(ns){const r=stage.getBoundingClientRect(),low=$('play').offsetHeight+16,inside=ns.every(n=>{const x=at[n][0]*cam.s+cam.x,y=at[n][1]*cam.s+cam.y;return x>=0&&y>=0&&x+S.size[n][0]*cam.s<=r.width&&y+S.size[n][1]*cam.s<=r.height-low});
  if(inside)return;const w=i=>Math.max(...layout.V.map(n=>at[n][i]+S.size[n][i]))-Math.min(...layout.V.map(n=>at[n][i]));if(Math.min((r.width-68)/w(0),(r.height-150)/w(1))>=.55)fit();else bring(ns)}
