@@ -1,0 +1,106 @@
+question knowledge "Do we need a different way of organizing knowledge to bring the research traditions together?" asks needed
+claim needed "A different way of organizing knowledge is needed to bring the research traditions together."
+
+agent four "A reader of the text"
+source text "Holonic Practical Reasoning, Part II"
+
+claim grounds "To decide well, an actor needs grounds for identifying alternatives, estimating consequences, comparing outcomes, and relating actions to goals." "To decide well, an actor needs grounds for identifying alternatives, estimating consequences, comparing outcomes, and relating actions to goals."
+claim unreliable "In complex systems, the activities of identifying alternatives, estimating consequences, comparing outcomes and relating actions to goals become unreliable." "If these activities become unreliable in complex systems"
+claim usable "It must be asked what forms of knowledge and reasoning remain usable for deciding in complex systems." "we must ask what forms of knowledge and reasoning remain usable"
+claim researched "Established research traditions, such as deep uncertainty, bounded rationality and viability theory, already investigate the problem of deciding under uncertainty." "The problem is not without established research."
+claim parts "Each research tradition on deciding under uncertainty investigates a different part of the problem." "Each investigates a different part of the problem."
+claim differ "The research traditions on uncertainty employ different assumptions, vocabularies, methods and standards." "They employ different assumptions, vocabularies, methods, and standards."
+claim uncombined "The research traditions on uncertainty do not automatically combine into one account." "These traditions do not automatically combine into one account."
+claim resemblance "Resemblance between concepts of different disciplines does not establish that they are equivalent." "resemblance does not establish equivalence"
+claim statuses "A relationship between concepts of different disciplines may be formally established, conceptually similar, analogical, hypothetical or empirically supported." "A relationship may be formally established, conceptually similar, analogical, hypothetical, or empirically supported."
+claim distinguish "The different statuses of relationships between concepts must not be silently conflated." "Those statuses must not be silently conflated."
+claim synthesis "The fragmentation of the research traditions creates a problem of synthesis." "The fragmentation creates a problem of synthesis."
+claim returns "The difficulty of integrating separate disciplinary traditions sends a researcher back to the original intuition." "the difficulty of integration sends the researcher back to the original intuition"
+claim cycle "Without distinguishing the statuses of relationships, research can become a cycle of theoretical reinvention." "Without those distinctions, research can become a cycle of theoretical reinvention."
+claim unclear "Research can accumulate terminology without making the original problem clearer." "More terminology has accumulated, but the original problem may not have become clearer."
+claim notenough "Locating the relevant theories is not enough to bring the research traditions together." "It is not enough to locate relevant theories."
+claim relate "It must be understood how different knowledge systems can be related, compared and integrated without assuming that their concepts or methods are interchangeable." "We must understand how different knowledge systems can be related, compared, and integrated without assuming that their concepts or methods are interchangeable."
+claim architectural "The problem of bringing the research traditions together is partly architectural." "The problem is therefore partly architectural."
+claim structures "Disciplines maintain their own institutions, terminologies, classifications, methods and standards of validation." "Disciplines maintain their own institutions, terminologies, classifications, methods, and standards of validation."
+claim competence "The separate structures of disciplines preserve specialized competence." "These structures preserve specialized competence"
+claim hinders "Traditional disciplinary organization makes relationships across disciplines difficult to identify or assess." "can also make cross-disciplinary relationships difficult to identify or assess"
+claim integrator "A separate discipline could be created to integrate the other disciplines." "Creating a separate integration discipline"
+claim owngates "A discipline dedicated to integrating other disciplines develops its own terminology, institutions, gatekeepers and standards." "A discipline dedicated to integrating other disciplines may develop its own terminology, institutions, gatekeepers, and standards."
+claim silo "A separate integration discipline reproduces the silo structure it was intended to overcome." "It can reproduce the silo structure it was intended to overcome."
+claim representable "Knowledge can be represented in a way that makes relationships discoverable while preserving the integrity and differences of its constituent systems." "we consider whether knowledge can be represented in a way that makes relationships discoverable while preserving the integrity and differences of its constituent systems"
+
+rule saysgrounds: text so grounds
+rule saysunreliable: text so unreliable "Put only as an if."
+rule saysresearched: text so researched
+rule saysparts: text so parts
+rule saysdiffer: text so differ
+rule saysresemblance: text so resemblance
+rule saysstatuses: text so statuses
+rule saysreturns: text so returns
+rule saysnotenough: text so notenough
+rule saysstructures: text so structures
+rule sayscompetence: text so competence
+rule saysintegrator: text so integrator
+rule saysowngates: text so owngates
+rule saysrepresentable: text so representable "The text only considers whether this is possible."
+
+rule leaves: grounds + unreliable so usable "If the usual activities fail, what remains usable must be asked."
+rule calls: usable so relate "Unsaid: finding what forms of knowledge remain usable means bringing together what the traditions know."
+rule split: differ so uncombined "Different assumptions, vocabularies, methods and standards do not merge by themselves."
+rule pieces: parts so uncombined "Unsaid: studies of different parts are not yet an account of the whole."
+rule fragments: uncombined so synthesis
+rule mixed: resemblance + statuses so distinguish "Unsaid: since likeness can mean several things, which one it is must be kept visible."
+rule loops: distinguish + returns so cycle "Analogy leads to literature, literature to separate traditions, and the difficulty back to the intuition."
+rule piles: cycle so unclear
+rule demands: synthesis + distinguish so relate "Unsaid: synthesis has to relate the traditions without treating like concepts as the same."
+rule stuck: unclear so architectural "The text's 'therefore': more theory and terminology alone do not clear up the problem."
+rule beyond: notenough + relate so architectural "What is missing is a way to relate the theories, not more theories."
+rule walls: structures so hinders
+rule reproduces: owngates so silo
+
+rule seeks: architectural + hinders so needed "The problem lies in how knowledge is organized, and the present organization makes it hard to solve."
+rule offers: representable so needed "Unsaid: a representation that shows relationships and keeps differences would do what the present organization does not."
+
+rule suffices: researched so not needed "Unsaid objection: the existing research could be enough."
+rule insufficient: notenough so not suffices "Having relevant theories does not bring them together."
+rule alone: uncombined so not suffices "The existing traditions do not combine by themselves."
+rule keep: competence so not seeks "A drawback: the present disciplinary structures also have a value."
+rule instead: integrator so not needed "Unsaid objection: a new integrating discipline could do the job within the present organization."
+rule fails: silo so not instead "The new discipline would become one more silo."
+
+four: text 90-100
+four: saysgrounds 90-100
+four: saysunreliable 50-95
+four: saysresearched 95-100
+four: saysparts 90-100
+four: saysdiffer 90-100
+four: saysresemblance 95-100
+four: saysstatuses 90-100
+four: saysreturns 65-95
+four: saysnotenough 90-100
+four: saysstructures 95-100
+four: sayscompetence 85-100
+four: saysintegrator 80-100
+four: saysowngates 60-90
+four: saysrepresentable 30-85
+four: leaves 85-100
+four: calls 50-90
+four: split 85-100
+four: pieces 65-95
+four: fragments 90-100
+four: mixed 85-100
+four: loops 60-90
+four: piles 60-90
+four: demands 80-100
+four: stuck 60-95
+four: beyond 85-100
+four: walls 65-90
+four: reproduces 60-90
+four: seeks 70-95
+four: offers 50-90
+four: suffices 30-70
+four: insufficient 85-100
+four: alone 80-100
+four: keep 10-30
+four: instead 40-80
+four: fails 65-95

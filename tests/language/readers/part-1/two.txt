@@ -1,0 +1,111 @@
+question paths "How should someone with limited means choose among opportunities?" asks open, commit, depends
+claim open "Keep several paths open."
+claim commit "Commit to one path."
+claim depends "Whether to keep paths open or commit depends on where you stand."
+agent two "A reader of the text"
+
+source text "Holonic Practical Reasoning, Part I"
+
+claim finite "A decision-maker must choose among opportunities with limited time, money, attention and capability." "An individual or organization must choose how to allocate finite resources among available possibilities."
+claim forgone "Pursuing one path can make other paths harder or impossible to pursue." "A choice also has an opportunity cost: pursuing one path can make other paths harder or impossible to pursue."
+claim position "The value and accessibility of an opportunity depend on the position of the decision-maker." "Its accessibility and value depend on the actor's capabilities, relationships, resources, location, information, and timing."
+claim differ "People and organizations occupy different positions." "Because actors occupy different positions, opportunity is unevenly distributed."
+claim uneven "Opportunity is unevenly distributed among people and organizations." "People and organizations in the same historical period can encounter very different sets of possibilities."
+claim landscape "Opportunities cluster in particular places and circumstances, so the opportunity landscape is irregular and not uniform." "Opportunities cluster in particular sectors, locations, relationships, and circumstances."
+claim rugged "A locally attractive path may not lead to a globally advantageous position, and distant opportunities may be invisible from where one stands." "A locally attractive path may not lead toward a globally advantageous position, and a distant opportunity may be invisible from the actor's current position."
+claim temporary "Opportunities are temporary: they open, change in value and close." "A window of opportunity can open, change in value, attract competitors, and close."
+claim partial "No decision-maker observes the whole opportunity landscape." "Each actor sees a partial representation shaped by their position and the limits of their information."
+claim changes "The conditions a forecast rests on may change before the forecast can be acted upon." "The system may change before the forecast can be acted upon, including in ways that invalidate the assumptions on which the forecast depended."
+claim forecast "The future of opportunities cannot be fully anticipated by forecasting." "Partial observation makes forecasting structurally limited."
+claim positioned "Keeping several paths open can increase the chance of being positioned for an opportunity that could not be predicted." "Keeping several possible paths open can increase the chance of being positioned to exploit an opportunity that could not have been predicted in advance."
+claim attractive "Preserving optionality is attractive to a decision-maker who cannot fully anticipate the future." "Since the future cannot be fully anticipated, preserving optionality becomes attractive."
+claim carrying "Keeping several paths open consumes resources and can delay commitment and reduce investment in depth." "Maintaining several paths consumes resources, time, attention, and organizational capacity."
+claim depth "Specialization develops deep capabilities in a chosen domain." "Specialization develops deep capabilities in a chosen domain; preserving alternatives supports exploration and flexibility."
+claim tradeoff "Preserving options competes with specialization and exploitation." "Optionality therefore competes with specialization and exploitation."
+claim neither "Neither preserving options nor specializing is universally superior." "Neither side is universally superior."
+claim transfer "Skills, networks, reputations and relationships often do not transfer from one setting to another." "Skills, networks, reputations, and relationships are often context-dependent."
+claim broad "Broad capability does not automatically create genuine optionality." "Broad capability does not automatically create genuine optionality."
+claim hidden "The local benefit of a heuristic may conceal delayed costs or wider consequences." "A heuristic's local benefit may conceal delayed costs or consequences that emerge through wider system interactions."
+claim heuristics "No general rule such as keeping options open or specializing resolves the trade-off in every environment." "General heuristics cannot resolve the trade-off in every environment."
+
+# What the text states outright
+rule sayfinite: text so finite
+rule sayforgone: text so forgone
+rule sayposition: text so position
+rule saydiffer: text so differ
+rule saylandscape: text so landscape
+rule sayrugged: text so rugged
+rule saytemporary: text so temporary
+rule saychanges: text so changes
+rule saypositioned: text so positioned
+rule saycarrying: text so carrying
+rule saydepth: text so depth
+rule sayneither: text so neither
+rule saytransfer: text so transfer
+rule sayhidden: text so hidden
+rule sayheuristics: text so heuristics
+
+# What the text derives
+rule spread: position + differ so uneven "Point 3: different positions meet different possibilities."
+rule irregular: uneven so landscape "Point 4: therefore uneven and not uniform."
+rule ragged: landscape + position so rugged "Point 5: irregularity resembles a rugged landscape."
+rule unseen: uneven + temporary so partial "Point 7: because opportunity is uneven and temporary."
+rule local: rugged so partial "Points 5 and 7: what is distant is invisible from here."
+rule limits: partial + changes so forecast "Point 8: a forecast rests on a partial picture of a changing system."
+rule prepare: forecast + positioned so attractive "Point 9: since the future cannot be fully anticipated."
+rule compete: finite + carrying + depth so tradeoff "Point 11: options and depth draw on the same limited means."
+rule narrow: transfer so broad "Point 12: capability is tied to its context."
+rule conceal: hidden so heuristics "Point 13: a benefit seen locally may not last."
+rule contextual: neither so heuristics "Points 11 and 13: a side that is not always better cannot be a rule for every environment."
+
+# What bears on the question
+rule keep: attractive so open "The text calls optionality valuable and attractive under uncertainty."
+rule deepen: depth + carrying so commit "Unsaid step: depth needs the investment that open paths use up."
+rule situated: position + tradeoff + neither so depends "Unsaid step: if value depends on position and neither side always wins, the choice depends on position."
+rule environment: heuristics so depends "The rules help in some circumstances and harm in others."
+
+# What speaks against the one-sided answers
+rule costly: carrying so not keep "Point 10: optionality is valuable, but it is not free."
+rule hollow: broad so not prepare "Point 12: seemingly open paths may not be genuine options."
+rule closes: forgone so not deepen "Point 1: committing can shut other paths."
+rule blind: rugged so not deepen "Point 5: a path that looks good from here may lead nowhere better."
+rule notalwaysopen: heuristics so not keep "Point 13 names keeping options open as a rule that can harm."
+rule notalwayscommit: heuristics so not deepen "Point 13 names specializing as a rule that can harm."
+
+two: text 90-98
+two: sayfinite 95-100
+two: sayforgone 85-98 "The text says can."
+two: sayposition 93-99
+two: saydiffer 95-100
+two: saylandscape 88-98
+two: sayrugged 75-95 "The text says may, and offers a resemblance."
+two: saytemporary 92-99
+two: saychanges 85-97 "The text says may."
+two: saypositioned 78-95 "The text says can increase the chance."
+two: saycarrying 92-99
+two: saydepth 90-98
+two: sayneither 90-98
+two: saytransfer 80-95 "The text says often."
+two: sayhidden 70-92 "The text says may conceal."
+two: sayheuristics 92-99
+two: spread 90-98
+two: irregular 85-97
+two: ragged 70-92
+two: unseen 88-98
+two: local 70-92
+two: limits 88-98
+two: prepare 80-95
+two: compete 85-97
+two: narrow 75-93
+two: conceal 60-88
+two: contextual 80-95
+two: keep 45-80 "Attractive and valuable, but never said to be the answer."
+two: deepen 30-70 "Only implied, and the text never recommends it."
+two: situated 80-96
+two: environment 82-97
+two: costly 40-75
+two: hollow 25-60 "Not automatically genuine, so only a limit."
+two: closes 25-60
+two: blind 25-60
+two: notalwaysopen 60-88
+two: notalwayscommit 60-88

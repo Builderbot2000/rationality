@@ -3,7 +3,6 @@ import argparse
 import sys
 
 from . import lesson, merge, passes, say
-from .diagram import TooBig
 from .form import Rejected, read, write
 
 
@@ -70,9 +69,6 @@ def main(argv=None):
             print(say.blame(g, o.claim, told))
         elif o.do == 'draw':
             print(say.draw(g))
-    except TooBig:
-        print('Not worked out: too much hangs together. Try "verdict --wider 5".', file=sys.stderr)
-        return 1
     except (Rejected, ValueError, OSError) as e:
         print(e, file=sys.stderr)
         return 1

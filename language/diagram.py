@@ -1,6 +1,9 @@
-"""Decision diagrams over independent draws with any number of outcomes. They give exact chances without listing every case."""
+"""Chances over independent draws with any number of outcomes: exact by decision diagrams, or by a million random draws
+where a question hangs together too much for that."""
+import random
 
-LIMIT = 1_500_000
+LIMIT = 400_000
+SAMPLES = 1_000_000
 
 
 class TooBig(Exception):
@@ -13,6 +16,8 @@ class Draws:
         self.chances = []                            # per draw: the chance of each outcome
         self.node = [None, None]
         self.known, self.memo, self.weight = {}, {}, {0: 0., 1: 1.}
+        self.limit = LIMIT
+        self.full = 1                               # the event that always happens
 
     def draw(self, chances):
         self.chances.append(tuple(chances))
@@ -23,7 +28,7 @@ class Draws:
             return kids[0]
         k = (var, kids)
         if k not in self.known:
-            if len(self.node) > LIMIT:
+            if len(self.node) > self.limit:
                 raise TooBig()
             self.known[k] = len(self.node)
             self.node.append(k)
@@ -70,3 +75,58 @@ class Draws:
             v, x = self.node[a]
             self.weight[a] = sum(p * self.chance(k) for p, k in zip(self.chances[v], x) if p)
         return self.weight[a]
+
+
+class Sampled:
+    """The same events as whole numbers of a million bits, one bit per random draw. The seed is fixed, so the same graph
+    always gives the same answer."""
+    def __init__(self):
+        self.random, self.outcomes, self.full = random.Random(0), [], (1 << SAMPLES) - 1
+
+    def draw(self, chances):
+        chances = list(chances)
+        left, rest, out = self.full, 1., []
+        for p in chances:
+            hit = left & self.chosen(p / rest) if rest > 1e-15 else 0
+            out.append(hit)
+            left, rest = left & ~hit, rest - p
+        out[max(range(len(out)), key=lambda i: chances[i])] |= left       # rounding leaves nothing over
+        self.outcomes.append(out)
+        return len(self.outcomes) - 1
+
+    def chosen(self, p):
+        """Each bit set with chance p, built from the binary digits of p."""
+        if p >= 1:
+            return self.full
+        out, digits = 0, int(p * 2 ** 30)
+        for _ in range(30):
+            out = out | self.random.getrandbits(SAMPLES) if digits & 1 else out & self.random.getrandbits(SAMPLES)
+            digits >>= 1
+        return out
+
+    def when(self, var, outcomes):
+        out = 0
+        for i in outcomes:
+            out |= self.outcomes[var][i]
+        return out
+
+    def both(self, a, b):
+        return a & b
+
+    def no(self, a):
+        return self.full ^ a
+
+    def all(self, *events):
+        out = self.full
+        for e in events:
+            out &= e
+        return out
+
+    def any(self, *events):
+        out = 0
+        for e in events:
+            out |= e
+        return out
+
+    def chance(self, a):
+        return a.bit_count() / SAMPLES
