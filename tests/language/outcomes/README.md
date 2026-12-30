@@ -20,7 +20,7 @@ This is the plan, written before any outcome was looked at. Claude wrote it, and
 | c | 6 Dec | 19 Dec | 32 |
 | d | 20 Dec | 28 Dec | 28 |
 
-Round e is the second part: 12 questions that were still open on 29 December and close by 1 January. Nobody can know their answers yet, so readers may use sources from the web. They were chosen on 30 December, after the plan for rounds a to d.
+Round e is the second part: 11 questions that were still open on 29 December and close by 1 January. A twelfth had been settled early and was left out. Nobody can know their answers yet, so readers may use sources from the web. They were chosen on 30 December, after the plan for rounds a to d.
 
 ## Keeping the answers out
 

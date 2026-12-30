@@ -2310,21 +2310,6 @@
   "value_means": "The latest market close price of each stock, in US dollars, and its percent change over the preceding 30 days."
  },
  {
-  "code": "e01",
-  "kind": "market",
-  "event": "0x713ab27f31c1d8080ea3b9c21c8a021609f8fcb7aad13a87b8b069265e7fdfda",
-  "source": "polymarket",
-  "id": "0x713ab27f31c1d8080ea3b9c21c8a021609f8fcb7aad13a87b8b069265e7fdfda",
-  "today": "2026-12-20",
-  "known_by": "2027-01-01",
-  "question": "Will the US strike 8 countries in 2026?",
-  "rules": "This market will resolve according to the total number of different countries' soil that the United States initiates a drone, missile, or air strike on between January 1, 2026, 12:00 AM ET and December 31, 2026, 11:59 PM ET.\n\nStrikes on embassies or consulates will count towards the country the embassy or consulate is located in, not towards the country they represent.\n\nStrikes within the territory controlled by the United States as of December 31, 2025, 11:59 PM ET will not be counted towards this market's resolution.\n\nFor the purposes of this market, a qualifying \"strike\" is defined as the use of aerial bombs, drones, or missiles (including cruise or ballistic missiles) launched by US military forces that impact another country's ground territory that is officially acknowledged by the US government or a consensus of credible reporting.\n\nMissiles or drones that are intercepted and surface-to-air missile strikes will not count towards the resolution of this market, regardless of whether they land on another country's territory or cause damage.\n\nActions such as artillery fire, small arms fire, FPV or ATGM strikes directly, ground incursions, naval shelling, cyberattacks, or other operations conducted by US ground operatives will not qualify.\n\nThe resolution source will be a consensus of credible reporting.",
-  "background": "",
-  "as_of": "2026-12-16",
-  "value": "0.815",
-  "value_means": "The market price."
- },
- {
   "code": "e02",
   "kind": "market",
   "event": "0x83ecdc2ce5a602322a3b569efe314dacf45c304016ce084741fea1aadefe9306",

@@ -18,7 +18,8 @@ MARKETS = 'kalshi', 'polymarket', 'metaculus'
 ROUNDS = {'p': ('2026-10-11', '2026-10-24', 5, 2), 'a': ('2026-11-08', '2026-11-21', 16, 5),
           'b': ('2026-11-22', '2026-12-05', 16, 5), 'c': ('2026-12-06', '2026-12-19', 16, 5),
           'd': ('2026-12-20', '2026-12-28', 16, 5), 'e': ('2026-12-20', '2027-01-10', 12, 0)}
-OPEN_FROM = {'e': '2026-12-31'}     # round e: still open on 2026-12-30, when it was chosen
+OPEN_FROM = {'e': '2026-12-31'}     # round e: due to close after 2026-12-30, when it was chosen
+SETTLED = {'e01'}                   # found settled early, on 2026-12-28, so it is left out. How it came out was not looked at
 SAME = r'Spanish general election|Johannesburg|ceasefire|crude|Ethereum|Solana|XRP|Israeli government'
 
 
@@ -72,6 +73,6 @@ def choose(folder, code):
 
 
 if __name__ == '__main__':
-    rows = [r for c in ROUNDS for r in choose(Path(sys.argv[1]), c)]
+    rows = [r for c in ROUNDS for r in choose(Path(sys.argv[1]), c) if r['code'] not in SETTLED]
     (HERE / 'questions.json').write_text(json.dumps(rows, indent=1, ensure_ascii=False) + '\n')
     print(len(rows), 'questions')
