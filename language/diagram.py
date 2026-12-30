@@ -80,8 +80,9 @@ class Draws:
 class Sampled:
     """The same events as whole numbers of a million bits, one bit per random draw. The seed is fixed, so the same graph
     always gives the same answer."""
-    def __init__(self):
-        self.random, self.outcomes, self.full = random.Random(0), [], (1 << SAMPLES) - 1
+    def __init__(self, size=None):
+        self.size, self.random, self.outcomes = size or SAMPLES, random.Random(0), []
+        self.full = (1 << self.size) - 1
 
     def draw(self, chances):
         chances = list(chances)
@@ -100,7 +101,7 @@ class Sampled:
             return self.full
         out, digits = 0, int(p * 2 ** 30)
         for _ in range(30):
-            out = out | self.random.getrandbits(SAMPLES) if digits & 1 else out & self.random.getrandbits(SAMPLES)
+            out = out | self.random.getrandbits(self.size) if digits & 1 else out & self.random.getrandbits(self.size)
             digits >>= 1
         return out
 
@@ -129,4 +130,4 @@ class Sampled:
         return out
 
     def chance(self, a):
-        return a.bit_count() / SAMPLES
+        return a.bit_count() / self.size

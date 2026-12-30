@@ -1,7 +1,7 @@
 # Declaration
 
 The owner's picture of the project on one screen. Detail lives in [SPEC.md](SPEC.md).
-*Generated from `spec/project.json` (sha256 `31d595f2f64fe8628af96a80dadd01b8736057faec9ca4d770534dd0a5e3aec5`), as of 2026-12-30. Do not edit by hand: edit the JSON and run `python3 tools/spec/build.py`.*
+*Generated from `spec/project.json` (sha256 `d62e7901da2eaaae3acc1f12f47e993d1770b4be6ba107e22fa845b4f4d68d29`), as of 2026-12-30. Do not edit by hand: edit the JSON and run `python3 tools/spec/build.py`.*
 
 ## Thesis
 
@@ -27,7 +27,7 @@ What the language makes possible follows from it. First among these is educating
 | Cut-off | A threshold of correlation. Parts of the federation below it are not walked, so a walk stays short. |
 | Cover | A set of existing theories or tools that together fill everything a design needs. |
 | Dialectical Engine | The engine that does the reasoning. The one in `engine/` was built before this design. |
-| Sampling Engine | Each agent's own collection of sources. The owner reading from a bookshelf counts as one. |
+| Sampling Engine | Each agent's own collection of sources. The owner reading from a bookshelf counts as one. A first version, in which AI agents search, read and draw, is in [sampling/](sampling/README.md). |
 | Visual Engine | A picture of the reasoning that a person can walk through, something like the way Lean proofs are drawn. The viewer of [reasoning-map](https://github.com/simoncelinder/reasoning-map) is the owner's visual reference, not a limit. A first version is in [visual/](visual/README.md). |
 
 ## Flows

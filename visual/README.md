@@ -67,7 +67,7 @@ The layout is worked out by a finished program, the [Eclipse Layout Kernel](vend
 
 - **Nobody but its maker has used it yet.**
 - **The page is a print of the files.** It changes nothing in them. After a change in a file, make the page again.
-- **Big chains take a while to prepare.** Three readers' graphs of one text, 146 boxes with 105 steps, took about a minute, and small ones under a second. When a chain is too big to count every case, *without a step* and the player are counted from 100,000 random cases instead of a million, so they may be off by a point or so. The page says so.
+- **Big chains take a while to prepare.** Three readers' graphs of one text, 146 boxes with 105 steps, took about a minute, and small ones under a second. The first [chain with sources](../sampling/examples/later-start/), about 800 parts by three agents, took a quarter of an hour on four processors. When a chain is too big to count every case, *without a step* and the player are counted from 100,000 random cases instead of a million, so they may be off by a point or so. The page says so.
 - **In a big chain the player shows the 14 steps that matter most** and says how many smaller ones it passed over. All of them count.
 - **Two wordings joined as one claim are one box.** If they are believed to different degrees, because the match is not certain, the box shows the one about which more is known.
 

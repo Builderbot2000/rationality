@@ -58,7 +58,7 @@
       ],
       [
         "Sampling Engine",
-        "Each agent's own collection of sources. The owner reading from a bookshelf counts as one."
+        "Each agent's own collection of sources. The owner reading from a bookshelf counts as one. A first version, in which AI agents search, read and draw, is in [sampling/](sampling/README.md)."
       ],
       [
         "Visual Engine",
@@ -86,9 +86,10 @@
     "**Where things stand:** the common language is built, in `language/`. The owner asked for it on 2026-12-29 and left the open problems to Claude to settle. How each was settled is under \"Settled while building the language\", and the owner has not reviewed those choices yet. The four interim theories hold: neither building nor the test with separate readers showed a fault that makes them unworkable.",
     "**What it does:** reads and checks a graph, merges the graphs of several agents, gives a verdict, shows where two agents part, and learns from an outcome. It uses no AI. A person or an AI still has to write the graphs and judge which claims say the same.",
     "**A page to walk through a chain** is in `visual/`, since 2026-12-30. Parts open and close, a player builds the answer up step by step, two chains are laid over each other to show where they part, and an outcome can be run backwards. It only draws what the language works out. How it looks is Claude's choice, not reviewed by the owner.",
+    "**From a question to a verdict with sources** is in `sampling/`, since 2026-12-30. Several AI agents each search, read and draw alone, fresh readers check that every quote says what it is quoted for, and the merged verdict can be followed back to the exact words of its sources. In the first full run ([report](sampling/examples/later-start/report.md)) three agents quoted 29 sources 206 times. It used about 2.3 million tokens. All agents are copies of one model, and their ranges have not been tested against outcomes.",
     "**What else exists in code:** the Dialectical Engine in `engine/`, built on 2026-12-25 for the earlier goal. It works and passed its last test on 2026-12-26. The owner has since called its rationale erroneous, because it insists on statements a person can read as its basic units. It is not marked legacy, because the owner has not said what should become of it. The language does not use it.",
     "**Next:** open. On 2026-12-30 separate AI readers drew the same text: with the first guide they found the same claims but joined them differently. With the guide of today, two AI models drew 9 of 12 steps of one text the same, and 4 of 6 or 7 of a harder one ([results](tests/language/readers/README.md)). The smallest model did much worse. How the language does between a person and a machine, which is its first use, is untested.",
-    "**Do not:** build on `engine/` or carry out the plans of 27 December for the Sampling and Visual Engines until the owner decides about them (the page in `visual/` was made afresh, for the language), treat Claude's choices as the owner's, or ask the owner to supply test material. If you find a fault that makes the interim theories unworkable, tell the owner."
+    "**Do not:** build on `engine/` or go back to the plans of 27 December for the Sampling and Visual Engines (`sampling/` and `visual/` were made afresh, for the language), treat Claude's choices as the owner's, or ask the owner to supply test material. If you find a fault that makes the interim theories unworkable, tell the owner."
   ],
   "index": [
     {
@@ -107,6 +108,11 @@
       "reach": "`python -m language --help`"
     },
     {
+      "store": "`sampling/`",
+      "holds": "From a question to a merged verdict with sources. `sampling/README.md`: how to run it, its steps, what it borrows from the literature, its limits. `sampling/briefs/`: the jobs that AI agents are given, in words. `sampling/examples/`: the first full run",
+      "reach": "`python -m sampling --help`"
+    },
+    {
       "store": "`visual/`",
       "holds": "The page on which a chain in the common language can be walked through. `visual/README.md`: how to make one, what each mark means, why it looks as it does, its limits. `visual/vendor/`: the layout program, which is not ours",
       "reach": "`python -m visual --help`"
@@ -118,8 +124,8 @@
     },
     {
       "store": "`tests/`",
-      "holds": "The language's tests (`language/`), with the graphs drawn by separate readers (`language/readers/`). The page's tests (`visual/`). The engine's tests; how often a reading is right (`readings/`); whether the answer follows a nuance (`nuances/`); the sample chain (`samples/`)",
-      "reach": "`python -m pytest tests/language`, `python -m pytest tests/visual`, `python -m pytest tests/engine`"
+      "holds": "The language's tests (`language/`), with the graphs drawn by separate readers (`language/readers/`). The tests of the sourced chains (`sampling/`). The page's tests (`visual/`). The engine's tests; how often a reading is right (`readings/`); whether the answer follows a nuance (`nuances/`); the sample chain (`samples/`)",
+      "reach": "`python -m pytest tests/language`, `python -m pytest tests/sampling`, `python -m pytest tests/visual`, `python -m pytest tests/engine`"
     },
     {
       "store": "`examples/`",
@@ -143,7 +149,7 @@
     },
     {
       "store": "CI and production",
-      "holds": "`.github/workflows/checks.yml` checks the reading copies, the generated documents, the language, the page and the engine on every pull request and every push to `main`. It has no Agda, so it skips the tests that need it. Production is out of scope",
+      "holds": "`.github/workflows/checks.yml` checks the reading copies, the generated documents, the language, the sourced chains, the page and the engine on every pull request and every push to `main`. It has no Agda, so it skips the tests that need it. Production is out of scope",
       "reach": "—"
     }
   ],
@@ -241,7 +247,8 @@
     "**What a reader writes down from a text** is only what the text itself joins, with the words that join it. Letting readers complete an argument made each complete it differently. The rules for this are borrowed from research that marks arguments in texts ([reading.md](language/reading.md) names them).",
     "**Harder things to write** needed three small additions. `must` marks what should be, which never becomes one with what is. `not` before a reason takes it in as not holding, which also gives \"the more, the more\" as two rules with one weight. `open` marks what is only considered. Degrees are claims for each level, and a trade-off is \"the more, the less\" with a step on each side, so neither needed a new part.",
     "**A cause and a frequency are told apart.** With `so`, a rule that fails says nothing for the opposite: rain that did not wet the road once does not make it dry. With `tells`, it does: if something followed a sign in 5 of 100 cases, the next case is unlikely too. Without this, a rule that kept failing never counted against its claim, however many outcomes came in. It was found while preparing the test against real outcomes. [Evidential calibration](https://www.lgi2a.univ-artois.fr/~pichon/pdf/sc_afterreviews_v1.pdf) treats the second kind the same way.",
-    "**Where a claim was read is part of its place.** Claims that a text states without joining them to anything have hardly any connections. Two claims read in the same passage of the same source share a rare one."
+    "**Where a claim was read is part of its place.** Claims that a text states without joining them to anything have hardly any connections. Two claims read in the same passage of the same source share a rare one.",
+    "**What an agent contradicts alone is not held against the agent.** Found in the first full run with sources, on 2026-12-30. Whoever reported two studies that disagree was blamed for it, so the more an agent read, the closer every verdict came to \"I don't know\": of the random cases left over, 43% were ones in which none of the three agents counted, against 10% before. Now each agent's own graph is made free of contradiction first, then comes how far the agent counts, and then all graphs together. This is the usual order in the theory of evidence, which tells [conflict within a source](https://invenio.nusl.cz/record/41541/files/v1062-09.pdf) from conflict between sources and [weakens each source before joining them](https://arxiv.org/pdf/1709.04182). The fault was in how the theory was used, so the interim theories still hold. It raised the support for the best answer of that run from 39% to 61%, and two tests written for it hold the rule itself, not that number."
   ],
   "not_agreed_note": "The owner has neither agreed nor objected (2026-12-28: \"record for now\"). The details of matching, weights and the cut-off were revised on 2026-12-29 to fit the interim theories. Of these, the owner has accepted only that place counts in matching. On 2026-12-29 the owner left the open problems to Claude, and the section above says what was changed in building.",
   "not_agreed": [
@@ -257,8 +264,8 @@
   ],
   "open": [
     "What becomes of the built engine and its ten jobs.",
-    "What becomes of the plan for the Sampling Engine. It was written for the earlier goal, and nothing of it is built.",
-    "Whether the design may rely on an AI subscription. The owner ruled it out on 2026-12-27, when the design needed a network that could be opened. That need is gone, but the ruling has not been withdrawn.",
+    "Whether the ranges that AI agents put on sources and steps are any good. Only outcomes can show that, and none have been taken in yet for chains with sources.",
+    "Whether the design may rely on an AI subscription. The owner ruled it out on 2026-12-27, when the design needed a network that could be opened. That need is gone, but the ruling has not been withdrawn. The chains with sources run on the Claude app the owner already has, at no new cost, which is Claude's reading of the go-ahead of 2026-12-30.",
     "Whether a person and a machine would draw graphs of one text that can be compared. Two AI models of one company do: on two fresh texts they shared 57 to 75% of their steps."
   ],
   "withdrawn": "Parts of earlier drafts of the common language, dropped on 2026-12-28 after the owner's objections and not to be brought back as the design: numbered lines, \"holds\" as nodes, claims passing on routes instead of faith flowing from node to node, ProbLog, belief propagation, and a threshold on influence instead of correlation.",
@@ -362,6 +369,11 @@
       "2026-12-30",
       "Second part: a page to walk through a chain, after a look at what is known about showing reasoning",
       "**Current**: built in `visual/`, not yet reviewed by the owner"
+    ],
+    [
+      "2026-12-30",
+      "Third part: machine chains with sources, after a look at what is known about AI research, quoting and overlapping studies",
+      "**Current**: built in `sampling/`, one full run done, not yet reviewed by the owner"
     ]
   ],
   "set_aside": [
@@ -372,7 +384,7 @@
     },
     {
       "what": "Sampling Engine as the research arm of the Dialectical Engine (27 Dec)",
-      "why": "On hold. Written for the earlier goal; on 28 Dec the owner described it as each agent's own sources.",
+      "why": "Written for the earlier goal and never built. On 28 Dec the owner described it as each agent's own sources, and on 30 Dec `sampling/` was made for the common language instead.",
       "keep": "A question goes in, never a claim to back: \"we don't know the statement until we see the sources\". It finds and hands over, and never reasons. The best matches of a search are not a sample. Five repeats of one report at 60 to 80% push the built engine to 98.9 to 100% if they are entered as separate reports."
     },
     {
