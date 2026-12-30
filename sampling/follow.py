@@ -1,8 +1,10 @@
 """The verdict in ordinary words, and followed back from each answer to the words of its sources."""
 import copy
 import re
+from concurrent.futures import ProcessPoolExecutor
 
 from language import say
+from language.diagram import Sampled
 from language.form import owner
 from language.merge import READER
 from language.passes import Pass
@@ -10,6 +12,7 @@ from language.passes import Pass
 from . import keep as K
 
 WEAK = .02                                          # a step that works in fewer than 2 of 100 cases is counted, not shown
+FEWER = 200_000                                     # random draws for solving the verdict again without each source
 MOVES = .01                                         # nor is a source shown that moves no answer by a point
 
 
@@ -88,13 +91,6 @@ class Trail:
         return out
 
 
-def without(g, texts):
-    """The same graph with nobody believing these sources."""
-    out = copy.copy(g)
-    out.faith = {(a, x): v for (a, x), v in g.faith.items() if g.nodes[x].text not in texts}
-    return out
-
-
 def as_one(run, g):
     """The same graph with sources that name each other counted as one: how firm the verdict is if they rest on the same facts."""
     pairs = run.repeats(g=g)
@@ -117,16 +113,55 @@ def as_one(run, g):
 
 
 def leaning(run, g, p):
-    """[(source, answers without it)], the one that matters most first."""
-    now = {a: of_answer(p, a) for a in g.answers}
+    """[(source, answers without it)], the one that matters most first. The verdict is solved again without each source in turn, on the
+    same draws, and on fewer of them where it was worked out from random draws."""
     kept, out = K.all_kept(run.path), []
-    for t in sorted({g.nodes[n].text for n in p.here if g.nodes[n].role == 'source'} & set(kept)):
-        q = Pass(without(g, {t}))
-        then = {a: of_answer(q, a) for a in g.answers}
+    p = copy.copy(p)
+    if isinstance(p.d, Sampled):
+        p.d = Sampled(FEWER)
+        p.__dict__.pop('outcome_draw', None)
+        p.build()
+        p.solve()
+    now = {a: of_answer(p, a) for a in g.answers}
+    groups = [(names, next((g.nodes[n].text for n in names if g.nodes[n].text in kept), '')) for names in p.members.values()
+              if g.nodes[names[0]].role == 'source']
+    groups = [x for x in groups if x[1]]
+    if isinstance(p.d, Sampled):                                    # this takes a second for each, so several at a time
+        with ProcessPoolExecutor(initializer=hold, initargs=(p,)) as pool:
+            thens = list(pool.map(answers_without, [names for names, _ in groups]))
+    else:
+        hold(p)
+        thens = [answers_without(names) for names, _ in groups]
+    for (_, text), then in zip(groups, thens):
         moves = max(abs(then[a][i] - now[a][i]) for a in now for i in (0, 1))
         if moves >= MOVES:
-            out.append((moves, t, then))
+            out.append((moves, text, then))
     return [(kept[t], then) for _, t, then in sorted(out, key=lambda x: (-x[0], x[1]))]
+
+
+def hold(p):
+    global HELD
+    HELD = p
+
+
+def answers_without(names):
+    """The verdict of the pass in hand if nobody believed these sources."""
+    q = copy.copy(HELD)
+    q.hints = {**HELD.hints, **{n: [] for n in names}}
+    q.solve()
+    return {a: of_answer(q, a) for a in q.g.answers}
+
+
+def torn(p):
+    """[(how often, claim)]: the claims for which reasons for and against hold at once, the most torn first. Every such case is left out
+    of the verdict, so this says where the verdict loses them."""
+    d, g, out = p.d, p.g, []
+    works = {n: d.all(p.T[n], p.live[n], *(p.F[x] if x in r.without else p.T[x] for x in r.reasons)) for n, r in p.rules.items()}
+    for first, names in p.members.items():
+        if g.nodes[first].role == 'claim':
+            by = {sort: d.any(*(works[n] for n, r in p.rules.items() if r.sort == sort and r.aim in names)) for sort in ('so', 'so not')}
+            out.append((d.chance(d.both(by['so'], by['so not'])), first))
+    return sorted((x for x in out if x[0] >= WEAK), key=lambda x: (-x[0], x[1]))
 
 
 def report(run, g):
@@ -134,25 +169,32 @@ def report(run, g):
     p, asks = trail.p, g.questions['q'][1]
     rng = lambda v: f'{100 * v[0]:.0f} to {100 * v[1]:.0f}%'
     best = sorted(asks, key=lambda a: tuple(-x for x in of_answer(p, a)))
-    L = [f'# {run.question}', '', f'{len(run.agents)} agents looked and reasoned alone, and their chains were then merged. All are {run.about["model"]}. '
-         'A range says how far the answer is supported, up to how far nothing speaks against it. The space between is "I don\'t know".', '',
-         '## Verdict', '', '| Answer | All together | ' + ' | '.join(run.agents) + ' |', '|---' * (2 + len(run.agents)) + '|']
+    short = dict(zip(best, 'ABCDEFGHIJKLMNOPQRSTUVWXYZ'))
     alone = {w: Pass(g, who=w, focus=asks) for w in run.agents}
-    for a in best:
-        L.append(f'| {g.nodes[a].text} | **{rng(of_answer(p, a))}** | ' + ' | '.join(rng(of_answer(alone[w], a)) for w in run.agents) + ' |')
-    L.append('')
-    if p.clash > 5e-4:
-        L += [f'The reasons contradict each other in {say.pct_one(p.clash)} of cases, which are left out.', '']
+    columns = {'All together': p, **alone}
     one = as_one(run, g)
     if one:
-        q = Pass(one)
-        L += ['Some of the sources name each other, so they may rest on the same facts. If those count as one source: '
-              + '; '.join(f'{say.clean(g.nodes[a].text)} {rng(of_answer(q, a))}' for a in best) + '.', '']
+        columns['Repeats as one'] = Pass(one)
+    L = [f'# {run.question}', '', f'{len(run.agents)} agents looked and reasoned alone, and their chains were then merged. All are {run.about["model"]}. '
+         'A range says how far the answer is supported, up to how far nothing speaks against it. The space between is "I don\'t know".', '',
+         '## Verdict', '', '| | Answer | ' + ' | '.join(columns) + ' |', '|---' * (2 + len(columns)) + '|']
+    for a in best:
+        L.append(f'| {short[a]} | {g.nodes[a].text} | ' + ' | '.join(f'**{rng(of_answer(q, a))}**' if q is p else rng(of_answer(q, a))
+                                                                    for q in columns.values()) + ' |')
+    L.append('')
+    if one:
+        L += ['Some of the sources name each other, so they may rest on the same facts. The last column counts those as one source.', '']
     if p.give:
         L += [f'Worked out from a million random cases, so the numbers may be off by {max(p.give * 100, .1):.1f} points.', '']
+    if p.clash > 5e-4:
+        L += ['## Where the reasons disagree', '',
+              f'In {say.pct_one(p.clash)} of cases, reasons for and against one claim or another hold at once. Such a case cannot be so and is left out. '
+              'This share grows with every source read, so it is no mark of how good the chains are. What counts is where it happens:', '']
+        L += [f'- {say.clean(g.nodes[n].text)}: {say.pct_one(share)}' for share, n in torn(p)[:6]] or ['- Nowhere in particular.']
+        L.append('')
     L += ['## How it got there', '', 'Each answer, what speaks for and against it, and so on down to the exact words of the sources.', '']
     for a in best:
-        L += [f'### {g.nodes[a].text} {rng(of_answer(p, a))}', '']
+        L += [f'### {short[a]}. {g.nodes[a].text} {rng(of_answer(p, a))}', '']
         L += trail.write(a) or ['Nothing found bears on this.']
         L.append('')
     if trail.weak:
@@ -160,7 +202,7 @@ def report(run, g):
     lean = leaning(run, g, p)
     L += ['## The sources that matter most', '']
     if lean:
-        L += ['| Without this source | ' + ' | '.join(say.clean(g.nodes[a].text) for a in best) + ' |', '|---' * (1 + len(best)) + '|']
+        L += ['| Without this source | ' + ' | '.join(short[a] for a in best) + ' |', '|---' * (1 + len(best)) + '|']
         L += [f'| [{r["title"]}]({r["place"]}) | ' + ' | '.join(rng(then[a]) for a in best) + ' |' for r, then in lean[:10]]
     else:
         L.append('No single source moves an answer by a point or more.')

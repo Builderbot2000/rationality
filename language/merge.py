@@ -285,7 +285,7 @@ def saving(g, a, b, at, hoped, usual, place, places_hoped, kin=(), read=None):
     for c in shared:
         both_direct = c in direct(place[a]) and c in direct(place[b])
         bits += max(0., log2(usual / chance(c, place, direct if both_direct else set)))
-    if read and one_passage(read[a], read[b]):
+    if read and a in read and b in read and one_passage(read[a], read[b]):
         bits += max(0., log2(usual / guess(sum(one_passage(read[a], read[n]) for n in others if owner(n) != owner(a)), len(others))))
     for c in apart:
         bits += min(0., log2((1 - usual) / (1 - chance(c, places_hoped, direct))))

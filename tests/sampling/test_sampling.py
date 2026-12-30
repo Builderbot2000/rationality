@@ -4,11 +4,12 @@ import re
 
 import pytest
 
+from language import diagram as D
 from language.form import read
 from language.passes import Pass
-from sampling import keep as K
+from sampling import follow as F, keep as K
 from sampling.__main__ import main
-from sampling.run import Run
+from sampling.run import Run, finish
 
 FILLER = ' Nothing else in this made-up text matters, and it is here only to make the page long enough to be taken for a page.' * 2
 STUDY = 'The bridge was measured in May. “It moved by 12 millimetres – twice the usual amount”, the engineers wrote. We could not say why.' + FILLER
@@ -50,6 +51,13 @@ def bob(run):
     lines, both, s, by = cite(run, 'mayor')
     put(run, 'bob', f'{lines}claim said "The mayor says that the bridge is safe."\nrule t: {both} so said "" "The bridge is safe, said the mayor"\n',
         f'rule r: said so safe\nbob: {by} 90-100\nbob: {s} 90-100\nbob: t 95-100\nbob: r 30-90\n')
+
+
+def shift(run):
+    """Bob reads the same study and says the same in other words."""
+    lines, both, s, by = cite(run, 'study')
+    put(run, 'bob', f'{lines}claim shift "In May the bridge moved by 12 mm."\nrule t: {both} so shift "" "It moved by 12 millimetres"\n',
+        f'rule r: shift so not safe\nbob: {by} 90-100\nbob: {s} 90-100\nbob: t 95-100\nbob: r 40-80\n')
 
 
 def judge(run, said='yes'):
@@ -163,9 +171,7 @@ def test_the_whole_way(run, capsys):
 
 def test_claims_that_say_the_same_become_one(run):
     ann(run)
-    lines, both, s, by = cite(run, 'study')
-    put(run, 'bob', f'{lines}claim shift "In May the bridge moved by 12 mm."\nrule t: {both} so shift "" "It moved by 12 millimetres"\n',
-        f'rule r: shift so not safe\nbob: {by} 90-100\nbob: {s} 90-100\nbob: t 95-100\nbob: r 40-80\n')
+    shift(run)
     judge(run)
     (name, brief), = run.jobs()
     assert name == 'alike' and 'bob' not in brief.replace(str(run.path), '')
@@ -176,6 +182,50 @@ def test_claims_that_say_the_same_become_one(run):
     assert both.high >= alone.high                                          # two who read one report are not two reasons against it
     run.file('alike.txt').write_text('list 00000\n')                        # a judgement of another list does not count
     assert [n for n, _ in run.jobs()] == ['alike']
+
+
+def two_reports(run):
+    """The codes of two claims that say the same, joined by a blank."""
+    ann(run)
+    shift(run)
+    return ' '.join(c for c, t in run.listed()[0].items() if '12 mm' in t)
+
+
+def test_a_guess_at_a_contradiction_does_not_count(run):
+    pair = two_reports(run)
+    clashes = lambda: [r for n, r in run.merged().rules.items() if n.startswith('reader.') and r.sort == 'so not']
+    run.file('alike.txt').write_text(f'{run.listed()[1]}\nclash {pair} 50-70\n')
+    assert not clashes()
+    run.file('alike.txt').write_text(f'{run.listed()[1]}\nclash {pair}\n')
+    assert len(clashes()) == 1
+
+
+def test_the_first_word_on_a_pair_counts(run):
+    pair = two_reports(run)
+    run.file('alike.txt').write_text(f'{run.listed()[1]}\nsame {pair}\nsame {pair} 40-60\n')
+    assert [v[:2] for (a, _), v in run.merged().faith.items() if a == 'reader'] == [(90, 100)]
+
+
+def test_the_report_says_where_the_reasons_disagree(run):
+    ann(run)
+    bob(run)
+    run.file('alike.txt').write_text(run.listed()[1] + '\n')
+    where = finish(run).split('## Where the reasons disagree')[1].split('\n## ')[0]
+    assert '- The bridge is safe: ' in where
+
+
+def test_each_source_is_left_out_in_turn(run, monkeypatch):
+    ann(run)
+    bob(run)
+    g = run.merged()
+    exact = {r['title']: then for r, then in F.leaning(run, g, Pass(g))}
+    mayor = exact['Bridge study of May, a long report']                     # what is left without the study is the mayor's word alone
+    assert exact.keys() == {'Bridge study of May, a long report', 'The mayor speaks'} and mayor['safe'][0] > .15 and mayor['safe'][1] > .99
+    monkeypatch.setattr(D, 'LIMIT', 5)                                      # the same from random draws, several sources at a time
+    p = Pass(g)
+    assert isinstance(p.d, D.Sampled)
+    for r, then in F.leaning(run, g, p):
+        assert then['safe'] == pytest.approx(exact[r['title']]['safe'], abs=.01)
 
 
 def test_many_quotes_go_to_several_readers(run, monkeypatch):

@@ -4,8 +4,9 @@ Every faith is a hint: a range 80-95 proves the thing in 80 of 100 draws, dispro
 Proofs flow from node to node through the rules. How far a claim is believed is the share of draws that prove it,
 out of the draws that do not contradict themselves. An outcome is one more hint, so blame is the same pass once more.
 """
+import copy
 from dataclasses import dataclass
-from itertools import combinations
+from itertools import combinations, product
 
 from .diagram import SAMPLES, Draws, Sampled, TooBig
 from .form import owner
@@ -70,7 +71,10 @@ class Pass:
     @property
     def give(self):
         """How far a shown number may be off, in shares: 0 if it was worked out exactly, else four standard errors."""
-        return 2 / (SAMPLES * max(1 - self.clash, 1e-6)) ** .5 if isinstance(self.d, Sampled) else 0.
+        if not isinstance(self.d, Sampled):
+            return 0.
+        kept = [(self.d.chance(e), w) for e, w in self.kept]
+        return 2 / (self.d.size * max(sum(c * w for c, w in kept) ** 2 / max(sum(c * w * w for c, w in kept), 1e-12), 1e-6)) ** .5
 
     # ---------- what matters for the question
 
@@ -318,6 +322,43 @@ class Pass:
         d = self.d
         self.clash_event = d.any(*(d.all(self.T[n], self.F[n], d.no(self.aside.get(n, 0))) for n in self.here))
         self.clash = d.chance(self.clash_event)
+        self.kept = self.weighed()
+
+    def weighed(self):
+        """The draws that do not contradict themselves, in parts, each with its weight.
+
+        Whoever reports two sources that disagree is no less reliable for it. Without weights they would be blamed: the draws in which
+        they do not count contradict nothing, so the more an agent reads, the more of the draws left over would be ones without them,
+        and every verdict would drift to "I don't know". So what each agent contradicts alone is made up for before asking who counts,
+        as in the usual order: first each one's own evidence, then how far they count, then all together. Contradictions between agents
+        and with an outcome still speak against them."""
+        d, free = self.d, self.d.no(self.clash_event)
+        torn = {}
+        if not self.trusting and self.clash_event != 0:
+            for a in sorted({a for a, _ in self.arrows}):
+                own = d.no(self.clash_alone(a))
+                if d.chance(own) < 1:
+                    torn[a] = own
+        out = []
+        for who in product((True, False), repeat=len(torn)):
+            here = d.all(free, *(self.counts[a] if yes else d.no(self.counts[a]) for a, yes in zip(torn, who)))
+            whole = d.chance(d.all(*(own for own, yes in zip(torn.values(), who) if yes)))
+            if d.chance(here) > 0 and whole > 1e-12:
+                out.append((here, 1 / whole))
+        return out
+
+    def clash_alone(self, a):
+        """The draws in which one agent's own graph contradicts itself, before any outcome, if nobody else spoke."""
+        q = copy.copy(self)
+        q.trusting, q.counts = True, {x: self.d.full if x == a else 0 for x in self.counts}
+        ours = {n for n, hints in self.hints.items() if any(who in (a, None) for who, *_ in hints)}
+        q.rules = {n: r for n, r in self.rules.items() if n in ours}
+        q.here = ours | {x for r in q.rules.values() for x in (*r.reasons, r.aim) if x in self.here} | {
+            x for _, asks in self.g.questions.values() for x in asks if x in self.here}
+        q.hints = {n: v for n, v in self.hints.items() if n in ours}
+        q.alike = [(x, y, when) for x, y, when in self.alike if x in q.here and y in q.here]
+        q.solve()
+        return q.clash_event
 
     def is_set_aside(self, aim):
         return isinstance(aim, tuple) or self.g.nodes[aim].role != 'claim'
@@ -423,9 +464,8 @@ class Pass:
 
     def share(self, event):
         """The chance of an event among the draws that do not contradict themselves."""
-        free = self.d.no(self.clash_event)
-        whole = self.d.chance(free)
-        return self.d.chance(self.d.both(event, free)) / whole if whole > 1e-12 else None
+        whole = sum(w * self.d.chance(e) for e, w in self.kept)
+        return sum(w * self.d.chance(self.d.both(event, e)) for e, w in self.kept) / whole if whole > 1e-12 else None
 
     def of(self, n):
         """The range of faith in a node, or None if everything contradicts everything."""

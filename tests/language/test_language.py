@@ -285,6 +285,41 @@ def test_a_place_alone_does_not_make_a_match():
     assert Pass(g).clash > .3
 
 
+def disagreeing(n):
+    """One agent who read n pairs of sources, each pair for and against one claim that bears on the answer."""
+    lines = [Q, 'agent ann']
+    for i in range(n):
+        lines += [f'source y{i} "Yes {i}"', f'source n{i} "No {i}"', f'claim c{i} "C{i}."', f'rule a{i}: y{i} so c{i}', f'rule b{i}: n{i} so not c{i}',
+                  f'rule r{i}: c{i} so z', *(f'ann: {x}{i} 70-95' for x in 'ynab'), f'ann: r{i} 40-80']
+    return M.merge(read('\n'.join(lines)))
+
+
+@pytest.mark.parametrize('n', [1, 3, 7])
+def test_who_reports_sources_that_disagree_is_no_less_reliable_for_it(n):
+    """Their own evidence first, then how far they count: a tenth goes to "I don't know", however much of what they read disagrees."""
+    g = disagreeing(n)
+    alone, merged = Pass(g, who='ann'), Pass(g)
+    assert merged.clash > .9 * (1 - .8 ** n)
+    a, m = alone.of('z'), merged.of('z')
+    off = 2 * merged.give + 2 * alone.give + 1e-9
+    assert abs(m.low - .9 * a.low) < off and abs(m.high - (1 - .9 * (1 - a.high))) < off
+
+
+def test_agents_who_contradict_each_other_both_lose_by_it():
+    g = M.merge(*(read(Q + f'agent {a}\n{a}: z {r}') for a, r in (('ann', '90-100'), ('bob', '0-10'))))
+    both, one = .9 * .9, .9 * .1                                    # both count, or only this one; they look at one claim, so share its draw
+    low = (both * .1 + one * .9) / (1 - both * .8)
+    near(Pass(g).of('z'), low, 1 - low)
+
+
+def test_two_works_can_be_judged_to_be_the_same():
+    g = M.merge(*(read(Q + f'agent {a}\nsource s "{t}"\nclaim c "It rained in May."\nrule r: s so c "" "it rained in May"\nrule q: c so z\n'
+                       f'{a}: s 80-90\n{a}: r 90-95\n{a}: q 60-90')
+                  for a, t in (('ann', 'Weather in May'), ('bob', 'The weather in May, 2nd printing'))))
+    M.answer(g, '\n'.join(f'{M.code(p)} same' for p in M.pairs_to_ask(g)))
+    assert ('ann.s', 'bob.s') in M.matches(g)
+
+
 def test_b_stays_apart_when_its_two_partners_do_not_match():
     assert M.all_agree({('a', 'b'), ('b', 'c')}) == set()
     assert M.all_agree({('a', 'b'), ('b', 'c'), ('a', 'c'), ('d', 'e')}) == {('a', 'b'), ('b', 'c'), ('a', 'c'), ('d', 'e')}

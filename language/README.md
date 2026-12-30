@@ -96,7 +96,8 @@ All faiths in them are made up or are Claude's.
 3. **Faith adds up across separate sources and rules, never across agents looking at the same one.** Five agents who trust one report count as one report.
 4. **A match has a weight.** With few connections it is low, and it can grow or vanish as the graphs grow.
 5. **One outcome is one case, shared out** between the rules and sources that led there. The part that shows nothing is not counted, and however often a source, a rule or an agent had a hand in it, it gets no more than one case. A rule set aside by an exception gets no blame for it.
-6. **An agent's record** uses Brier's score, the usual one for forecasts, so agents do best by saying what they really believe.
+6. **What an agent contradicts alone is not held against them.** Whoever reports two studies that disagree is no less reliable for it. So each agent's own graph is made free of contradiction first, then comes how far the agent counts, and then all graphs together. This is the usual order in the theory of evidence ([discounting](https://arxiv.org/pdf/1709.04182), [conflict within and between](https://invenio.nusl.cz/record/41541/files/v1062-09.pdf)). Without it, the more an agent read, the closer every verdict came to "I don't know". Contradictions between agents, and with an outcome, do speak against them.
+7. **An agent's record** uses Brier's score, the usual one for forecasts, so agents do best by saying what they really believe.
 
 ## Which file does what
 
@@ -118,6 +119,7 @@ All faiths in them are made up or are Claude's.
 - **Answers that exclude each other need care.** If one answer is "it depends", every reason for another answer counts against it.
 - **A drift in meaning that every agent shares stays hidden.**
 - **An objection to a claim also casts some doubt on the reasons for it**, as in the theory it follows, even if nobody disputed them. An objection to a rule does not.
+- **The share of cases that contradict themselves grows with the size of a graph**, because one contradiction anywhere is enough. A large share is no sign that something is wrong.
 - **The low ends of several answers need not add up to 100%.** What is missing is "I don't know".
 - **Size:** when too much hangs together to count every case, it takes a million random cases instead, and says so with how far the numbers may be off. The same graph always gives the same numbers. The three readers' graphs, 64 claims together, took 6 seconds.
 - **A question's answer leaves out what the same agents said on unrelated questions.** That reaches it only through their records.

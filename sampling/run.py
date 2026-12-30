@@ -238,12 +238,15 @@ class Run:
                 named.setdefault(x.text, []).append(n)
         said = {}
         for word, codes, sure in re.findall(r'^\s*(same|first|clash)((?: [cs]\w{5})+)(?: (\d+-\d+))?\s*$', load(self.file('alike.txt')) or '', re.M):
+            if word != 'same' and sure:                 # what cannot both be true is a matter of words: a guess at it does not count
+                continue
             codes = [c for c in codes.split() if c in texts]
             for i, c in enumerate(codes):
                 for d in codes[i + 1:]:
                     for a in named.get(texts[c], []):
                         for b in named.get(texts[d], []):
-                            said[a, b] = word, sure
+                            if (b, a) not in said:          # the first word on a pair counts; later lines add others to a group
+                                said.setdefault((a, b), (word, sure))
         for ns in named.values():                                   # the same words in two chains need no reader
             said.update({(a, b): ('same', '') for i, a in enumerate(ns) for b in ns[i + 1:] if g.nodes[a].role == 'claim'})
         rows = []
