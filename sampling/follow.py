@@ -182,7 +182,9 @@ def report(run, g):
           f'- **Quotes:** {len(quotes)}. The words of {copied} stand in an untouched copy. The other {len(quotes) - copied} were read by an AI from a page '
           'that could not be copied.',
           f'- **Meaning:** a fresh AI reader, who did not know who wrote what, found that the words say the claim in '
-          f'{sum(1 for c in quotes if judged.get(c) == "")} of {len(quotes)}.',
+          f'{sum(1 for c in quotes if judged.get(c) == "")} of {len(quotes)}.'
+          + (f' In {len(run.unseen & set(quotes))} of these, the claim also names the study by its place or school, which the words alone do not show.'
+             if run.unseen & set(quotes) else ''),
           f'- **Searches:** {len(searches)}. What a search puts first is not a fair sample of what exists.']
     warn = [f'- **Warning:** {kept[t]["title"]}: {kept[t]["notes"]}.' for t in sorted(cited) if kept[t]['notes']]
     L += warn + [''] + [f'  - {w}: {re.sub("^searched ", "", row.strip())}' for w, row in searches]

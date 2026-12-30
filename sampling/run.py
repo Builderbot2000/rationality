@@ -7,8 +7,8 @@ RUN/AGENT/searches.txt     what it searched for
 RUN/AGENT/answers.txt      the answers its finds lead to, if the question came without answers
 RUN/answers.txt            the question with its possible answers, the same for all
 RUN/AGENT/graph.txt        the agent's chain: its finds, and its reasoning from them to the answers
-RUN/audit.txt              a fresh reader's judgement of whether the words say what was made of them
-RUN/pairs.txt              a fresh reader's judgement of which claims say the same
+RUN/audit-1.txt, ...       fresh readers' judgements of whether the words say what was made of them
+RUN/alike.txt              a fresh reader's judgement of which claims say the same
 RUN/federation.txt         all graphs merged
 RUN/report.md              the verdict, followed back to the words of its sources
 """
@@ -28,6 +28,9 @@ SHELVES = {                                         # a declared opinion: three 
     'records': 'official statistics, laws, data and reports of public bodies',
     'voices': 'news, practitioners, critics and the people concerned',
 }
+
+
+AT_ONCE = 80                                        # how many quotes one reader judges at a time
 
 
 def load(path):
@@ -159,9 +162,11 @@ class Run:
         return out
 
     def judged(self):
-        """{code: '' if the words say it, else the reader's reason why not}"""
-        rows = re.findall(r'^\s*(\w{6}) (yes|no)\b[ :,-]*(.*)$', load(self.file('audit.txt')) or '', re.M)
-        return {code: '' if said == 'yes' else why.strip(' "') or 'the words do not say this' for code, said, why in rows}
+        """{code: '' if the words say it, else the reader's reason why not}. The names of studies that no one could check are in `unseen`."""
+        text = '\n'.join(f.read_text(encoding='utf-8') for f in sorted(self.path.glob('audit*.txt')))
+        rows = re.findall(r'^\s*(\w{6}) (yes|no|label)\b[ :,-]*(.*)$', text, re.M)
+        self.unseen = {code for code, said, _ in rows if said == 'label'}
+        return {code: '' if said != 'no' else why.strip(' "') or 'the words do not say this' for code, said, why in rows}
 
     # ---------- what is left to do
 
@@ -181,21 +186,29 @@ class Run:
             return out
         if blank:
             return [('settle', self.brief('settle'))]
-        judged, quotes = self.judged(), self.quotes()
         for a in self.agents:
             wrong = self.faults(a, 'graph.txt')
-            bad = [f'rule {n}: a fresh reader found that the words do not say the claim: {judged[c]}' for c, q in quotes.items()
-                   if judged.get(c) for who, n in q['where'] if who == a]
-            if wrong or bad:
-                new = not self.file(a, 'graph.txt').exists()
-                out.append((f'{"draw" if new else "mend"}-{a}', self.brief('draw' if new else 'mend', a) + ('' if new else self.still(wrong + bad))))
+            if not self.file(a, 'graph.txt').exists():
+                out.append((f'draw-{a}', self.brief('draw', a)))
+            elif wrong:
+                out.append((f'mend-{a}', self.brief('mend', a) + self.still(wrong)))
         if out:
             return out
-        if any(c not in judged for c in quotes):
-            return [('audit', self.brief('audit'))]
-        fed = self.merged()
-        if M.pairs_to_ask(fed):
-            return [('pairs', self.brief('pairs'))]
+        judged, quotes = self.judged(), self.quotes()
+        open_ = sorted(c for c in quotes if c not in judged)
+        if open_:
+            size, first = -(-len(open_) // -(-len(open_) // AT_ONCE)), len(list(self.path.glob('audit*.txt'))) + 1
+            return [(f'audit-{i}', self.brief('audit', quotes={c: quotes[c] for c in open_[k:k + size]}, number=i))
+                    for i, k in enumerate(range(0, len(open_), size), first)]
+        for a in self.agents:
+            bad = [f'rule {n}: a fresh reader found that the words do not say the claim: {judged[c]}' for c, q in quotes.items()
+                   if judged[c] for who, n in q['where'] if who == a]
+            if bad:
+                out.append((f'mend-{a}', self.brief('mend', a) + self.still(bad)))
+        if out:
+            return out
+        if len(self.agents) > 1 and self.listed()[1] not in (load(self.file('alike.txt')) or ''):
+            return [('alike', self.brief('alike'))]
         return []
 
     def still(self, wrong, file=None):
@@ -203,18 +216,50 @@ class Run:
             return ''
         return '\n## Not finished yet\n\nSomeone began this. Keep what is good and mend this:\n\n' + '\n'.join(f'- {w}' for w in wrong) + '\n'
 
-    def merged(self):
-        """All graphs side by side, with the reader's judgements so far. Pairs nobody judged are left open."""
-        g = M.merge(*(self.graph(a, 'graph.txt') for a in self.agents))
-        known = {M.code(p) for p in M.pairs_to_ask(g)}
-        said = [row for row in (load(self.file('pairs.txt')) or '').splitlines() if row.strip()[:6] in known]
-        return M.answer(g, '\n'.join(said)) if said else g
+    # ---------- which claims say the same
 
-    def brief(self, kind, agent=''):
+    def listed(self):
+        """What the reader who compares claims sees: ({code: text}, the line that says which list this was). In a list everything can be
+        compared with everything, which would take thousands of questions in pairs."""
+        g = M.merge(*(self.graph(a, 'graph.txt') for a in self.agents))
+        short = lambda t: hashlib.sha256(' '.join(t.lower().split()).encode()).hexdigest()[:5]
+        out = {('s' if x.role == 'source' else 'c') + short(x.text): x.text for n, x in g.nodes.items()
+               if n not in g.answers and x.role in ('claim', 'source') and n != 'model'}
+        out = dict(sorted(out.items()))
+        return out, 'list ' + short(' '.join(out))
+
+    def merged(self):
+        """All graphs side by side, with the reader's judgements."""
+        g = M.merge(*(self.graph(a, 'graph.txt') for a in self.agents))
+        texts, _ = self.listed()
+        named = {}
+        for n, x in g.nodes.items():
+            if x.role in ('claim', 'source') and n not in g.answers:
+                named.setdefault(x.text, []).append(n)
+        said = {}
+        for word, codes, sure in re.findall(r'^\s*(same|first|clash)((?: [cs]\w{5})+)(?: (\d+-\d+))?\s*$', load(self.file('alike.txt')) or '', re.M):
+            codes = [c for c in codes.split() if c in texts]
+            for i, c in enumerate(codes):
+                for d in codes[i + 1:]:
+                    for a in named.get(texts[c], []):
+                        for b in named.get(texts[d], []):
+                            said[a, b] = word, sure
+        for ns in named.values():                                   # the same words in two chains need no reader
+            said.update({(a, b): ('same', '') for i, a in enumerate(ns) for b in ns[i + 1:] if g.nodes[a].role == 'claim'})
+        rows = []
+        for a, b in M.pairs_to_ask(g):
+            word, sure = said.get((a, b)) or said.get((b, a)) or ('', '')
+            if word:
+                word = 'second' if word == 'first' and (b, a) in said else word
+                rows.append(f'{M.code((a, b))} {word} {sure}'.strip())
+        self.lost = len(said) - len(rows)                           # judged alike, but the language does not take such a pair up
+        return M.answer(g, '\n'.join(rows)) if rows else g
+
+    def brief(self, kind, agent='', quotes=None, number=''):
         text = (HERE / 'briefs' / f'{kind}.md').read_text(encoding='utf-8')
         fill = dict(RUN=self.path, QUESTION=self.question, AGENT=agent, SHELF=self.agents.get(agent, ''), REPO=HERE.parent,
                     SOURCES=self.about['sources'], SEARCHES=self.about['searches'],
-                    MORE=max(2, self.about['searches'] // 3), HEAD='', ANSWERS='', QUOTES='', PAIRS='', UNTIL='', BLANK='')
+                    MORE=max(2, self.about['searches'] // 3), HEAD='', ANSWERS='', QUOTES='', LIST='', MARK='', NUMBER=number, UNTIL='', BLANK='')
         if self.until:
             fill['UNTIL'] = (f'\nUse nothing published after {self.until}. If a search result gives away what happened later, say so in searches.txt '
                              'and leave it out.\n')
@@ -228,10 +273,10 @@ class Run:
             rows = {r.strip() for a in self.agents for r in load(self.file(a, 'answers.txt')).splitlines() if r.strip()}
             fill['ANSWERS'] = '\n'.join(f'- {r}' for r in sorted(rows, key=lambda r: hashlib.sha256(r.encode()).digest()))
         if kind == 'audit':
-            judged = self.judged()
-            fill['QUOTES'] = '\n\n'.join(self.shown(c, q) for c, q in sorted(self.quotes().items()) if c not in judged)
-        if kind == 'pairs':
-            fill['PAIRS'] = '\n'.join(M.ask(self.merged()))
+            fill['QUOTES'] = '\n\n'.join(self.shown(c, q) for c, q in quotes.items())
+        if kind == 'alike':
+            texts, fill['MARK'] = self.listed()
+            fill['LIST'] = '\n'.join(f'{c}  {t}' for c, t in texts.items())
         for k, v in fill.items():
             text = text.replace('{' + k + '}', str(v))
         return text
@@ -239,8 +284,9 @@ class Run:
     def shown(self, code, q):
         setting = K.around(self.path, q['record'], q['words'])
         link = 'speaks against' if q['sort'] == 'so not' else 'says'
-        return (f'{code}\n  source: {q["record"]["cite"]}\n  words: "{q["words"]}"' + (f'\n  in their setting: {setting}' if setting else '')
-                + f'\n  {link}: "{q["claim"]}"')
+        copy = K.folder(self.path) / f'{q["record"]["id"]}.txt'
+        return (f'{code}\n  source: {q["record"]["cite"]}' + (f'\n  copy: {copy}' if copy.exists() else '')
+                + f'\n  words: "{q["words"]}"' + (f'\n  in their setting: {setting}' if setting else '') + f'\n  {link}: "{q["claim"]}"')
 
 
 def finish(run):

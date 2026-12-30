@@ -53,7 +53,7 @@ def bob(run):
 
 
 def judge(run, said='yes'):
-    run.file('audit.txt').write_text('\n'.join(f'{c} {said}' for c in run.quotes()), encoding='utf-8')
+    run.file('audit-1.txt').write_text('\n'.join(f'{c} {said}' for c in run.quotes()), encoding='utf-8')
 
 
 # ---------- keeping sources
@@ -144,10 +144,13 @@ def test_the_whole_way(run, capsys):
     ann(run)
     bob(run)
     (name, brief), = run.jobs()
-    assert name == 'audit' and '>>>it moved by 12 millimetres' in brief and 'ann' not in brief
+    assert name == 'audit-1' and '>>>it moved by 12 millimetres' in brief and not re.search(r'\bann\b', brief)
     judge(run, 'no "Too much"')
     assert [n for n, _ in run.jobs()] == ['mend-ann', 'mend-bob'] and 'Too much' in run.jobs()[0][1]
     judge(run)
+    (name, brief), = run.jobs()
+    assert name == 'alike'
+    run.file('alike.txt').write_text(run.listed()[1] + '\n')
     assert main(['next', path]) == 0
     assert 'is finished' in capsys.readouterr().out
     report = run.file('report.md').read_text()
@@ -158,18 +161,28 @@ def test_the_whole_way(run, capsys):
     assert 0 < a.low < a.high < 1
 
 
-def test_close_claims_are_shown_to_a_reader_without_their_authors(run):
+def test_claims_that_say_the_same_become_one(run):
     ann(run)
-    bob(run)
-    for f in ('finds.txt', 'graph.txt'):
-        file = run.file('bob', f)
-        file.write_text(file.read_text().replace('The mayor says that the bridge is safe.', 'The bridge moved by 12 mm in May, says the mayor.'))
+    lines, both, s, by = cite(run, 'study')
+    put(run, 'bob', f'{lines}claim shift "In May the bridge moved by 12 mm."\nrule t: {both} so shift "" "It moved by 12 millimetres"\n',
+        f'rule r: shift so not safe\nbob: {by} 90-100\nbob: {s} 90-100\nbob: t 95-100\nbob: r 40-80\n')
     judge(run)
     (name, brief), = run.jobs()
-    code = re.search(r'^(\w{6})  "The bridge', brief, re.M)[1]
-    assert name == 'pairs' and 'bob' not in brief.replace(str(run.path), '')
-    run.file('pairs.txt').write_text(f'{code} neither\n')
+    assert name == 'alike' and 'bob' not in brief.replace(str(run.path), '')
+    codes = re.findall(r'^(c\w{5})  (?:In May the|The) bridge', brief, re.M)
+    run.file('alike.txt').write_text(f'{run.listed()[1]}\nsame {" ".join(codes)}\n')
     assert run.jobs() == []
+    both, alone = Pass(run.merged()).of('safe'), Pass(run.graph('ann', 'graph.txt')).of('safe')
+    assert both.high >= alone.high                                          # two who read one report are not two reasons against it
+    run.file('alike.txt').write_text('list 00000\n')                        # a judgement of another list does not count
+    assert [n for n, _ in run.jobs()] == ['alike']
+
+
+def test_many_quotes_go_to_several_readers(run, monkeypatch):
+    monkeypatch.setattr('sampling.run.AT_ONCE', 1)
+    ann(run)
+    bob(run)
+    assert [n for n, _ in run.jobs()] == ['audit-1', 'audit-2']
 
 
 def test_open_question_gets_its_answers_from_the_finds(tmp_path):
@@ -206,5 +219,5 @@ def test_one_brief_for_the_same_step_of_several_runs(tmp_path, capsys):
 def test_the_folders_of_the_briefs_hold_no_open_slots(tmp_path):
     r = Run.start(tmp_path / 'r', 'What?', agents={'ann': 'news'}, until='2026-01-01')
     for f in (pathlib.Path(K.__file__).parent / 'briefs').glob('*.md'):
-        if f.stem not in ('settle', 'audit', 'pairs'):
+        if f.stem not in ('settle', 'audit', 'alike'):
             assert '{' not in r.brief(f.stem, 'ann')
