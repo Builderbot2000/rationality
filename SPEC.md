@@ -1,7 +1,7 @@
 # Spec
 
 The detailed record. For the one-screen picture, read [DECLARATION.md](DECLARATION.md).
-*Generated from `spec/project.json` (sha256 `d62e7901da2eaaae3acc1f12f47e993d1770b4be6ba107e22fa845b4f4d68d29`), as of 2026-12-30. Do not edit by hand: edit the JSON and run `python3 tools/spec/build.py`.*
+*Generated from `spec/project.json` (sha256 `6809e71f0b9cfdb4c77d31f297d62e839ee25a7ad116024c4db8984a50ed94a7`), as of 2026-12-30. Do not edit by hand: edit the JSON and run `python3 tools/spec/build.py`.*
 
 ## Briefing
 
@@ -27,7 +27,7 @@ The detailed record. For the one-screen picture, read [DECLARATION.md](DECLARATI
 | `examples/` | Worked arguments the engine can load | `python -m engine load examples/wet-road.json` |
 | `legacy/` | The pair contract and the first logchain format, both replaced. Do not build on them. Trial Agda code removed on 2026-12-22 is in commit `f6e1fb0`, folder `core/` | `legacy/README.md` |
 | Project files, `archive/` | Earlier notes, research scripts and trial code, with a README that says what each was for | claude.ai project "Rationality" |
-| Write-ups (Claude Docs, private to the owner) | [Common language](https://claude.ai/artifact/DkoLcduPzQ1u329Zo5dkaq) · [Four chains to walk through](https://claude.ai/artifact/NRiw3E3NcHHmbmKUzsfKYR) · [Search for the neuron-based design](https://claude.ai/artifact/ProuL6pURzr4yCGvYcBq7z) · Visual Engine: [cover](https://claude.ai/artifact/2LKrvMXMpyHSUbjPzCNZBF), [plan](https://claude.ai/artifact/Bva6kNoUFrCQoxSFraFgvr) · Sampling Engine: [cover](https://claude.ai/artifact/5iXoCeVBQZU8HQkWkeuETw), [plan](https://claude.ai/artifact/SJYNnYUhWJ13yu7TWtsd2F) · [Cognitive science of learning](https://claude.ai/artifact/7TkToQ2EDpnjfnAy4RBCJF) · [Engine results](https://claude.ai/artifact/1ob23ZyCuwAknH1S5NAAyj) · [Wet road by hand](https://claude.ai/artifact/GHGnvu1sQNv8KGQ9D5JSMK) · [Theories for the ten jobs](https://claude.ai/artifact/SwWnLJ3VQamBsw8fvY5bGi) | claude.ai |
+| Write-ups (Claude Docs, private to the owner) | [Common language](https://claude.ai/artifact/DkoLcduPzQ1u329Zo5dkaq) · [Four chains to walk through](https://claude.ai/artifact/NRiw3E3NcHHmbmKUzsfKYR) · [A chain with sources to walk through](https://claude.ai/artifact/Xj1RmTznaArKY1XGfSfYPb) · [Search for the neuron-based design](https://claude.ai/artifact/ProuL6pURzr4yCGvYcBq7z) · Visual Engine: [cover](https://claude.ai/artifact/2LKrvMXMpyHSUbjPzCNZBF), [plan](https://claude.ai/artifact/Bva6kNoUFrCQoxSFraFgvr) · Sampling Engine: [cover](https://claude.ai/artifact/5iXoCeVBQZU8HQkWkeuETw), [plan](https://claude.ai/artifact/SJYNnYUhWJ13yu7TWtsd2F) · [Cognitive science of learning](https://claude.ai/artifact/7TkToQ2EDpnjfnAy4RBCJF) · [Engine results](https://claude.ai/artifact/1ob23ZyCuwAknH1S5NAAyj) · [Wet road by hand](https://claude.ai/artifact/GHGnvu1sQNv8KGQ9D5JSMK) · [Theories for the ten jobs](https://claude.ai/artifact/SwWnLJ3VQamBsw8fvY5bGi) | claude.ai |
 | CI and production | `.github/workflows/checks.yml` checks the reading copies, the generated documents, the language, the sourced chains, the page and the engine on every pull request and every push to `main`. It has no Agda, so it skips the tests that need it. Production is out of scope | — |
 
 ## Diagram
