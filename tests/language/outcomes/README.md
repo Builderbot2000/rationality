@@ -1,0 +1,65 @@
+# Do the verdicts hold up against what really happened?
+
+**Status, 2026-12-30: not run yet.** The questions are chosen, and the scoring works on made-up chains. No chain has been drawn and no outcome has been opened. The first practice reader was stopped by a safety filter that gave no reason, before it wrote anything. Whether to try again is for the owner to say.
+
+This is the plan, written before any outcome was looked at. Claude wrote it, and the owner has not reviewed it.
+
+## The two questions
+
+1. Do the language's verdicts hold up on real questions?
+2. Do verdicts get better when the language has learned from earlier outcomes?
+
+## The questions asked
+
+`questions.json` holds 141 questions in four rounds and 13 older ones for practice. They come from [ForecastBench](https://www.forecastbench.org), a public collection with new questions every two weeks. `choose.py` drew them by a fixed rule, without reading outcomes: elections, wars and ceasefires, central banks, films, prices, economic series, exchange rates, shares, protests and riots, and flight delays. At most two questions about one event are taken.
+
+| Round | Asked on | Outcomes count until | Questions |
+|---|---|---|---|
+| a | 8 Nov 2026 | 21 Nov | 40 |
+| b | 22 Nov | 5 Dec | 41 |
+| c | 6 Dec | 19 Dec | 32 |
+| d | 20 Dec | 28 Dec | 28 |
+
+## Keeping the answers out
+
+- The outcomes fall after October 2026, where the AI's knowledge is said to end. Such dates are [not a guarantee](https://arxiv.org/html/2506.00723v1), so each reader must also say if it remembers an outcome.
+- Readers are told to use no web and no files beyond their packet. The record of what each one did is checked afterwards.
+- Readers do not see what betting markets said.
+- `score.py open` refuses to run until every chain is in.
+
+A second part will use questions that are still open today, where nobody can know the answer.
+
+## How it runs
+
+Fresh AI readers draw one chain per question, following `drawing.md`. They share a list of general rules, because a rule can only learn if it comes back. Another fresh reader gives one plain number per question, without a chain. After each round the language takes in the outcomes, and its records go on to the next round.
+
+## How it is scored
+
+A range becomes one number by its middle. No scoring rule for ranges [rewards honesty in every case](https://arxiv.org/html/2503.16395v1), so this is fixed in advance. Scores are Brier scores, where lower is better and a coin gets 0.25. Margins are found by drawing whole events again, since questions on one event are not independent.
+
+- **The verdicts hold up** if the share of yes lies within the average range, for verdicts leaning yes and for those leaning no, and if the chains score better than 0.25, better than how often that kind of question came out yes before, and no more than 0.02 worse than the plain numbers.
+- **Learning helps** if rounds b to d score better with learning than without, with a 95% margin that leaves out zero, and better than learning from shuffled outcomes in 95% of 200 shuffles.
+- Everything else is reported as a side result.
+
+## Found while preparing
+
+A rule's failures never count for the opposite. If a sign was followed by the thing in 5 of 100 cases, the next verdict is "5 to 100%", not about 5%:
+
+| The rule's record | Verdict now |
+|---|---|
+| 60 held, 40 failed | 59 to 100% |
+| 40 held, 60 failed | 40 to 100% |
+| 5 held, 95 failed | 5 to 100% |
+
+The range is not wrong, but it leans the wrong way, and more outcomes do not mend it. On made-up chains, learning from the true outcomes scored worse than learning from shuffled ones for this reason. This is a solved problem: [evidential calibration](https://www.lgi2a.univ-artois.fr/~pichon/pdf/sc_afterreviews_v1.pdf) turns a record into belief for both sides. It fits rules that say how often something follows. It does not fit causes: no rain does not make a road dry. The thread that builds the language has been told.
+
+## Files
+
+| File | Job |
+|---|---|
+| `choose.py` | Draws the questions |
+| `packet.py` | Prepares a reader's folder and checks its chains |
+| `drawing.md` | What a reader is told |
+| `score.py` | Opens the outcomes and scores |
+
+The questions are by the Forecasting Research Institute, under [CC BY-SA 4.0](https://creativecommons.org/licenses/by-sa/4.0/). `questions.json` shortens them, fills in dates and is under the same licence.
