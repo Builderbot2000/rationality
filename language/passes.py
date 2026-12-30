@@ -480,8 +480,10 @@ class Pass:
         if low is None:
             return None
         if self.slack:                                                                 # what was skipped could have landed anywhere
-            k, e = 1 - self.clash, self.slack
-            low, down = (max(0., min((v * k - e) / k, v * k / (k + e))) for v in (low, down))
+            most = max(w for _, w in self.kept)                                        # and might have changed the weights too
+            k, e = sum(w * self.d.chance(x) for x, w in self.kept) / most, self.slack
+            more = max(0., 1 - e * most) if most > 1 else 1.
+            low, down = (max(0., min((v * k - e) / k, v * k / (k + e)) * more) for v in (low, down))
         return Answer(min(1., max(0., low)), min(1., max(low, 1 - down)))
 
     def case(self, n):
