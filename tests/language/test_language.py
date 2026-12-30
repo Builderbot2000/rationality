@@ -370,6 +370,17 @@ def test_a_rule_used_on_a_new_case_keeps_what_it_learned():
     assert list(n for n in g.records if '.r' in n) == ['ann.r']
 
 
+def test_one_outcome_is_one_case_at_most_however_often_a_source_or_rule_was_used():
+    g = M.merge(*(read(f.read_text()) for f in sorted((READERS / 'part-1').glob('*.txt'))))
+    M.answer(g, (READERS / 'part-1' / 'judge-answers').read_text())
+    told = learn(g, 'commit', 100, 100)
+    assert max(map(sum, told.values())) <= 1 + 1e-9
+    uses = ''.join(f'claim c{i} "C{i}."\nrule r{i} by usual: s so c{i}\nrule t{i}: c{i} so z\nann: t{i} 99-100\n' for i in range(3))
+    g = M.merge(read(Q + 'claim u "U."\nclaim v "V."\nsource s "S."\nagent ann\nrule usual: u so v\nann: usual 50-60\nann: s 90-95\n' + uses))
+    told = learn(g, 'z', 0, 0)
+    assert .5 < sum(told['ann.usual']) <= 1 and sum(told['ann.s']) <= 1
+
+
 def test_an_outcome_is_taken_in_once():
     g = M.merge(read(BASE))
     learn(g, 'z', 0, 0)

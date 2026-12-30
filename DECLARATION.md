@@ -1,7 +1,7 @@
 # Declaration
 
 The owner's picture of the project on one screen. Detail lives in [SPEC.md](SPEC.md).
-*Generated from `spec/project.json` (sha256 `16c3e03911111e209ade71ac6c3bf2485193ce23bdb275cca49c14c9fea1caab`), as of 2026-12-30. Do not edit by hand: edit the JSON and run `python3 tools/spec/build.py`.*
+*Generated from `spec/project.json` (sha256 `dd4648bcbaf9591b1bdf57e6ee73c7fc8b09e7b2a416bd9680fa3c042d51663c`), as of 2026-12-30. Do not edit by hand: edit the JSON and run `python3 tools/spec/build.py`.*
 
 ## Thesis
 
