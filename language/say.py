@@ -4,6 +4,9 @@ from .merge import READER
 from .passes import Pass
 
 
+SHOWN, SMALL = 7, .005      # a lesson names at most seven partings, each moving the answer by half a point or more
+
+
 def pct(a):
     if a is None:
         return 'no answer: everything said here contradicts itself'
@@ -37,6 +40,8 @@ def verdict(g, question, wider=0):
     out += [f'  {says(g, a)}: {pct(p.of(a))}' for a in asks]
     if p.clash > 5e-4:
         out.append(f'  The reasons contradict {"each other or the outcome" if g.outcomes else "each other"} in {pct_one(p.clash)} of cases. Those cases are left out.')
+    if p.give:
+        out.append(f'  Too much hangs together to count every case. These numbers come from a million random cases and may be off by {max(p.give * 100, .1):.1f} points.')
     if p.skipped:
         out.append(f'  Skipped {len(p.skipped)} weak {"branch" if len(p.skipped) == 1 else "branches"}. The range allows for what could have come through.')
     who = sorted({a for a, _ in g.faith} - {READER})
@@ -60,14 +65,18 @@ def lesson(g, me, other, now, partings):
     out = [f'{me} now: ' + '; '.join(f'{says(g, a)} {pct(v)}' for a, v in now.items())]
     if not partings:
         out.append(f'{me} and {other} do not part anywhere.')
-    for i, p in enumerate(partings, 1):
+    shown = [p for p in partings if p.moves > SMALL][:SHOWN]
+    for i, p in enumerate(shown, 1):
         if p.kind == 'step':
             line = f'{i}. {other} also draws: {says(g, p.node)}.'
         else:
             f = lambda v: f'{v[0]:g} to {v[1]:g}%'
             line = f'{i}. Both have {says(g, p.node)}. {me} gives it {f(p.mine)}, {other} gives it {f(p.theirs)}.'
         after = '; '.join(f'{says(g, a) + " " if len(now) > 1 else ""}{pct(v)}' for a, v in p.after.items())
-        out += [line, f'   Taking this over would give {me} {after}.' if p.moves > 5e-4 else '   It changes nothing in the answer.']
+        out += [line, f'   Taking this over would give {me} {after}.']
+    if len(partings) > len(shown):
+        rest = len(partings) - len(shown)
+        out.append(f'{rest} {"other parting matters" if rest == 1 else "other partings matter"} less, or not at all.')
     return '\n'.join(out)
 
 

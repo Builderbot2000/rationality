@@ -219,6 +219,19 @@ def test_the_pass_agrees_with_listing_every_draw(seed):
             near(got, *want[n])
 
 
+@pytest.mark.parametrize('name', ['wet-road', 'law', 'options'])
+def test_random_draws_come_close_to_the_exact_answer(name, monkeypatch):
+    g = federation(name)
+    exact = Pass(g)
+    monkeypatch.setattr('language.diagram.LIMIT', 5)
+    drawn, again = Pass(g), Pass(g)
+    assert exact.give == 0 < drawn.give < .005
+    for a in g.answers:
+        x, y = exact.of(a), drawn.of(a)
+        assert abs(x.low - y.low) < drawn.give and abs(x.high - y.high) < drawn.give
+        assert y == again.of(a)
+
+
 # ---------- merging
 
 def test_each_graph_can_be_read_back_out():
@@ -388,3 +401,31 @@ def test_the_commands_run_from_graph_to_outcome(tmp_path, capsys):
         assert main(args) == 0, args
     assert 'Is the road wet?' in capsys.readouterr().out
     assert main(['outcome', f, 'wet', 'no']) == 1
+
+
+# ---------- graphs drawn by separate readers: see readers/README.md
+
+READERS = pathlib.Path(__file__).parent / 'readers'
+
+
+@pytest.mark.parametrize('part, same, one', [('part-1', 42, 28), ('part-2', 14, 14)])
+def test_graphs_by_separate_readers_merge(part, same, one):
+    g = M.merge(*(read(f.read_text()) for f in sorted((READERS / part).glob('*.txt'))))
+    M.answer(g, (READERS / part / 'judge-answers').read_text())
+    says = [n for n, r in g.of('rule').items() if r.sort == 'same' and g.faith[M.READER, n][1] > 50]
+    assert (len(says), len(M.matches(g))) == (same, one)
+
+
+def test_two_drifting_words_do_not_vouch_for_each_other():
+    text = Q + 'agent {0}\nclaim law "This is a law."\nclaim order "There is order."\nclaim x "{1}"\nrule r: law so order\nrule s: x so law\n' \
+               'claim y "{2}"\nrule t: order so y\n{0}: x 80-90\n{0}: r 90-95\n{0}: s 90-95\n{0}: t 90-95'
+    g = M.merge(read(text.format('ann', 'A parliament voted.', 'Courts can punish.')),
+                read(text.format('bob', 'Measurements agree.', 'Planets keep their paths.')))
+    M.answer(g, '\n'.join(f'{x[:6]} ' + ('same' if x.count('law') == 2 or x.count('order') == 2 else 'neither') for x in M.ask(g)))
+    assert M.matches(g) == {}
+
+
+def test_an_agent_alone_needs_no_declared_weight():
+    near(Pass(read(BASE)).of('z'), .72, 1)
+    with pytest.raises(Rejected, match='must be declared'):
+        read(BASE + 'agent bob')

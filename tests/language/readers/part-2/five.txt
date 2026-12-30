@@ -1,0 +1,105 @@
+question knowledge "Do we need a different way of organizing knowledge to bring the research traditions together?" asks needed
+claim needed "A different way of organizing knowledge is needed to bring the research traditions together."
+
+agent five "A reader of the text"
+source part "Holonic Practical Reasoning, Part II"
+
+claim grounds "To decide well, an actor needs grounds for identifying alternatives, estimating consequences, comparing outcomes and relating actions to goals." "To decide well, an actor needs grounds for identifying alternatives, estimating consequences, comparing outcomes, and relating actions to goals."
+claim unreliable "In complex systems, identifying alternatives, estimating consequences and comparing outcomes become unreliable." "If these activities become unreliable in complex systems"
+claim usable "We must ask what forms of knowledge and reasoning remain usable for deciding in complex systems." "we must ask what forms of knowledge and reasoning remain usable"
+claim parts "Established research traditions, from Knightian uncertainty to uncertainty quantification, each investigate a different part of the problem of deciding under uncertainty." "Each investigates a different part of the problem."
+claim differ "The research traditions employ different assumptions, vocabularies, methods and standards." "They employ different assumptions, vocabularies, methods, and standards."
+claim separate "The research traditions do not automatically combine into one account." "These traditions do not automatically combine into one account."
+claim resemble "Concepts that resemble one another across disciplines are not thereby shown to be equivalent." "resemblance does not establish equivalence"
+claim statuses "A relationship between concepts may be formally established, conceptually similar, analogical, hypothetical or empirically supported." "A relationship may be formally established, conceptually similar, analogical, hypothetical, or empirically supported."
+claim distinct "The different statuses of relationships between concepts must not be silently conflated." "Those statuses must not be silently conflated."
+claim synthesis "The fragmentation of the research traditions creates a problem of synthesis." "The fragmentation creates a problem of synthesis."
+claim cycle "Research that does not distinguish the statuses of relationships becomes a cycle of theoretical reinvention, from intuition to analogy to literature and back." "Without those distinctions, research can become a cycle of theoretical reinvention."
+claim unclear "Research on the problem gathers more terminology without making the original problem clearer." "More terminology has accumulated, but the original problem may not have become clearer."
+claim locating "Locating the relevant theories is not enough to solve the problem." "It is not enough to locate relevant theories."
+claim relating "We must understand how knowledge systems can be related, compared and integrated without assuming that their concepts or methods are interchangeable." "We must understand how different knowledge systems can be related, compared, and integrated without assuming that their concepts or methods are interchangeable."
+claim architectural "The problem of bringing the research traditions together is partly one of how knowledge is organized." "The problem is therefore partly architectural."
+claim structures "Disciplines maintain their own institutions, terminologies, classifications, methods and standards of validation." "Disciplines maintain their own institutions, terminologies, classifications, methods, and standards of validation."
+claim competence "The separate structures of disciplines preserve specialized competence." "These structures preserve specialized competence"
+claim hidden "Traditional disciplinary organization makes cross-disciplinary relationships difficult to identify or assess." "can also make cross-disciplinary relationships difficult to identify or assess"
+claim own "A discipline dedicated to integrating other disciplines develops its own terminology, institutions, gatekeepers and standards." "A discipline dedicated to integrating other disciplines may develop its own terminology, institutions, gatekeepers, and standards."
+claim silo "A separate integration discipline reproduces the silo structure it was intended to overcome." "It can reproduce the silo structure it was intended to overcome."
+claim unsolved "Creating a separate integration discipline does not reliably solve the difficulty of integration." "Creating a separate integration discipline does not necessarily solve the difficulty."
+claim integrity "A way of organizing knowledge should preserve the integrity and differences of the knowledge systems it relates." "preserving the integrity and differences of its constituent systems"
+claim possible "Knowledge can be represented so that relationships are discoverable while its constituent systems keep their integrity and differences." "we consider whether knowledge can be represented in a way that makes relationships discoverable while preserving the integrity and differences of its constituent systems"
+
+# What the text states
+rule saysgrounds: part so grounds
+rule saysunreliable: part so unreliable "Put only as an if."
+rule saysparts: part so parts
+rule saysdiffer: part so differ
+rule saysresemble: part so resemble
+rule saysstatuses: part so statuses
+rule saysstructures: part so structures
+rule sayscompetence: part so competence
+rule saysown: part so own "The text says it may."
+rule sayspossible: part so possible "The text only considers whether this can be done."
+
+# From the practical question to the problem of synthesis
+rule ask: grounds + unreliable so usable
+rule nocombine: parts + differ so separate
+rule keepapart: resemble + statuses so distinct
+rule fragment: separate + resemble so synthesis
+rule reinvent: distinct + separate so cycle "Without the distinctions, the difficulty of integration sends the researcher back to the first intuition. The text says it can."
+rule pileup: cycle so unclear "The text says it may."
+
+# From the problem of synthesis to its organization
+rule notenough: unclear so locating "Unsaid: more literature found has not by itself made the problem clearer."
+rule notenoughtoo: synthesis so locating
+rule relate: usable + synthesis so relating "Unsaid: the usable knowledge is spread over traditions that have to be related."
+rule carefully: distinct + synthesis so relating
+rule therefore: locating + relating so architectural
+rule obscure: structures so hidden "The text says they can."
+rule partly: hidden so architectural "Unsaid: if the way disciplines are organized hides relationships, organization is part of the problem."
+
+# The other ways out
+rule covered: parts so not needed "Unsaid: established research might already be enough."
+rule notcovered: locating so not covered "Finding the theories does not relate them."
+rule reproduce: own so silo "The text says it can."
+rule nocure: silo so unsolved
+rule valued: competence so integrity "Unsaid: what the separate structures protect should not be lost."
+rule respect: distinct so integrity "Unsaid: treating concepts as interchangeable would erase real differences."
+
+# To the answer
+rule motivates: architectural + unsolved so needed "The text says this motivates the search for a different architecture, which is less than saying it is needed."
+rule promise: possible + integrity so needed "Unsaid: an architecture that relates systems and keeps their differences would be the one to seek."
+rule serves: competence so not motivates "The present organization also does something valuable, which weakens the case for another."
+
+five: part 85-98
+five: saysgrounds 90-98
+five: saysunreliable 45-90
+five: saysparts 90-98
+five: saysdiffer 90-98
+five: saysresemble 92-99
+five: saysstatuses 90-98
+five: saysstructures 90-98
+five: sayscompetence 88-97
+five: saysown 50-90
+five: sayspossible 10-90
+five: ask 85-97
+five: nocombine 85-96
+five: keepapart 88-98
+five: fragment 85-96
+five: reinvent 50-90
+five: pileup 50-90
+five: notenough 65-92
+five: notenoughtoo 75-94
+five: relate 65-92
+five: carefully 80-95
+five: therefore 80-95
+five: obscure 60-92
+five: partly 65-92
+five: covered 10-50
+five: notcovered 80-95
+five: reproduce 60-92
+five: nocure 85-96
+five: valued 70-93
+five: respect 75-95
+five: motivates 65-92
+five: promise 25-85
+five: serves 10-30

@@ -180,6 +180,9 @@ def check(g):
     for way, where in (('declared', g.declared), ('outcome', g.outcomes), ('record', g.records)):
         for x in where:
             fits(way, 'faith', x, way)
+    if len(g.of('agent')) > 1:
+        out += [f'"{a}": with several agents in one graph, how far each counts must be declared' for a in g.of('agent')
+                if a not in g.declared]
     behind = {a.behind for a in g.of('agent').values() if a.behind}
     for s in behind:
         if s not in g.of('source'):

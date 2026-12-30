@@ -153,6 +153,16 @@ def key(g, at, n):
     return ('rule', x.sort, tuple(sorted(map(str, (at[r] for r in x.reasons)))), str(key(g, at, x.aim)))
 
 
+def bearing(g, at, r):
+    """What a rule speaks for or against in the end. Whether an objection was aimed at a claim or at a step towards it
+    is a choice in the drawing, not a difference in what is meant."""
+    sort, aim = r.sort, r.aim
+    while not isinstance(aim, tuple) and g.nodes[aim].role == 'rule':
+        sort = 'so' if sort == g.nodes[aim].sort else 'so not'
+        aim = g.nodes[aim].aim
+    return sort, key(g, at, aim)
+
+
 def places(g, at, only=None):
     """For every claim and source: its connections, and those it reaches the long way, through further steps.
     {name: {connection: the first steps that lead there}}. `only`: as drawn by one agent."""
@@ -160,11 +170,8 @@ def places(g, at, only=None):
     rules = [r for n, r in g.rules.items() if owner(n) != READER and only in (None, owner(n))]
     for r in rules:
         for x in r.reasons:
-            c = ('bears on', r.sort, key(g, at, r.aim))
+            c = ('bears on', *bearing(g, at, r))
             near[x].setdefault(c, set()).add((c, r.aim if r.sort == 'so' and r.aim in near else None))
-            for y in r.reasons:
-                if y != x:
-                    near[x].setdefault(('together with', at[y]), set()).add((('together with', at[y]), None))
             if r.aim in near:
                 c = ('rests on', r.sort, at[x])
                 near[r.aim].setdefault(c, set()).add((c, x))
@@ -184,18 +191,21 @@ def places(g, at, only=None):
     return out
 
 
-def compared(a, b, sources):
+def compared(a, b, sources, kin=()):
     """The connections two nodes share, and those only one of them has.
     Shared also counts a step that one draws in one go and the other the long way round. And an agent who draws nothing
     behind a node, or nothing beyond it, stopped there: that is "I don't say", not a difference. Nor is hearing the same
-    thing from different sources: a shared source speaks for one node, but another source does not speak for two."""
+    thing from different sources: a shared source speaks for one node, but another source does not speak for two. Nor is a
+    neighbour that only says a little more or less than the other's, which the reader shows by "first" or "second" (`kin`)."""
     shared, used = set(), set()
     for x, y in ((a, b), (b, a)):
         for c in direct(x) & set(y):
             shared.add(c)
             used |= {c} | y[c]
     ways = {c[0] for c in direct(a)} & {c[0] for c in direct(b)}
-    return shared, {c for c in direct(a) ^ direct(b) if c[0] in ways and c[-1] not in sources} - used
+    close = lambda c, d: c[:2] == d[:2] and frozenset((c[2], d[2])) in kin
+    return shared, {c for x, y in ((a, b), (b, a)) for c in direct(x) - direct(y) - used
+                    if c[0] in ways and c[2] not in sources and not any(close(c, d) for d in direct(y))}
 
 
 def direct(connections):
@@ -207,7 +217,7 @@ def guess(hits, n):
     return (hits + .5) / (n + 1)
 
 
-def usual_sharing(g, pairs):
+def usual_sharing(g, pairs, kin=()):
     """How much of a node's surroundings two agents share when it is certainly the same node for both:
     the answers to the question, and sources given in the same words."""
     at = Groups(g, pairs)
@@ -222,22 +232,29 @@ def usual_sharing(g, pairs):
     for names in sure.values():
         for v, w in combinations(who, 2):
             a, b = ({c: first for x in names for c, first in by[o][x].items()} for o in (v, w))
-            shared, apart = compared(a, b, sources)
+            shared, apart = compared(a, b, sources, kin)
             hits, n = hits + len(shared), n + len(shared) + len(apart)
     return guess(hits, n)
 
 
-def saving(g, a, b, at, usual, place):
+def saving(g, a, b, at, hoped, usual, place, places_hoped, kin=()):
     """Bits saved by writing a and b as one node plus a note of the differences, instead of as two nodes.
-    A shared connection saves more the rarer it is; an unshared one costs more the more is usually shared."""
+    A shared connection saves more the rarer it is; an unshared one costs more the more is usually shared.
+    `at` is what counts as one so far, `hoped` what would if every pair the reader called the same did. A connection that
+    `hoped` would make shared is still open: it speaks neither for nor against."""
     others = [n for n in g.of(g.nodes[a].role) if at[n] not in (at[a], at[b]) and n not in g.answers]
-    shared, apart = compared(place[a], place[b], {at[n] for n in g.of('source')})
+    shared, _ = compared(place[a], place[b], ())
+    _, apart = compared(places_hoped[a], places_hoped[b], {hoped[n] for n in g.of('source')}, kin)
 
-    def chance(c):                                                  # how often some other node has it too
-        look = direct if c in direct(place[a]) and c in direct(place[b]) or c in apart else set
-        return guess(sum(c in look(place[n]) for n in others), len(others))
-    return (sum(max(0., log2(usual / chance(c))) for c in shared)
-            + sum(min(0., log2((1 - usual) / (1 - chance(c)))) for c in apart))
+    def chance(c, where, look):                                     # how often some other node has it too
+        return guess(sum(c in look(where[n]) for n in others), len(others))
+    bits = 0.
+    for c in shared:
+        both_direct = c in direct(place[a]) and c in direct(place[b])
+        bits += max(0., log2(usual / chance(c, place, direct if both_direct else set)))
+    for c in apart:
+        bits += min(0., log2((1 - usual) / (1 - chance(c, places_hoped, direct))))
+    return bits
 
 
 def matches(g):
@@ -251,12 +268,15 @@ def matches(g):
                 asked[tuple(sorted((r.reasons[0], r.aim)))] = n
     if not asked:
         return {}
-    usual, got = usual_sharing(g, asked), set()
+    hoped = Groups(g, asked)
+    kin = {frozenset((hoped[r.reasons[0]], hoped[r.aim])) for n, r in g.rules.items()
+           if owner(n) == READER and r.sort == 'so' and sum(g.faith.get((READER, n), (0, 0))[:2]) >= 100}
+    usual, places_hoped, got = usual_sharing(g, asked, kin), places(g, hoped), set()
 
     def score(got):
         at = Groups(g, got)
         place = places(g, at)
-        return {p: saving(g, *p, at, usual, place) for p in asked}
+        return {p: saving(g, *p, at, hoped, usual, place, places_hoped, kin) for p in asked}
 
     while True:                                                     # outwards from what is certain
         more = got | {p for p, bits in score(got).items() if bits > 0}

@@ -1,14 +1,14 @@
 # Spec
 
 The detailed record. For the one-screen picture, read [DECLARATION.md](DECLARATION.md).
-*Generated from `spec/project.json` (sha256 `b8c9bb2bcc9de87b8c336edf207fc7de26b7d2020a47abbd7e243f496a148dec`), as of 2026-12-29. Do not edit by hand: edit the JSON and run `python3 tools/spec/build.py`.*
+*Generated from `spec/project.json` (sha256 `baffae1a5dea1342ea16954ba2956c401ff8722d608aeab410a9f0d542d90704`), as of 2026-12-30. Do not edit by hand: edit the JSON and run `python3 tools/spec/build.py`.*
 
 ## Briefing
 
-- **Where things stand:** the common language is built, in `language/`. The owner asked for it on 2026-12-29 and left the open problems to Claude to settle. How each was settled is under "Settled while building the language", and the owner has not reviewed those choices yet. The four interim theories hold: building showed no fault that makes them unworkable.
+- **Where things stand:** the common language is built, in `language/`. The owner asked for it on 2026-12-29 and left the open problems to Claude to settle. How each was settled is under "Settled while building the language", and the owner has not reviewed those choices yet. The four interim theories hold: neither building nor the test with separate readers showed a fault that makes them unworkable.
 - **What it does:** reads and checks a graph, merges the graphs of several agents, gives a verdict, shows where two agents part, and learns from an outcome. It uses no AI. A person or an AI still has to write the graphs and judge which claims say the same.
 - **What else exists in code:** the Dialectical Engine in `engine/`, built on 2026-12-25 for the earlier goal. It works and passed its last test on 2026-12-26. The owner has since called its rationale erroneous, because it insists on statements a person can read as its basic units. It is not marked legacy, because the owner has not said what should become of it. The language does not use it.
-- **Next:** find out whether separate readers draw similar graphs from the same text. Every example so far was written by Claude, so nothing yet shows how the language does on graphs drawn by different minds.
+- **Next:** open. On 2026-12-30 separate AI readers drew the same text: they mostly found the same claims, joined them by different steps, and reached verdicts that lean the same way ([results](tests/language/readers/README.md)). All of them were copies of one AI model. How the language does between a person and a machine, which is its first use, is untested.
 - **Do not:** build on `engine/` or carry out the plans for the Sampling and Visual Engines until the owner decides about them, treat Claude's choices as the owner's, or ask the owner to supply test material. If you find a fault that makes the interim theories unworkable, tell the owner.
 
 ## Index
@@ -19,7 +19,7 @@ The detailed record. For the one-screen picture, read [DECLARATION.md](DECLARATI
 | `Thesis of Fundamental Reason.md` | The owner's framework for good reason, which everything else answers to | repo |
 | `language/` | The common language. `language/README.md`: how it is written, how to run it, its limits. `language/reading.md`: how to turn a text into it. `language/examples/`: three worked examples | `python -m language --help` |
 | `engine/` | The built engine. `engine/README.md`: how to run it, its choices and limits. `engine/DESIGN.md`: its ten jobs, theories, software and decisions | `python -m engine --help` |
-| `tests/` | The language's tests (`language/`). The engine's tests; how often a reading is right (`readings/`); whether the answer follows a nuance (`nuances/`); the sample chain (`samples/`) | `python -m pytest tests/language`, `python -m pytest tests/engine` |
+| `tests/` | The language's tests (`language/`), with the graphs drawn by separate readers (`language/readers/`). The engine's tests; how often a reading is right (`readings/`); whether the answer follows a nuance (`nuances/`); the sample chain (`samples/`) | `python -m pytest tests/language`, `python -m pytest tests/engine` |
 | `examples/` | Worked arguments the engine can load | `python -m engine load examples/wet-road.json` |
 | `legacy/` | The pair contract and the first logchain format, both replaced. Do not build on them. Trial Agda code removed on 2026-12-22 is in commit `f6e1fb0`, folder `core/` | `legacy/README.md` |
 | Project files, `archive/` | Earlier notes, research scripts and trial code, with a README that says what each was for | claude.ai project "Rationality" |
@@ -79,8 +79,8 @@ What the theories leave over:
 By Claude on 2026-12-29, after the owner asked for the language to be built and for Claude to work out the open problems. The owner has not reviewed these. Where they differ from "Worked out by Claude, not agreed" below, these are what the code does.
 
 - **Agents who agree do not add up.** Added up as separate evidence, five agents who trust one report would make it nearly certain. So agents who look at the same node share one draw, which is the cautious way of combining in the theory of evidence. Faith adds up only across separate sources and rules. Agents who stand on a common source, such as AI models trained on the same texts, can be written as such and then fail together.
-- **How connections are written and compared:** what a node bears on, what it rests on, and what it is taken together with. A shared connection saves description in proportion to its rarity, and an unshared one costs some, as in [NALA](https://arxiv.org/pdf/2404.11968) and record linkage. What is usual is counted around the nodes that are certainly the same for all: the answers to the question, and sources given in the same words. Both are estimated the usual way for shortest descriptions (Krichevsky and Trofimov).
-- **What does not count against a match:** a different source for the same claim, an agent who drew nothing further there, and one step where the other has several. With a different source counted as a difference, the wet road example did not merge. If agents share no more than chance would give, place says nothing and there is no match.
+- **How connections are written and compared:** what a node bears on and what it rests on. A shared connection saves description in proportion to its rarity, and an unshared one costs some, as in [NALA](https://arxiv.org/pdf/2404.11968) and record linkage. What is usual is counted around the nodes that are certainly the same for all: the answers to the question, and sources given in the same words. Both are estimated the usual way for shortest descriptions (Krichevsky and Trofimov).
+- **What does not count against a match:** a different source for the same claim, an agent who drew nothing further there, one step where the other has several, an objection aimed at a step instead of its claim, and a neighbour that says nearly the same or is still waiting for its own match. The last three came out of the test with separate readers: without them, 1 of 14 pairs that a fresh judge called the same became one, and with them all 14. If agents share no more than chance would give, place says nothing and there is no match.
 - **A match is a weight, not a cut.** The graphs lie side by side, joined by match nodes. A match works as far as the reader's range and the bits saved allow. So a merge can grow stronger or be undone, its order makes no difference, and each agent's graph can be read back out exactly.
 - **A step drawn in one go beside a longer way:** the agent's faith in the short step is spread evenly over the steps of the longer way, so it counts once and the longer way stays open to objections.
 - **An objection to a rule or a source sets it aside** and does not call it false. It stops counting if it is itself set aside.
@@ -88,6 +88,7 @@ By Claude on 2026-12-29, after the owner asked for the language to be built and 
 - **An agent's record uses Brier's score.** With plain counting of hits, agents would do best by exaggerating.
 - **How far an agent counts at the start:** 90 to 99%, written into the federation, where it can be changed. No rule, source or agent is ever quite certain: the narrowest range is worth a hundred cases.
 - **The cut-off** is stated as the points by which a verdict may widen. The weakest branches are skipped first, and the shown range always contains the full answer.
+- **Exact, or by a million random cases:** a verdict is worked out exactly where possible. Graphs by three separate readers hung together too much for that, so it then draws random cases, always the same ones, and says how far the numbers may be off.
 
 ## Worked out by Claude, not agreed
 
@@ -108,7 +109,7 @@ The owner has neither agreed nor objected (2026-12-28: "record for now"). The de
 1. What becomes of the built engine and its ten jobs.
 2. What becomes of the plans for the Sampling Engine and the Visual Engine. Both were written for the earlier goal, and nothing of either is built.
 3. Whether the design may rely on an AI subscription. The owner ruled it out on 2026-12-27, when the design needed a network that could be opened. That need is gone, but the ruling has not been withdrawn.
-4. Whether separate readers would draw the same graph from the same text. A trial was offered and not started. Now that the language runs, this is what its use depends on most.
+4. Whether a person and a machine would draw graphs of one text that can be compared. Copies of one AI model do: 58 to 82% of their claims were also said by another reader, but only about 1 step in 4 or fewer.
 
 ## How we got here
 
@@ -131,6 +132,7 @@ The owner has neither agreed nor objected (2026-12-28: "record for now"). The de
 | 2026-12-29 | The four theories of 28 Dec (evidence, information, type theory, overlay model) called defunct by the owner after the goal changed. A new set chosen together | **Interim**, accepted by the owner the same day |
 | 2026-12-29 | Visual reference for the interface: the viewer of [reasoning-map](https://github.com/simoncelinder/reasoning-map). Boxes open level by level, down to the evidence for and against, and an arrow shows how much a link matters apart from how sure it is | **Current**, as a reference and not a limit |
 | 2026-12-29 | The owner asked for the language to be built, with the open problems left to Claude | **Current**: built in `language/`, choices not yet reviewed by the owner |
+| 2026-12-30 | Separate AI readers drew Parts I and II of the sample chain | **Done.** Matching by place was far too strict and was mended; [results](tests/language/readers/README.md) |
 
 ## Earlier designs, and what is worth keeping
 

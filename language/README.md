@@ -33,7 +33,7 @@ ana: wets 90-100
 | `rule NAME by OTHER: A so C` | One more use of the rule OTHER, with the same weight and the same record |
 | `rule NAME: A same B` | A and B say the same. Merging writes these |
 | `ANA: NAME 80-95 "why"` | Ana's faith in a claim, rule or source |
-| `declared: ANA 90-99` | How far an agent counts in a federation. Merging writes 90 to 99 for each. Change it as you like |
+| `declared: ANA 90-99` | How far an agent counts in a federation. Merging writes 90 to 99 for each. Change it as you like. An agent alone in a file needs none |
 | `outcome: NAME no` | What turned out |
 | `record: NAME 5.3 held 0.3 failed` | The cases a rule, source or agent has behind it |
 
@@ -84,7 +84,7 @@ All faiths in them are made up or are Claude's.
 ## How it decides
 
 1. **Two claims are one** if a reader finds that each follows from the other, and their places in the graphs agree. Place is measured by how much shorter the description gets when the two are written as one. A shared connection saves more the rarer it is. An unshared one costs more the more agents usually share, which is learned from the answers and sources that are certainly the same for all.
-2. **What does not speak against a match:** different sources for the same claim, an agent who stopped drawing earlier, and one step where the other has several.
+2. **What does not speak against a match:** different sources for the same claim, an agent who stopped drawing earlier, one step where the other has several, an objection aimed at a step instead of its claim, and neighbours that say nearly the same or have not been matched yet.
 3. **Faith adds up across separate sources and rules, never across agents looking at the same one.** Five agents who trust one report count as one report.
 4. **A match has a weight.** With few connections it is low, and it can grow or vanish as the graphs grow.
 5. **One outcome is one case, shared out** between the rules and sources that led there. The part that shows nothing is not counted. A rule set aside by an exception gets no blame for it.
@@ -97,17 +97,20 @@ All faiths in them are made up or are Claude's.
 | `form.py` | Reads, writes and rejects |
 | `merge.py` | Lays graphs side by side, asks the reader, judges places, finds longer ways |
 | `passes.py` | The pass, forwards and backwards, and the cut-off |
-| `diagram.py` | Exact chances without listing every case |
+| `diagram.py` | Exact chances without listing every case, or random cases when that gets too big |
 | `lesson.py`, `say.py` | Where two chains part, and everything in words or as a diagram |
 
 ## Known limits
 
-- **The language does not read for you.** Someone, a person or an AI, writes the graph and compares the pairs. Whether separate readers would draw the same graph from one text has not been tested.
-- **Matching is careful in small graphs, and sometimes too careful.** In the options example, two claims that both say time and money are limited stay apart, because each agent draws something else from them.
+- **The language does not read for you.** Someone, a person or an AI, writes the graph and compares the pairs.
+- **Separate readers find mostly the same claims but join them differently.** See [the test](../tests/language/readers/README.md). Those readers were all copies of one AI model, so different minds may agree less.
+- **Matching is sometimes too careful.** In the options example, two claims that both say time and money are limited stay apart, because each agent draws something else from them.
+- **Some things are hard to write:** a matter of degree, a trade-off, "must" as opposed to "is", and a text that is only considering something.
+- **Answers that exclude each other need care.** If one answer is "it depends", every reason for another answer counts against it.
 - **A drift in meaning that every agent shares stays hidden.**
 - **An objection to a claim also casts some doubt on the reasons for it**, as in the theory it follows, even if nobody disputed them. An objection to a rule does not.
 - **The low ends of several answers need not add up to 100%.** What is missing is "I don't know".
-- **Size:** made-up federations of three agents with 90 claims together took up to 7 seconds. When too much hangs together it says "not worked out" and gives no answer.
+- **Size:** when too much hangs together to count every case, it takes a million random cases instead, and says so with how far the numbers may be off. The same graph always gives the same numbers. The three readers' graphs, 64 claims together, took 6 seconds.
 - **A question's answer leaves out what the same agents said on unrelated questions.** That reaches it only through their records.
 
 ## Tests

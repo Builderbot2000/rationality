@@ -7,7 +7,7 @@ out of the draws that do not contradict themselves. An outcome is one more hint,
 from dataclasses import dataclass
 from itertools import combinations
 
-from .diagram import Draws
+from .diagram import SAMPLES, Draws, Sampled, TooBig
 from .form import owner
 from .merge import READER, Groups, longer_paths, matches
 
@@ -54,8 +54,23 @@ class Pass:
         self.trim()
         if wider and not self.trusting:
             self.skip(wider / 100)
-        self.build()
-        self.solve()
+        self.work_out()
+
+    def work_out(self):
+        try:
+            self.build()
+            self.solve()
+            self.d.limit = float('inf')                             # reading off the result adds little
+        except TooBig:                                              # then by a million random draws instead of exactly
+            self.d = Sampled()
+            self.__dict__.pop('outcome_draw', None)
+            self.build()
+            self.solve()
+
+    @property
+    def give(self):
+        """How far a shown number may be off, in shares: 0 if it was worked out exactly, else four standard errors."""
+        return 2 / (SAMPLES * max(1 - self.clash, 1e-6)) ** .5 if isinstance(self.d, Sampled) else 0.
 
     # ---------- what matters for the question
 
@@ -144,8 +159,7 @@ class Pass:
         part.d, part.here, part.focus = Draws(), set(branch), set(branch)
         part.rules = {n: r for n, r in rules.items() if n in branch}
         part.slack = 0.
-        part.build()
-        part.solve()
+        part.work_out()
         return part.clash
 
     # ---------- draws
@@ -208,15 +222,15 @@ class Pass:
         self.counts = {}
         speaking = sorted({a for a, x in self.arrows})
         for a in speaking:                                          # an agent counts, or does not; all it says hangs on that
-            if self.trusting:
-                self.counts[a] = 1
+            if self.trusting or a not in g.declared:                # an agent alone in a graph is taken at their word
+                self.counts[a] = d.full
                 continue
             stands = g.nodes[a].behind
             if stands and stands not in self.counts:
                 p = self.declared(stands)[0]
                 self.counts[stands] = d.when(d.draw((p, 1 - p)), {0})
             p = self.declared(a)[0]
-            self.counts[a] = d.both(d.when(d.draw((p, 1 - p)), {0}), self.counts.get(stands, 1))
+            self.counts[a] = d.both(d.when(d.draw((p, 1 - p)), {0}), self.counts.get(stands, d.full))
         order, left = [], sorted(self.focus)                        # one draw per node, each branch kept together
         while left:
             x = left.pop(0)
@@ -254,7 +268,7 @@ class Pass:
             if a not in self.here or b not in self.here:
                 continue
             if self.trusting:
-                self.joined[a, b] = 1
+                self.joined[a, b] = d.full
                 continue
             proves = d.any(*(d.both(d.when(d.draw((v[0], 1 - v[0])), {0}), self.counts[who]) for who, v in self.weights(m).items()))
             place = 1 - 2 ** -bits                                  # a length as a range, by the published conversion
@@ -268,11 +282,11 @@ class Pass:
     def one(self, a, b):
         """When two names stand for one node: at once for shared names, by its reasons and aim for a rule."""
         if a == b:
-            return 1
+            return self.d.full
         x, y = self.g.nodes[a], self.g.nodes[b]
         if x.role != 'rule':
-            return self.joined.get(tuple(sorted((a, b))), 1 if x.role == 'source' else 0)
-        parts = [1 if x.aim == y.aim else self.one(x.aim, y.aim)]
+            return self.joined.get(tuple(sorted((a, b))), self.d.full if x.role == 'source' else 0)
+        parts = [self.d.full if x.aim == y.aim else self.one(x.aim, y.aim)]
         parts += [self.one(r, s) for r in x.reasons for s in y.reasons if self.at[r] == self.at[s]]
         return self.d.all(*parts)
 
@@ -288,7 +302,7 @@ class Pass:
         """Proofs under the well-founded reading: a rule that is spoken against is set aside only if the objection stands."""
         targets = {r.aim for r in self.rules.values() if r.sort == 'so not' and self.is_set_aside(r.aim)}
         if targets:
-            sure = self.run(dict.fromkeys(self.with_twins(targets), 1))[1]
+            sure = self.run(dict.fromkeys(self.with_twins(targets), self.d.full))[1]
             while True:
                 maybe = self.run(sure)[1]
                 more = self.run(maybe)[1]
