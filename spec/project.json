@@ -86,7 +86,7 @@
     "**Where things stand:** the common language is built, in `language/`. The owner asked for it on 2026-12-29 and left the open problems to Claude to settle. How each was settled is under \"Settled while building the language\", and the owner has not reviewed those choices yet. The four interim theories hold: neither building nor the test with separate readers showed a fault that makes them unworkable.",
     "**What it does:** reads and checks a graph, merges the graphs of several agents, gives a verdict, shows where two agents part, and learns from an outcome. It uses no AI. A person or an AI still has to write the graphs and judge which claims say the same.",
     "**What else exists in code:** the Dialectical Engine in `engine/`, built on 2026-12-25 for the earlier goal. It works and passed its last test on 2026-12-26. The owner has since called its rationale erroneous, because it insists on statements a person can read as its basic units. It is not marked legacy, because the owner has not said what should become of it. The language does not use it.",
-    "**Next:** open. On 2026-12-30 separate AI readers drew the same text: they mostly found the same claims, joined them by different steps, and reached verdicts that lean the same way ([results](tests/language/readers/README.md)). All of them were copies of one AI model. How the language does between a person and a machine, which is its first use, is untested.",
+    "**Next:** open. On 2026-12-30 separate AI readers drew the same text: with the first guide they found the same claims but joined them differently. With the guide of today, two AI models drew 9 of 12 steps of one text the same, and 4 of 6 or 7 of a harder one ([results](tests/language/readers/README.md)). The smallest model did much worse. How the language does between a person and a machine, which is its first use, is untested.",
     "**Do not:** build on `engine/` or carry out the plans for the Sampling and Visual Engines until the owner decides about them, treat Claude's choices as the owner's, or ask the owner to supply test material. If you find a fault that makes the interim theories unworkable, tell the owner."
   ],
   "index": [
@@ -231,7 +231,11 @@
     "**An agent's record uses Brier's score.** With plain counting of hits, agents would do best by exaggerating.",
     "**How far an agent counts at the start:** 90 to 99%, written into the federation, where it can be changed. No rule, source or agent is ever quite certain: the narrowest range is worth a hundred cases.",
     "**The cut-off** is stated as the points by which a verdict may widen. The weakest branches are skipped first, and the shown range always contains the full answer.",
-    "**Exact, or by a million random cases:** a verdict is worked out exactly where possible. Graphs by three separate readers hung together too much for that, so it then draws random cases, always the same ones, and says how far the numbers may be off."
+    "**Exact, or by a million random cases:** a verdict is worked out exactly where possible. Graphs by three separate readers hung together too much for that, so it then draws random cases, always the same ones, and says how far the numbers may be off.",
+    "**What a reader writes down from a text** is only what the text itself joins, with the words that join it. Letting readers complete an argument made each complete it differently. The rules for this are borrowed from research that marks arguments in texts ([reading.md](language/reading.md) names them).",
+    "**Harder things to write** needed three small additions. `must` marks what should be, which never becomes one with what is. `not` before a reason takes it in as not holding, which also gives \"the more, the more\" as two rules with one weight. `open` marks what is only considered. Degrees are claims for each level, and a trade-off is \"the more, the less\" with a step on each side, so neither needed a new part.",
+    "**A cause and a frequency are told apart.** With `so`, a rule that fails says nothing for the opposite: rain that did not wet the road once does not make it dry. With `tells`, it does: if something followed a sign in 5 of 100 cases, the next case is unlikely too. Without this, a rule that kept failing never counted against its claim, however many outcomes came in. It was found while preparing the test against real outcomes. [Evidential calibration](https://www.lgi2a.univ-artois.fr/~pichon/pdf/sc_afterreviews_v1.pdf) treats the second kind the same way.",
+    "**Where a claim was read is part of its place.** Claims that a text states without joining them to anything have hardly any connections. Two claims read in the same passage of the same source share a rare one."
   ],
   "not_agreed_note": "The owner has neither agreed nor objected (2026-12-28: \"record for now\"). The details of matching, weights and the cut-off were revised on 2026-12-29 to fit the interim theories. Of these, the owner has accepted only that place counts in matching. On 2026-12-29 the owner left the open problems to Claude, and the section above says what was changed in building.",
   "not_agreed": [
@@ -241,7 +245,7 @@
     "**Weights as ranges:** each case tells a rule \"it held\", \"it failed\" or \"can't tell\", counting only what the rest of the graph says about the rule and never its own weight. The first two are added to its record and the third changes nothing. A range and a record are the same thing: 80 to 95% is worth about six cases, 0 to 100% is worth none. So the range someone gives a new rule already says how firm it starts.",
     "**The cut-off with ranges:** a branch below the cut-off is skipped, and the verdict is widened by what could have come through it. Counting a skipped branch as \"I don't know\", as written here on 2026-12-28, was wrong: a skipped objection could have moved the verdict outside its range.",
     "**Flat contradictions:** the theory of evidence gives odd answers when fully trusted sources contradict each other. So no weight reaches 100%, and the size of the clash is shown beside the verdict.",
-    "**\"Lossless\" translation** holds only inside the language. Getting into it from a mind or a text loses something, so each step keeps its original words. In [one study](https://arxiv.org/abs/2604.25031) meaning survived a round trip 45 to 61% of the time, and 83 to 85% after repair.",
+    "**\"Lossless\" translation** holds only inside the language. Getting into it from a mind or a text loses something, so each step keeps its original words. Out of it, `python -m language words` tells a graph in ordinary words, and fresh readers drew two graphs again from that with every claim and step the same and one range missing. In [one study](https://arxiv.org/abs/2604.25031) meaning survived a round trip 45 to 61% of the time, and 83 to 85% after repair.",
     "**The machine's chain is written and audited before it sees the owner's.** Otherwise the machine bends towards the owner.",
     "**Borrowing:** the [Argument Interchange Format](https://en.wikipedia.org/wiki/Argument_Interchange_Format) for the joints, and [Paperproof](https://github.com/Paper-Proof/paperproof) as the nearest existing picture of a Lean proof. No existing tool was found that does what the goal asks, so the language is ours to make, out of borrowed theories (owner, 2026-12-29). In the written form of [reasoning-map](https://github.com/simoncelinder/reasoning-map), the nearest one found, nothing works out a verdict, sources and rules are not nodes, and a map holds one chain."
   ],
@@ -249,7 +253,7 @@
     "What becomes of the built engine and its ten jobs.",
     "What becomes of the plans for the Sampling Engine and the Visual Engine. Both were written for the earlier goal, and nothing of either is built.",
     "Whether the design may rely on an AI subscription. The owner ruled it out on 2026-12-27, when the design needed a network that could be opened. That need is gone, but the ruling has not been withdrawn.",
-    "Whether a person and a machine would draw graphs of one text that can be compared. Copies of one AI model do: 58 to 82% of their claims were also said by another reader, but only about 1 step in 4 or fewer."
+    "Whether a person and a machine would draw graphs of one text that can be compared. Two AI models of one company do: on two fresh texts they shared 57 to 75% of their steps."
   ],
   "withdrawn": "Parts of earlier drafts of the common language, dropped on 2026-12-28 after the owner's objections and not to be brought back as the design: numbered lines, \"holds\" as nodes, claims passing on routes instead of faith flowing from node to node, ProbLog, belief propagation, and a threshold on influence instead of correlation.",
   "timeline": [
@@ -342,6 +346,11 @@
       "2026-12-30",
       "Separate AI readers drew Parts I and II of the sample chain",
       "**Done.** Matching by place was far too strict and was mended; [results](tests/language/readers/README.md)"
+    ],
+    [
+      "2026-12-30",
+      "The owner asked for the founding goal to be finished all the way, with care not to solve again what is solved. First part: translation into and out of the language",
+      "**Done** for AI readers: a stricter guide, new forms, and graphs told in ordinary words; [results](tests/language/readers/README.md)"
     ]
   ],
   "set_aside": [

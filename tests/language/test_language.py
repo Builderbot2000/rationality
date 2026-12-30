@@ -2,11 +2,12 @@
 import itertools
 import pathlib
 import random
+import re
 
 import pytest
 
-from language import merge as M
-from language.form import Rejected, read, write
+from language import merge as M, words as W
+from language.form import Rejected, notes, read, write
 from language.lesson import partings
 from language.passes import Pass, as_range, cases, learn
 from language.__main__ import main
@@ -135,18 +136,28 @@ def by_hand(g):
                 into, against = (true, false) if r.sort == 'so' else (false, true)
                 if r.aim in set_aside_able and r.sort == 'so not':
                     continue
-                if n in true and set(r.reasons) <= true:
+                has = lambda x: x in (false if x in r.without else true)
+                if n in true and all(map(has, r.reasons)):
                     into.add(r.aim)
+                if r.tells:
+                    if n in false and all(map(has, r.reasons)):
+                        false.add(r.aim)
+                    if r.aim in true:
+                        for x in r.reasons:
+                            if n in false and all(has(y) for y in r.reasons if y != x):
+                                (true if x in r.without else false).add(x)
+                        if all(map(has, r.reasons)):
+                            true.add(n)
                 if g.nodes[r.aim].role == 'claim' and r.aim in against:
                     for x in r.reasons:
-                        if n in true and set(r.reasons) - {x} <= true:
-                            false.add(x)
-                    if set(r.reasons) <= true:
+                        if n in true and all(has(y) for y in r.reasons if y != x):
+                            (true if x in r.without else false).add(x)
+                    if all(map(has, r.reasons)):
                         false.add(n)
             if len(true) + len(false) == size:
                 break
         hit = {r.aim for n, r in rules.items() if r.sort == 'so not' and r.aim in set_aside_able
-               and n in true and n not in aside and set(r.reasons) <= true}
+               and n in true and n not in aside and all(x in (false if x in r.without else true) for x in r.reasons)}
         return true, false, hit
 
     total = {}
@@ -177,10 +188,11 @@ def by_hand(g):
     return {n: (t / whole, 1 - f / whole) for n, (t, f) in total.items()}
 
 
-def some_graph(rng, claims=4, rules=4, agent='ann', undercuts=True):
+def some_graph(rng, claims=4, rules=4, agent='ann', undercuts=True, denied=0.):
     names = ['z'] + [f'c{i}' for i in range(claims - 1)]
     lines = [Q, f'agent {agent}'] + [f'claim {n} "{n} of {agent}."' for n in names[1:]]
     faith = lambda: '{}-{}'.format(*sorted(rng.choices([0, 10, 30, 60, 80, 90, 100], k=2)))
+    said = lambda n: 'not ' * (denied > 0 and rng.random() < denied) + n
     made, joined = [], set()      # the same step twice would count once, which listing every draw does not know
     for i in range(rules):
         reasons = rng.sample(names, rng.choice([1, 1, 2]))
@@ -192,20 +204,21 @@ def some_graph(rng, claims=4, rules=4, agent='ann', undercuts=True):
             if (frozenset(reasons), hit) in joined:
                 continue
             joined.add((frozenset(reasons), hit))
-            lines.append(f'rule r{i}: {" + ".join(reasons)} so not {hit}')
+            lines.append(f'rule r{i}: {" + ".join(map(said, reasons))} so not {hit}')
         else:
             aim = rng.choice(aims)
             joined.add((frozenset(reasons), aim))
-            lines.append(f'rule r{i}: {" + ".join(reasons)} {rng.choice(["so", "so", "so not"])} {aim}')
+            lines.append(f'rule r{i}: {" + ".join(map(said, reasons))} {rng.choice(["so", "so", "so not"] + ["tells"] * (denied > 0))} {aim}')
         made.append(f'r{i}')
         lines.append(f'{agent}: r{i} {faith()}')
     lines += [f'{agent}: {n} {faith()}' for n in names if rng.random() < .7]
     return read('\n'.join(lines))
 
 
+@pytest.mark.parametrize('denied', [0, .4])
 @pytest.mark.parametrize('seed', range(120))
-def test_the_pass_agrees_with_listing_every_draw(seed):
-    g = some_graph(random.Random(seed))
+def test_the_pass_agrees_with_listing_every_draw(seed, denied):
+    g = some_graph(random.Random(seed), denied=denied)
     try:
         want = by_hand(g)
     except ZeroDivisionError:
@@ -397,7 +410,7 @@ def test_the_commands_run_from_graph_to_outcome(tmp_path, capsys):
     f = str(tmp_path / 'f.txt')
     files = [str(x) for x in sorted((EXAMPLES / 'wet-road').glob('*.txt'))]
     for args in (['check', files[0]], ['merge', f, *files], ['ask', f], ['answer', f, str(EXAMPLES / 'wet-road' / 'reader-answers')],
-                 ['verdict', f], ['compare', f, 'ana', 'bo'], ['draw', f], ['outcome', f, 'wet', 'no']):
+                 ['words', f], ['verdict', f], ['compare', f, 'ana', 'bo'], ['draw', f], ['outcome', f, 'wet', 'no']):
         assert main(args) == 0, args
     assert 'Is the road wet?' in capsys.readouterr().out
     assert main(['outcome', f, 'wet', 'no']) == 1
@@ -408,7 +421,8 @@ def test_the_commands_run_from_graph_to_outcome(tmp_path, capsys):
 READERS = pathlib.Path(__file__).parent / 'readers'
 
 
-@pytest.mark.parametrize('part, same, one', [('part-1', 42, 28), ('part-2', 14, 14)])
+@pytest.mark.parametrize('part, same, one', [('part-1', 42, 36), ('part-2', 14, 14), ('part-4/old-guide', 14, 14), ('part-4/new-guide', 78, 78),
+                                              ('mill/old-guide', 6, 6), ('mill/new-guide', 21, 21)])
 def test_graphs_by_separate_readers_merge(part, same, one):
     g = M.merge(*(read(f.read_text()) for f in sorted((READERS / part).glob('*.txt'))))
     M.answer(g, (READERS / part / 'judge-answers').read_text())
@@ -429,3 +443,112 @@ def test_an_agent_alone_needs_no_declared_weight():
     near(Pass(read(BASE)).of('z'), .72, 1)
     with pytest.raises(Rejected, match='must be declared'):
         read(BASE + 'agent bob')
+
+
+# ---------- there and back: see readers/README.md
+
+def shape(g):
+    """A graph without its names: what is claimed, what is joined to what, and how firmly."""
+    said = lambda n: W.plain(g.nodes[n].text).rstrip('.') if g.nodes[n].role != 'rule' else step(n)
+    step = lambda n: (tuple(sorted((said(x), x in g.nodes[n].without) for x in g.nodes[n].reasons)), g.nodes[n].sort,
+                      g.nodes[n].tells, said(g.nodes[n].aim))
+    return ({(said(n), x.must) for n, x in g.of('claim').items()}, {step(n) for n in g.rules},
+            {(said(n), *v[:2]) for (_, n), v in g.faith.items()})
+
+
+@pytest.mark.parametrize('name, faiths_lost', [('part-4', 1), ('mill', 0)])
+def test_a_reader_drew_the_same_graph_from_the_telling(name, faiths_lost):
+    first, again = (shape(read((READERS / 'there-and-back' / f'{name}-{x}.txt').read_text())) for x in ('first', 'again'))
+    assert first[:2] == again[:2]
+    assert again[2] <= first[2] and len(first[2] - again[2]) == faiths_lost
+
+
+RICH = Q + '''must keep "Promises must be kept." "one must keep one's word"
+claim a "A."
+claim b "B."
+claim c "C."
+source s "S, 1900"
+agent ann
+rule hear: s so a "" "a is the case"
+rule keeps: a + not b so z "Together."
+rule stop: c so not keeps
+rule back: b so not stop
+rule should: a so keep
+rule often: a tells c
+rule more by often: b tells c
+rule doubt: c so not s
+ann: s 90-98
+ann: hear 80-95
+ann: keeps 90-98 "as I see it"
+ann: stop 10-40
+ann: back 70-90
+ann: should 60-90
+ann: often 30-32
+ann: b open
+'''
+
+
+def test_the_telling_holds_everything_in_the_graph():
+    g = read(RICH)
+    told = W.tell(g, 'ann')
+    for x in g.nodes.values():
+        assert x.text in told and x.words in told
+    for low, high, why in g.faith.values():
+        assert why in told and ((low, high) == (0, 100) or f'{low:g} to {high:g} of 100' in told)
+    for line in ('does not hold', 'Left open', 'What should be', 'one more use of', 'tells how often', 'does not count if'):
+        assert line in told or line == 'does not hold' and 'not holding' in told
+    labels = re.findall(r'^   - (\w+)\.', told, re.M)
+    assert len(labels) == len(set(labels)) == len(g.rules)
+
+
+def test_the_trace_finds_what_was_left_out_or_made_up():
+    g = read(Q + 'claim a "It rained." "It rained"\nclaim b "It snowed." "It snowed"\nclaim c "C."\nagent ann\n'
+                 'rule r: a so z "Unsaid: wet"\nrule s: a so b\nrule t: a so c "Unsaid: no"')
+    lost, bare, bridge, left = W.trace(g, '**It rained**, all day. The *cat* stayed indoors all morning.')[0].values()
+    assert [len(lost), len(bare), bridge] == [1, 2, ['t']]
+    assert left == ['the cat stayed indoors all morning.']
+
+
+# ---------- forms added so that more of a text can be written
+
+def test_what_should_be_never_becomes_one_with_what_is():
+    g = M.merge(read(BASE), read(BASE.replace('ann', 'bob').replace('claim a', 'must a')))
+    assert M.pairs_to_ask(g) == []
+    with pytest.raises(Rejected, match='never the same'):
+        read(BASE + 'must m "A."\nrule t: a same m')
+    with pytest.raises(Rejected, match='settle'):
+        read(BASE + 'must m "M."\noutcome: m yes')
+    assert notes(read(BASE + 'must m "M."\nrule t: a so m')) and not notes(read(BASE))
+
+
+def test_the_more_the_more_runs_both_ways():
+    text = 'question q "?" asks z\nclaim z "Z."\nclaim a "A."\nagent ann\nrule up: a so z\nrule down by up: not a so not z\nann: up 90-100\nann: a {}'
+    near(Pass(read(text.format('100-100')), who='ann').of('z'), .9, 1)
+    near(Pass(read(text.format('0-0')), who='ann').of('z'), 0, .1)
+
+
+def test_open_is_no_idea():
+    g = read(BASE.replace('80-95', 'open'))
+    assert g.faith['ann', 'a'][:2] == (0, 100) and 'ann: a open' in write(g)
+    near(Pass(g, who='ann').of('z'), 0, 1)
+
+
+def test_a_rule_that_tells_how_often_learns_in_both_directions():
+    text = Q + 'claim u "U."\nclaim v "V."\nclaim s "S."\nagent ann\nrule usual: u {0} v\nrule r by usual: s {0} z\nann: s 100-100\nann: usual open\nrecord: usual 5 held 95 failed'
+    assert Pass(read(text.format('tells')), who='ann').of('z').high == 1       # at Ann's word, without the record
+    assert Pass(read(text.format('tells'))).of('z').high < .07 < .9 < Pass(read(text.format('so'))).of('z').high
+    certain = text.format('tells').split('record')[0]
+    held, failed = learn(M.merge(read(certain)), 'z', 0, 0)['ann.usual']
+    assert held == 0 and failed > .85
+
+
+def test_a_claim_read_in_the_same_passage_is_held_in_place_by_it():
+    text = Q + 'agent {0}\nsource s "{1}"\nclaim a "The {2} is tired."\nclaim b "It is late."\nrule r: s so a "" "the old {3} fell asleep"\nrule t: s so b "" "it was late by then"\n{0}: s 90-95\n{0}: r 90-95\n{0}: t 90-95'
+
+    def matched(*other):
+        g = M.merge(read(text.format('ann', 'The book', 'man', 'man')), read(text.format('bob', *other)))
+        M.answer(g, '\n'.join(f'{x[:6]} ' + ('same' if x.count('tired') == 2 else 'neither') for x in M.ask(g)))
+        return len(M.matches(g))
+    assert matched('The book', 'fellow', 'man') == 1
+    assert matched('Another book', 'fellow', 'man') == 0
+    assert matched('The book', 'dog', 'dog lay down at once') == 0

@@ -1,0 +1,97 @@
+question knowledge "Should people act on what they know now, or wait until there is one settled account of how knowledge fits together?" asks act, wait
+claim act "People should act on what they know now."
+claim wait "People should wait until there is one settled account of how knowledge fits together."
+agent opus "A reader of the text"
+source text "Holonic Practical Reasoning, Part IV"
+claim partial "Disciplines are partial structures whose relationships may be projected from a more encompassing topology." "disciplines are partial structures whose relationships may be projected from a more encompassing topology"
+claim status "The question of the larger structure's status is unavoidable." "the question of the larger structure's status becomes unavoidable"
+claim independent "The underlying structure of knowledge exists independently of the disciplines." "Is it independent of the knowledge systems that represent it ... The first possibility is an independently existing or autogenic structure. ... the underlying structure exists independently of the disciplines"
+claim precedes "Knowledge systems are partial representations of a structure that precedes their descriptions." "Knowledge systems are partial representations of a structure that precedes their descriptions."
+claim related "The view that the underlying structure exists independently of the disciplines is related to structural realism, especially ontic structural realism." "This is related to structural realism, especially ontic structural realism"
+claim unproved "The proposed epistemic topology is not established by its relation to structural realism." "the proposed epistemic topology is not thereby established"
+claim emergent "A larger epistemic order develops through interactions among disciplines, researchers, methods, institutions, observations, and shared representations." "does it arise through their interactions? ... The second possibility is an aggregate or emergent structure. ... a larger epistemic order develops through interactions among disciplines, researchers, methods, institutions, observations, and shared representations"
+claim more "The larger epistemic order is not merely a pile of knowledge." "It is not merely a pile of knowledge"
+claim higher "The relationships and interactions among the parts of knowledge generate higher-order organization." "the relationships and interactions generate higher-order organization"
+claim constrained "The organization of knowledge emerges through inquiry and interaction while being constrained by a reality that does not depend on those activities." "A third possibility is relationally constrained emergence. ... The organization of knowledge may emerge through inquiry and interaction while being constrained by a reality that does not depend on those activities."
+claim avoids "Treating the epistemic architecture as either a complete pre-existing blueprint or an arbitrary construction is avoided." "avoids treating the epistemic architecture as either a complete pre-existing blueprint or an arbitrary construction"
+claim unsettled "Existing philosophy does not settle the question of the larger structure's status in favour of a single universal epistemic structure." "Existing philosophy does not settle this question in favour of a single universal epistemic structure."
+claim realism "Structural realism supports claims about objective structure in reality." "Structural realism supports claims about objective structure in reality"
+claim pluralism "Scientific pluralism resists reducing all legitimate inquiry to one theory or method." "scientific pluralism resists reducing all legitimate inquiry to one theory or method"
+claim social "Social epistemology examines how knowledge depends on collective practices and institutions." "social epistemology examines how knowledge depends on collective practices and institutions"
+claim overlap "Structural realism, scientific pluralism and social epistemology overlap in some respects." "These positions overlap in some respects"
+claim distinct "Structural realism, scientific pluralism and social epistemology are not interchangeable." "are not interchangeable"
+claim pragmatic "Our practical purpose favours a pragmatic approach to epistemic architecture." "Our practical purpose favours a pragmatic approach to epistemic architecture."
+claim nogoal "The goal is not to construct the best possible universal science before acting." "The goal is not to construct the best possible universal science before acting."
+claim goal "The goal is to understand how reason can guide the pursuit of opportunities and how knowledge systems might support that task." "It is to understand how reason can guide the pursuit of opportunities and how knowledge systems might support that task."
+must noprereq "A perfect, universal ontology should not be made a prerequisite for inquiry." "A perfect, universal ontology should not be made a prerequisite for inquiry."
+claim instruments "Protocols are instruments of inquiry, not reality or the world itself." "Protocols are not reality. ... Protocols are instruments of inquiry, not the world itself."
+claim ontology "An ontology describes or formalizes what kinds of entities and relationships are recognized within a domain." "An ontology describes or formalizes what kinds of entities and relationships are recognized within a domain"
+claim protocol "A protocol specifies how the entities and relationships recognized within a domain are investigated, measured, interpreted, or validated." "a protocol specifies how those entities and relationships are investigated, measured, interpreted, or validated"
+claim limited "Our means of perception and inquiry are limited." "our means of perception and inquiry are limited"
+claim incomplete "Our protocols provide partial representations." "our protocols necessarily provide partial representations"
+claim select "Our protocols select particular entities, scales, variables, relations, and questions while leaving others out." "They select particular entities, scales, variables, relations, and questions while leaving others out."
+must assess "A representation must be assessed in relation to what it captures, what it omits, and whether those omissions matter to the question being asked." "A representation must therefore be assessed in relation to what it captures, what it omits, and whether those omissions matter to the question being asked."
+claim narrow "Existing protocols are too limited for the complex systems in which we seek opportunities." "Existing protocols may be too limited for the complex systems in which we seek opportunities"
+claim future "Future protocols are not yet known to be adequate." "future protocols are not yet known to be adequate"
+claim dilemma "The central methodological dilemma is whether practical application of good reason should be suspended while theoretical knowledge develops, or an unproven interdisciplinary construct should be imposed on decisions now, risking unjustified confidence in a model that has not been validated." "the central methodological dilemma: should practical application of good reason be suspended while theoretical knowledge develops, or should an unproven interdisciplinary construct be imposed on decisions now, risking unjustified confidence in a model that has not been validated?"
+rule says-related: text so related
+rule says-unproved: text so unproved
+rule says-realism: text so realism
+rule says-pluralism: text so pluralism
+rule says-social: text so social
+rule says-overlap: text so overlap
+rule says-distinct: text so distinct
+rule says-nogoal: text so nogoal
+rule says-goal: text so goal
+rule says-ontology: text so ontology
+rule says-protocol: text so protocol
+rule says-limited: text so limited
+rule says-select: text so select
+rule says-narrow: text so narrow
+rule says-future: text so future
+rule raises: partial so status "" "If disciplines are partial structures whose relationships may be projected from a more encompassing topology, the question of the larger structure's status becomes unavoidable."
+rule generates: higher so more "" "It is not merely a pile of knowledge: the relationships and interactions generate higher-order organization."
+rule avoiding: constrained so avoids "" "This avoids treating"
+rule positions: realism + pluralism + social so unsettled "" "Existing philosophy does not settle this question in favour of a single universal epistemic structure. ... Structural realism supports claims about objective structure in reality; scientific pluralism resists reducing all legitimate inquiry to one theory or method; and social epistemology examines how knowledge depends on collective practices and institutions."
+rule purpose-not: nogoal so pragmatic "" "Our practical purpose favours a pragmatic approach to epistemic architecture. ... The goal is not to construct the best possible universal science before acting."
+rule purpose: goal so pragmatic "" "Our practical purpose favours a pragmatic approach to epistemic architecture. ... It is to understand how reason can guide the pursuit of opportunities"
+rule spare: goal so noprereq "" "It is to understand how reason can guide the pursuit of opportunities and how knowledge systems might support that task. A perfect, universal ontology should not be made a prerequisite for inquiry."
+rule specifies: protocol so instruments "" "Protocols are not reality. ... a protocol specifies how those entities and relationships are investigated, measured, interpreted, or validated."
+rule limits: limited so incomplete "" "Because our means of perception and inquiry are limited, our protocols necessarily provide partial representations."
+rule omits: select so assess "" "A representation must therefore be assessed"
+rule produces: narrow + future so dilemma "" "This produces the central methodological dilemma"
+rule last: noprereq so act "Unsaid: what is no prerequisite need not be waited for."
+opus: text 90-98
+opus: says-related 90-98
+opus: says-unproved 90-98
+opus: says-realism 90-98
+opus: says-pluralism 90-98
+opus: says-social 90-98
+opus: says-overlap 90-98
+opus: says-distinct 90-98
+opus: says-nogoal 90-98
+opus: says-goal 90-98
+opus: says-ontology 90-98
+opus: says-protocol 90-98
+opus: says-limited 90-98
+opus: says-select 90-98
+opus: says-narrow 40-90
+opus: says-future 90-98
+opus: raises 90-98
+opus: generates 90-98
+opus: avoiding 90-98
+opus: positions 90-98
+opus: purpose-not 90-98
+opus: purpose 90-98
+opus: spare 90-98
+opus: specifies 90-98
+opus: limits 90-98
+opus: omits 90-98
+opus: produces 90-98
+opus: last 70-90
+opus: partial open
+opus: independent open
+opus: precedes open
+opus: emergent open
+opus: higher open
+opus: constrained open

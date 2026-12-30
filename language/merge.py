@@ -6,6 +6,8 @@ The place is judged by shortest description, computed afresh each time, so later
 """
 import hashlib
 import re
+from dataclasses import replace
+from difflib import SequenceMatcher
 from itertools import combinations
 from math import log2
 
@@ -35,7 +37,7 @@ def merge(*graphs):
         go = lambda x: (x[0], new.get(x[1], x[1])) if isinstance(x, tuple) else new.get(x, x)
         for n, x in g.nodes.items():
             if x.role == 'rule':
-                x = Rule('rule', x.text, x.words, '', tuple(map(go, x.reasons)), x.sort, go(x.aim), go(x.by) if x.by else '')
+                x = replace(x, reasons=tuple(map(go, x.reasons)), aim=go(x.aim), by=go(x.by) if x.by else '', without=frozenset(map(go, x.without)))
             if out.nodes.setdefault(new[n], x) != x:
                 faults.append(f'"{new[n]}" is not the same in every graph')
         parts = [(out.questions, g.questions), (out.faith, {go(k): v for k, v in g.faith.items()})]
@@ -73,7 +75,7 @@ def pairs_to_ask(g):
     out = []
     for role in ('claim', 'source'):
         for a, b in combinations([n for n in g.of(role) if n not in g.answers], 2):
-            if frozenset((a, b)) in asked or same_text(g, a, b) and role == 'source':
+            if g.nodes[a].must != g.nodes[b].must or frozenset((a, b)) in asked or same_text(g, a, b) and role == 'source':
                 continue
             s, t = stems(g.nodes[a].text), stems(g.nodes[b].text)
             close = len(s & t) / max(1, len(s | t))
@@ -150,17 +152,21 @@ def key(g, at, n):
     x = g.nodes[n]
     if x.role != 'rule':
         return at[n]
-    return ('rule', x.sort, tuple(sorted(map(str, (at[r] for r in x.reasons)))), str(key(g, at, x.aim)))
+    return ('rule', 'tells' if x.tells else x.sort, tuple(sorted(str((at[r], 'not') if r in x.without else at[r]) for r in x.reasons)), str(key(g, at, x.aim)))
 
 
-def bearing(g, at, r):
+def bearing(g, at, r, x=None):
     """What a rule speaks for or against in the end. Whether an objection was aimed at a claim or at a step towards it
-    is a choice in the drawing, not a difference in what is meant."""
-    sort, aim = r.sort, r.aim
+    is a choice in the drawing, not a difference in what is meant. A reason `x` taken in with "not" bears the other way."""
+    sort, aim = flipped(r.sort) if x in r.without else r.sort, r.aim
     while not isinstance(aim, tuple) and g.nodes[aim].role == 'rule':
         sort = 'so' if sort == g.nodes[aim].sort else 'so not'
         aim = g.nodes[aim].aim
     return sort, key(g, at, aim)
+
+
+def flipped(sort):
+    return {'so': 'so not', 'so not': 'so'}[sort]
 
 
 def places(g, at, only=None):
@@ -170,10 +176,10 @@ def places(g, at, only=None):
     rules = [r for n, r in g.rules.items() if owner(n) != READER and only in (None, owner(n))]
     for r in rules:
         for x in r.reasons:
-            c = ('bears on', *bearing(g, at, r))
-            near[x].setdefault(c, set()).add((c, r.aim if r.sort == 'so' and r.aim in near else None))
+            c = ('bears on', *bearing(g, at, r, x))
+            near[x].setdefault(c, set()).add((c, r.aim if r.sort == 'so' and x not in r.without and r.aim in near else None))
             if r.aim in near:
-                c = ('rests on', r.sort, at[x])
+                c = ('rests on', flipped(r.sort) if x in r.without else r.sort, at[x])
                 near[r.aim].setdefault(c, set()).add((c, x))
     out = {n: {c: {c} for c in cs} for n, cs in near.items()}
     for n, cs in near.items():
@@ -237,11 +243,38 @@ def usual_sharing(g, pairs, kin=()):
     return guess(hits, n)
 
 
-def saving(g, a, b, at, hoped, usual, place, places_hoped, kin=()):
+def read_at(g, at):
+    """For every claim, where it was read: {claim: {(source, original words)}}. A claim that a step leads to carries its own
+    words but no source, so any source of the same agent may be the one."""
+    told = [(n, r) for n, r in g.rules.items() if owner(n) != READER]
+    of = {}
+    for n, r in told:
+        of.setdefault(owner(n), set()).update(at[x] for x in r.reasons if g.nodes[x].role == 'source')
+    out = {}
+    for n, x in g.of('claim').items():
+        heard = [(at[s], r.words or x.words) for _, r in told if r.aim == n for s in r.reasons if g.nodes[s].role == 'source']
+        heard = heard or [(s, x.words) for s in of.get(owner(n), ())]
+        out[n] = {(s, tuple(re.findall(r'\w+', part.lower()))) for s, words in heard for part in re.split(r'\.\.\.|…', words)}
+    return out
+
+
+def one_passage(a, b):
+    """Whether two claims were read at one place of one source: half of the shorter quote or more, and at least three words."""
+    for s, v in a:
+        for t, w in b:
+            if s == t and min(len(v), len(w)) >= 3:
+                size = SequenceMatcher(None, v, w, False).find_longest_match(0, len(v), 0, len(w)).size
+                if size >= max(3, min(len(v), len(w)) / 2):
+                    return True
+    return False
+
+
+def saving(g, a, b, at, hoped, usual, place, places_hoped, kin=(), read=None):
     """Bits saved by writing a and b as one node plus a note of the differences, instead of as two nodes.
     A shared connection saves more the rarer it is; an unshared one costs more the more is usually shared.
     `at` is what counts as one so far, `hoped` what would if every pair the reader called the same did. A connection that
-    `hoped` would make shared is still open: it speaks neither for nor against."""
+    `hoped` would make shared is still open: it speaks neither for nor against. Having been read in the same passage of the same source (`read`) is a connection too, and a
+    rare one: it is what holds a claim in place that a text states without joining it to anything."""
     others = [n for n in g.of(g.nodes[a].role) if at[n] not in (at[a], at[b]) and n not in g.answers]
     shared, _ = compared(place[a], place[b], ())
     _, apart = compared(places_hoped[a], places_hoped[b], {hoped[n] for n in g.of('source')}, kin)
@@ -252,6 +285,8 @@ def saving(g, a, b, at, hoped, usual, place, places_hoped, kin=()):
     for c in shared:
         both_direct = c in direct(place[a]) and c in direct(place[b])
         bits += max(0., log2(usual / chance(c, place, direct if both_direct else set)))
+    if read and one_passage(read[a], read[b]):
+        bits += max(0., log2(usual / guess(sum(one_passage(read[a], read[n]) for n in others if owner(n) != owner(a)), len(others))))
     for c in apart:
         bits += min(0., log2((1 - usual) / (1 - chance(c, places_hoped, direct))))
     return bits
@@ -271,12 +306,12 @@ def matches(g):
     hoped = Groups(g, asked)
     kin = {frozenset((hoped[r.reasons[0]], hoped[r.aim])) for n, r in g.rules.items()
            if owner(n) == READER and r.sort == 'so' and sum(g.faith.get((READER, n), (0, 0))[:2]) >= 100}
-    usual, places_hoped, got = usual_sharing(g, asked, kin), places(g, hoped), set()
+    usual, places_hoped, got, read = usual_sharing(g, asked, kin), places(g, hoped), set(), read_at(g, hoped)
 
     def score(got):
         at = Groups(g, got)
         place = places(g, at)
-        return {p: saving(g, *p, at, hoped, usual, place, places_hoped, kin) for p in asked}
+        return {p: saving(g, *p, at, hoped, usual, place, places_hoped, kin, read) for p in asked}
 
     while True:                                                     # outwards from what is certain
         more = got | {p for p, bits in score(got).items() if bits > 0}
@@ -303,7 +338,7 @@ def all_agree(pairs):
 
 def longer_paths(g, at):
     """A step one agent draws in one go, where another agent draws the way in several: {step: rules of the longer path}."""
-    rules = {n: r for n, r in g.rules.items() if owner(n) != READER}
+    rules = {n: r for n, r in g.rules.items() if owner(n) != READER and not r.without and not r.tells}
     into = {}
     for n, r in rules.items():
         into.setdefault((r.sort, str(key(g, at, r.aim))), []).append(n)

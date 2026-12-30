@@ -1,0 +1,61 @@
+question heard "Should an opinion that is partly wrong be welcomed?" asks welcome
+claim welcome "An opinion that is partly wrong should be welcomed."
+
+agent sonnet "A reader of the text"
+source mill "John Stuart Mill, On Liberty, Chapter II"
+
+claim partpop "Popular opinions on subjects not palpable to sense are a part of the truth." "Popular opinions, on subjects not palpable to sense, are often true"
+claim notwhole "Popular opinions on subjects not palpable to sense are not the whole truth." "but seldom or never the whole truth"
+claim distorted "The part of the truth in a popular opinion is exaggerated, distorted and cut off from the truths that should limit it." "exaggerated, distorted, and disjoined from the truths by which they ought to be accompanied and limited"
+claim heretic "Heretical opinions are some of the truths that popular opinions suppress and neglect." "Heretical opinions, on the other hand, are generally some of these suppressed and neglected truths"
+claim onesided "In the human mind one-sidedness is the rule and many-sidedness the exception." "one-sidedness has always been the rule, and many-sidedness the exception"
+claim asenemy "Heretical opinions set themselves up as the whole truth, against the common opinion." "fronting it as enemies, and setting themselves up, with similar exclusiveness, as the whole truth"
+claim revolution "In revolutions of opinion, one part of the truth sets while another rises." "one part of the truth usually sets while another rises"
+claim progress "Progress in opinion substitutes one partial truth for another instead of adding to it." "Even progress, which ought to superadd, for the most part only substitutes"
+claim wanted "Where opinion improves, it is chiefly because the new fragment of truth suits the needs of the time better than the old one." "the new fragment of truth is more wanted, more adapted to the needs of the time"
+claim shared "Conflicting doctrines share the truth between them." "the conflicting doctrines, instead of being one true and the other false, share the truth between them"
+claim needed "The nonconforming opinion is needed to supply the part of the truth that the received doctrine lacks." "the nonconforming opinion is needed to supply the remainder of the truth"
+claim precious "An opinion holding some truth that the common opinion omits ought to be considered precious, whatever error is blended with it." "ought to be considered precious, with whatever amount of error and confusion that truth may be blended"
+claim energetic "One-sided asserters are the most energetic and the most likely to compel attention to their fragment of wisdom." "such being usually the most energetic, and the most likely to compel reluctant attention"
+claim desirable "While popular truth is one-sided, it is desirable that unpopular truth has one-sided asserters too." "it is more desirable than otherwise that unpopular truth should have one-sided asserters too"
+claim calm "We should not be indignant that those who show us overlooked truths overlook some truths that we see." "No sober judge of human affairs will feel bound to be indignant"
+
+rule s_partpop: mill so partpop
+rule s_notwhole: mill so notwhole
+rule s_distorted: mill so distorted
+rule s_heretic: mill so heretic
+rule s_onesided: mill so onesided
+rule s_wanted: mill so wanted
+rule s_energetic: mill so energetic
+
+rule enemies: onesided so asenemy "The human mind is one-sided, so heretics mostly claim the whole."
+rule turns: onesided so revolution
+rule swaps: onesided so progress
+rule share: notwhole + heretic so shared "Each side holds a part."
+rule supply: shared so needed "Unsaid: what one side lacks, the other has to bring."
+rule value: needed so precious
+rule wel: precious so welcome "Unsaid: a partly wrong opinion that holds omitted truth is to be welcomed."
+rule blind: asenemy so not wel "Unsaid: a heretic who overlooks what we see gives some ground against welcoming."
+rule loud: notwhole + energetic so desirable
+rule excuse: desirable so calm
+rule answered: desirable so not blind
+
+sonnet: mill 90-100
+sonnet: s_partpop 80-95
+sonnet: s_notwhole 90-100
+sonnet: s_distorted 85-100
+sonnet: s_heretic 70-90
+sonnet: s_onesided 90-100
+sonnet: s_wanted 75-95
+sonnet: s_energetic 75-95
+sonnet: enemies 60-85
+sonnet: turns 70-90
+sonnet: swaps 70-90
+sonnet: share 80-95
+sonnet: supply 90-100
+sonnet: value 90-100
+sonnet: wel 90-100
+sonnet: blind 10-40
+sonnet: loud 80-95
+sonnet: excuse 90-100
+sonnet: answered 80-95
