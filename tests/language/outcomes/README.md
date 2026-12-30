@@ -41,17 +41,20 @@ A range becomes one number by its middle. No scoring rule for ranges [rewards ho
 - **Learning helps** if rounds b to d score better with learning than without, with a 95% margin that leaves out zero, and better than learning from shuffled outcomes in 95% of 200 shuffles.
 - Everything else is reported as a side result.
 
-## Found while preparing
+## Found while preparing, and mended
 
-A rule's failures never count for the opposite. If a sign was followed by the thing in 5 of 100 cases, the next verdict is "5 to 100%", not about 5%:
+A rule's failures never counted for the opposite. If a sign was followed by the thing in 5 of 100 cases, the next verdict was "5 to 100%", not about 5%, and more outcomes did not mend it. This is a solved problem: [evidential calibration](https://www.lgi2a.univ-artois.fr/~pichon/pdf/sc_afterreviews_v1.pdf) turns a record into belief for both sides. It fits rules that say how often something follows. It does not fit causes: no rain does not make a road dry.
 
-| The rule's record | Verdict now |
-|---|---|
-| 60 held, 40 failed | 59 to 100% |
-| 40 held, 60 failed | 40 to 100% |
-| 5 held, 95 failed | 5 to 100% |
+The language now has `tells` for the first kind and keeps `so` for the second. The test uses the language as of commit `1b86a7f`.
 
-The range is not wrong, but it leans the wrong way, and more outcomes do not mend it. On made-up chains, learning from the true outcomes scored worse than learning from shuffled ones for this reason. This is a solved problem: [evidential calibration](https://www.lgi2a.univ-artois.fr/~pichon/pdf/sc_afterreviews_v1.pdf) turns a record into belief for both sides. It fits rules that say how often something follows. It does not fit causes: no rain does not make a road dry. It is being mended in the language. Outcomes stay closed until that is done, and the version tested will be named here.
+Checked on made-up chains and outcomes, four times, with two rules that hold in 40% and 80% of cases:
+
+| Learning from | With `so`, before | With `tells`, now |
+|---|---|---|
+| True outcomes, against not learning | 0.014 to 0.032 better | 0.057 to 0.066 better |
+| True outcomes, against shuffled ones | better in 0% of shuffles | better in 56 to 98% of shuffles |
+
+The last line shows a limit of the test: with few rules that differ little, true and shuffled outcomes teach nearly the same. The mark of 95% stays as it was set, so the test may miss a small gain from learning.
 
 ## Files
 
