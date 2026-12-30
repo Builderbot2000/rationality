@@ -1,6 +1,6 @@
 # Do the verdicts hold up against what really happened?
 
-**Status, 2026-12-30: not run yet.** The questions are chosen, and the scoring works on made-up chains. No chain has been drawn and no outcome has been opened. The first practice reader was stopped by a safety filter that gave no reason, before it wrote anything. Whether to try again is for the owner to say.
+**Status, 2026-12-30: not run.** The questions are chosen, and the scoring works on made-up chains. No chain has been drawn and no outcome has been opened. Two AI readers in turn were given the practice questions, and a safety filter stopped each before it wrote anything, without a reason. The second try was the owner's choice. How to go on is for the owner to say.
 
 This is the plan, written before any outcome was looked at. Claude wrote it, and the owner has not reviewed it.
 
@@ -45,7 +45,7 @@ A range becomes one number by its middle. No scoring rule for ranges [rewards ho
 
 A rule's failures never counted for the opposite. If a sign was followed by the thing in 5 of 100 cases, the next verdict was "5 to 100%", not about 5%, and more outcomes did not mend it. This is a solved problem: [evidential calibration](https://www.lgi2a.univ-artois.fr/~pichon/pdf/sc_afterreviews_v1.pdf) turns a record into belief for both sides. It fits rules that say how often something follows. It does not fit causes: no rain does not make a road dry.
 
-The language now has `tells` for the first kind and keeps `so` for the second. The test uses the language as of commit `1b86a7f`.
+The language now has `tells` for the first kind and keeps `so` for the second. The test uses the language as of commit `6d8dc6e`, which also counts one outcome as one case at most for each rule. The numbers below are the same with it.
 
 Checked on made-up chains and outcomes, four times, with two rules that hold in 40% and 80% of cases:
 
