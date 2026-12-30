@@ -112,7 +112,8 @@ class Run:
                 if not any(n in r.reasons and g.nodes[r.aim].role == 'source' for r in g.rules.values() if not isinstance(r.aim, tuple)):
                     out.append(f'source {n} was not kept. If you only read about it elsewhere, let it be a reason for the source where you read it')
         if name == 'finds.txt':
-            out += [f'{n} is an answer or reasoning. Finds only hold what sources say' for n in g.rules if n not in self.finds(g)]
+            behind = {n for n, r in g.rules.items() if not isinstance(r.aim, tuple) and all(g.nodes[x].role == 'source' for x in (r.aim, *r.reasons))}
+            out += [f'{n} is an answer or reasoning. Finds only hold what sources say' for n in g.rules if n not in self.finds(g) and n not in behind]
             out += ['no finds yet'] if not self.finds(g) else []
             out += [f'claim {n} has no source' for n in g.of('claim') if not any(r.aim == n for r in g.rules.values())]
             return out
@@ -212,7 +213,8 @@ class Run:
     def brief(self, kind, agent=''):
         text = (HERE / 'briefs' / f'{kind}.md').read_text(encoding='utf-8')
         fill = dict(RUN=self.path, QUESTION=self.question, AGENT=agent, SHELF=self.agents.get(agent, ''), REPO=HERE.parent,
-                    SOURCES=self.about['sources'], SEARCHES=self.about['searches'], HEAD='', ANSWERS='', QUOTES='', PAIRS='', UNTIL='', BLANK='')
+                    SOURCES=self.about['sources'], SEARCHES=self.about['searches'],
+                    MORE=max(2, self.about['searches'] // 3), HEAD='', ANSWERS='', QUOTES='', PAIRS='', UNTIL='', BLANK='')
         if self.until:
             fill['UNTIL'] = (f'\nUse nothing published after {self.until}. If a search result gives away what happened later, say so in searches.txt '
                              'and leave it out.\n')

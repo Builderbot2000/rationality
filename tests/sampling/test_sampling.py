@@ -133,7 +133,7 @@ def test_a_source_nobody_kept_must_stand_behind_the_page_that_names_it(run):
     finds.write_text(finds.read_text() + 'source mayor "The mayor of the town"\n')
     assert any('mayor was not kept' in f for f in run.faults('bob', 'finds.txt'))
     finds.write_text(finds.read_text() + f'rule from1: mayor so {s}\n')
-    assert not any('mayor was not kept' in f for f in run.faults('bob', 'finds.txt'))
+    assert run.faults('bob', 'finds.txt') == []
 
 
 # ---------- from question to verdict

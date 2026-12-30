@@ -9,10 +9,10 @@ Several people looked into this separately. Below is every answer that their sou
 Write `{RUN}/answers.txt` with the shared list of answers, in this form:
 
 ```
-question q "{QUESTION}" asks more, less, same
+question q "{QUESTION}" asks more, less, neither
 claim more "One full sentence."
 claim less "One full sentence."
-claim same "One full sentence."
+claim neither "One full sentence."
 ```
 
 - Whatever turns out, **exactly one** of them must hold. So no two may hold together, and nothing may fall between them.
