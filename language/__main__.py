@@ -2,8 +2,8 @@
 import argparse
 import sys
 
-from . import lesson, merge, passes, say
-from .form import Rejected, read, write
+from . import lesson, merge, passes, say, words
+from .form import Rejected, notes, read, write
 
 
 def load(path):
@@ -29,6 +29,8 @@ def main(argv=None):
             c.add_argument(a)
         return c
     command('check', 'Say whether a graph is well formed.', 'graph')
+    command('trace', 'Hold a graph against the text it was drawn from: which words it rests on, and which it leaves out.', 'graph', 'text')
+    command('words', 'Tell each graph in ordinary words, so that it could be drawn again from them.', 'graph')
     command('verdict', 'Work out the answer to every question in a graph.', 'graph').add_argument(
         '--wider', type=float, default=0, help='points by which the answer may widen in exchange for skipping weak branches')
     command('merge', "Join agents' graphs into one federation.", 'federation').add_argument('graphs', nargs='+')
@@ -46,7 +48,12 @@ def main(argv=None):
             return 0
         g = load(o.graph if 'graph' in o else o.federation)
         if o.do == 'check':
-            print('Well formed.')
+            print('\n'.join(['Well formed.', *(f'Worth a look: {x}' for x in notes(g))]))
+        elif o.do == 'trace':
+            with open(o.text, encoding='utf-8') as f:
+                print(words.told(*words.trace(g, f.read())))
+        elif o.do == 'words':
+            print('\n\n'.join(words.tell(g, a) for a in sorted({a for a, _ in g.faith} - {merge.READER})))
         elif o.do == 'verdict':
             print('\n\n'.join(say.verdict(g, q, o.wider) for q in g.questions))
         elif o.do == 'ask':

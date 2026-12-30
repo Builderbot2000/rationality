@@ -25,12 +25,12 @@ def says(g, n):
     x = g.nodes[n]
     if x.role != 'rule':
         return f'"{clean(x.text)}"' if x.text else n
-    link = {'so': 'so', 'so not': 'so not', 'same': 'is the same as'}[x.sort]
+    link = 'which tells whether' if x.tells else {'so': 'so', 'so not': 'so not', 'same': 'is the same as'}[x.sort]
     aim = says(g, x.aim)
     if x.sort == 'so not' and (isinstance(x.aim, tuple) or g.nodes[x.aim].role != 'claim'):
         link = 'which sets aside'
         aim = f'({aim})' if not isinstance(x.aim, tuple) and g.nodes[x.aim].role == 'rule' else aim
-    return f'{" and ".join(says(g, r) for r in x.reasons)}, {link} {aim}'
+    return f'{" and ".join("not " * (r in x.without) + says(g, r) for r in x.reasons)}, {link} {aim}'
 
 
 def verdict(g, question, wider=0):
@@ -103,14 +103,14 @@ def draw(g):
             continue
         done.add(group.get(n, n))
         a = p.of(n)
-        words = esc(clean(x.text)) if x.role != 'rule' else {'so': 'so', 'so not': 'so not'}[x.sort]
+        words = esc(clean(x.text)) if x.role != 'rule' else 'tells' if x.tells else x.sort
         label = f'{words}<br/>{pct(a)}' if n in p.here else words
         L.append(f'  {name(n)}' + {'claim': f'["{label}"]', 'source': f'[("{label}")]', 'rule': f'(["{label}"])'}[x.role])
     lines = []
     for n, r in p.rules.items():
         if owner(n) == READER and r.sort == 'same':
             continue
-        lines += [f'  {name(x)} --> {name(n)}' for x in r.reasons]
+        lines += [f'  {name(x)} {"-- not -->" if x in r.without else "-->"} {name(n)}' for x in r.reasons]
         aim = r.aim[1] if isinstance(r.aim, tuple) else r.aim
         lines.append(f'  {name(n)} {"-->" if r.sort == "so" else "-. not .->"} {name(aim)}')
     return '\n'.join(L + list(dict.fromkeys(lines)))
