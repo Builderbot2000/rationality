@@ -1,7 +1,7 @@
 # Spec
 
 The detailed record. For the one-screen picture, read [DECLARATION.md](DECLARATION.md).
-*Generated from `spec/project.json` (sha256 `0ed4c37d9cfa0982edeb4850314c68acdb039d607b9bbbe2a3fe3b78b38bdbd7`), as of 2026-12-31. Do not edit by hand: edit the JSON and run `python3 tools/spec/build.py`.*
+*Generated from `spec/project.json` (sha256 `270fed3222bb8c4ba062d4b5f1f8e46153c06434e191f13eb4afdc026f93cebc`), as of 2026-12-31. Do not edit by hand: edit the JSON and run `python3 tools/spec/build.py`.*
 
 ## Briefing
 
@@ -23,7 +23,7 @@ The detailed record. For the one-screen picture, read [DECLARATION.md](DECLARATI
 | `sampling/` | From a question to a merged verdict with sources. `sampling/README.md`: how to run it, its steps, what it borrows from the literature, its limits. `sampling/briefs/`: the jobs that AI agents are given, in words. `sampling/examples/`: the first full run | `python -m sampling --help` |
 | `visual/` | The page on which a chain in the common language can be walked through. `visual/README.md`: how to make one, what each mark means, why it looks as it does, its limits. `visual/vendor/`: the layout program, which is not ours | `python -m visual --help` |
 | `engine/` | The built engine. `engine/README.md`: how to run it, its choices and limits. `engine/DESIGN.md`: its ten jobs, theories, software and decisions | `python -m engine --help` |
-| `tests/` | The language's tests (`language/`), with the graphs drawn by separate readers (`language/readers/`). The tests of the sourced chains (`sampling/`). The page's tests (`visual/`). The engine's tests; how often a reading is right (`readings/`); whether the answer follows a nuance (`nuances/`); the sample chain (`samples/`) | `python -m pytest tests/language`, `python -m pytest tests/sampling`, `python -m pytest tests/visual`, `python -m pytest tests/engine` |
+| `tests/` | The language's tests (`language/`), with the graphs drawn by separate readers (`language/readers/`), and a test against real outcomes that is prepared but not run (`language/outcomes/`). The tests of the sourced chains (`sampling/`). The page's tests (`visual/`). The engine's tests; how often a reading is right (`readings/`); whether the answer follows a nuance (`nuances/`); the sample chain (`samples/`) | `python -m pytest tests/language`, `python -m pytest tests/sampling`, `python -m pytest tests/visual`, `python -m pytest tests/engine` |
 | `examples/` | Worked arguments the engine can load | `python -m engine load examples/wet-road.json` |
 | `legacy/` | The pair contract and the first logchain format, both replaced. Do not build on them. Trial Agda code removed on 2026-12-22 is in commit `f6e1fb0`, folder `core/` | `legacy/README.md` |
 | Project files, `archive/` | Earlier notes, research scripts and trial code, with a README that says what each was for | claude.ai project "Rationality" |
@@ -118,7 +118,7 @@ The owner has neither agreed nor objected (2026-12-28: "record for now"). The de
 ## Open questions
 
 1. What becomes of the built engine and its ten jobs.
-2. Whether the ranges that AI agents put on sources and steps are any good. Only outcomes can show that, and none have been taken in yet for chains with sources.
+2. Whether the ranges that AI agents put on sources and steps are any good. Only outcomes can show that, and none have been taken in yet for chains with sources. A test on 141 real questions is prepared and was not run ([plan](tests/language/outcomes/README.md)): a safety filter stopped both AI readers before they drew anything, and no outcome was opened.
 3. Whether the design may rely on an AI subscription. The owner ruled it out on 2026-12-27, when the design needed a network that could be opened. That need is gone, but the ruling has not been withdrawn. The chains with sources run on the Claude app the owner already has, at no new cost, which is Claude's reading of the go-ahead of 2026-12-30.
 4. Whether a person and a machine would draw graphs of one text that can be compared. Two AI models of one company do: on two fresh texts they shared 57 to 75% of their steps. When a person's own reasoning and a machine's sourced chain on one question were compared for the first time, on 2026-12-30, no claim of one said the same as a claim of the other: they reached the question by different steps. Steps drawn between the two chains join them all the same. Whether separate readers would draw the same steps between them is untested, and so is whether a person learns more from the joined chain.
 
@@ -147,6 +147,7 @@ The owner has neither agreed nor objected (2026-12-28: "record for now"). The de
 | 2026-12-30 | The owner asked for the founding goal to be finished all the way, with care not to solve again what is solved. First part: translation into and out of the language | **Done** for AI readers: a stricter guide, new forms, and graphs told in ordinary words; [results](tests/language/readers/README.md) |
 | 2026-12-30 | Second part: a page to walk through a chain, after a look at what is known about showing reasoning | **Current**: built in `visual/`, not yet reviewed by the owner |
 | 2026-12-30 | Third part: machine chains with sources, after a look at what is known about AI research, quoting and overlapping studies | **Current**: built in `sampling/`, one full run done, not yet reviewed by the owner |
+| 2026-12-30 | Fifth part: a test of verdicts against real outcomes, after a look at what is known about testing forecasts | **Set aside**, not run: a safety filter stopped the AI readers. Preparing it showed that a rule's failures never counted for the opposite, which led to `tells`; [plan](tests/language/outcomes/README.md) |
 | 2026-12-31 | Fourth part: joining two chains into one, after the owner said that this is what aligning is for | **Current**: built in `language/`, mended after each of two clean tests, not yet reviewed by the owner |
 
 ## Earlier designs, and what is worth keeping

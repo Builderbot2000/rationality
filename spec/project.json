@@ -125,7 +125,7 @@
     },
     {
       "store": "`tests/`",
-      "holds": "The language's tests (`language/`), with the graphs drawn by separate readers (`language/readers/`). The tests of the sourced chains (`sampling/`). The page's tests (`visual/`). The engine's tests; how often a reading is right (`readings/`); whether the answer follows a nuance (`nuances/`); the sample chain (`samples/`)",
+      "holds": "The language's tests (`language/`), with the graphs drawn by separate readers (`language/readers/`), and a test against real outcomes that is prepared but not run (`language/outcomes/`). The tests of the sourced chains (`sampling/`). The page's tests (`visual/`). The engine's tests; how often a reading is right (`readings/`); whether the answer follows a nuance (`nuances/`); the sample chain (`samples/`)",
       "reach": "`python -m pytest tests/language`, `python -m pytest tests/sampling`, `python -m pytest tests/visual`, `python -m pytest tests/engine`"
     },
     {
@@ -267,7 +267,7 @@
   ],
   "open": [
     "What becomes of the built engine and its ten jobs.",
-    "Whether the ranges that AI agents put on sources and steps are any good. Only outcomes can show that, and none have been taken in yet for chains with sources.",
+    "Whether the ranges that AI agents put on sources and steps are any good. Only outcomes can show that, and none have been taken in yet for chains with sources. A test on 141 real questions is prepared and was not run ([plan](tests/language/outcomes/README.md)): a safety filter stopped both AI readers before they drew anything, and no outcome was opened.",
     "Whether the design may rely on an AI subscription. The owner ruled it out on 2026-12-27, when the design needed a network that could be opened. That need is gone, but the ruling has not been withdrawn. The chains with sources run on the Claude app the owner already has, at no new cost, which is Claude's reading of the go-ahead of 2026-12-30.",
     "Whether a person and a machine would draw graphs of one text that can be compared. Two AI models of one company do: on two fresh texts they shared 57 to 75% of their steps. When a person's own reasoning and a machine's sourced chain on one question were compared for the first time, on 2026-12-30, no claim of one said the same as a claim of the other: they reached the question by different steps. Steps drawn between the two chains join them all the same. Whether separate readers would draw the same steps between them is untested, and so is whether a person learns more from the joined chain."
   ],
@@ -377,6 +377,11 @@
       "2026-12-30",
       "Third part: machine chains with sources, after a look at what is known about AI research, quoting and overlapping studies",
       "**Current**: built in `sampling/`, one full run done, not yet reviewed by the owner"
+    ],
+    [
+      "2026-12-30",
+      "Fifth part: a test of verdicts against real outcomes, after a look at what is known about testing forecasts",
+      "**Set aside**, not run: a safety filter stopped the AI readers. Preparing it showed that a rule's failures never counted for the opposite, which led to `tells`; [plan](tests/language/outcomes/README.md)"
     ],
     [
       "2026-12-31",
