@@ -10,7 +10,7 @@ from dataclasses import dataclass, field
 NAME = r'[A-Za-z][\w-]*(?:\.[A-Za-z][\w-]*)*'
 TEXT = r'"([^"]*)"'
 WORDS = {'question', 'claim', 'must', 'source', 'agent', 'rule', 'declared', 'outcome', 'record', 'so', 'tells', 'not', 'same', 'on', 'by',
-         'from', 'asks'}
+         'from', 'asks', 'word'}
 
 # (what points, in which way) -> roles it may point at, or take in
 JOINS = {
@@ -194,7 +194,8 @@ def check(g):
             fits('agent', 'faith', x, a)
     for way, where in (('declared', g.declared), ('outcome', g.outcomes), ('record', g.records)):
         for x in where:
-            fits(way, 'faith', x, way)
+            if (way, x) != ('declared', 'word'):                     # how far a claim counts that rests on somebody's word alone
+                fits(way, 'faith', x, way)
     out += [f'outcome: "{x}" says what should be, so nothing that happens can settle it' for x in g.outcomes
             if x in g.nodes and g.nodes[x].must]
     if len(g.of('agent')) > 1:

@@ -2,6 +2,7 @@
 one means for a claim or a step of another. The federation then weighs all of it, and `together` tells what is left standing."""
 import hashlib
 import re
+from dataclasses import replace
 
 from .form import Node, Rejected, Rule, check, owner
 from .merge import READER, START, Groups
@@ -17,7 +18,7 @@ def labels(g):
     and what a reader has added changes no label. That something was heard from a source is left out: it would show whose chain it is."""
     who = sorted({owner(n) for n in g.nodes} - {'', READER}, key=lambda a: hashlib.sha256(a.encode()).digest())
     rules = {n: r for n, r in g.rules.items() if owner(n) != READER}
-    asks = [a for _, x in g.questions.values() for a in x]
+    asks = [a for _, x in g.questions.values() for a in x if owner(a) != READER]
     groups = [list(dict.fromkeys(asks))] + [
         in_order([n for n in g.of('claim') if owner(n) == a and n not in asks], {n: r for n, r in rules.items() if owner(n) == a}) for a in who]
     label = {n: str(i) for i, n in enumerate((n for x in groups for n in x), 1)}
@@ -52,20 +53,28 @@ One line each:
   12 so not 30b 60-85 "why"        where 12 holds, step 30b does not carry. For a condition, an exception, or a gap in the step
   not 12 so 30 60-85 "why"         that 12 does not hold is a reason for 30
   claim n1 "text"                  what only shows when the chains are taken together. It needs a step that leads to it from their claims
+  n1 instead of 1 60-85 "why"      1 says more than the steps to it show, and n1 is the part they do show, in so many of 100 cases.
+                                   They then lead to n1 and no longer to 1. If 1 is an answer, n1 becomes one more: only that part
   claim n2 60-85 "text"            what is wrong with a step, when no claim says it: it takes one thing for another, proves nothing,
-                                   or is beside the question. It may only be used like this: n2 so not 30b
-Your steps are j1, j2 and so on, not counting the claim lines, and can be spoken against too. The range on a step says how often it holds, given its reasons.
+                                   is beside the question, or takes "not shown" for "not so". It may only be used like this: n2 so not 30b
+Several steps can be named at once if the same thing is wrong with them: n2 so not 30b, 31a, 4c
+Your steps are j1, j2 and so on, not counting the claim lines, and can be spoken against too. The range on a step says how often it
+holds, given its reasons.
 
 - What only shows together matters most. If the best answer is none of the answers as they stand, for example one of them without
-  a part that did not hold up, write it as a claim and draw the steps that lead to it.
-- Test every step that leads far, in all chains alike: does it follow, or does it only sound as if? Bring in no new facts.
+  a part that did not hold up, write the part that did as a claim and put it there "instead of" that answer. Let it say no more than
+  that. What the other chains add to it is a claim of its own.
+- Test every step that leads far, in all chains alike and just as strictly: does it follow, or does it only sound as if? A step with
+  figures or studies behind it can miss the question too. Bring in no new facts.
+- Doubt counts once. What makes a "what is wrong" claim doubtful goes into its range, and the step from it then needs none.
 - Two claims that say exactly the same: write a line each way, 12 so 30 95-100 and 30 so 12 95-100. If they only nearly say the
-  same, give the range that fits.
+  same, give the range that fits. If 12 explains 30, that is 12 so 30 as well: say how often 30 comes about where 12 holds.
 - Look for the difference that lets both be right before you write that one speaks against the other: another time, place, group or
   degree. If a claim names that difference, use it against the step and not the claim.
-- "12 so not 30" also speaks for 30 against 12, so one line is enough.
-- One claim may serve several others if each time it is a matter of its own. A limit that holds for many steps is one claim, used
-  against each of them. Do not lower the ranges for it as well.
+- "12 so not 30" also speaks for 30 against 12, so one line is enough. An answer can be a reason too.
+- One claim may serve several others if each time it is a matter of its own. A limit that holds for many steps, or a whole chain, is one
+  claim, used against each step it hits. Do not lower the ranges for it as well.
+- A claim that is beside the question does harm only through the steps from it. Speak against those.
 - A claim marked * leads nowhere in its own chain. Ask where it belongs.
 - That a claim is about the same thing is no reason. As few steps as carry the matter.
 """
@@ -92,7 +101,8 @@ def step(g, n, label):
 
 
 RANGE = r'(\d+(?:\.\d+)?)-(\d+(?:\.\d+)?)'
-JOINT = re.compile(rf'((?:not )?\w+(?: \+ (?:not )?\w+)*) (so not|so) (\w+)(?: {RANGE})?(?: "([^"]*)")?$')
+JOINT = re.compile(rf'((?:not )?\w+(?: \+ (?:not )?\w+)*) (so not|so) (\w+(?:, *\w+)*)(?: {RANGE})?(?: "([^"]*)")?$')
+SWAP = re.compile(rf'(n\d+) instead of (\w+)(?: {RANGE})?(?: "([^"]*)")?$')
 CLAIM = re.compile(rf'claim (n\d+)(?: {RANGE})? "([^"]+)"$')
 
 
@@ -103,10 +113,11 @@ def take(g, text):
     The reader joins and does not argue a case. So a new claim either follows from claims of the chains, or it names what is wrong with
     a step. Only of the second kind the reader says how far it holds."""
     rows = [x for x in map(str.strip, text.splitlines()) if x]
-    first = 1 + sum(n.startswith(f'{READER}.j') for n in g.nodes)
+    first = 1 + sum(bool(re.fullmatch(rf'{READER}\.j\d+', n)) for n in g.nodes)
     mine = lambda n: f'{READER}.{n}'
     claims = [m for m in map(CLAIM.match, rows) if m]
-    rows = [x for x in rows if not CLAIM.match(x)]
+    swaps = [m for m in map(SWAP.match, rows) if m]
+    rows = [x for x in rows if not CLAIM.match(x) and not SWAP.match(x)]
     name = {v: k for k, v in labels(g)[0].items()} | {f'j{i}': mine(f'j{i}') for i in range(1, first + len(rows))}
     name |= {m[1]: mine(m[1]) for m in claims} | {n[len(READER) + 1:]: n for n in g.of('claim') if owner(n) == READER}
     g.nodes.setdefault(READER, Node('agent', 'Judges what the texts of the chains have to do with each other, without knowing who wrote them'))
@@ -124,17 +135,33 @@ def take(g, text):
         g.nodes[mine(m[1])] = Node('claim', m[4])
         if m[2]:
             believe(mine(m[1]), float(m[2]), float(m[3]), m[0])
+    parts = {}                                                      # one line with several aims is one step for each
     for i, row in enumerate(rows, first):
         m = JOINT.match(row)
-        parts = m[1].split(' + ') if m else []
-        lost = [x for x in (*(x.removeprefix('not ') for x in parts), m[3]) if x not in name] if m else []
+        given, aims = (m[1].split(' + '), re.split(', *', m[3])) if m else ([], [])
+        lost = [x for x in (*(x.removeprefix('not ') for x in given), *aims) if x not in name] if m else []
         if not m or lost:
             faults.append(f'cannot be read as a step: {row}' + (f' (no {", ".join(lost)} here)' if lost else ''))
             continue
-        g.nodes[mine(f'j{i}')] = Rule('rule', m[6] or '', '', '', tuple(name[x.removeprefix('not ')] for x in parts), m[2], name[m[3]],
-                                      without=frozenset(name[x[4:]] for x in parts if x.startswith('not ')))
-        believe(mine(f'j{i}'), *((float(m[4]), float(m[5])) if m[4] else (90., 100.)), row)
-    for n in [] if faults else [n for n in g.of('claim') if owner(n) == READER]:
+        reasons, without = tuple(name[x.removeprefix('not ')] for x in given), frozenset(name[x[4:]] for x in given if x.startswith('not '))
+        me = mine(f'j{i}')
+        for k, aim in enumerate(aims):
+            n = me if not k else f'{me}-{letters(k)}'
+            parts.setdefault(me, []).append(n)
+            g.nodes[n] = Rule('rule', m[6] or '', '', '', reasons, m[2], name[aim], me if k else '', without=without)
+        believe(me, *((float(m[4]), float(m[5])) if m[4] else (90., 100.)), row)
+    for n, r in [(n, r) for n, r in g.rules.items() if r.aim in parts and owner(n) == READER]:
+        for k, x in enumerate(parts[r.aim][1:], 1):                 # what speaks against such a line speaks against all of it
+            g.nodes[f'{n}-{letters(k)}-all'] = replace(r, aim=x, by=n)
+    for m in [] if faults else swaps:
+        new, old = mine(m[1]), name.get(m[2])
+        if new not in g.nodes or (READER, new) in g.faith or f'{new}-form' in g.nodes or old is None or g.nodes[old].role != 'claim' or owner(old) == READER:
+            faults.append(f'"instead of" puts a claim of yours without a range in the place of a claim of the chains: {m[0]}')
+            continue
+        g.nodes[f'{new}-form'] = Node('claim', m[5] or 'The steps to it show only this part')
+        believe(f'{new}-form', *((float(m[3]), float(m[4])) if m[3] else (90., 100.)), m[0])
+        put_right(g, old, new)
+    for n in [] if faults else [n for n in g.of('claim') if owner(n) == READER and not n.endswith('-form')]:
         into = [r for r in g.rules.values() if r.aim == n and r.sort == 'so']
         if (READER, n) in g.faith:
             if into or any(n in r.reasons and not (r.sort == 'so not' and g.nodes[r.aim].role == 'rule') for r in g.rules.values()):
@@ -147,9 +174,34 @@ def take(g, text):
     return g
 
 
+def put_right(g, old, new):
+    """Let `new` take the place of `old`, as far as the reader holds that no more than `new` was shown. Every step to the old claim then
+    leads to the new one and no longer to the old, together with what speaks against that step. Where an answer is put right, that only
+    this part of it holds is one more answer, so that ruling out the others does not prove all of the old one."""
+    form = f'{new}-form'
+    rules = {n: r for n, r in g.rules.items() if not n.startswith(new)}
+
+    def copied(n, aim, also=()):
+        """One more use of a step, with the same weight, and with the objections to it."""
+        c = f'{new}-{n.replace(".", "-")}'
+        g.nodes[c] = replace(rules[n], aim=aim, by=n, reasons=(*rules[n].reasons, *also))
+        for m, r in rules.items():
+            if r.aim == n and f'{new}-{m.replace(".", "-")}' not in g.nodes:
+                copied(m, c)
+    for n, r in rules.items():
+        if r.aim == old and new not in r.reasons and not (r.sort == 'so not' and owner(n) == READER):       # the reader speaks against the part that fell
+            copied(n, new, (form,))
+            if r.sort == 'so':
+                g.nodes[f'{new}-off-{n.replace(".", "-")}'] = Rule('rule', '', '', '', (form,), 'so not', n)
+                g.faith[READER, f'{new}-off-{n.replace(".", "-")}'] = (100., 100., '')
+    for q, (text, asks) in g.questions.items():
+        if old in asks:
+            g.questions[q] = text, (*asks, new)
+
+
 def grounded(g, n, seen=()):
     """Whether a claim of the reader's follows from claims of the chains, if need be by way of others."""
-    return n not in seen and any(all(owner(x) != READER or grounded(g, x, (*seen, n)) for x in r.reasons)
+    return n not in seen and any(all(owner(x) != READER or x.endswith('-form') or grounded(g, x, (*seen, n)) for x in r.reasons)
                                  for r in g.rules.values() if r.aim == n and r.sort == 'so')
 
 
@@ -165,7 +217,7 @@ class Together:
     only if it is not set aside in most cases. That is the whole difference between strong and weak: no other judge is asked."""
     def __init__(self, g, question, full=False):
         self.g, self.full, (self.text, self.asks) = g, full, g.questions[question]
-        self.found = [n for n in g.of('claim') if owner(n) == READER and (READER, n) not in g.faith]      # what only shows together
+        self.found = [n for n in g.of('claim') if re.fullmatch(rf'{READER}\.n\d+', n) and (READER, n) not in g.faith]      # what only shows together
         self.p = p = Pass(g, focus=[*self.asks, *self.found])
         self.who = sorted({a for a, _ in g.faith} - {READER})
         everything = [n for n, x in g.nodes.items() if x.role != 'agent']
@@ -191,7 +243,11 @@ class Together:
     def stands(self, n, p=None):
         p = p or self.p
         a = p.of(n)
-        return a is not None and a.low > 1 - a.high + 1e-9 and (p.share(p.aside.get(n, 0)) or 0) < .5
+        return a is not None and a.low > 1 - a.high + 1e-9 and self.aside(n, p) < .5
+
+    def aside(self, n, p=None):
+        p = p or self.p
+        return p.share(p.aside.get(n, 0)) or 0
 
     def steps(self, n):
         """The steps into a claim, or the objections to a step: those that carry enough to be told, the strongest first, and the rest."""
@@ -216,6 +272,10 @@ class Together:
         out = [(self.alone[owner(n)].of(n).low, n) for n in g.of('claim') if n not in used and owner(n) in self.alone and self.stands(n, self.alone[owner(n)])]
         return [n for _, n in sorted(out, key=lambda x: (-round(x[0], 9), x[1]))]
 
+    def author(self, n):
+        """Whose step it is. One that was carried over to a corrected claim is still its author's."""
+        return owner(self.p.root(n)) if owner(self.p.root(n)) != READER else 'joins the chains'
+
     def drew(self, n):
         return ' and '.join(sorted({owner(m) for m in self.names[n]} - {READER, ''}))
 
@@ -228,11 +288,11 @@ class Together:
 
     def gave_way(self):
         """What someone's chain holds up alone, and all together do not: [(agent, name)], the largest fall first. A step only if
-        something speaks against the step itself."""
+        something speaks against the step itself, and not if it only went over to a corrected claim, which is told there."""
         fall = lambda x: self.alone[x[0]].of(x[1]).low - self.p.of(x[1]).low
         return sorted(((a, n) for a in self.who for n in self.g.nodes if owner(n) == a and self.g.nodes[n].role in ('claim', 'rule')
                        and n in self.p.here and self.stands(n, self.alone[a]) and not self.stands(n)
-                       and (self.g.nodes[n].role == 'claim' or self.steps(n)[0])), key=lambda x: (-round(fall(x), 9), x))
+                       and (self.g.nodes[n].role == 'claim' or any('-off-' not in r for _, r in self.steps(n)[0]))), key=lambda x: (-round(fall(x), 9), x))
 
 
 def together(g, question, down=2, whole=False):
@@ -260,16 +320,21 @@ def together(g, question, down=2, whole=False):
 
     def tell_step(c, n, word, at, deep=1):
         r = g.nodes[n]
-        given = ' together with '.join('not ' * (x in r.without) + (ref(x, at + 1) if g.nodes[x].role == 'claim' else book(x)) for x in r.reasons)
+        seen = [x for x in r.reasons if not x.endswith('-form')]
+        given = ' together with '.join('not ' * (x in r.without) + (ref(x, at + 1) if g.nodes[x].role == 'claim' else book(x))
+                                     for x in seen) or f'{ref(r.reasons[0][:-5], at)}, which is all it shows. {full(text(r.reasons[0]))}'[:-1]
         why = re.sub(r'^unsaid: *', '', r.text, flags=re.I)
         out = [f'{"   " * deep}- {word} {given}.{" " + full(why[:1].upper() + why[1:]) if why else ""} '
-               f'[{"joins the chains" if owner(n) == READER else owner(n)}, {100 * c:.0f}%]']
+               f'[{t.author(n)}, {100 * c:.0f}%]']
         for c2, m in t.steps(n)[0] if deep < 4 else ():
             out += tell_step(c2, m, 'Not where this holds:' if g.nodes[m].sort == 'so not' else 'Backed by', at, deep + 1)
         return out
 
-    new = [n for n in t.found if t.stands(n)]
-    for a in [*new, *t.asks]:
+    firm = lambda ns: sorted(ns, key=lambda n: -round(p.of(n).low, 9) if p.of(n) else 0)
+    right = {r.aim: end_of(g, g.nodes[n].by, ()) for n, r in g.rules.items() if r.by and f'{r.aim}-form' in r.reasons}      # new -> what it puts right
+    mended = [n for n in t.asks if owner(n) == READER]
+    answers, new = firm(t.asks), firm(n for n in t.found if t.stands(n) and n not in mended)
+    for a in [*answers, *new]:
         ref(a)
     while left:
         n = left.pop(0)
@@ -278,7 +343,7 @@ def together(g, question, down=2, whole=False):
         if others:
             body.append('   Also put as: ' + '; '.join(others))
         was = [f'{a} alone {pct(q.of(m))}' for a, q in t.alone.items() for m in t.names[n]
-               if m in q.here and (owner(m) == a or m in g.answers) and (q.of(m) is None or q.of(m).low > 0 or q.of(m).high < 1)]
+               if m in q.here and (owner(m) == a or m in g.answers and owner(m) != READER) and (q.of(m) is None or q.of(m).low > 0 or q.of(m).high < 1)]
         steps, few = t.steps(n)
         heard = [a for (a, x) in g.faith if x in t.names[n] and a != READER]
         body.append('   ' + ' '.join([*([f'From {t.drew(n)}.'] if t.drew(n) else ['Only shows when the chains are taken together.'] if n in t.found else []), *([full('; '.join(dict.fromkeys(was)))] if was else []),
@@ -292,7 +357,8 @@ def together(g, question, down=2, whole=False):
     for a, n in gave[:SHOWN]:
         x = g.nodes[n]
         lost.append(f'- {full(chr(34) + text(n) + chr(34)) if x.role == "claim" else "The step from " + " and ".join(chr(34) + text(y) + chr(34) for y in x.reasons) + " to " + chr(34) + text(end_of(g, x.aim, ())) + chr(34) + "."}'
-                    f' {a} alone {pct(t.alone[a].of(n))}, together {pct(p.of(n))}.')
+                    + (f' {a} alone {pct(t.alone[a].of(n))}, together {pct(p.of(n))}.' if x.role == 'claim' or t.aside(n) < .5 else
+                       f' Together it is set aside in {100 * t.aside(n):.0f}% of cases.'))
         against = [(c, r) for c, r in t.steps(n)[0] if g.nodes[r].sort == 'so not']
         for c, r in against:
             lost += tell_step(c, r, 'Against it:', down)
@@ -300,9 +366,11 @@ def together(g, question, down=2, whole=False):
             lost.append('   - Nothing speaks against it directly. What would follow from it is spoken against.')
     if len(gave) > SHOWN:
         lost.append(f'- {len(gave) - SHOWN} more.')
-    short = lambda ns: [f'- {full(text(n))} {pct(p.of(n))}' for n in ns]
-    out = [f'# {t.text}', '', *(['What only shows when the chains are taken together:', '', *short(new), '', 'The answers that were given:', ''] if new else []),
-           *short(t.asks), '', '## How it comes about', '', 'A percentage after a step says how often it carries. "Joins the chains" marks steps between chains, drawn by the reader.', '', *body]
+    short = lambda ns: [f'{number[n]}. {full(text(n))} {pct(p.of(n))}' + (f' The part of {number[right[n]]} that its reasons show.' if n in mended else '')
+                        + (' Still open, for little speaks for it yet.' if p.of(n) and p.of(n).low < LEAST and p.of(n).high > .5 else '') for n in ns]
+    out = [f'# {t.text}', '', 'The answers, the firmest first:', '', *short(answers), '',
+           *(['What else only shows when the chains are taken together:', '', *short(new), ''] if new else []),
+           '## How it comes about', '', 'A percentage after a step says how often it carries. "Joins the chains" marks steps between chains, drawn by the reader.', '', *body]
     if lost:
         out += ['', '## What gave way', '', *lost]
     idle = t.idle()

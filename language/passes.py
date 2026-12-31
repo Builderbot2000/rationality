@@ -214,8 +214,9 @@ class Pass:
         """What each agent's faith in a node comes to, once the record of cases is added. None is the record alone."""
         role = self.g.nodes[n].role
         out = {a: v for (a, x), v in self.arrows.items() if x == self.base(n)}
-        if role == 'claim':
-            return out
+        if role == 'claim':                                         # nothing but their word: each such claim is weakened by itself
+            word = 1. if self.trusting or 'word' not in self.g.declared else self.g.declared['word'][0] / 100
+            return {a: v if a == READER else (word * v[0], 1 - word * (1 - v[1])) for a, v in out.items()}
         rec = self.record(n)
         if not self.trusting:
             out = {a: as_range(*(s + r for s, r in zip(cases(*v), rec))) for a, v in out.items()}

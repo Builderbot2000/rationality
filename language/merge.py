@@ -14,7 +14,7 @@ from math import log2
 from .form import Graph, Node, Rule, Rejected, check, owner
 
 START = (90., 99., 'where every agent starts')     # a declared opinion: merge() writes it into the text, where it can be changed
-BARE = (60., 95., 'where an agent starts whose chain names no source')       # another: how firmly something is said is not how often it holds
+WORD = (60., 95., 'how far a claim counts that rests on somebody\'s word alone')      # another: how firmly something is said is not how often it holds
 READER = 'reader'
 LOOK = 0.25                                       # how much wording two claims share before a reader is asked
 
@@ -41,14 +41,21 @@ def merge(*graphs):
                 x = replace(x, reasons=tuple(map(go, x.reasons)), aim=go(x.aim), by=go(x.by) if x.by else '', without=frozenset(map(go, x.without)))
             if out.nodes.setdefault(new[n], x) != x:
                 faults.append(f'"{new[n]}" is not the same in every graph')
-        parts = [(out.questions, g.questions), (out.faith, {go(k): v for k, v in g.faith.items()})]
+        for q, (text, asks) in g.questions.items():                 # a reader may have put an answer right in one of them
+            have = out.questions.get(q, (text, asks))
+            plain = lambda x: [a for a in x if owner(a) != READER]
+            if have[0] != text or plain(have[1]) != plain(asks):
+                faults.append(f'"{q}" is not the same in every graph')
+            out.questions[q] = text, (*have[1], *(a for a in asks if a not in have[1]))
+        parts = [(out.faith, {go(k): v for k, v in g.faith.items()})]
         parts += [(getattr(out, p), {go(k): v for k, v in getattr(g, p).items()}) for p in ('declared', 'outcomes', 'records')]
         for into, more in parts:
             for k, v in more.items():
                 if into.setdefault(k, v) != v:
                     faults.append(f'"{k}" is not the same in every graph')
     for a in out.of('agent'):
-        out.declared.setdefault(a, START if any(owner(n) in ('', a) and x.role == 'source' and not is_behind(out, n) for n, x in out.nodes.items()) else BARE)
+        out.declared.setdefault(a, START)
+    out.declared.setdefault('word', WORD)
     faults += check(out)
     if faults:
         raise Rejected(faults)
