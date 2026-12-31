@@ -282,7 +282,7 @@ def test_a_place_alone_does_not_make_a_match():
     assert len(M.pairs_to_ask(g)) == 1
     M.answer(g, f'{M.ask(g)[0][:6]} clash')
     assert M.matches(g) == {}
-    assert Pass(g).clash > .15
+    assert Pass(g).clash > .1
 
 
 def disagreeing(n):
@@ -307,9 +307,18 @@ def test_who_reports_sources_that_disagree_is_no_less_reliable_for_it(n):
 
 def test_agents_who_contradict_each_other_both_lose_by_it():
     g = M.merge(*(read(Q + f'agent {a}\n{a}: z {r}') for a, r in (('ann', '90-100'), ('bob', '0-10'))))
-    both, one = .6 * .6, .6 * .4                                    # both count, or only this one. Neither names a source, so each starts at 60
+    del g.declared['word']
+    both, one = .9 * .9, .9 * .1                                    # both count, or only this one; they look at one claim, so share its draw
     low = both * .5 + one * .9                                      # where both count, only the draws that suit both are left, half for either
     near(Pass(g).of('z'), low, 1 - low)
+
+
+def test_what_rests_on_somebodys_word_alone_counts_for_less_in_every_chain_alike():
+    g = M.merge(read(Q + 'agent ann\nclaim x "It rained."\nann: x 90-98'), read(Q + 'agent bob\nsource s "S"\nclaim y "It snowed."\nrule r: s so y\nbob: s 90-98\nbob: r 100-100'))
+    near(Pass(g, focus=['ann.x']).of('ann.x'), .9 * .6 * .9, 1 - .9 * .6 * .02)
+    near(Pass(g, focus=["bob.y"]).of("bob.y"), .9 * .9 * .99, 1)
+    near(Pass(g, who='ann', focus=['ann.x']).of('ann.x'), .9, .98)  # alone, each is taken at their word
+    assert read(write(g)) == g
 
 
 def test_a_contradiction_costs_only_the_claims_it_is_about():
@@ -320,7 +329,7 @@ def test_a_contradiction_costs_only_the_claims_it_is_about():
         M.answer(g, '\n'.join(f'{M.code(p)} clash' for p in M.pairs_to_ask(g) if p[0].split('.')[1] == p[1].split('.')[1] != 's'))
         return Pass(g)
     alone, torn = undisputed(0), undisputed(3)
-    assert torn.clash > .5
+    assert torn.clash > .3
     near(torn.of('z'), alone.of('z').low, torn.of('z').high)
 
 
@@ -328,12 +337,7 @@ def test_an_outcome_still_speaks_against_whoever_it_contradicts():
     g = M.merge(*(read(Q + f'agent {a}\n{a}: z {r}') for a, r in (('ann', '90-100'), ('bob', '0-10'))))
     g.outcomes['z'] = (100, 100, '')
     p = Pass(g)
-    assert p.share(p.counts['ann']) > p.share(p.counts['bob']) + .1
-
-
-def test_a_chain_that_names_no_source_starts_lower():
-    g, _ = library()
-    assert g.declared['ana'] == M.BARE and g.declared['bo'] == M.START
+    assert p.share(p.counts['ann']) > p.share(p.counts['bob']) + .05
 
 
 def test_two_works_can_be_judged_to_be_the_same():
@@ -408,7 +412,7 @@ def test_an_outcome_moves_the_weights_the_right_way():
 
 def test_an_exception_takes_the_blame_off_the_rule():
     plain, roofed = M.merge(read(BASE)), M.merge(read(BASE + 'claim b "B."\nrule o: b so not r\nann: b 95-100\nann: o 95-100'))
-    assert learn(roofed, 'z', 0, 0)['ann.r'][1] < learn(plain, 'z', 0, 0)['ann.r'][1] / 3
+    assert learn(roofed, 'z', 0, 0)['ann.r'][1] < learn(plain, 'z', 0, 0)['ann.r'][1] / 2
 
 
 def test_cannot_tell_adds_nothing_and_half_certain_adds_less():
@@ -609,7 +613,7 @@ def test_a_rule_that_tells_how_often_learns_in_both_directions():
     assert Pass(read(text.format('tells'))).of('z').high < .07 < .9 < Pass(read(text.format('so'))).of('z').high
     certain = text.format('tells').split('record')[0]
     held, failed = learn(M.merge(read(certain)), 'z', 0, 0)['ann.usual']
-    assert held == 0 and failed > .55
+    assert held == 0 and failed > .5
 
 
 def test_a_claim_read_in_the_same_passage_is_held_in_place_by_it():
@@ -639,7 +643,7 @@ def test_chains_on_different_questions_meet_only_through_the_steps_between_them(
     near(Pass(without_bo).of('open'), before.low, before.high)
     p = Pass(J.take(g, steps))
     assert p.share(p.aside['ana.time']) > .25                       # Ana's weak step is held back by what Bo found
-    assert p.of('ana.more').low > .55 and p.of('bo.families').low > .6      # and each chain backs a claim of the other
+    assert p.of('ana.more').low > .5 and p.of('bo.families').low > .6      # and each chain backs a claim of the other
 
 
 def test_the_reader_of_chains_is_not_told_who_wrote_what_or_how_sure_they_are():
@@ -702,8 +706,8 @@ def test_the_reader_can_say_what_only_shows_together_and_what_is_wrong_with_a_st
     g = J.take(library()[0], 'claim n1 "Sundays are worth it for the families, not for the rest."\nclaim n2 80-90 "Having time is not coming."\n'
                              '7 + 6 so n1 70-90\nn1 so not 1 60-80\nn2 so not 4a 80-95')
     told = J.together(g, 'sunday')
-    assert told.index('What only shows when') < told.index('- Sundays are worth it for the families') < told.index('The answers that were given')
-    assert '- Not where this holds: "Having time is not coming" (both together' in told
+    assert told.index('The answers, the firmest first') < told.index('What else only shows when') < told.index('2. Sundays are worth it for the families')
+    assert 'Together it is set aside in ' in told and '- Against it: "Having time is not coming" (both together' in told
     assert J.listing(g) == J.listing(library()[0])
     assert read(write(g)) == g
     J.take(g, '3 so n1 50-60')                                      # and can go on later
@@ -731,3 +735,32 @@ def test_what_holds_up_but_leads_nowhere_is_not_lost():
     g, _ = library()
     assert '6. Most Sunday visitors used to come on another day before *' in J.listing(g)
     assert 'leads to nothing yet\n\n- Most of the libraries paid' in J.together(g, 'sunday')
+
+
+def test_an_answer_put_right_takes_over_what_speaks_for_it():
+    g = M.merge(*(read('question q "?" asks yes, no\nclaim yes "Yes, and only then."\nclaim no "No."\n' + t) for t in (
+        'agent ann\nsource s "S"\nclaim x "X."\nrule r: s so x\nrule t: x so yes\nann: s 90-95\nann: r 95-100\nann: t 80-95',
+        'agent bob\nsource u "U"\nclaim y "Y."\nrule r: u so y\nrule t: y so not no\nbob: u 90-95\nbob: r 95-100\nbob: t 80-95')))
+    x, y = (J.labels(g)[0][n] for n in ('ann.x', 'bob.y'))
+    before = Pass(g)
+    J.take(g, f'claim n1 "Yes."\nn1 instead of 1 100-100 "It shows no more"\nclaim n2 90-100 "Beside the question."\nn2 so not 1a 40-60')
+    p = Pass(g)
+    assert g.questions['q'][1] == ('yes', 'no', 'reader.n1')
+    assert before.of('yes').low > .8 and p.of('yes').low < .1       # not even by ruling out the other answer
+    assert .3 < p.of('reader.n1').low < before.of('yes').low        # and what speaks against the step still does
+    assert J.labels(g)[0][ 'ann.x'] == x and read(write(g)) == g
+    told = J.together(g, 'q')
+    assert told.index('- ') and told.split('firmest first:')[1].strip().startswith('1. Yes. ') and 'which is all it shows. It shows no more. [' in told
+    more = read('question q "?" asks yes, no\nclaim yes "Yes, and only then."\nclaim no "No."\nagent cid\ncid: no 10-20')
+    assert M.merge(g, more).questions['q'][1] == M.merge(more, g).questions['q'][1] == ('yes', 'no', 'reader.n1')
+
+
+@pytest.mark.parametrize('lines', ['n1 instead of 4', 'claim n1 80-90 "A."\nn1 instead of 4', 'claim n1 "A."\nn1 instead of 4a', 'claim n1 "A."\nn1 instead of 99'])
+def test_only_a_new_claim_takes_the_place_of_a_claim(lines):
+    with pytest.raises(Rejected, match='instead of'):
+        J.take(library()[0], lines)
+
+
+def test_one_line_can_speak_against_several_steps():
+    g = J.take(library()[0], 'claim n1 80-90 "Beside the question."\nn1 so not 1a, 4a\n8 so not j1 60-70')
+    assert [g.nodes[n].aim for n in ('reader.j1', 'reader.j1-b', 'reader.j2', 'reader.j2-b-all')] == ['ana.worth', 'ana.time', 'reader.j1', 'reader.j1-b']

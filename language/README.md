@@ -37,7 +37,8 @@ ana: wets 90-100
 | `rule NAME: A same B` | A and B say the same. Merging writes these |
 | `ANA: NAME 80-95 "why"` | Ana's faith in a claim, rule or source |
 | `ANA: NAME open` | Ana only considers it. The same as 0-100 |
-| `declared: ANA 90-99` | How far an agent counts in a federation. Merging writes 90 to 99, or 60 to 95 for an agent whose chain names no source. Change it as you like. An agent alone in a file needs none |
+| `declared: ANA 90-99` | How far an agent counts in a federation. Merging writes 90 to 99. Change it as you like. An agent alone in a file needs none |
+| `declared: word 60-95` | How far a claim counts that rests on somebody's word alone, with no source. Merging writes it, and it holds for every agent alike. Change it as you like |
 | `outcome: NAME no` | What turned out |
 | `record: NAME 5.3 held 0.3 failed` | The cases a rule, source or agent has behind it |
 
@@ -92,16 +93,16 @@ python -m language together library.txt
 ```
 
 - **align** shows all chains as numbered claims and steps, with what the reader has to do. It does not say whose they are, how far they are believed or where anything was heard.
-- **join** takes in the reader's lines, such as `6 so not 4a 70-90 "why"`. They are ordinary rules that belong to the reader. Of claims the reader may write only two kinds. One says what only shows when the chains are taken together, such as an answer without the part that did not hold up, and needs a step that leads to it from claims of the chains. The other says what is wrong with a step, and can be used for nothing else.
+- **join** takes in the reader's lines, such as `6 so not 4a 70-90 "why"`. They are ordinary rules that belong to the reader. Of claims the reader may write only two kinds. One says what only shows when the chains are taken together, such as an answer without the part that did not hold up, and needs a step that leads to it from claims of the chains. The other says what is wrong with a step, and can be used for nothing else. A line such as `n1 instead of 1 60-85 "why"` puts right a claim that says more than its reasons show: they then lead to the reader's narrower claim and no longer to the old one, with every objection to them. If the old claim was an answer, the narrower one becomes one more.
 - **together** tells the one chain that comes out, from the answer down to what it rests on. Each claim shows whose it is, how it stood alone and how it stands now. What holds back a step stands right under it, as the condition under which it does not carry. At the end come the parts that gave way, and those that hold up but lead nowhere yet. It is a short version: `--down 4` goes further down, and `--full` leaves nothing out.
 
 In the example, Ana says that Sunday opening brings more visits because people have time on Sundays. Bo's visitor counts hold that step back, since most Sunday visitors only changed the day. But Bo also found that families came who had never come before, which is a better reason for the same claim. And Ana's step explains why those families came:
 
 ```
-2. **Opening on Sundays brings more visits in the week as a whole.** 56.4 to 100%
+2. **Opening on Sundays brings more visits in the week as a whole.** 54.1 to 100%
    From ana. ana alone 72.2 to 100%.
    - Because 5. Visits that nobody made before. [joins the chains, 41%]
-   - Because "Most people have time on Sundays" (ana, 51 to 97%). Who has time comes. [ana, 27%]
+   - Because "Most people have time on Sundays" (ana, 45.9 to 97.3%). Who has time comes. [ana, 24%]
       - Not where this holds: "Most Sunday visitors used to come on another day before" (bo, S1). ...
 ```
 
@@ -142,7 +143,7 @@ All faiths in them are made up or are Claude's.
 
 ## Known limits
 
-- **How firmly something is said is not how often it holds.** A chain that names no source therefore starts with less weight, 60 to 95. That number is Claude's choice and not measured. Outcomes change it.
+- **How firmly something is said is not how often it holds.** A claim that rests on somebody's word alone therefore counts for less, 60 to 95, in every chain alike. A claim or step with a source keeps its full weight. The number is Claude's choice, is not measured, and stays until somebody changes it.
 - **The language does not read for you.** Someone, a person or an AI, writes the graph and compares the pairs.
 - **Separate readers still differ in some steps.** Two AI models drew 9 of 12 steps of one text the same, and 4 of 6 or 7 of a harder one. The smallest model did much worse. See [the test](../tests/language/readers/README.md). A person's reasoning beside a machine's was compared once, and the two shared no claim. Steps drawn between them joined them.
 - **The joined chain is only as good as the steps between the chains.** Whether separate readers would draw the same ones is untested. And if one chain says nearly the same thing in several ways, each way still counts as a reason of its own, unless the reader speaks against it.
