@@ -305,7 +305,7 @@ def matches(g):
         return {}
     hoped = Groups(g, asked)
     kin = {frozenset((hoped[r.reasons[0]], hoped[r.aim])) for n, r in g.rules.items()
-           if owner(n) == READER and r.sort == 'so' and sum(g.faith.get((READER, n), (0, 0))[:2]) >= 100}
+           if owner(n) == READER and r.sort == 'so' and len(r.reasons) == 1 and not r.without and g.nodes[r.aim].role == 'claim' and sum(g.faith.get((READER, n), (0, 0))[:2]) >= 100}
     usual, places_hoped, got, read = usual_sharing(g, asked, kin), places(g, hoped), set(), read_at(g, hoped)
 
     def score(got):

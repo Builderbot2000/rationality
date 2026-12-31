@@ -2,7 +2,7 @@
 import argparse
 import sys
 
-from . import lesson, merge, passes, say, words
+from . import join, lesson, merge, passes, say, words
 from .form import Rejected, notes, read, write
 
 
@@ -36,6 +36,10 @@ def main(argv=None):
     command('merge', "Join agents' graphs into one federation.", 'federation').add_argument('graphs', nargs='+')
     command('ask', 'List the pairs of texts a reader should compare.', 'federation')
     command('answer', "Take in the reader's answers.", 'federation', 'answers')
+    command('align', 'Show all chains to a reader, who draws the steps between them.', 'federation')
+    command('join', "Take in the reader's steps between the chains.", 'federation', 'steps')
+    command('together', 'Tell the one chain that all chains make together, and what gave way in it.', 'federation').add_argument(
+        '--down', type=int, default=3, help='how many steps to go down from the answer (3)')
     command('compare', 'Show where two agents part, and how much each parting matters to the first.', 'federation', 'me', 'other')
     command('outcome', 'Take in what turned out, and share out the blame.', 'federation', 'claim', 'result')
     command('draw', 'Write a graph as a Mermaid diagram.', 'graph')
@@ -64,6 +68,14 @@ def main(argv=None):
             with open(o.answers, encoding='utf-8') as f:
                 save(o.federation, merge.answer(g, f.read()))
             print(f'{len(merge.matches(g))} pairs now count as one. {len(merge.pairs_to_ask(g))} pairs left to compare.')
+        elif o.do == 'align':
+            print(join.ASK + '\n' + join.listing(g))
+        elif o.do == 'join':
+            with open(o.steps, encoding='utf-8') as f:
+                save(o.federation, join.take(g, f.read()))
+            print(f'{sum(n.startswith(merge.READER + ".j") for n in g.nodes)} steps now join the chains.')
+        elif o.do == 'together':
+            print('\n\n'.join(join.together(g, q, o.down) for q in g.questions))
         elif o.do == 'compare':
             print(say.lesson(g, o.me, o.other, *lesson.partings(g, o.me, o.other)))
         elif o.do == 'outcome':

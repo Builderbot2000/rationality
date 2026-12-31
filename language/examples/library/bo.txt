@@ -1,0 +1,21 @@
+# Made up. Another chain, drawn apart from Ana's and on a differently worded question.
+question towns "What happened in towns whose libraries began to open on Sundays?" asks fuller
+claim fuller "Libraries there became livelier places."
+agent bo "Reads reports"
+source count "Visitor counts of twelve town libraries"
+source survey "A survey at the door of twelve town libraries"
+source budget "The yearly budgets of twelve town libraries"
+claim moved "Most Sunday visitors used to come on another day before."
+claim families "Families came on Sundays who had never come before."
+claim closed "Most of the libraries paid for Sundays by closing on another day."
+rule a: count so moved
+rule b: survey so families
+rule c: budget so closed
+rule d: families so fuller "New people change a place."
+bo: count 85-95
+bo: survey 75-90
+bo: budget 85-95
+bo: a 80-95
+bo: b 80-95
+bo: c 85-95
+bo: d 60-85
