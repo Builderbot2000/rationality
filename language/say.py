@@ -68,7 +68,7 @@ def lesson(g, me, other, now, partings):
     shown = [p for p in partings if p.moves > SMALL][:SHOWN]
     for i, p in enumerate(shown, 1):
         if p.kind == 'step':
-            line = f'{i}. {other} also draws: {says(g, p.node)}.'
+            line = f'{i}. ' + (f'What {other} says also bears on it' if owner(p.node) == READER else f'{other} also draws') + f': {says(g, p.node)}.'
         else:
             f = lambda v: f'{v[0]:g} to {v[1]:g}%'
             line = f'{i}. Both have {says(g, p.node)}. {me} gives it {f(p.mine)}, {other} gives it {f(p.theirs)}.'

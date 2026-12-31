@@ -1,7 +1,7 @@
 # Declaration
 
 The owner's picture of the project on one screen. Detail lives in [SPEC.md](SPEC.md).
-*Generated from `spec/project.json` (sha256 `51278ea48f11ab0c59ddc75b80569f9025ea685bc98319cf848204dd1acb50e4`), as of 2026-12-30. Do not edit by hand: edit the JSON and run `python3 tools/spec/build.py`.*
+*Generated from `spec/project.json` (sha256 `b7fc3be9b417285add53deedbdccd92e56c3748d554d1d148e156fea86c6ef98`), as of 2026-12-30. Do not edit by hand: edit the JSON and run `python3 tools/spec/build.py`.*
 
 ## Thesis
 
@@ -10,6 +10,8 @@ The goal is to provide a **common language for chains of reasoning**, shared by 
 A chain in the language can be run forwards, to reach a verdict, and backwards, to find what was to blame when the verdict proves wrong.
 
 What the language makes possible follows from it. First among these is educating the owner's own reasoning, by aligning it with chains that a machine has worked through and that can be audited, with far more computing power and far more sources behind them than one person has. Keeping weights up to date and mixing opinions are things the design does, not goals.
+
+**What aligning is for (owner, 2026-12-30):** two chains are joined into one that is richer than either, by keeping the strong parts of each and neutralizing the weak parts of each. Truth gets better through many perspectives. So a comparison ends in a joint chain, not in a list of faults or in who was right.
 
 ## Nouns (agreed readings)
 

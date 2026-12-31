@@ -6,7 +6,7 @@ import re
 
 import pytest
 
-from language import merge as M, words as W
+from language import join as J, merge as M, words as W
 from language.form import Rejected, notes, read, write
 from language.lesson import partings
 from language.passes import Pass, as_range, cases, learn
@@ -598,3 +598,77 @@ def test_a_claim_read_in_the_same_passage_is_held_in_place_by_it():
     assert matched('The book', 'fellow', 'man') == 1
     assert matched('Another book', 'fellow', 'man') == 0
     assert matched('The book', 'dog', 'dog lay down at once') == 0
+
+
+# ---------- two chains into one
+
+def library():
+    folder = EXAMPLES / 'library'
+    g = M.merge(*(read((folder / f'{a}.txt').read_text()) for a in ('ana', 'bo')))
+    return g, (folder / 'steps').read_text()
+
+
+def test_chains_on_different_questions_meet_only_through_the_steps_between_them():
+    g, steps = library()
+    before = Pass(g).of('open')
+    without_bo = M.merge(read((EXAMPLES / 'library' / 'ana.txt').read_text()))
+    near(Pass(without_bo).of('open'), before.low, before.high)
+    p = Pass(J.take(g, steps))
+    assert p.share(p.aside['ana.time']) > .3                        # Ana's weak step is held back by what Bo found
+    assert p.of('ana.more').low > .9 * .7 and p.of('bo.families').low > .6      # and each chain backs a claim of the other
+
+
+def test_the_reader_of_chains_is_not_told_who_wrote_what_or_how_sure_they_are():
+    g, steps = library()
+    seen = J.listing(g)
+    assert not re.search(r'\bana\b|\bbo\b|Ana|\d-\d|twelve town', seen)
+    assert J.listing(J.take(g, steps)) == seen                      # the numbers stay when steps are added
+
+
+@pytest.mark.parametrize('line, fault', [('6 so 99', 'no 99 here'), ('6 same 4', 'cannot be read'), ('6 so 4 90-70', 'not a range'), ('4 so 4', 'points back')])
+def test_steps_that_do_not_fit_are_rejected(line, fault):
+    with pytest.raises(Rejected, match=fault):
+        J.take(library()[0], line)
+
+
+def test_a_step_between_chains_can_be_spoken_against_too():
+    g = J.take(library()[0], '7 so 4 80-90\n8 so not j1 60-90')
+    J.take(g, '3 so 7 50-70')
+    assert g.nodes['reader.j2'].aim == 'reader.j1' and g.nodes['reader.j3'].aim == 'bo.families'
+    assert read(write(g)) == g
+
+
+def test_one_chain_is_told_with_the_strong_parts_of_both_and_what_holds_the_weak_ones_back():
+    g, steps = library()
+    J.take(g, steps)
+    told = J.together(g, 'sunday')
+    for text in (n.text.rstrip('.') for n in g.of('claim').values()):
+        assert text in told
+    weak = told.index('Because 6. Who has time comes')
+    assert told[weak:].split('\n')[1].strip().startswith('- Not where this holds: "Most Sunday visitors')
+    assert 'gave way' not in told
+    g = J.take(library()[0], '6 so not 4a 100-100')
+    lost = J.together(g, 'sunday').split('What gave way')[1]
+    assert 'The step from "Most people have time on Sundays"' in lost and 'used to come on another day' in lost
+    assert J.together(g, 'sunday', down=0).count('**') == 2         # only the answer has a point of its own
+
+
+def test_claims_that_follow_from_each_other_are_told_as_one():
+    g = J.take(library()[0], '3 so 7\n7 so 3\n7 so 4')
+    assert 'Also put as: "Families came on Sundays' in J.together(g, 'sunday') or 'Also put as: "Most people have time' in J.together(g, 'sunday')
+
+
+def test_the_lesson_takes_the_steps_between_the_chains_along():
+    g, steps = library()
+    assert partings(g, 'ana', 'bo')[1] == []                         # they share nothing, so nothing could be learned
+    J.take(g, steps)
+    _, parted = partings(g, 'ana', 'bo')
+    worst = min((p for p in parted if p.kind == 'step'), key=lambda p: p.after['open'].low)
+    assert g.nodes[worst.node].aim == 'ana.time'
+
+
+def test_the_commands_join_two_chains(tmp_path, capsys):
+    f, folder = str(tmp_path / 'lib.txt'), EXAMPLES / 'library'
+    assert main(['merge', f, str(folder / 'ana.txt'), str(folder / 'bo.txt')]) == 0
+    assert main(['align', f]) == 0 and main(['join', f, str(folder / 'steps')]) == 0 and main(['together', f, '--down', '1']) == 0
+    assert '5 steps now join the chains' in capsys.readouterr().out

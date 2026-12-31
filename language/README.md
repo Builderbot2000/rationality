@@ -65,6 +65,7 @@ python -m language draw    road.txt
 - **merge** lays the graphs side by side in one file, the federation. Nobody's faith changes, and each graph can still be read back out of it. A federation can be merged with further graphs.
 - **ask** lists pairs of claims that may be one. A person or an AI answers for each pair. They see the two texts, but not who wrote them or how far they are believed.
 - **verdict** gives the answer of the federation and of each agent alone. Add `--wider 5` to let it skip weak branches, as long as the answer widens by no more than about 5 points.
+- **align**, **join** and **together** make one chain out of several, see below.
 - **compare** shows where two agents part, with the parting that matters most first.
 - **outcome** runs the same pass from the other end, shares out the blame and changes the records.
 - **draw** writes a diagram that GitHub shows as a picture.
@@ -79,6 +80,33 @@ ana now: "The road is wet" 68.4 to 100%
    Taking this over would give ana 87.9 to 100%.
 ```
 
+## Two chains into one
+
+Two people, or a person and a machine, seldom say the same things on their way to an answer. Often they do not even ask the question in the same words. Then no claims match, and merging alone leaves the chains lying side by side. What joins them is a reader who draws the steps between them:
+
+```
+python -m language merge    library.txt language/examples/library/ana.txt language/examples/library/bo.txt
+python -m language align    library.txt
+python -m language join     library.txt language/examples/library/steps
+python -m language together library.txt
+```
+
+- **align** shows all chains as numbered claims and steps, with what the reader has to do. It does not say whose they are, how far they are believed or where anything was heard.
+- **join** takes in the reader's lines, such as `6 so not 4a 70-90 "why"`. They are ordinary rules that belong to the reader. The reader adds no claims.
+- **together** tells the one chain that comes out, from the answer down to what it rests on. Each claim shows whose it is, how it stood alone and how it stands now. What holds back a step stands right under it, as the condition under which it does not carry. What nobody can hold up any more comes at the end.
+
+In the example, Ana says that Sunday opening brings more visits because people have time on Sundays. Bo's visitor counts hold that step back, since most Sunday visitors only changed the day. But Bo also found that families came who had never come before, which is a better reason for the same claim. And Ana's step explains why those families came:
+
+```
+2. **Opening on Sundays brings more visits in the week as a whole.** 66.5 to 100%
+   From ana. ana alone 72.2 to 100%.
+   - Because 5. Visits that nobody made before. [joins the chains, 45%]
+   - Because 6. Who has time comes. [ana, 40%]
+      - Not where this holds: "Most Sunday visitors used to come on another day before" (bo, S1). ...
+```
+
+What is strong and what is weak is not judged by anyone separately. A claim stands if more speaks for it than against it. A step stands unless it is set aside in most cases. Nor are answers counted: a claim that only one agent makes can carry the whole. `compare` takes the steps between the chains into account too.
+
 ## The examples
 
 All faiths in them are made up or are Claude's.
@@ -87,6 +115,7 @@ All faiths in them are made up or are Claude's.
 |---|---|
 | [wet-road](examples/wet-road) | Two wordings of one claim become one, and a step one agent draws in one go is matched to the other's longer way |
 | [law](examples/law) | "This is a law", said by a clerk and by a physicist in the same words, stays two claims, even though the reader said they are the same |
+| [library](examples/library) | Two chains on differently asked questions, joined into one |
 | [options](examples/options) | Points 1 to 13 of the [sample chain](../tests/samples/holonic-practical-reasoning-chain.md) beside a chain by Claude on the same question |
 
 ## How it decides
@@ -105,6 +134,7 @@ All faiths in them are made up or are Claude's.
 |---|---|
 | `form.py` | Reads, writes and rejects |
 | `merge.py` | Lays graphs side by side, asks the reader, judges places, finds longer ways |
+| `join.py` | Shows all chains to a reader, takes in the steps between them, and tells the one chain they make |
 | `words.py` | A graph in ordinary words, and a graph beside its text |
 | `passes.py` | The pass, forwards and backwards, and the cut-off |
 | `diagram.py` | Exact chances without listing every case, or random cases when that gets too big |
@@ -113,7 +143,8 @@ All faiths in them are made up or are Claude's.
 ## Known limits
 
 - **The language does not read for you.** Someone, a person or an AI, writes the graph and compares the pairs.
-- **Separate readers still differ in some steps.** Two AI models drew 9 of 12 steps of one text the same, and 4 of 6 or 7 of a harder one. The smallest model did much worse. See [the test](../tests/language/readers/README.md). A person's reasoning beside a machine's was compared once, and the two shared no claim. What helped was to put each of the person's steps to the machine as a question of its own.
+- **Separate readers still differ in some steps.** Two AI models drew 9 of 12 steps of one text the same, and 4 of 6 or 7 of a harder one. The smallest model did much worse. See [the test](../tests/language/readers/README.md). A person's reasoning beside a machine's was compared once, and the two shared no claim. Steps drawn between them joined them.
+- **The joined chain is only as good as the steps between the chains.** Whether separate readers would draw the same ones is untested. A firm claim that rests on somebody's word alone weighs as much as they say. `together` marks it, but does not weigh it less.
 - **Matching is sometimes too careful.** In the options example, two claims that both say time and money are limited stay apart, because each agent draws something else from them.
 - **Degrees and trade-offs take several lines:** a claim for each level, or a pair of rules for "the more, the less". [reading.md](reading.md) shows how. No exact amounts can be written, only levels.
 - **Answers that exclude each other need care.** If one answer is "it depends", every reason for another answer counts against it.
