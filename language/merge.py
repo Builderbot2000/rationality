@@ -14,6 +14,7 @@ from math import log2
 from .form import Graph, Node, Rule, Rejected, check, owner
 
 START = (90., 99., 'where every agent starts')     # a declared opinion: merge() writes it into the text, where it can be changed
+BARE = (60., 95., 'where an agent starts whose chain names no source')       # another: how firmly something is said is not how often it holds
 READER = 'reader'
 LOOK = 0.25                                       # how much wording two claims share before a reader is asked
 
@@ -47,7 +48,7 @@ def merge(*graphs):
                 if into.setdefault(k, v) != v:
                     faults.append(f'"{k}" is not the same in every graph')
     for a in out.of('agent'):
-        out.declared.setdefault(a, START)
+        out.declared.setdefault(a, START if any(owner(n) in ('', a) and x.role == 'source' and not is_behind(out, n) for n, x in out.nodes.items()) else BARE)
     faults += check(out)
     if faults:
         raise Rejected(faults)

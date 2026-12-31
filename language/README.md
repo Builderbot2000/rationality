@@ -37,7 +37,7 @@ ana: wets 90-100
 | `rule NAME: A same B` | A and B say the same. Merging writes these |
 | `ANA: NAME 80-95 "why"` | Ana's faith in a claim, rule or source |
 | `ANA: NAME open` | Ana only considers it. The same as 0-100 |
-| `declared: ANA 90-99` | How far an agent counts in a federation. Merging writes 90 to 99 for each. Change it as you like. An agent alone in a file needs none |
+| `declared: ANA 90-99` | How far an agent counts in a federation. Merging writes 90 to 99, or 60 to 95 for an agent whose chain names no source. Change it as you like. An agent alone in a file needs none |
 | `outcome: NAME no` | What turned out |
 | `record: NAME 5.3 held 0.3 failed` | The cases a rule, source or agent has behind it |
 
@@ -92,16 +92,16 @@ python -m language together library.txt
 ```
 
 - **align** shows all chains as numbered claims and steps, with what the reader has to do. It does not say whose they are, how far they are believed or where anything was heard.
-- **join** takes in the reader's lines, such as `6 so not 4a 70-90 "why"`. They are ordinary rules that belong to the reader. The reader adds no claims.
-- **together** tells the one chain that comes out, from the answer down to what it rests on. Each claim shows whose it is, how it stood alone and how it stands now. What holds back a step stands right under it, as the condition under which it does not carry. What nobody can hold up any more comes at the end.
+- **join** takes in the reader's lines, such as `6 so not 4a 70-90 "why"`. They are ordinary rules that belong to the reader. Of claims the reader may write only two kinds. One says what only shows when the chains are taken together, such as an answer without the part that did not hold up, and needs a step that leads to it from claims of the chains. The other says what is wrong with a step, and can be used for nothing else.
+- **together** tells the one chain that comes out, from the answer down to what it rests on. Each claim shows whose it is, how it stood alone and how it stands now. What holds back a step stands right under it, as the condition under which it does not carry. At the end come the parts that gave way, and those that hold up but lead nowhere yet. It is a short version: `--down 4` goes further down, and `--full` leaves nothing out.
 
 In the example, Ana says that Sunday opening brings more visits because people have time on Sundays. Bo's visitor counts hold that step back, since most Sunday visitors only changed the day. But Bo also found that families came who had never come before, which is a better reason for the same claim. And Ana's step explains why those families came:
 
 ```
-2. **Opening on Sundays brings more visits in the week as a whole.** 66.5 to 100%
+2. **Opening on Sundays brings more visits in the week as a whole.** 56.4 to 100%
    From ana. ana alone 72.2 to 100%.
-   - Because 5. Visits that nobody made before. [joins the chains, 45%]
-   - Because 6. Who has time comes. [ana, 40%]
+   - Because 5. Visits that nobody made before. [joins the chains, 41%]
+   - Because "Most people have time on Sundays" (ana, 51 to 97%). Who has time comes. [ana, 27%]
       - Not where this holds: "Most Sunday visitors used to come on another day before" (bo, S1). ...
 ```
 
@@ -125,7 +125,7 @@ All faiths in them are made up or are Claude's.
 3. **Faith adds up across separate sources and rules, never across agents looking at the same one.** Five agents who trust one report count as one report.
 4. **A match has a weight.** With few connections it is low, and it can grow or vanish as the graphs grow.
 5. **One outcome is one case, shared out** between the rules and sources that led there. The part that shows nothing is not counted, and however often a source, a rule or an agent had a hand in it, it gets no more than one case. A rule set aside by an exception gets no blame for it.
-6. **What an agent contradicts alone is not held against them.** Whoever reports two studies that disagree is no less reliable for it. So each agent's own graph is made free of contradiction first, then comes how far the agent counts, and then all graphs together. This is the usual order in the theory of evidence ([discounting](https://arxiv.org/pdf/1709.04182), [conflict within and between](https://invenio.nusl.cz/record/41541/files/v1062-09.pdf)). Without it, the more an agent read, the closer every verdict came to "I don't know". Contradictions between agents, and with an outcome, do speak against them.
+6. **A contradiction costs the claims it is about, and nothing else.** Otherwise the agents as a whole would be to blame: the more someone said, the more often they would be contradicted somewhere, and the less all they said would count, also what nobody disputes. So for every way in which the agents may count, the cases that contradict themselves are left out and made up for. That how far a source can be trusted depends on what it speaks about is known in the theory of evidence as [contextual discounting](https://arxiv.org/pdf/1312.5515). How far an agent counts changes only with outcomes.
 7. **An agent's record** uses Brier's score, the usual one for forecasts, so agents do best by saying what they really believe.
 
 ## Which file does what
@@ -142,9 +142,10 @@ All faiths in them are made up or are Claude's.
 
 ## Known limits
 
+- **How firmly something is said is not how often it holds.** A chain that names no source therefore starts with less weight, 60 to 95. That number is Claude's choice and not measured. Outcomes change it.
 - **The language does not read for you.** Someone, a person or an AI, writes the graph and compares the pairs.
 - **Separate readers still differ in some steps.** Two AI models drew 9 of 12 steps of one text the same, and 4 of 6 or 7 of a harder one. The smallest model did much worse. See [the test](../tests/language/readers/README.md). A person's reasoning beside a machine's was compared once, and the two shared no claim. Steps drawn between them joined them.
-- **The joined chain is only as good as the steps between the chains.** Whether separate readers would draw the same ones is untested. A firm claim that rests on somebody's word alone weighs as much as they say. `together` marks it, but does not weigh it less.
+- **The joined chain is only as good as the steps between the chains.** Whether separate readers would draw the same ones is untested. And if one chain says nearly the same thing in several ways, each way still counts as a reason of its own, unless the reader speaks against it.
 - **Matching is sometimes too careful.** In the options example, two claims that both say time and money are limited stay apart, because each agent draws something else from them.
 - **Degrees and trade-offs take several lines:** a claim for each level, or a pair of rules for "the more, the less". [reading.md](reading.md) shows how. No exact amounts can be written, only levels.
 - **Answers that exclude each other need care.** If one answer is "it depends", every reason for another answer counts against it.

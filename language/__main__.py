@@ -38,8 +38,9 @@ def main(argv=None):
     command('answer', "Take in the reader's answers.", 'federation', 'answers')
     command('align', 'Show all chains to a reader, who draws the steps between them.', 'federation')
     command('join', "Take in the reader's steps between the chains.", 'federation', 'steps')
-    command('together', 'Tell the one chain that all chains make together, and what gave way in it.', 'federation').add_argument(
-        '--down', type=int, default=3, help='how many steps to go down from the answer (3)')
+    c = command('together', 'Tell the one chain that all chains make together, and what gave way in it.', 'federation')
+    c.add_argument('--down', type=int, default=2, help='how many steps to go down from the answer (2)')
+    c.add_argument('--full', action='store_true', help='leave nothing out, also what the steps between the chains do not touch')
     command('compare', 'Show where two agents part, and how much each parting matters to the first.', 'federation', 'me', 'other')
     command('outcome', 'Take in what turned out, and share out the blame.', 'federation', 'claim', 'result')
     command('draw', 'Write a graph as a Mermaid diagram.', 'graph')
@@ -75,7 +76,7 @@ def main(argv=None):
                 save(o.federation, join.take(g, f.read()))
             print(f'{sum(n.startswith(merge.READER + ".j") for n in g.nodes)} steps now join the chains.')
         elif o.do == 'together':
-            print('\n\n'.join(join.together(g, q, o.down) for q in g.questions))
+            print('\n\n'.join(join.together(g, q, o.down, o.full) for q in g.questions))
         elif o.do == 'compare':
             print(say.lesson(g, o.me, o.other, *lesson.partings(g, o.me, o.other)))
         elif o.do == 'outcome':

@@ -282,7 +282,7 @@ def test_a_place_alone_does_not_make_a_match():
     assert len(M.pairs_to_ask(g)) == 1
     M.answer(g, f'{M.ask(g)[0][:6]} clash')
     assert M.matches(g) == {}
-    assert Pass(g).clash > .3
+    assert Pass(g).clash > .15
 
 
 def disagreeing(n):
@@ -307,9 +307,33 @@ def test_who_reports_sources_that_disagree_is_no_less_reliable_for_it(n):
 
 def test_agents_who_contradict_each_other_both_lose_by_it():
     g = M.merge(*(read(Q + f'agent {a}\n{a}: z {r}') for a, r in (('ann', '90-100'), ('bob', '0-10'))))
-    both, one = .9 * .9, .9 * .1                                    # both count, or only this one; they look at one claim, so share its draw
-    low = (both * .1 + one * .9) / (1 - both * .8)
+    both, one = .6 * .6, .6 * .4                                    # both count, or only this one. Neither names a source, so each starts at 60
+    low = both * .5 + one * .9                                      # where both count, only the draws that suit both are left, half for either
     near(Pass(g).of('z'), low, 1 - low)
+
+
+def test_a_contradiction_costs_only_the_claims_it_is_about():
+    """Ann says one thing nobody disputes, and she and Bob contradict each other on n others."""
+    def undisputed(n):
+        g = M.merge(*(read(Q + f'agent {a}\nsource s "{a}"\n' + (f'rule r: s so z\n{a}: s 90-95\n{a}: r 80-95\n' if a == 'ann' else f'{a}: s open\n') +
+                           ''.join(f'claim c{i} "C{i}."\nrule q{i}: c{i} so z\n{a}: q{i} open\n{a}: c{i} {v}\n' for i in range(n))) for a, v in (('ann', '80-90'), ('bob', '80-90'))))
+        M.answer(g, '\n'.join(f'{M.code(p)} clash' for p in M.pairs_to_ask(g) if p[0].split('.')[1] == p[1].split('.')[1] != 's'))
+        return Pass(g)
+    alone, torn = undisputed(0), undisputed(3)
+    assert torn.clash > .5
+    near(torn.of('z'), alone.of('z').low, torn.of('z').high)
+
+
+def test_an_outcome_still_speaks_against_whoever_it_contradicts():
+    g = M.merge(*(read(Q + f'agent {a}\n{a}: z {r}') for a, r in (('ann', '90-100'), ('bob', '0-10'))))
+    g.outcomes['z'] = (100, 100, '')
+    p = Pass(g)
+    assert p.share(p.counts['ann']) > p.share(p.counts['bob']) + .1
+
+
+def test_a_chain_that_names_no_source_starts_lower():
+    g, _ = library()
+    assert g.declared['ana'] == M.BARE and g.declared['bo'] == M.START
 
 
 def test_two_works_can_be_judged_to_be_the_same():
@@ -585,7 +609,7 @@ def test_a_rule_that_tells_how_often_learns_in_both_directions():
     assert Pass(read(text.format('tells'))).of('z').high < .07 < .9 < Pass(read(text.format('so'))).of('z').high
     certain = text.format('tells').split('record')[0]
     held, failed = learn(M.merge(read(certain)), 'z', 0, 0)['ann.usual']
-    assert held == 0 and failed > .85
+    assert held == 0 and failed > .55
 
 
 def test_a_claim_read_in_the_same_passage_is_held_in_place_by_it():
@@ -614,8 +638,8 @@ def test_chains_on_different_questions_meet_only_through_the_steps_between_them(
     without_bo = M.merge(read((EXAMPLES / 'library' / 'ana.txt').read_text()))
     near(Pass(without_bo).of('open'), before.low, before.high)
     p = Pass(J.take(g, steps))
-    assert p.share(p.aside['ana.time']) > .3                        # Ana's weak step is held back by what Bo found
-    assert p.of('ana.more').low > .9 * .7 and p.of('bo.families').low > .6      # and each chain backs a claim of the other
+    assert p.share(p.aside['ana.time']) > .25                       # Ana's weak step is held back by what Bo found
+    assert p.of('ana.more').low > .55 and p.of('bo.families').low > .6      # and each chain backs a claim of the other
 
 
 def test_the_reader_of_chains_is_not_told_who_wrote_what_or_how_sure_they_are():
@@ -642,9 +666,9 @@ def test_one_chain_is_told_with_the_strong_parts_of_both_and_what_holds_the_weak
     g, steps = library()
     J.take(g, steps)
     told = J.together(g, 'sunday')
-    for text in (n.text.rstrip('.') for n in g.of('claim').values()):
+    for text in (n.text.rstrip('.') for x, n in g.of('claim').items() if x != 'fuller'):
         assert text in told
-    weak = told.index('Because 6. Who has time comes')
+    weak = told.index('Who has time comes')
     assert told[weak:].split('\n')[1].strip().startswith('- Not where this holds: "Most Sunday visitors')
     assert 'gave way' not in told
     g = J.take(library()[0], '6 so not 4a 100-100')
@@ -672,3 +696,38 @@ def test_the_commands_join_two_chains(tmp_path, capsys):
     assert main(['merge', f, str(folder / 'ana.txt'), str(folder / 'bo.txt')]) == 0
     assert main(['align', f]) == 0 and main(['join', f, str(folder / 'steps')]) == 0 and main(['together', f, '--down', '1']) == 0
     assert '5 steps now join the chains' in capsys.readouterr().out
+
+
+def test_the_reader_can_say_what_only_shows_together_and_what_is_wrong_with_a_step():
+    g = J.take(library()[0], 'claim n1 "Sundays are worth it for the families, not for the rest."\nclaim n2 80-90 "Having time is not coming."\n'
+                             '7 + 6 so n1 70-90\nn1 so not 1 60-80\nn2 so not 4a 80-95')
+    told = J.together(g, 'sunday')
+    assert told.index('What only shows when') < told.index('- Sundays are worth it for the families') < told.index('The answers that were given')
+    assert '- Not where this holds: "Having time is not coming" (both together' in told
+    assert J.listing(g) == J.listing(library()[0])
+    assert read(write(g)) == g
+    J.take(g, '3 so n1 50-60')                                      # and can go on later
+    assert g.nodes['reader.j4'].aim == 'reader.n1'
+
+
+@pytest.mark.parametrize('lines, fault', [
+    ('claim n1 "Out of nowhere."', 'needs a step that leads to it'),
+    ('claim n1 "A."\nclaim n2 "B."\nn1 so n2\nn2 so n1', 'needs a step that leads to it'),
+    ('claim n1 80-90 "A fact of the reader."\nn1 so 4', 'may only say what is wrong with a step'),
+    ('claim n1 80-90 "A fact of the reader."\nn1 so not 4', 'may only say what is wrong with a step'),
+    ('claim n1 "A."\n7 so n1\nclaim n1 "B."', 'already a claim')])
+def test_the_reader_brings_in_nothing_of_their_own(lines, fault):
+    with pytest.raises(Rejected, match=fault):
+        J.take(library()[0], lines)
+
+
+def test_nearly_the_same_is_not_told_as_the_same():
+    for low, one in ((70, False), (90, True)):
+        g = J.take(library()[0], f'3 so 7 {low}-100\n7 so 3 {low}-100\n7 so 4 90-100')
+        assert ('Also put as' in J.together(g, 'sunday')) == one
+
+
+def test_what_holds_up_but_leads_nowhere_is_not_lost():
+    g, _ = library()
+    assert '6. Most Sunday visitors used to come on another day before *' in J.listing(g)
+    assert 'leads to nothing yet\n\n- Most of the libraries paid' in J.together(g, 'sunday')

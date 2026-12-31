@@ -44,7 +44,7 @@ class Pass:
             draws, so does this one. That saves most of the time
     """
     def __init__(self, g, who=None, arrows=None, wider=0, focus=None, like=None):
-        self.g, self.d = g, Draws()
+        self.g, self.d, self.outcomes = g, Draws(), g.outcomes
         self.trusting = who is not None or arrows is not None
         given = arrows if arrows is not None else {k: v[:2] for k, v in g.faith.items() if who in (None, k[0])}
         self.arrows = {k: (v[0] / 100, v[1] / 100) for k, v in given.items()}
@@ -309,6 +309,11 @@ class Pass:
     # ---------- proofs
 
     def solve(self):
+        self.solve_proofs()
+        self.clash = self.d.chance(self.clash_event)
+        self.kept = self.weighed()
+
+    def solve_proofs(self):
         """Proofs under the well-founded reading: a rule that is spoken against is set aside only if the objection stands."""
         targets = {r.aim for r in self.rules.values() if r.sort == 'so not' and self.is_set_aside(r.aim)}
         if targets:
@@ -326,44 +331,30 @@ class Pass:
             self.aside = {}
         d = self.d
         self.clash_event = d.any(*(d.all(self.T[n], self.F[n], d.no(self.aside.get(n, 0))) for n in self.here))
-        self.clash = d.chance(self.clash_event)
-        self.kept = self.weighed()
 
     def weighed(self):
         """The draws that do not contradict themselves, in parts, each with its weight.
 
-        Whoever reports two sources that disagree is no less reliable for it. Without weights they would be blamed: the draws in which
-        they do not count contradict nothing, so the more an agent reads, the more of the draws left over would be ones without them,
-        and every verdict would drift to "I don't know". So what each agent contradicts alone is made up for before asking who counts,
-        as in the usual order: first each one's own evidence, then how far they count, then all together. Contradictions between agents
-        and with an outcome still speak against them."""
+        A contradiction is put down to the claims it is about, and not to the agents as a whole. Without weights it would be: the draws in
+        which an agent does not count contradict nothing, so the more an agent said, the more of the draws left over would be ones without
+        them, and everything they said would fade, also what nobody spoke against. So for every way the agents may count, what
+        contradicts itself is left out and made up for by itself. How far an agent counts changes only with outcomes."""
         d, free = self.d, self.d.no(self.clash_event)
-        torn = {}
-        if not self.trusting and self.clash_event != 0:
-            for a in sorted({a for a, _ in self.arrows}):
-                own = d.no(self.clash_alone(a))
-                if d.chance(own) < 1:
-                    torn[a] = own
-        out = []
-        for who in product((True, False), repeat=len(torn)):
-            here = d.all(free, *(self.counts[a] if yes else d.no(self.counts[a]) for a, yes in zip(torn, who)))
-            whole = d.chance(d.all(*(own for own, yes in zip(torn.values(), who) if yes)))
-            if d.chance(here) > 0 and whole > 1e-12:
-                out.append((here, 1 / whole))
+        if self.trusting or self.clash_event == 0:
+            return [(free, 1.)]
+        quiet = free
+        if any(n in self.here for n in self.outcomes):
+            q = copy.copy(self)
+            q.outcomes = {}
+            q.solve_proofs()
+            quiet = d.no(q.clash_event)
+        out, who = [], sorted(self.counts)
+        for yes in product((True, False), repeat=len(who)):
+            here = d.all(*(self.counts[a] if y else d.no(self.counts[a]) for a, y in zip(who, yes)))
+            whole, left = d.chance(here), d.chance(d.both(here, quiet))
+            if left > 1e-12:
+                out.append((d.both(here, free), whole / left))
         return out
-
-    def clash_alone(self, a):
-        """The draws in which one agent's own graph contradicts itself, before any outcome, if nobody else spoke."""
-        q = copy.copy(self)
-        q.trusting, q.counts = True, {x: self.d.full if x == a else 0 for x in self.counts}
-        ours = {n for n, hints in self.hints.items() if any(who in (a, None) for who, *_ in hints)}
-        q.rules = {n: r for n, r in self.rules.items() if n in ours}
-        q.here = ours | {x for r in q.rules.values() for x in (*r.reasons, r.aim) if x in self.here} | {
-            x for _, asks in self.g.questions.values() for x in asks if x in self.here}
-        q.hints = {n: v for n, v in self.hints.items() if n in ours}
-        q.alike = [(x, y, when) for x, y, when in self.alike if x in q.here and y in q.here]
-        q.solve()
-        return q.clash_event
 
     def is_set_aside(self, aim):
         return isinstance(aim, tuple) or self.g.nodes[aim].role != 'claim'
@@ -399,7 +390,7 @@ class Pass:
                     alone = one(*(d.no(x) for x in gates))
                     T[n], F[n] = some(T[n], one(alone, proves)), some(F[n], one(alone, disproves))
         seenT, seenF = dict.fromkeys(self.here, 0), dict.fromkeys(self.here, 0)      # proofs that use an outcome
-        for n, (low, high, _) in g.outcomes.items():
+        for n, (low, high, _) in self.outcomes.items():
             if n in self.here and not self.trusting:
                 if n not in self.__dict__.setdefault('outcome_draw', {}):
                     self.outcome_draw[n] = d.draw((low / 100, (high - low) / 100, 1 - high / 100))

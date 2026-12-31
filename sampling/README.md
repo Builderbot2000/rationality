@@ -43,7 +43,7 @@ The report shows the verdict of all together and of each agent alone, where the 
 
 ## An example
 
-[examples/later-start/report.md](examples/later-start/report.md) is the first full run, made on 30 December 2026: what happens to pupils' sleep when school starts later. Three agents made 45 searches and quoted 29 sources 206 times. The sources led to four answers. That the gain in sleep lasts got 61 to 92%, and that it fades 7 to 38%.
+[examples/later-start/report.md](examples/later-start/report.md) is the first full run, made on 30 December 2026: what happens to pupils' sleep when school starts later. Three agents made 45 searches and quoted 29 sources 206 times. The sources led to four answers. That the gain in sleep lasts got 61 to 92%, and that it fades 7 to 38%. The report stands as it was made. Since 31 December contradictions are weighed in another way ([why](../language/README.md#how-it-decides)), and the same chains now give 67 to 91% and 7 to 33%.
 
 It took about 20 agents and 2.3 million tokens, which is a large part of what a subscription allows in five hours. Fewer agents, fewer sources and several questions at once make it cheaper.
 
