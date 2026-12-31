@@ -1,0 +1,469 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<title>Walk a chain of reasoning</title>
+<meta name="claude:search" content="A page for walking through a chain of reasoning. The answer stands in a coloured zone on the right, and the reasons run into it from the left as coloured strands. Boxes open level by level, a player builds the answer up step by step, two people's chains can be laid over each other to see where they part, and an outcome can be run backwards to see which step was to blame. Also known as an argument map or a proof viewer.">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Cabin:wght@400;500;600;700&display=swap">
+<style>
+:root{color-scheme:light dark;
+ --paper:light-dark(#fff,#1a1436);--card:light-dark(#fff,#261d4c);--ink:light-dark(#17122b,#f3f0fd);--soft:light-dark(#625b7a,#b9b1d8);--line:light-dark(#cfc9e0,#51467f);
+ --zone:light-dark(#2b1a66,#4330a0);--against:light-dark(#c9301c,#ff8570);--wash:light-dark(#f1eefa,#2e2459);
+ --a0:light-dark(#2563d9,#86adff);--a1:light-dark(#b86e00,#f3ad43);--a2:light-dark(#0b8a6f,#43d1ad);--a3:light-dark(#b0348f,#f28fd6);--a4:light-dark(#4c7a1f,#a6d86b);--reader:light-dark(#7a7590,#a59dc4)}
+:root[data-theme=light]{color-scheme:light}:root[data-theme=dark]{color-scheme:dark}
+*{box-sizing:border-box;min-width:0}
+[hidden]{display:none!important}
+html,body{height:100%}
+body{margin:0;background:var(--paper);color:var(--ink);font:16px/1.45 Cabin,"Gill Sans","Gill Sans MT",Calibri,"Trebuchet MS",sans-serif;display:grid;grid-template:auto minmax(0,1fr)/372px minmax(0,1fr);overflow:hidden}
+button,select,input{font:inherit;color:inherit}
+button{cursor:pointer;background:none;border:0;padding:0;text-align:inherit}
+:focus-visible{outline:3px solid var(--a0);outline-offset:2px}
+
+header{grid-column:1/-1;padding:16px 24px 0;border-bottom:2px solid var(--ink);display:grid;gap:10px}
+.top{display:flex;gap:20px;align-items:start;justify-content:space-between}
+h1{font-size:30px;line-height:1.1;font-weight:700;margin:0;letter-spacing:-.01em;text-wrap:balance}
+select{border:1.5px solid var(--line);border-radius:6px;background:var(--card);padding:8px 10px;max-width:300px;min-height:44px}
+nav{display:flex;gap:26px;overflow-x:auto}
+nav button{flex:none;padding:8px 0 10px;min-height:44px;white-space:nowrap;color:var(--soft);font-weight:500;border-bottom:5px solid transparent}
+nav button[aria-selected=true]{color:var(--ink);font-weight:700;border-color:var(--ink)}
+
+aside{overflow-y:auto;padding:20px 24px 40px;border-right:2px solid var(--ink)}
+aside h2{font-size:21px;line-height:1.22;margin:0 0 10px;font-weight:700;text-wrap:pretty}
+aside h3{font-size:16px;margin:26px 0 8px;font-weight:700}
+aside p{margin:0 0 10px}
+.soft{color:var(--soft)}
+.who{display:flex;flex-wrap:wrap;gap:8px;margin:0 0 20px}
+.chip{border:1.5px solid var(--line);border-radius:99px;padding:6px 14px;min-height:40px;display:inline-flex;gap:8px;align-items:center}
+.chip[aria-pressed=true]{background:var(--ink);color:var(--paper);border-color:var(--ink);font-weight:600}
+.dot{width:22px;height:6px;border-radius:3px;flex:none;background:var(--c)}
+.rows{list-style:none;margin:0;padding:0}
+.rows>li{border-top:1px solid var(--line)}
+.rows>li:last-child{border-bottom:1px solid var(--line)}
+.rows button,.rows .row{display:block;width:100%;padding:10px 0}
+.rows button:hover{background:var(--wash)}
+.rows button[aria-current=true]{background:var(--wash);box-shadow:-8px 0 0 var(--wash),8px 0 0 var(--wash)}
+.pair{display:flex;justify-content:space-between;gap:12px;align-items:baseline}
+.num{font-weight:600;white-space:nowrap;flex:none}
+.do{border:1.5px solid var(--ink);border-radius:6px;padding:8px 14px;min-height:44px;font-weight:600;display:inline-block;margin:4px 8px 8px 0}
+.do:hover{background:var(--wash)}
+.quote{border-left:4px solid var(--line);padding-left:12px;color:var(--soft)}
+.badge{display:inline-grid;place-items:center;min-width:26px;height:26px;padding:0 6px;border-radius:13px;background:var(--ink);color:var(--paper);font-weight:700;font-size:14px;flex:none}
+.lesson{display:grid!important;grid-template-columns:26px minmax(0,1fr);gap:10px}
+input[type=search]{width:100%;border:1.5px solid var(--line);border-radius:6px;background:var(--card);padding:9px 12px;min-height:44px;margin-bottom:14px}
+.key{display:grid;grid-template-columns:72px minmax(0,1fr);gap:10px 14px;align-items:center;font-size:15px}
+
+.bar{display:block;position:relative;height:9px;border:1.5px solid currentColor;border-radius:2px;overflow:hidden;color:var(--bar,var(--ink))}
+.bar i{position:absolute;inset-block:0;transition:width .45s}
+.bar .for{left:0;background:var(--bar,var(--ink))}
+.bar .not{right:0;background:var(--against)}
+
+main{position:relative;overflow:hidden;touch-action:none;cursor:grab;user-select:none;-webkit-user-select:none}
+main.drag{cursor:grabbing}
+#world{position:absolute;left:0;top:0;transform-origin:0 0;will-change:transform}
+#world svg{position:absolute;left:0;top:0;overflow:visible;width:1px;height:1px}
+.n{position:absolute;left:0;top:0;cursor:pointer;transition:opacity .3s}
+.claim,.source{width:204px;background:var(--card);border:1.5px solid var(--ink);border-radius:10px;padding:10px 12px 11px;font-size:15px;line-height:1.28}
+.source{border-radius:0;border-left-width:9px}
+.claim,.source{display:flex;flex-direction:column}.claim>.bar,.source>.bar,.claim .t+.two,.source .t+.two{margin-top:auto}
+.claim .t,.source .t{display:block;overflow-wrap:break-word}
+.meta{display:flex;justify-content:space-between;gap:8px;font-size:13px;margin:7px 0 4px;color:var(--soft)}
+.meta b{color:var(--ink);font-weight:600}
+.two+.two{margin-top:6px}
+.answer{width:264px;background:transparent;border-color:#ffffff66;color:#fff;font-size:20px;line-height:1.18;font-weight:600;padding:16px 18px;--bar:#fff;--against:#ff9e8c}
+.answer .meta,.answer .meta b{color:#fff;font-size:17px}
+.answer .meta{font-weight:500}
+.step{width:56px;height:42px;background:var(--card);border:1.5px solid var(--ink);border-radius:21px;padding:4px 9px 0;text-align:center;font-weight:700;font-size:15px;line-height:1.2}
+.step .bar{height:7px;margin-top:2px;border-width:1px}
+.step.but{background:var(--against);color:light-dark(#fff,#1a1436);border-color:var(--against);--bar:light-dark(#fff,#1a1436)}
+.step.but .bar .not{background:light-dark(#ffb9ad,#8d2412)}
+.step.bare{border-style:dashed;background:var(--paper);color:var(--soft)}
+.more{width:148px;font-size:14px;line-height:1.2;color:var(--soft);border:1.5px dashed var(--line);border-radius:10px;padding:9px 12px;background:var(--paper)}
+.n.sel{box-shadow:0 0 0 4px var(--paper),0 0 0 8px var(--a0)}
+.answer.sel{box-shadow:0 0 0 4px var(--zone),0 0 0 7px #fff}
+.n.off{opacity:.3}
+.only{border-color:var(--c);border-width:2.5px}
+.n .badge{position:absolute;left:-13px;top:-13px;z-index:2}
+.fold{position:absolute;right:100%;top:50%;margin:-16px 0 0;min-width:32px;height:32px;padding:0 7px;border-radius:16px;background:var(--ink);color:var(--paper);font-weight:700;font-size:14px;text-align:center;line-height:32px;white-space:nowrap}
+[data-way=DOWN] .fold{right:auto;left:50%;top:auto;bottom:100%;margin:0;transform:translateX(-50%)}
+.fold::after{content:"";position:absolute;inset:-7px}
+.fold.up{background:var(--card);color:var(--ink);border:1.5px solid var(--ink);min-width:22px;height:22px;line-height:18px;padding:0;margin-top:-11px}
+[data-way=DOWN] .fold.up{margin-top:0}
+.fold.up::after{inset:-11px}
+.answer .fold{background:#fff;color:#2b1a66;border:0}
+.should{font-size:13px;font-weight:600;color:var(--soft)}
+.far .claim,.far .source{padding-block:4px 5px}.far .answer{padding-block:8px}
+.far .claim .t,.far .source .t{font-size:20px;line-height:21px;font-weight:600;display:-webkit-box;-webkit-box-orient:vertical;-webkit-line-clamp:var(--l);overflow:hidden}
+.far .meta{display:none}.far .two{margin-top:4px}
+
+.view{position:absolute;right:16px;top:16px;display:flex;gap:8px}
+.view button{background:var(--card);color:var(--ink);border:1.5px solid var(--ink);border-radius:6px;min-width:44px;height:44px;padding:0 12px;font-weight:600;text-align:center}
+#back{position:absolute;left:16px;top:16px;background:var(--card)}
+#play{position:absolute;left:16px;right:16px;bottom:16px;display:flex;flex-direction:column;align-items:flex-start;gap:0;pointer-events:none}
+#play>*{pointer-events:auto}
+#play .go{background:var(--ink);color:var(--paper);border-radius:8px;padding:0 20px;height:48px;font-weight:700}
+.deck{background:var(--card);border:2px solid var(--ink);border-radius:10px;padding:14px 16px;width:min(720px,100%);cursor:default}
+.deck p{margin:0 0 8px;font-size:18px;line-height:1.3;min-height:47px;text-wrap:pretty}
+.deck .so{display:flex;flex-wrap:wrap;gap:4px 18px;margin-bottom:8px;font-size:15px}
+.deck .so>span{display:grid;grid-template-columns:auto 90px auto;gap:8px;align-items:center}
+.ctl{display:flex;gap:8px;align-items:center}
+.ctl button{width:44px;height:44px;border:1.5px solid var(--ink);border-radius:6px;text-align:center;font-weight:700;flex:none}
+.ctl button:disabled{opacity:.35;cursor:default}
+.ctl input{flex:1;accent-color:var(--ink);height:44px}
+.flow{stroke-dasharray:10 14;animation:flow .7s linear infinite}
+@keyframes flow{to{stroke-dashoffset:-24}}
+@media(prefers-reduced-motion:reduce){.flow{animation:none}.bar i,.n{transition:none}}
+@media(max-width:860px){
+ body{grid-template:auto minmax(0,1fr) 42%/minmax(0,1fr)}
+ header{padding:12px 16px 0;gap:4px}h1{font-size:22px}.top{flex-wrap:wrap;gap:8px}select{max-width:100%}
+ nav{gap:20px}main{grid-row:2}aside{grid-row:3;border-right:0;border-top:2px solid var(--ink);padding:16px 16px 32px}
+ #in,#out{display:none}body.playing{grid-template:auto minmax(0,1fr)/minmax(0,1fr)}body.playing aside{display:none}
+ .view{right:10px;top:10px}#back{left:10px;top:10px}#play{left:10px;right:10px;bottom:10px}.deck{padding:10px 12px}.deck p{font-size:16px;min-height:42px;margin-bottom:4px}
+}
+</style>
+</head>
+<body>
+<header>
+ <div class="top"><h1 id="title"></h1><select id="pick" aria-label="Which chain"></select></div>
+ <nav role="tablist" id="tabs"></nav>
+</header>
+<aside id="panel" aria-live="polite"></aside>
+<main id="stage" aria-label="The chain of reasoning">
+ <div id="world"><svg aria-hidden="true"><rect id="zone"/><g id="lines"></g></svg></div>
+ <button class="do" id="back" hidden>Back to the whole chain</button>
+ <div class="view"><button id="all">Open all</button><button id="out" aria-label="Smaller">−</button><button id="in" aria-label="Larger">+</button><button id="fit">Fit</button></div>
+ <div id="play"></div>
+</main>
+<script>/*ELK*/</script>
+<script id="data" type="application/json">/*DATA*/</script>
+<script>
+{
+/* The page only draws. Every number in it was worked out by the language, in gather.py.
+   Layout: ELK's layered method. The order of boxes is taken from the layout of the fully opened chain ("foresighted layout",
+   Diehl and Görg), so that boxes keep their places relative to each other while parts are opened and closed. */
+const $=i=>document.getElementById(i),DATA=JSON.parse($('data').textContent);
+const h=(tag,o={},...kids)=>{const e=document.createElement(tag);for(const[k,v]of Object.entries(o)){if(v==null||v===false)continue;if(k=='on')for(const[x,f]of Object.entries(v))e.addEventListener(x,f);else if(k=='css')for(const[x,y]of Object.entries(v))e.style.setProperty(x,y);else e.setAttribute(k,v===true?'':v)}e.append(...kids.flat(9).filter(x=>x!=null&&x!==false));return e};
+const TOP=4,SMALL=28,EASY=.7,CALM=matchMedia('(prefers-reduced-motion:reduce)');
+let D,into,S,elk=new ELK();
+
+/* ---------- words */
+const up=s=>s.charAt(0).toUpperCase()+s.slice(1),bare=t=>t.trim().replace(/[.]$/,'');
+const name=a=>a=='reader'?'the reader':up(a),and=l=>l.length<3?l.join(' and '):l.slice(0,-1).join(', ')+' and '+l.at(-1);
+const num=x=>String(Math.round(x*10)/10);
+const cases=x=>String(Math.round(x*100)/100);
+const range=r=>!r?'contradicts itself':r[0]==0&&r[1]==100?'no idea':r[0]==r[1]?`${num(r[0])}%`:`${num(r[0])} to ${num(r[1])}%`;
+const inWords=r=>{if(!r)return'Everything said here contradicts itself, so there is no answer.';const[a,b]=[num(r[0]),num(100-r[1])],left=num(r[1]-r[0]);
+ if(a=='0'&&b=='0')return'Nothing here settles it, for or against.';
+ return[a=='0'?'Nothing here shows it to hold':`It holds in at least ${a} of 100 cases`,b=='0'?', and nothing speaks against it.':a=='0'?`, and in at least ${b} of 100 cases it does not.`:` and fails in at least ${b}.`,left!='0'?` The other ${left} are unknown.`:''].join('')};
+const text=n=>bare(D.nodes[n].said[0].text||n);
+const q=t=>`“${t}”`;
+const isRule=n=>D.nodes[n]?.role=='rule';
+const because=n=>and(D.nodes[n].reasons.map(r=>((D.nodes[n].without||[]).includes(r)?'not ':'')+q(text(r))));
+function says(n){const x=D.nodes[n];if(!isRule(n))return q(text(n));
+ if(x.tells)return`${because(n)}, which tells whether ${says(x.aim)}`;
+ if(x.sort=='so')return`${because(n)}, so ${says(x.aim)}`;
+ if(x.only)return`${because(n)} sets aside what ${name(x.only)} says about ${says(x.aim)}`;
+ return D.nodes[x.aim].role=='claim'?`${because(n)} speaks against ${says(x.aim)}`:isRule(x.aim)?`${because(n)} sets aside the step to ${q(text(end(x.aim)))}`:`${because(n)} sets aside the source ${says(x.aim)}`}
+const end=n=>isRule(n)?end(D.nodes[n].aim):n;
+const col=a=>a=='reader'?'var(--reader)':`var(--a${Object.keys(D.agents).filter(x=>x!='reader').indexOf(a)%5})`;
+const agents=()=>Object.keys(D.agents).filter(a=>a!='reader');
+
+/* ---------- what is looked at */
+const view=()=>D.views[S.tab=='walk'?S.who:'']||D.views[''];
+const has=(a,n)=>n in(D.views[a]||D.views['']).range;
+const used=n=>S.tab=='part'?has(S.me,n)||has(S.other,n):n in view().range;
+const moves=n=>S.tab=='part'?Math.max(...[S.me,S.other].map(a=>D.views[a].less[n]?.moves||0)):view().less[n]?.moves||0;
+const holds=n=>(D.nodes[n].faith||[]).map(f=>f.who).filter(a=>S.tab=='part'?a==S.me||a==S.other:!S.who||S.tab!='walk'||a==S.who);
+const roots=()=>S.root?[S.root]:D.asks;
+const rulesTo=n=>(into[n]||[]).filter(used).sort((a,b)=>moves(b)-moves(a));
+const lesson=()=>D.pairs[`${S.me}|${S.other}`],back=()=>D.pairs[`${S.other}|${S.me}`];
+
+function behind(n){const out=new Set,go=m=>{for(const k of[...(isRule(m)?D.nodes[m].reasons:[]),...rulesTo(m)])if(!out.has(k)){out.add(k);go(k)}};go(n);out.delete(n);return out}
+/* The part of the chain that is open: boxes and the lines between them. With `all`, everything. */
+function shown(all){
+ const V=new Set(roots()),E=[],left=[...V],more={};
+ while(left.length){const n=left.shift();let kids=isRule(n)?[...D.nodes[n].reasons]:[];const rules=rulesTo(n);
+  if(isRule(n)||all||S.open.get(n)=='all')kids.push(...rules);
+  else if(S.open.has(n)){const some=S.open.get(n)=='some',keep=rules.filter((r,i)=>some&&(i<TOP||rules.length<=TOP+1)||S.must.has(r));kids.push(...keep);
+   if(keep.length<rules.length){const m='more:'+n;more[m]=rules.length-keep.length;V.add(m);E.push({from:m,to:n,more:true})}}
+  for(const k of kids){E.push({from:k,to:n,rule:isRule(n)&&!isRule(k)?n:k});if(!V.has(k)){V.add(k);left.push(k)}}}
+ return{V:[...V],E,more}}
+/* Open whatever has to be open for these nodes to be in sight. */
+function reveal(ns){for(const n of ns){const from={},left=[...roots()];for(const r of left)from[r]=null;
+  while(left.length){const m=left.shift();if(m==n)break;for(const k of[...(isRule(m)?D.nodes[m].reasons:[]),...rulesTo(m)])if(!(k in from)){from[k]=m;left.push(k)}}
+  if(!(n in from))continue;
+  for(let m=n;m!=null;m=from[m]){if(isRule(m))S.must.add(m);const p=from[m];if(p&&!isRule(p)&&!S.open.has(p))S.open.set(p,'path')}}}
+/* What is open at first: as many levels as can be shown at a size that is easy to read. */
+const best=()=>roots().slice().sort((a,b)=>(view().range[b]?.[0]||0)-(view().range[a]?.[0]||0))[0];
+const sets=()=>{const out=[[best()],[...roots()]];for(let i=0;i<9;i++){const seen=new Set(out.at(-1)),more=out.at(-1).flatMap(n=>rulesTo(n)).flatMap(function up(r){return[...D.nodes[r].reasons,...rulesTo(r).flatMap(up)]}).filter(n=>rulesTo(n).length&&!seen.has(n));if(!more.length)break;out.push([...seen,...new Set(more)])}return out};
+async function fits(){const r=stage.getBoundingClientRect(),v=layout=shown(),size=build(v.V),pos=await place(v.V,v.E,size),far=i=>Math.max(...v.V.map(n=>pos[n][i]+size[n][i]));
+ return{n:v.V.length,s:Math.min(1,(r.width-60)/far(0),(r.height-150)/far(1))}}
+async function firstLook(){S.must=new Set;let good=null;for(const l of sets()){S.open=new Map(l.map(n=>[n,'some']));const f=await fits();if(good&&f.s<EASY)break;good={open:S.open,...f};if(f.s<EASY)break}S.open=good.open;return good}
+const openAll=()=>{for(const n of shown(true).V)if(!isRule(n))S.open.set(n,'all')};
+
+/* ---------- boxes */
+const bar=(r,o={})=>h('span',{class:'bar',css:o.c?{'--bar':o.c}:{},role:'img','aria-label':range(r)},h('i',{class:'for',css:{width:(r?r[0]:0)+'%'}}),h('i',{class:'not',css:{width:(r?100-r[1]:0)+'%'}}));
+const told=n=>S.tab=='turn'&&D.turned[S.turn]?.told[n];
+const heldRange=t=>{const all=Math.max(1,t[0]+t[1]);return[100*t[0]/all,100-100*t[1]/all]};
+function now(n){ // the range to show in a box, as things stand
+ if(S.k!=null){let r;for(let i=0;i<=S.k;i++){const s=view().states[i].range;if(n in s)r=s[n]}return r===undefined?[0,100]:r}
+ return view().range[n]}
+const own=n=>{const f=(D.nodes[n].faith||[]).filter(f=>S.tab!='walk'||!S.who||f.who==S.who);return f.length?[Math.min(...f.map(x=>x.range[0])),Math.max(...f.map(x=>x.range[1]))]:null};
+function box(n){
+ if(n.startsWith('more:'))return h('button',{class:'n more',on:{click:()=>{S.open.set(n.slice(5),'all');draw()}}},`${layout.more[n]} more step${layout.more[n]>1?'s':''}`);
+ const x=D.nodes[n],root=roots().includes(n),mine=S.tab=='part'&&has(S.me,n),theirs=S.tab=='part'&&has(S.other,n);
+ const alone=S.tab=='part'&&mine!=theirs?col(mine?S.me:S.other):null;
+ const e=h('div',{class:`n ${isRule(n)?'step':x.role}${root?' answer':''}${x.sort=='so not'?' but':''}${isRule(n)&&!x.faith&&!x.record?' bare':''}${alone&&!root?' only':''}`,css:alone?{'--c':alone}:{},
+  tabindex:0,role:'button','data-n':n,'aria-label':isRule(n)?says(n):text(n),on:{click:()=>choose(n),keydown:ev=>keys(ev,n)}});
+ const t=told(n);
+ if(isRule(n)){e.append(x.tells?'tells':x.sort=='so'?'so':'but',S.tab=='turn'?bar(t?heldRange(t):[0,100]):S.tab=='part'?bar(faithOf(mine?S.me:S.other,n)):bar(own(n)||[0,100]))}
+ else{
+  if(x.must)e.append(h('span',{class:'should'},'What should be'));
+  e.append(h('span',{class:'t'},text(n)));
+  if(S.tab=='part')for(const[a,on]of[[S.me,mine],[S.other,theirs]]){if(!on)continue;const r=root&&!S.root?(a==S.me?lesson():back()).now[D.asks.indexOf(n)]:D.views[a].range[n];
+    e.append(h('div',{class:'two'},h('div',{class:'meta'},h('span',{},name(a)),h('b',{},range(r))),bar(r,{c:root?'':col(a)})))}
+  else if(S.tab=='turn'){if(t)e.append(h('div',{class:'meta'},h('span',{},'held ',h('b',{},cases(t[0]))),h('span',{},'failed ',h('b',{},cases(t[1])))),bar(heldRange(t)))}
+  else{const r=now(n);e.append(h('div',{class:'meta'},h('b',{},range(r))),bar(r))}
+  if(root&&S.tab=='part'&&S.pick!=null&&!S.root){const r=lesson().partings[S.pick].after[D.asks.indexOf(n)];e.append(h('div',{class:'two'},h('div',{class:'meta'},h('span',{},`${name(S.me)} with ${S.pick+1}`),h('b',{},range(r))),bar(r)))}
+  const rules=rulesTo(n);
+  if(rules.length){const open=S.open.has(n),c=[...behind(n)].filter(m=>!isRule(m)).length;
+   e.append(h('button',{class:'fold'+(open?' up':''),'aria-expanded':String(open),'aria-label':open?'Close':`Open: ${c} more behind it`,on:{click:ev=>{ev.stopPropagation();toggle(n)}}},open?'−':`+${c}`))}}
+ const p=S.tab=='part'?partingAt(n):-1;if(p>=0)e.append(h('span',{class:'badge'},String(p+1)));
+ if(S.sel==n)e.classList.add('sel');
+ if(S.k!=null&&!done().has(n)||S.tab=='turn'&&!t&&x.role!='claim')e.classList.add('off');
+ return e}
+const faithOf=(a,n)=>D.nodes[n].faith?.find(f=>f.who==a)?.range||[0,100];
+const partings=()=>lesson().partings.filter(p=>p.moves>.5).slice(0,7);
+const partingAt=n=>partings().findIndex(p=>p.node==n);
+function done(){ // what has been reached so far while playing
+ const s=new Set(roots());for(const r of view().steps.slice(0,S.k)){s.add(r);D.nodes[r].reasons.forEach(x=>s.add(x));s.add(D.nodes[r].aim)}return s}
+
+/* ---------- layout and drawing */
+let way='RIGHT',layout={V:[],E:[],more:{}},off={},gap={},at={},was={},boxes={},cam={x:0,y:0,s:1},run=0,raf=0,fore={};
+const OPT={'elk.algorithm':'layered','elk.edgeRouting':'POLYLINE','elk.spacing.nodeNode':'20','elk.spacing.edgeNode':'16','elk.spacing.edgeEdge':'12',
+ 'elk.layered.spacing.nodeNodeBetweenLayers':'30','elk.layered.spacing.edgeNodeBetweenLayers':'14','elk.layered.mergeEdges':'true','elk.layered.nodePlacement.favorStraightEdges':'true','elk.separateConnectedComponents':'false'};
+const kept=new Map;let shownBars={};
+async function place(V,E,size,order){
+ const key=JSON.stringify([lookKey(),V.map(n=>[n,...size[n],order?.(n)])]),had=kept.get(key);
+ if(had){E.forEach((e,i)=>e.way=had.ways[i]);return had.pos}
+ const r=await elk.layout({id:'r',layoutOptions:{...OPT,'elk.direction':way,...(order?{'elk.layered.crossingMinimization.semiInteractive':'true'}:{})},
+  children:V.map(n=>({id:n,width:size[n][0],height:size[n][1],layoutOptions:{...(roots().includes(n)?{'elk.layered.layering.layerConstraint':'LAST'}:{}),...(order?{'elk.position':way=='RIGHT'?`(0,${order(n)})`:`(${order(n)},0)`}:{})}})),
+  edges:E.map((e,i)=>({id:'e'+i,sources:[e.from],targets:[e.to],layoutOptions:{'elk.layered.priority.straightness':String(1+Math.round(moves(e.rule||e.to)/10))}}))});
+ const pos={};for(const c of r.children)pos[c.id]=[c.x,c.y];
+ r.edges.forEach((e,i)=>{const s=e.sections[0];E[i].way=[s.startPoint,...(s.bendPoints||[]),s.endPoint].map(p=>[p.x,p.y]);const z=E[i].way.at(-1),g=gap[E[i].to];if(g)E[i].way.push(way=='RIGHT'?[z[0]+g,z[1]]:[z[0],z[1]+g])});
+ if(kept.size>60)kept.clear();kept.set(key,{pos,ways:E.map(e=>e.way)});return pos}
+const cross=()=>way=='RIGHT'?1:0;
+function build(V){const w=$('world');w.querySelectorAll('.n').forEach(e=>e.remove());boxes={};for(const n of V)w.append(boxes[n]=box(n));
+ const parts=n=>[...boxes[n].querySelectorAll('.bar i')],to={};for(const n of V){to[n]=parts(n).map(e=>e.style.width);if(shownBars[n]?.length==to[n].length)parts(n).forEach((e,i)=>e.style.width=shownBars[n][i])}
+ w.offsetWidth;for(const n of V)parts(n).forEach((e,i)=>e.style.width=to[n][i]);shownBars=to;
+ const size={};off={};gap={};w.classList.remove('far');for(const n of V){const e=boxes[n],g=e.querySelector('.fold'),k=roots().includes(n)?way=='RIGHT'?42:32:g?way=='RIGHT'?g.offsetWidth:g.offsetHeight:0;const tall=e.offsetHeight,bars=e.querySelectorAll('.bar').length;if(!isRule(n)&&D.nodes[n]){e.style.height=tall+'px';e.style.setProperty('--l',Math.max(1,Math.floor((tall-(roots().includes(n)?19:12)-bars*15)/21)))}
+  gap[n]=g?k-(way=='RIGHT'?g.offsetWidth:g.offsetHeight):k;off[n]=way=='RIGHT'?[k,0]:[0,k];size[n]=[e.offsetWidth+off[n][0],tall+off[n][1]]}w.classList.toggle('far',cam.s<.6);
+ for(const n of V)boxes[n].style.transform=at[n]?`translate(${at[n][0]+off[n][0]}px,${at[n][1]+off[n][1]}px)`:'scale(0)';return size}
+const lookKey=()=>[way,DATA.indexOf(D),S.tab,S.who,S.me,S.other,S.root].join('|');
+async function draw(then){
+ const me=++run,k=lookKey();cancelAnimationFrame(raf);
+ if(!fore[k]){const a=layout=shown(true),size=build(a.V);fore[k]=await place(a.V,a.E,size);if(me!=run)return}
+ const f=fore[k],next=shown();layout=next;const size=build(next.V);
+ const pos=await place(next.V,next.E,size,n=>Math.round(n.startsWith('more:')?Math.max(0,...rulesTo(n.slice(5)).map(r=>f[r]?.[cross()]||0))+1:f[n]?.[cross()]||0));
+ if(me!=run)return;
+ // new boxes come out of the box they belong to, old ones move from where they were; the box just used stays where it is on the screen
+ const hold=S.hold&&at[S.hold]&&pos[S.hold]?S.hold:null;
+ if(hold){cam.x+=(at[hold][0]-pos[hold][0])*cam.s;cam.y+=(at[hold][1]-pos[hold][1])*cam.s;const dx=pos[hold][0]-at[hold][0],dy=pos[hold][1]-at[hold][1];for(const n in at)at[n]=[at[n][0]+dx,at[n][1]+dy]}
+ const out={};for(const e of next.E)out[e.from]??=e.to;
+ const start=n=>{let m=n,i=0;while(m&&!at[m]&&i++<20)m=out[m];return m&&at[m]||pos[n]};
+ was=Object.fromEntries(next.V.map(n=>[n,start(n)]));at=pos;S.size=size;S.hold=null;
+ frame(then)}
+function frame(then){cancelAnimationFrame(raf);const t0=performance.now(),long=CALM.matches?0:380;
+ const go=t=>{const u=long?Math.min(1,(t-t0)/long):1,k=1-(1-u)**3;paint(k);if(u<1)raf=requestAnimationFrame(go);else was=at};
+ if(then)then();go(t0)}
+function paint(k){
+ const p=n=>[was[n][0]+(at[n][0]-was[n][0])*k,was[n][1]+(at[n][1]-was[n][1])*k];
+ for(const n of layout.V){const[x,y]=p(n).map((v,i)=>v+off[n][i]);boxes[n].style.transform=`translate(${x}px,${y}px)`}
+ const L=$('lines');L.replaceChildren();const top=Math.max(1,...layout.E.map(e=>moves(e.rule||e.from))),flow=S.k?view().steps[S.k-1]:null,gone=S.k!=null?done():null;
+ for(const e of layout.E){const lag=n=>[(was[n][0]-at[n][0])*(1-k),(was[n][1]-at[n][1])*(1-k)],a=lag(e.from),b=lag(e.to);
+  const pts=curve(e.way.map((q,i,l)=>{const u=i/(l.length-1);return[q[0]+a[0]*(1-u)+b[0]*u,q[1]+a[1]*(1-u)+b[1]*u]}));
+  if(e.more){L.append(path(pts,0,{stroke:'var(--line)','stroke-width':2,'stroke-dasharray':'3 6'}));continue}
+  const x=D.nodes[e.rule],against=x.sort=='so not'&&e.from==e.rule,who=S.tab=='turn'?['turn']:holds(e.rule),t=told(e.rule);
+  const w=S.tab=='part'?4:S.tab=='turn'?1.5+8*(t?t[1]:0):1.6+7*Math.sqrt(moves(e.rule)/top)/Math.max(1,Math.sqrt(who.length));
+  const faint=gone&&!(gone.has(e.rule))||S.tab=='turn'&&!t;
+  (who.length?who:['nobody']).forEach((g,i,l)=>L.append(path(pts,(i-(l.length-1)/2)*(w+1.5),{stroke:g=='turn'?t&&t[1]>.005?'var(--against)':'var(--soft)':g=='nobody'?'var(--line)':col(g),'stroke-width':w,'stroke-opacity':faint?.15:1,
+   'stroke-dasharray':x.longer&&S.tab=='walk'&&!S.who?'2 7':null,'stroke-linecap':'round',class:flow==e.rule?'flow':null})));
+  const z=pts.at(-1);
+  if(against){L.append(svg('path',{d:way=='RIGHT'?`M${z[0]-5} ${z[1]-15}V${z[1]+15}`:`M${z[0]-18} ${z[1]-5}H${z[0]+18}`,stroke:'var(--against)','stroke-width':6,'stroke-opacity':faint?.15:1}))}
+  if((x.without||[]).includes(e.from)&&e.to==e.rule){const m=halfway(pts);L.append(svg('circle',{cx:m[0],cy:m[1],r:14,fill:'var(--paper)',stroke:'var(--against)','stroke-width':2}),svg('text',{x:m[0],y:m[1]+5,'text-anchor':'middle','font-size':14,'font-weight':700,fill:'var(--against)'},'not'))}}
+ const edge=Math.min(...roots().filter(n=>at[n]).map(n=>p(n)[1-cross()]))-34;
+ for(const[a,v]of Object.entries({x:way=='RIGHT'?edge:-30000,y:way=='RIGHT'?-30000:edge,width:60000,height:60000,fill:'var(--zone)'}))$('zone').setAttribute(a,v)}
+const svg=(t,o,...k)=>{const e=document.createElementNS('http://www.w3.org/2000/svg',t);for(const[a,v]of Object.entries(o))if(v!=null)e.setAttribute(a,v);e.append(...k);return e};
+const halfway=p=>{const d=p.map((q,i)=>i?Math.hypot(q[0]-p[i-1][0],q[1]-p[i-1][1]):0),all=d.reduce((a,b)=>a+b);let l=0;const i=p.findIndex((q,i)=>i&&(l+=d[i])>=all/2),u=d[i]?(l-all/2)/d[i]:0;return[0,1].map(j=>p[i][j]*(1-u)+p[i-1][j]*u)};
+function curve(w){if(way=='DOWN')return bend(w.map(([x,y])=>[y,x])).map(([y,x])=>[x,y]);return bend(w)}
+function bend(w){const out=[w[0]];for(let i=0;i+1<w.length;i++){const[a,b]=w[i],[c,d]=w[i+1],m=(a+c)/2,N=Math.abs(b-d)<1?1:14;
+  for(let j=1;j<=N;j++){const t=j/N,u=1-t;out.push([u*u*u*a+3*u*u*t*m+3*u*t*t*m+t*t*t*c,(u*u*u+3*u*u*t)*b+(3*u*t*t+t*t*t)*d])}}return out}
+function path(p,off,o){return svg('path',{fill:'none',...o,d:'M'+p.map((q,i)=>{if(!off)return q.map(v=>v.toFixed(1));const a=p[Math.max(0,i-1)],b=p[Math.min(p.length-1,i+1)],l=Math.hypot(b[0]-a[0],b[1]-a[1])||1;
+  return[(q[0]-(b[1]-a[1])/l*off).toFixed(1),(q[1]+(b[0]-a[0])/l*off).toFixed(1)]}).join('L')})}
+
+/* ---------- moving about */
+const stage=$('stage');
+const move=()=>{$('world').style.transform=`translate(${cam.x}px,${cam.y}px) scale(${cam.s})`;$('world').classList.toggle('far',cam.s<.6)};
+function glide(to){const from={...cam},t0=performance.now(),long=CALM.matches?0:380,id=glide.id=(glide.id||0)+1;
+ const go=t=>{if(id!=glide.id)return;const u=long?Math.min(1,(t-t0)/long):1,k=1-(1-u)**3;for(const a in to)cam[a]=from[a]+(to[a]-from[a])*k;move();if(u<1)requestAnimationFrame(go)};go(t0)}
+function fit(ns=layout.V,most=1){ns=ns.filter(n=>at[n]);if(!ns.length)return;const r=stage.getBoundingClientRect(),low=$('play').offsetHeight+30,P=34;
+ const x0=Math.min(...ns.map(n=>at[n][0]))-20,y0=Math.min(...ns.map(n=>at[n][1])),x1=Math.max(...ns.map(n=>at[n][0]+S.size[n][0])),y1=Math.max(...ns.map(n=>at[n][1]+S.size[n][1]));
+ const wide=r.width-2*P,high=Math.max(80,r.height-70-low),s=Math.max(.3,Math.min(most,wide/(x1-x0),high/(y1-y0)));
+ // when it does not all fit, keep the answers in sight
+ const b=[best(),...roots()].find(n=>ns.includes(n)),beside=way=='DOWN'&&b?Math.min(P-x0*s,Math.max(r.width-P-x1*s,r.width/2-(at[b][0]+S.size[b][0]/2)*s)):r.width-P-x1*s;
+ glide({s,x:(x1-x0)*s<=wide+1?P+(wide-(x1-x0)*s)/2-x0*s:beside,y:(y1-y0)*s<=high+1?70+(high-(y1-y0)*s)/2-y0*s:way=='DOWN'?70+high-y1*s:70-y0*s})}
+/* After opening a part: leave the picture alone if the new boxes are in sight, else show the whole if that can still be read. */
+function show(ns){const r=stage.getBoundingClientRect(),low=$('play').offsetHeight+16,inside=ns.every(n=>{const x=at[n][0]*cam.s+cam.x,y=at[n][1]*cam.s+cam.y;return x>=0&&y>=0&&x+S.size[n][0]*cam.s<=r.width&&y+S.size[n][1]*cam.s<=r.height-low});
+ if(inside)return;const w=i=>Math.max(...layout.V.map(n=>at[n][i]+S.size[n][i]))-Math.min(...layout.V.map(n=>at[n][i]));if(Math.min((r.width-68)/w(0),(r.height-150)/w(1))>=.55)fit();else bring(ns)}
+/* Move just far enough for these boxes to be in sight. */
+function bring(ns){const r=stage.getBoundingClientRect(),low=$('play').offsetHeight+30,box=[0,1].map(i=>[Math.min(...ns.map(n=>at[n][i]))*cam.s+(i?cam.y:cam.x),Math.max(...ns.map(n=>at[n][i]+S.size[n][i]))*cam.s+(i?cam.y:cam.x)]),room=[[24,r.width-24],[70,r.height-low]];
+ if(box.some(([a,b],i)=>b-a>room[i][1]-room[i][0]))return fit(ns,cam.s);const by=box.map(([a,b],i)=>a<room[i][0]?room[i][0]-a:b>room[i][1]?room[i][1]-b:0);if(by[0]||by[1])glide({x:cam.x+by[0],y:cam.y+by[1]})}
+const closer=ns=>{const r=stage.getBoundingClientRect(),g=[...ns,...roots()].filter(n=>at[n]),w=i=>Math.max(...g.map(n=>at[n][i]+S.size[n][i]))-Math.min(...g.map(n=>at[n][i]));fit(Math.min(r.width/w(0),(r.height-150)/w(1))>.75?g:ns)};
+function zoom(f,x,y){const r=stage.getBoundingClientRect();x??=r.width/2;y??=r.height/2;const s=Math.min(2.5,Math.max(.12,cam.s*f));glide.id=(glide.id||0)+1;cam.x=x-(x-cam.x)*s/cam.s;cam.y=y-(y-cam.y)*s/cam.s;cam.s=s;move()}
+stage.addEventListener('wheel',e=>{if(e.target.closest('.deck'))return;e.preventDefault();const r=stage.getBoundingClientRect();if(e.ctrlKey||e.metaKey)zoom(Math.exp(-e.deltaY*.01),e.clientX-r.left,e.clientY-r.top);else{glide.id=(glide.id||0)+1;cam.x-=e.shiftKey?e.deltaY:e.deltaX;cam.y-=e.shiftKey?0:e.deltaY;move()}},{passive:false});
+const fingers=new Map;let far=0;
+stage.addEventListener('pointerdown',e=>{if(e.target.closest('.view,#play,#back')||e.button)return;fingers.set(e.pointerId,[e.clientX,e.clientY]);if(fingers.size==1)far=0});
+addEventListener('pointermove',e=>{const p=fingers.get(e.pointerId);if(!p)return;const q=[e.clientX,e.clientY];
+ if(fingers.size==1){far+=Math.hypot(q[0]-p[0],q[1]-p[1]);if(far>6){stage.classList.add('drag');glide.id=(glide.id||0)+1;cam.x+=q[0]-p[0];cam.y+=q[1]-p[1];move()}}
+ else{const o=[...fingers].find(([i])=>i!=e.pointerId)[1],r=stage.getBoundingClientRect(),d=(a,b)=>Math.hypot(a[0]-b[0],a[1]-b[1]);far=99;zoom(d(q,o)/Math.max(1,d(p,o)),(q[0]+o[0])/2-r.left,(q[1]+o[1])/2-r.top)}
+ fingers.set(e.pointerId,q)});
+for(const x of['pointerup','pointercancel'])addEventListener(x,e=>{fingers.delete(e.pointerId);if(!fingers.size)stage.classList.remove('drag')});
+stage.addEventListener('click',e=>{if(far>6){e.stopPropagation();e.preventDefault();far=0}},true);
+stage.addEventListener('click',e=>{if(e.target==stage&&S.sel){S.sel=null;mark();panel()}});
+const mark=()=>{for(const n in boxes)boxes[n].classList.toggle('sel',n==S.sel)};
+function choose(n,go){S.sel=n;if(go&&!boxes[n]||go&&!layout.V.includes(n)){reveal([n]);draw(()=>center(n))}else{mark();if(go)center(n)}panel()}
+function center(n){if(!at[n])return;const r=stage.getBoundingClientRect(),s=Math.max(cam.s,.75);glide({s,x:r.width/2-(at[n][0]+S.size[n][0]/2)*s,y:(r.height-$('play').offsetHeight)/2-(at[n][1]+S.size[n][1]/2)*s})}
+function toggle(n){S.hold=n;if(S.open.has(n)){S.open.delete(n);for(const m of behind(n))S.must.delete(m)}else{S.open.set(n,'some');const had=new Set(layout.V);draw(()=>show([n,...layout.V.filter(m=>!had.has(m))]));return}draw()}
+function keys(e,n){const go=m=>{e.preventDefault();if(m&&boxes[m]){boxes[m].focus();choose(m,true)}};
+ if(e.target!=e.currentTarget)return;
+ const D4=way=='RIGHT'?['ArrowLeft','ArrowRight','ArrowUp','ArrowDown']:['ArrowUp','ArrowDown','ArrowLeft','ArrowRight'],c1=cross();
+ if(e.key=='Enter'||e.key==' '){e.preventDefault();choose(n)}
+ else if(e.key==D4[0]){if(!isRule(n)&&!S.open.has(n)&&rulesTo(n).length){e.preventDefault();toggle(n)}else go(layout.E.find(x=>x.to==n)?.from)}
+ else if(e.key==D4[1])go(layout.E.find(x=>x.from==n)?.to);
+ else if(e.key==D4[2]||e.key==D4[3]){const c=layout.V.filter(m=>Math.abs(at[m][1-c1]-at[n][1-c1])<60).sort((a,b)=>at[a][c1]-at[b][c1]);go(c[c.indexOf(n)+(e.key==D4[2]?-1:1)])}}
+
+/* ---------- the panel: words beside the picture */
+const link=(n,...extra)=>h('li',{},h('button',{on:{click:()=>choose(n,true)}},says(n),...extra));
+const chips=(all,now,pick,label)=>h('div',{class:'who',role:'group','aria-label':label},all.map(([v,t,c])=>h('button',{class:'chip','aria-pressed':String(v===now),on:{click:()=>pick(v)}},c&&h('span',{class:'dot',css:{'--c':c}}),t)));
+const effect=r=>D.asks.map((a,i)=>D.asks.length>1?h('div',{class:'pair soft'},h('span',{},text(a)),h('span',{class:'num'},range(r[i]))):h('span',{class:'num'},range(r[i])));
+const largest=(a,b)=>{const d=a.map((x,i)=>{const[p,q]=[x||[0,100],b[i]||[0,100]];return Math.abs(p[0]-q[0])+Math.abs(p[1]-q[1])});return d.indexOf(Math.max(...d))};
+const most=r=>{const i=largest(D.asks.map(a=>view().range[a]),r);return[D.asks.length>1?`${text(D.asks[i])}, `:'',h('span',{class:'num'},range(r[i]))]};
+function panel(){const p=$('panel');p.replaceChildren(...(S.sel?about(S.sel):{walk:whole,part:parts,turn:turns}[S.tab]()).flat(9).filter(Boolean));p.scrollTop=0}
+function whoRow(){return agents().length>1?chips([['','Together'],...agents().map(a=>[a,name(a),col(a)])],S.who,v=>{S.who=v;S.sel=null;S.root=null;enter()},'Whose reasoning'):null}
+function find(){if(Object.keys(D.nodes).length<SMALL)return null;const list=h('ul',{class:'rows'});
+ return h('div',{},h('input',{type:'search',id:'find',placeholder:'Find a claim or a source','aria-label':'Find a claim or a source',on:{input:e=>{const w=e.target.value.toLowerCase().split(/\s+/).filter(Boolean);
+  list.replaceChildren(...(w.length?Object.keys(D.nodes).filter(n=>!isRule(n)&&used(n)&&w.every(x=>D.nodes[n].said.some(s=>s.text.toLowerCase().includes(x)))).slice(0,8).map(n=>link(n)):[]))}}}),list)}
+function whole(){const v=view(),top=Object.keys(v.less).filter(n=>v.less[n].moves>=.5).sort((a,b)=>v.less[b].moves-v.less[a].moves).slice(0,6);
+ const best=D.asks.slice().sort((a,b)=>(v.range[b]?.[0]||0)-(v.range[a]?.[0]||0))[0],who=S.who?name(S.who):agents().length>1?`${and(agents().map(name))} together`:name(agents()[0]);
+ return[whoRow(),h('h2',{},D.asks.length>1?`${up(who)} lean${S.who||agents().length<2?'s':''} most towards ${q(text(best))}: ${range(v.range[best])}.`:`${up(who)} put${S.who||agents().length<2?'s':''} ${q(text(best))} at ${range(v.range[best])}.`),
+ h('p',{},inWords(v.range[best])),
+ S.who&&D.agents[S.who].text?h('p',{class:'soft'},`${name(S.who)}: ${bare(D.agents[S.who].text)}.`):null,
+ v.clash>.05?h('p',{class:'soft'},`The reasons contradict each other in ${num(v.clash)}% of cases. Those cases are left out.`):null,
+ v.give?h('p',{class:'soft'},`Too much hangs together here to count every case. The numbers come from a million random cases and may be off by ${num(Math.max(.1,v.give))} points. What one step does is counted from fewer cases, so it may be off by a point or so.`):null,
+ find(),
+ top.length?[h('h3',{},'What it rests on most'),h('p',{class:'soft'},'What the answer would be without each step, one at a time.'),h('ul',{class:'rows'},top.map(n=>link(n,h('div',{class:'soft'},'Without it: ',most(v.less[n].after)))))]:null,
+ key(),D.elsewhere.length?h('p',{class:'soft'},`Also written down, but joined to nothing here: ${and(D.elsewhere.map(t=>q(bare(t))))}.`):null]}
+function key(){const s=(d,o={})=>{const e=svg('svg',{width:72,height:22});e.append(svg('path',{d,fill:'none','stroke-linecap':'round',...o}));return e};
+ const step=(t,c='')=>h('span',{class:'n step'+c,css:{position:'static',display:'block',height:'32px',cursor:'default'}},t);
+ return[h('h3',{},'How to read it'),h('div',{class:'key'},
+ bar([55,80]),h('span',{},'How far something is believed. Filled from the left: shown to hold. Red from the right: shown not to. Empty: nobody knows.'),
+ step('so'),h('span',{},'A step from reasons to what follows. Its bar says how far the step is trusted.'),
+ step('but',' but'),h('span',{},'Speaks against a claim, or sets a step or a source aside.'),
+ Object.values(D.nodes).some(x=>x.tells)?[step('tells'),h('span',{},'Tells how often two things go together: where it holds, so does what follows, and where it fails, the opposite holds.')]:null,
+ s('M4 6H68M4 17H68',{stroke:col(S.who||agents()[0]),'stroke-width':5}),h('span',{},'The thicker the line, the more the answer hangs on that step.'+(agents().length>1?' The colour says whose step it is.':'')),
+ h('span',{class:'n source',css:{position:'static',display:'block',width:'62px',padding:'3px 6px',cursor:'default'}},'…'),h('span',{},'A source: where a chain begins. Round boxes are claims.'))]}
+function about(n){const x=D.nodes[n],v=view(),out=[h('button',{class:'do',on:{click:()=>{S.sel=null;mark();panel()}}},'Back')];
+ const f=x.faith||[],who=[...new Set([...x.said.map(s=>s.who),...f.map(y=>y.who)])].filter(a=>a&&a!='reader');
+ out.push(h('p',{class:'soft'},{claim:x.must?'A claim about what should be':'A claim',source:'A source',rule:x.sort=='so'?'A step':'An objection'}[x.role]+(D.asks.includes(n)?', and a possible answer':who.length&&agents().length>1?`, drawn by ${and(who.map(name))}`:'')),h('h2',{},isRule(n)?says(n)+'.':x.said[0].text||n));
+ const other=[...new Map(x.said.filter(s=>bare(s.text)!=text(n)&&s.text).map(s=>[s.text,s])).values()];
+ if(other.length&&!isRule(n))out.push(h('p',{},x.role=='claim'?'Also said as: ':'Also called: ',and(other.map(s=>q(bare(s.text))+(s.who?` (${name(s.who)})`:'')))+'.'));
+ const why=[...new Set([...(isRule(n)?x.said.map(s=>s.text):[])].filter(Boolean))];why.forEach(w=>out.push(h('p',{},w)));
+ [...new Set(x.said.map(s=>s.words).filter(Boolean))].forEach(w=>out.push(h('p',{class:'quote'},q(w))));
+ if(x.tells)out.push(h('p',{},'It tells how often the two go together. Where the step holds, what follows holds. Where it fails, the opposite holds.'));
+ if((x.without||[]).length)out.push(h('p',{},`It counts where ${and(x.without.map(m=>q(text(m))))} do${x.without.length>1?'':'es'} not hold.`));
+ if(x.only)out.push(h('p',{},`It leaves everybody else's faith alone.`));
+ if(!isRule(n)&&S.tab!='part'){const r=S.tab=='walk'?now(n):v.range[n];out.push(h('div',{class:'pair'},h('span',{},'How far it is believed'),h('span',{class:'num'},range(r))),bar(r),h('p',{class:'soft',css:{'margin-top':'8px'}},inWords(r)))}
+ if(S.tab=='part'&&!isRule(n))for(const a of[S.me,S.other]){const r=has(a,n)?D.views[a].range[n]:null;out.push(r?h('div',{css:{'margin-bottom':'10px'}},h('div',{class:'pair'},h('span',{},name(a)),h('span',{class:'num'},range(r))),bar(r,{c:col(a)})):h('p',{class:'soft'},`${name(a)} does not have this.`))}
+ if(x.turned)out.push(h('p',{},h('b',{},x.turned[0]==100?'It turned out to hold.':x.turned[1]==0?'It turned out not to hold.':`It turned out at ${range(x.turned)}.`)));
+ if(isRule(n)&&!f.length)out.push(h('p',{},'Nobody has put faith in it, so it does not count.'));
+ if(f.length)out.push(h('h3',{},isRule(n)?'How far the step is trusted':'Taken as given'),h('ul',{class:'rows'},f.map(y=>h('li',{class:'row'},h('div',{class:'pair'},h('span',{},up(name(y.who))),h('span',{class:'num'},range(y.range)=='no idea'?'left open':range(y.range))),bar(y.range,{c:col(y.who)}),y.why?h('div',{class:'soft'},y.why):null))));
+ if(x.record)out.push(h('p',{class:'soft',css:{'margin-top':'10px'}},`Its record so far: held in ${num(x.record[0])} cases, failed in ${num(x.record[1])}.`));
+ const t=told(n);if(t)out.push(h('h3',{},'What this outcome says about it'),h('p',{},`Held ${cases(t[0])}, failed ${cases(t[1])}, counted in cases. What is left cannot be told.`),bar(heldRange(t)));
+ if(S.tab=='walk'&&v.less[n])out.push(h('h3',{},'Without it'),v.less[n].moves<.5?h('p',{},'The answer would stay as it is, to within half a point.'):effect(v.less[n].after).map(e=>h('div',{},e)));
+ if(x.longer)out.push(h('h3',{},'Drawn in one go'),h('p',{},'Somebody else takes the same step the longer way round, so its faith is spread over that way and it counts once.'),h('ul',{class:'rows'},x.longer.map(m=>link(m))));
+ const f1=rulesTo(n).filter(r=>D.nodes[r].sort=='so'),a1=rulesTo(n).filter(r=>D.nodes[r].sort!='so');
+ const small=(r)=>h('li',{},h('button',{on:{click:()=>choose(r,true)}},up(because(r))));
+ if(isRule(n)){out.push(h('h3',{},'From'),h('ul',{class:'rows'},x.reasons.map(r=>link(r))),h('h3',{},x.sort=='so'?'To':'Against'),h('ul',{class:'rows'},link(x.aim)))}
+ if(f1.length)out.push(h('h3',{},'What speaks for it'),h('ul',{class:'rows'},f1.map(small)));
+ if(a1.length)out.push(h('h3',{},isRule(n)||x.role=='source'?'What sets it aside':'What speaks against it'),h('ul',{class:'rows'},a1.map(small)));
+ const uses=Object.keys(D.nodes).filter(r=>isRule(r)&&used(r)&&D.nodes[r].reasons.includes(n));
+ if(uses.length)out.push(h('h3',{},'What rests on it'),h('ul',{class:'rows'},uses.map(r=>link(r))));
+ if(x.one)out.push(h('h3',{},'Counted as one'),x.one.slice(0,1).map(o=>h('p',{},`A reader who did not know who wrote what says at ${range(o.range)} that these say the same, and their places in the graphs agree (${num(o.place)}%).`)));
+ if(x.apart)out.push(h('h3',{},'Kept apart'),h('p',{},'The reader called these the same, but they sit in different places in the graphs, so they stay two claims.'),h('ul',{class:'rows'},[...new Set(x.apart)].map(m=>link(m,h('div',{class:'soft'},and([...new Set(D.nodes[m].said.map(s=>s.who).filter(Boolean))].map(name)))))));
+ if(!isRule(n)&&rulesTo(n).length&&S.root!=n&&S.tab!='turn')out.push(h('p',{css:{'margin-top':'20px'}},h('button',{class:'do',on:{click:()=>{stop();S.root=n;S.sel=null;S.root=n;S.sel=null;enter()}}},'Look at this part alone')));
+ return out}
+function parts(){const L=lesson(),ps=partings(),swap=(m,o)=>{S.me=m;S.other=o;S.pick=null;S.sel=null;enter()},all=agents();
+ const pick=(label,val,f)=>h('label',{class:'pair',css:{'margin-bottom':'8px','align-items':'center'}},h('span',{},label),h('select',{on:{change:e=>f(e.target.value)}},all.map(a=>h('option',{value:a,selected:a==val},name(a)))));
+ const rest=L.partings.length-ps.length;
+ return[all.length>2?[pick('Start from',S.me,v=>swap(v,v==S.other?S.me:S.other)),pick('Lay beside it',S.other,v=>swap(v==S.me?S.other:S.me,v))]:h('div',{class:'who'},all.map(a=>h('button',{class:'chip','aria-pressed':String(a==S.me),on:{click:()=>swap(a,all.find(b=>b!=a))}},h('span',{class:'dot',css:{'--c':col(a)}}),`What would ${name(a)} learn?`))),
+ h('h2',{},ps.length?`${name(S.me)} and ${name(S.other)} part in ${ps.length} place${ps.length>1?'s':''} that matter${ps.length>1?'':'s'} to ${name(S.me)}.`:`Nothing ${name(S.other)} says would change ${name(S.me)}'s answer.`),
+ h('p',{class:'soft'},`Where the two lines run side by side, they agree. ${ps.length?`The place that would move ${name(S.me)}'s answer most comes first.`:''}`),
+ h('ul',{class:'rows'},ps.map((p,i)=>h('li',{},h('button',{class:'lesson','aria-current':String(S.pick==i),on:{click:()=>{S.pick=S.pick==i?null:i;S.sel=null;reveal([p.node]);draw(()=>S.pick==null?fit():closer(around(p.node)));panel()}}},h('span',{class:'badge'},String(i+1)),
+  h('span',{},p.kind=='step'?`${name(S.other)} also has: ${says(p.node)}.`:`Both have ${says(p.node)}. ${name(S.me)} gives it ${range(p.mine)}, ${name(S.other)} ${range(p.theirs)}.`,
+   (j=>h('div',{class:'soft',css:{'margin-top':'5px'}},D.asks.length>1?`${text(D.asks[j])}: `:'',`from ${range(L.now[j])} to `,h('b',{css:{color:'var(--ink)'}},range(p.after[j]))))(largest(L.now,p.after))))))),
+ rest?h('p',{class:'soft',css:{'margin-top':'10px'}},`${rest} other place${rest>1?'s':''} where they part would move the answer by less than half a point.`):null]}
+function turns(){const known=D.asks.filter(a=>D.nodes[a].turned);
+ if(!D.turned.length)return[h('h2',{},known.length?`The outcome is in: ${says(known[0])} ${D.nodes[known[0]].turned[1]==0?'did not hold':'held'}.`:'These answers take no outcome.'),known.length?h('p',{},'What it said about each step and source is already in their records. Tap one to read its record.'):null];
+ const T=D.turned[S.turn],rows=Object.entries(T.told).filter(([n])=>D.nodes[n]).sort((a,b)=>b[1][1]-a[1][1]||b[1][0]-a[1][0]),wrong=rows.filter(([,t])=>t[1]>=.005).slice(0,8),good=rows.filter(([,t])=>t[1]<.005).slice(0,6);
+ const row=([n,t])=>link(n,h('div',{class:'pair soft'},h('span',{},`held ${cases(t[0])}`),h('span',{},`failed ${cases(t[1])}`)),bar(heldRange(t)));
+ return[h('p',{},'Suppose it turns out that:'),h('div',{class:'who'},D.turned.map((t,i)=>h('button',{class:'chip',css:{'border-radius':'14px'},'aria-pressed':String(i==S.turn),on:{click:()=>{S.turn=i;S.sel=null;enter()}}},q(text(t.claim))+(t.result?' holds':' does not hold')))),
+ h('h2',{},wrong.length?'What would be to blame':'Nothing here would be to blame'),h('p',{class:'soft'},'The same chain, run backwards. One outcome is one case, shared out over the steps and sources that led there: 0.2 means a fifth of the case. What the outcome cannot tell is left empty.'),
+ wrong.length?h('ul',{class:'rows'},wrong.map(row)):null,good.length?[h('h3',{},'What would be borne out'),h('ul',{class:'rows'},good.map(row))]:null,
+ agents().some(a=>T.told[a])?[h('h3',{},'Who said it well'),h('ul',{class:'rows'},agents().filter(a=>T.told[a]).map(a=>h('li',{class:'row'},h('div',{class:'pair'},h('span',{},name(a)),h('span',{class:'soft'},`held ${cases(T.told[a][0])}, failed ${cases(T.told[a][1])}`)),bar(heldRange(T.told[a]),{c:col(a)}))))]:null]}
+
+/* ---------- the player: the state after every step, as in Lean */
+let timer=0;
+const main=()=>{const v=view(),s=v.steps;if(s.length<=16)return s.map((_,i)=>i+1);const top=new Set(s.slice().sort((a,b)=>moves(b)-moves(a)).slice(0,14));return s.map((r,i)=>top.has(r)?i+1:0).filter(Boolean)};
+function stop(){clearTimeout(timer);S.k=null;S.playing=false;player()}
+function start(){const v=view();S.root=null;S.sel=null;S.open=new Map;S.must=new Set;const all=main();if(v.steps.length<=16)openAll();else reveal(all.map(i=>v.steps[i-1]));S.k=0;S.playing=true;draw(()=>{player();fit()});panel();next(1700)}
+function next(ms){clearTimeout(timer);timer=setTimeout(()=>{if(!S.playing)return;const a=main(),i=a.findIndex(x=>x>S.k);if(i<0){S.playing=false;player();return}step(a[i]);next(3400)},ms)}
+const around=n=>isRule(n)?[n,...D.nodes[n].reasons,D.nodes[n].aim,end(n)]:[n];
+function step(k){S.k=k;const n=view().steps[k-1];draw(()=>{player();if(n)closer(around(n));else fit()})}
+function player(){const p=$('play');document.body.classList.toggle('playing',S.k!=null);if(S.tab!='walk'||!view().steps.length){p.replaceChildren();return}
+ if(S.k==null){p.replaceChildren(h('button',{class:'go',on:{click:start}},'Play how it came about'));return}
+ const v=view(),all=main(),i=all.indexOf(S.k),n=v.steps[S.k-1],skipped=i>=0?S.k-(all[i-1]||0)-1:0;
+ const hit=n&&D.nodes[n].sort!='so',words=n?(hit?'But '+says(n):up(says(n)))+'.'+(skipped?` (After ${skipped} smaller step${skipped>1?'s':''}.)`:''):'Before any step is taken, nothing is known.';
+ const input=h('input',{type:'range',min:0,max:all.length,value:i+1,'aria-label':'Step',on:{input:e=>{S.playing=false;clearTimeout(timer);const k=+e.target.value;step(k?all[k-1]:0);requestAnimationFrame(()=>$('scrub')?.focus())}}});input.id='scrub';
+ const b=(t,l,f,off)=>h('button',{'aria-label':l,disabled:off,on:{click:f}},t);
+ p.replaceChildren(h('div',{class:'deck'},h('p',{'aria-live':'polite'},words),h('div',{class:'so'},D.asks.map(a=>h('span',{},text(a).length>44?text(a).slice(0,42)+'…':text(a),bar(now(a)),h('b',{class:'num'},range(now(a)))))),
+  h('div',{class:'ctl'},b('‹','One step back',()=>{S.playing=false;step(i>0?all[i-1]:0)},i<0),b(S.playing?'❚❚':'▶',S.playing?'Pause':'Play',()=>{S.playing=!S.playing;if(S.playing){if(S.k>=all.at(-1))S.k=0;step(S.k);next(1200)}else player()}),b('›','One step on',()=>{S.playing=false;step(all[i+1])},i+1>=all.length),input,h('span',{class:'num'},`${i+1} of ${all.length}`),b('×','Stop playing',()=>{stop();draw(()=>fit())}))))}
+
+/* ---------- starting */
+/* The chain runs to the right or downwards, whichever lets more of it be read at once in this window. Fixed per chain. */
+const turnTo=w=>{way=w;document.body.dataset.way=w};
+async function chooseWay(){const got={};for(const w of['RIGHT','DOWN']){turnTo(w);got[w]=await firstLook()}
+ const better=got.DOWN.n>got.RIGHT.n||got.DOWN.n==got.RIGHT.n&&got.DOWN.s>got.RIGHT.s*1.1;turnTo(better?'DOWN':'RIGHT')}
+function tabs(){const t=[['walk','How the answer came about'],...(agents().length>1?[['part','Where two part ways']]:[]),['turn','If it turns out otherwise']];
+ $('tabs').replaceChildren(...t.map(([k,w])=>h('button',{role:'tab','aria-selected':String(S.tab==k),on:{click:()=>{if(S.tab==k)return;S.tab=k;S.sel=null;S.root=null;S.pick=null;enter()}}},w)))}
+async function enter(){clearTimeout(timer);S.k=null;S.playing=false;tabs();player();panel();const wide=()=>shown(true).V.length>SMALL;S.open=new Map;S.must=new Set;
+ if(S.tab=='part'){if(wide())reveal(partings().slice(0,4).map(p=>p.node));else openAll()}
+ else if(S.tab=='turn'&&D.turned.length){if(wide()){const t=D.turned[S.turn].told;reveal(Object.keys(t).filter(n=>D.nodes[n]&&t[n][1]>.02).sort((a,b)=>t[b][1]-t[a][1]).slice(0,7))}else openAll()}
+ else await firstLook();
+ draw(()=>fit())}
+async function load(i){D=DATA[i];into={};for(const[n,x]of Object.entries(D.nodes))if(x.role=='rule'&&x.sort!='same')(into[x.aim]??=[]).push(n);
+ const a=Object.keys(D.agents).filter(x=>x!='reader');at={};S={tab:'walk',who:'',me:a[0],other:a[1],turn:0,root:null,open:new Map,must:new Set,sel:null,k:null,pick:null,size:{}};
+ $('title').textContent=D.question;document.title=D.question;S.turn=Math.max(0,D.turned.findIndex(t=>!t.result||D.asks.length>1&&t.claim!=best()));await chooseWay();at={};enter()}
+$('pick').append(h('option',{value:'',selected:true,disabled:true,hidden:true},'Other chains'),...DATA.map((d,i)=>h('option',{value:i},DATA.filter(x=>x.question==d.question).length>1?`${d.question} (${d.name})`:d.question)));$('pick').hidden=DATA.length<2;
+$('pick').addEventListener('change',e=>{const i=+e.target.value;e.target.value='';load(i)});
+$('fit').onclick=()=>fit();$('in').onclick=()=>zoom(1.25);$('out').onclick=()=>zoom(.8);
+$('all').onclick=()=>{const every=shown(true).V.length==shown().V.length;if(every){S.open=new Map;S.must=new Set}else openAll();draw(()=>fit())};
+$('back').onclick=()=>{S.root=null;S.sel=null;enter()};
+const seen=draw;draw=async t=>{await seen(t);$('back').hidden=!S.root;$('all').textContent=shown(true).V.length==layout.V.length?'Close all':'Open all'};
+addEventListener('resize',()=>fit());
+addEventListener('keydown',e=>{if(e.key=='Escape'&&S.sel){S.sel=null;mark();panel()}});
+window.walk={state:()=>S,shown,data:()=>D,ready:()=>layout.V.every(n=>at[n])}; // for the tests
+(document.fonts?Promise.race([document.fonts.load('16px Cabin').then(()=>document.fonts.ready),new Promise(r=>setTimeout(r,1500))]):Promise.resolve()).catch(()=>0).then(()=>load(0));
+}
+</script>
+</body>
+</html>

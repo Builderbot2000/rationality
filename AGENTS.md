@@ -26,4 +26,6 @@ Run these from the top folder of the repository. The same checks run on GitHub f
 - `tools/check-translations.sh` (on Windows, in Git Bash)
 - `python3 tools/spec/build.py --check`
 - `python -m pytest tests/language`, when you changed the language or its tests. It takes seconds and needs only pytest.
+- `python -m pytest tests/sampling`, when you changed the language, `sampling/` or its tests. It takes a second and needs only pytest.
+- `python -m pytest tests/visual`, when you changed the language, the page in `visual/` or its tests. It takes about half a minute. The part that opens a browser needs Playwright and Chrome, and is skipped without them.
 - `python -m pytest tests/engine`, when you changed the engine or its tests. It takes a few minutes. The README of the engine says how to install what it needs.

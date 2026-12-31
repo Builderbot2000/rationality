@@ -1,0 +1,13 @@
+# Made up. One person's chain, on their own question.
+question sunday "Should the library open on Sundays?" asks open
+claim open "Opening on Sundays is worth it."
+agent ana "Uses the library"
+claim free "Most people have time on Sundays."
+claim more "Opening on Sundays brings more visits in the week as a whole."
+claim cover "The staff can cover Sundays without giving up another day."
+rule time: free so more "Who has time comes."
+rule worth: more + cover so open "More visits at no loss elsewhere."
+ana: free 85-95 "sees it around them"
+ana: cover 80-95 "sounds doable"
+ana: time 85-95
+ana: worth 85-95

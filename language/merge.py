@@ -14,6 +14,7 @@ from math import log2
 from .form import Graph, Node, Rule, Rejected, check, owner
 
 START = (90., 99., 'where every agent starts')     # a declared opinion: merge() writes it into the text, where it can be changed
+WORD = (60., 95., 'how far a claim counts that rests on somebody\'s word alone')      # another: how firmly something is said is not how often it holds
 READER = 'reader'
 LOOK = 0.25                                       # how much wording two claims share before a reader is asked
 
@@ -40,7 +41,13 @@ def merge(*graphs):
                 x = replace(x, reasons=tuple(map(go, x.reasons)), aim=go(x.aim), by=go(x.by) if x.by else '', without=frozenset(map(go, x.without)))
             if out.nodes.setdefault(new[n], x) != x:
                 faults.append(f'"{new[n]}" is not the same in every graph')
-        parts = [(out.questions, g.questions), (out.faith, {go(k): v for k, v in g.faith.items()})]
+        for q, (text, asks) in g.questions.items():                 # a reader may have put an answer right in one of them
+            have = out.questions.get(q, (text, asks))
+            plain = lambda x: [a for a in x if owner(a) != READER]
+            if have[0] != text or plain(have[1]) != plain(asks):
+                faults.append(f'"{q}" is not the same in every graph')
+            out.questions[q] = text, (*have[1], *(a for a in asks if a not in have[1]))
+        parts = [(out.faith, {go(k): v for k, v in g.faith.items()})]
         parts += [(getattr(out, p), {go(k): v for k, v in getattr(g, p).items()}) for p in ('declared', 'outcomes', 'records')]
         for into, more in parts:
             for k, v in more.items():
@@ -48,6 +55,7 @@ def merge(*graphs):
                     faults.append(f'"{k}" is not the same in every graph')
     for a in out.of('agent'):
         out.declared.setdefault(a, START)
+    out.declared.setdefault('word', WORD)
     faults += check(out)
     if faults:
         raise Rejected(faults)
@@ -285,7 +293,7 @@ def saving(g, a, b, at, hoped, usual, place, places_hoped, kin=(), read=None):
     for c in shared:
         both_direct = c in direct(place[a]) and c in direct(place[b])
         bits += max(0., log2(usual / chance(c, place, direct if both_direct else set)))
-    if read and one_passage(read[a], read[b]):
+    if read and a in read and b in read and one_passage(read[a], read[b]):
         bits += max(0., log2(usual / guess(sum(one_passage(read[a], read[n]) for n in others if owner(n) != owner(a)), len(others))))
     for c in apart:
         bits += min(0., log2((1 - usual) / (1 - chance(c, places_hoped, direct))))
@@ -305,7 +313,7 @@ def matches(g):
         return {}
     hoped = Groups(g, asked)
     kin = {frozenset((hoped[r.reasons[0]], hoped[r.aim])) for n, r in g.rules.items()
-           if owner(n) == READER and r.sort == 'so' and sum(g.faith.get((READER, n), (0, 0))[:2]) >= 100}
+           if owner(n) == READER and r.sort == 'so' and len(r.reasons) == 1 and not r.without and g.nodes[r.aim].role == 'claim' and sum(g.faith.get((READER, n), (0, 0))[:2]) >= 100}
     usual, places_hoped, got, read = usual_sharing(g, asked, kin), places(g, hoped), set(), read_at(g, hoped)
 
     def score(got):

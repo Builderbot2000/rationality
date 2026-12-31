@@ -4,8 +4,9 @@ Every faith is a hint: a range 80-95 proves the thing in 80 of 100 draws, dispro
 Proofs flow from node to node through the rules. How far a claim is believed is the share of draws that prove it,
 out of the draws that do not contradict themselves. An outcome is one more hint, so blame is the same pass once more.
 """
+import copy
 from dataclasses import dataclass
-from itertools import combinations
+from itertools import combinations, product
 
 from .diagram import SAMPLES, Draws, Sampled, TooBig
 from .form import owner
@@ -39,16 +40,19 @@ class Pass:
     who     only this agent's graph, taken at their word
     arrows  use exactly these faiths {(agent, name): (low, high)}, taken at their word, with matches taken as certain
     wider   how much wider (in points) the answer may get in exchange for skipping weak branches
+    like    a pass over the same graph and for the same `who`: what counts as one there counts as one here, and if it took random
+            draws, so does this one. That saves most of the time
     """
-    def __init__(self, g, who=None, arrows=None, wider=0, focus=None):
-        self.g, self.d = g, Draws()
+    def __init__(self, g, who=None, arrows=None, wider=0, focus=None, like=None):
+        self.g, self.d, self.outcomes = g, Draws(), g.outcomes
         self.trusting = who is not None or arrows is not None
         given = arrows if arrows is not None else {k: v[:2] for k, v in g.faith.items() if who in (None, k[0])}
         self.arrows = {k: (v[0] / 100, v[1] / 100) for k, v in given.items()}
-        self.match = {} if who is not None else matches(g)
-        self.at = Groups(g, self.match)
-        self.long = {} if who is not None else longer_paths(g, self.at)
+        self.match = like.match if like else {} if who is not None else matches(g)
+        self.at = like.at if like else Groups(g, self.match)
+        self.long = like.long if like else {} if who is not None else longer_paths(g, self.at)
         self.focus = set(focus or g.answers)
+        self.big = like is not None and isinstance(like.d, Sampled)
         self.rules = {n: r for n, r in g.rules.items() if who is None or self.is_used(n)}
         self.skipped, self.slack = [], 0.
         self.trim()
@@ -58,6 +62,8 @@ class Pass:
 
     def work_out(self):
         try:
+            if self.big:
+                raise TooBig
             self.build()
             self.solve()
             self.d.limit = float('inf')                             # reading off the result adds little
@@ -70,7 +76,10 @@ class Pass:
     @property
     def give(self):
         """How far a shown number may be off, in shares: 0 if it was worked out exactly, else four standard errors."""
-        return 2 / (SAMPLES * max(1 - self.clash, 1e-6)) ** .5 if isinstance(self.d, Sampled) else 0.
+        if not isinstance(self.d, Sampled):
+            return 0.
+        kept = [(self.d.chance(e), w) for e, w in self.kept]
+        return 2 / (self.d.size * max(sum(c * w for c, w in kept) ** 2 / max(sum(c * w * w for c, w in kept), 1e-12), 1e-6)) ** .5
 
     # ---------- what matters for the question
 
@@ -205,8 +214,9 @@ class Pass:
         """What each agent's faith in a node comes to, once the record of cases is added. None is the record alone."""
         role = self.g.nodes[n].role
         out = {a: v for (a, x), v in self.arrows.items() if x == self.base(n)}
-        if role == 'claim':
-            return out
+        if role == 'claim':                                         # nothing but their word: each such claim is weakened by itself
+            word = 1. if self.trusting or 'word' not in self.g.declared else self.g.declared['word'][0] / 100
+            return {a: v if a == READER else (word * v[0], 1 - word * (1 - v[1])) for a, v in out.items()}
         rec = self.record(n)
         if not self.trusting:
             out = {a: as_range(*(s + r for s, r in zip(cases(*v), rec))) for a, v in out.items()}
@@ -300,6 +310,11 @@ class Pass:
     # ---------- proofs
 
     def solve(self):
+        self.solve_proofs()
+        self.clash = self.d.chance(self.clash_event)
+        self.kept = self.weighed()
+
+    def solve_proofs(self):
         """Proofs under the well-founded reading: a rule that is spoken against is set aside only if the objection stands."""
         targets = {r.aim for r in self.rules.values() if r.sort == 'so not' and self.is_set_aside(r.aim)}
         if targets:
@@ -317,7 +332,30 @@ class Pass:
             self.aside = {}
         d = self.d
         self.clash_event = d.any(*(d.all(self.T[n], self.F[n], d.no(self.aside.get(n, 0))) for n in self.here))
-        self.clash = d.chance(self.clash_event)
+
+    def weighed(self):
+        """The draws that do not contradict themselves, in parts, each with its weight.
+
+        A contradiction is put down to the claims it is about, and not to the agents as a whole. Without weights it would be: the draws in
+        which an agent does not count contradict nothing, so the more an agent said, the more of the draws left over would be ones without
+        them, and everything they said would fade, also what nobody spoke against. So for every way the agents may count, what
+        contradicts itself is left out and made up for by itself. How far an agent counts changes only with outcomes."""
+        d, free = self.d, self.d.no(self.clash_event)
+        if self.trusting or self.clash_event == 0:
+            return [(free, 1.)]
+        quiet = free
+        if any(n in self.here for n in self.outcomes):
+            q = copy.copy(self)
+            q.outcomes = {}
+            q.solve_proofs()
+            quiet = d.no(q.clash_event)
+        out, who = [], sorted(self.counts)
+        for yes in product((True, False), repeat=len(who)):
+            here = d.all(*(self.counts[a] if y else d.no(self.counts[a]) for a, y in zip(who, yes)))
+            whole, left = d.chance(here), d.chance(d.both(here, quiet))
+            if left > 1e-12:
+                out.append((d.both(here, free), whole / left))
+        return out
 
     def is_set_aside(self, aim):
         return isinstance(aim, tuple) or self.g.nodes[aim].role != 'claim'
@@ -353,7 +391,7 @@ class Pass:
                     alone = one(*(d.no(x) for x in gates))
                     T[n], F[n] = some(T[n], one(alone, proves)), some(F[n], one(alone, disproves))
         seenT, seenF = dict.fromkeys(self.here, 0), dict.fromkeys(self.here, 0)      # proofs that use an outcome
-        for n, (low, high, _) in g.outcomes.items():
+        for n, (low, high, _) in self.outcomes.items():
             if n in self.here and not self.trusting:
                 if n not in self.__dict__.setdefault('outcome_draw', {}):
                     self.outcome_draw[n] = d.draw((low / 100, (high - low) / 100, 1 - high / 100))
@@ -423,9 +461,8 @@ class Pass:
 
     def share(self, event):
         """The chance of an event among the draws that do not contradict themselves."""
-        free = self.d.no(self.clash_event)
-        whole = self.d.chance(free)
-        return self.d.chance(self.d.both(event, free)) / whole if whole > 1e-12 else None
+        whole = sum(w * self.d.chance(e) for e, w in self.kept)
+        return sum(w * self.d.chance(self.d.both(event, e)) for e, w in self.kept) / whole if whole > 1e-12 else None
 
     def of(self, n):
         """The range of faith in a node, or None if everything contradicts everything."""
@@ -435,8 +472,10 @@ class Pass:
         if low is None:
             return None
         if self.slack:                                                                 # what was skipped could have landed anywhere
-            k, e = 1 - self.clash, self.slack
-            low, down = (max(0., min((v * k - e) / k, v * k / (k + e))) for v in (low, down))
+            most = max(w for _, w in self.kept)                                        # and might have changed the weights too
+            k, e = sum(w * self.d.chance(x) for x, w in self.kept) / most, self.slack
+            more = max(0., 1 - e * most) if most > 1 else 1.
+            low, down = (max(0., min((v * k - e) / k, v * k / (k + e)) * more) for v in (low, down))
         return Answer(min(1., max(0., low)), min(1., max(low, 1 - down)))
 
     def case(self, n):

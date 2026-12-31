@@ -27,7 +27,19 @@ jobs:
         with:
           python-version: "3.12"
       - run: pip install pytest
-      - run: python -m pytest tests/language
+      - run: python -m pytest tests/language tests/sampling
+
+  visual:
+    runs-on: ubuntu-latest
+    timeout-minutes: 10
+    steps:
+      - uses: actions/checkout@v7
+      - uses: actions/setup-python@v7
+        with:
+          python-version: "3.12"
+      # The runner has Chrome already. Without it these tests fail here instead of being skipped.
+      - run: pip install pytest playwright
+      - run: python -m pytest tests/visual
 
   engine:
     runs-on: ubuntu-latest

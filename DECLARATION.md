@@ -1,7 +1,7 @@
 # Declaration
 
 The owner's picture of the project on one screen. Detail lives in [SPEC.md](SPEC.md).
-*Generated from `spec/project.json` (sha256 `dd4648bcbaf9591b1bdf57e6ee73c7fc8b09e7b2a416bd9680fa3c042d51663c`), as of 2026-12-30. Do not edit by hand: edit the JSON and run `python3 tools/spec/build.py`.*
+*Generated from `spec/project.json` (sha256 `0ed4c37d9cfa0982edeb4850314c68acdb039d607b9bbbe2a3fe3b78b38bdbd7`), as of 2026-12-31. Do not edit by hand: edit the JSON and run `python3 tools/spec/build.py`.*
 
 ## Thesis
 
@@ -10,6 +10,8 @@ The goal is to provide a **common language for chains of reasoning**, shared by 
 A chain in the language can be run forwards, to reach a verdict, and backwards, to find what was to blame when the verdict proves wrong.
 
 What the language makes possible follows from it. First among these is educating the owner's own reasoning, by aligning it with chains that a machine has worked through and that can be audited, with far more computing power and far more sources behind them than one person has. Keeping weights up to date and mixing opinions are things the design does, not goals.
+
+**What aligning is for (owner, 2026-12-30):** two chains are joined into one that is richer than either, by keeping the strong parts of each and neutralizing the weak parts of each. Truth gets better through many perspectives. So a comparison ends in a joint chain, not in a list of faults or in who was right.
 
 ## Nouns (agreed readings)
 
@@ -27,8 +29,8 @@ What the language makes possible follows from it. First among these is educating
 | Cut-off | A threshold of correlation. Parts of the federation below it are not walked, so a walk stays short. |
 | Cover | A set of existing theories or tools that together fill everything a design needs. |
 | Dialectical Engine | The engine that does the reasoning. The one in `engine/` was built before this design. |
-| Sampling Engine | Each agent's own collection of sources. The owner reading from a bookshelf counts as one. |
-| Visual Engine | A picture of the reasoning that a person can walk through, something like the way Lean proofs are drawn. The viewer of [reasoning-map](https://github.com/simoncelinder/reasoning-map) is the owner's visual reference, not a limit. |
+| Sampling Engine | Each agent's own collection of sources. The owner reading from a bookshelf counts as one. A first version, in which AI agents search, read and draw, is in [sampling/](sampling/README.md). |
+| Visual Engine | A picture of the reasoning that a person can walk through, something like the way Lean proofs are drawn. The viewer of [reasoning-map](https://github.com/simoncelinder/reasoning-map) is the owner's visual reference, not a limit. A first version is in [visual/](visual/README.md). |
 
 ## Flows
 
